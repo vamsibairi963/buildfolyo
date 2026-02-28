@@ -1,0 +1,557 @@
+"use client";
+
+import { savePortfolio, getPortfolio } from "@/lib/actions/user.actions"; 
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { motion } from "framer-motion"; 
+import { 
+  User, Code, FolderGit2, Globe, Save, Plus, Trash2, 
+  Github, ExternalLink, ArrowLeft, X, GripVertical,
+  Wand2, LayoutTemplate, Briefcase, GraduationCap
+} from "lucide-react";
+import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
+import dynamic from "next/dynamic";
+import RippleButton from "@/components/magicui/ripple-button"; 
+
+const ModernTemplate = dynamic(() => import("@/components/templates/ModernTemplate"), { loading: () => <LoadingState /> });
+const CyberpunkTemplate = dynamic(() => import("@/components/templates/CyberpunkTemplate"), { loading: () => <LoadingState /> });
+const BentoTemplate = dynamic(() => import("@/components/templates/BentoTemplate"), { loading: () => <LoadingState /> });
+const TerminalTemplate = dynamic(() => import("@/components/templates/TerminalTemplate"), { loading: () => <LoadingState /> });
+const SaaSTemplate = dynamic(() => import("@/components/templates/SaaSTemplate"), { loading: () => <LoadingState /> });
+const StudentTemplate = dynamic(() => import("@/components/templates/StudentPremiumTemplate"), { loading: () => <LoadingState /> });
+const AeroGlassTemplate = dynamic(() => import("@/components/templates/AeroGlassTemplate"), { loading: () => <LoadingState /> });
+const MonochromeSupremeTemplate = dynamic(() => import("@/components/templates/MonochromeSupremeTemplate"), { loading: () => <LoadingState /> });
+const DesignerCanvasTemplate = dynamic(() => import("@/components/templates/DesignerCanvasTemplate"), { loading: () => <LoadingState /> });
+const Cyberpunk  = dynamic(() => import("@/components/templates/Cyberpunk"), { loading: () => <LoadingState /> }); // Added alias for easier URL access
+const NeoBrutalistTemplate = dynamic(() => import("@/components/templates/NeoBrutalistTemplate"), { loading: () => <LoadingState /> });
+const AvantGardeTemplate = dynamic(() => import("@/components/templates/AvantGardeTemplate"), { loading: () => <LoadingState /> });
+const DesktopOSTemplate = dynamic(() => import("@/components/templates/DesktopOSTemplate"), { loading: () => <LoadingState /> });
+const RetroOSTemplate = dynamic(() => import("@/components/templates/RetroOSTemplate"), { loading: () => <LoadingState /> });
+const VisionOSTemplate = dynamic(() => import("@/components/templates/VisionOSTemplate"), { loading: () => <LoadingState /> });
+const DocSiteTemplate = dynamic(() => import("@/components/templates/DocSiteTemplate"), { loading: () => <LoadingState /> });
+const BentoOsTemplate = dynamic(() => import("@/components/templates/BentoOSTemplate"), { loading: () => <LoadingState /> });
+const TilingOSTemplate = dynamic(() => import("@/components/templates/TilingOSTemplate"), { loading: () => <LoadingState /> });
+const MinimalistProTemplate = dynamic(() => import("@/components/templates/MinimalistProTemplate"), { loading: () => <LoadingState /> });
+
+const LoadingState = () => (
+  <div className="flex h-full items-center justify-center p-8 text-violet-400 animate-pulse font-bold text-lg">
+    <Wand2 className="w-6 h-6 mr-3 animate-spin" /> Rendering Architecture...
+  </div>
+);
+
+const TEMPLATE_REGISTRY: Record<string, any> = {
+  "default": ModernTemplate,
+  "dark": CyberpunkTemplate,
+  "bento": BentoTemplate,
+  "terminal": TerminalTemplate,
+  "saas": SaaSTemplate,
+  "student": StudentTemplate,
+  "DeveloperPremium": StudentTemplate,
+  "aeroglass": AeroGlassTemplate,
+  "monochrome": MonochromeSupremeTemplate,
+  "studio-supreme": MonochromeSupremeTemplate,
+  "canvas": DesignerCanvasTemplate,
+  "designer": DesignerCanvasTemplate,
+  "designer-canvas": DesignerCanvasTemplate,
+  "cyberpunk": Cyberpunk, // Added alias for easier URL access
+  "neobrutalism": NeoBrutalistTemplate,
+  "neo": NeoBrutalistTemplate,
+  "avantgarde": AvantGardeTemplate,
+  "desktop": DesktopOSTemplate,
+  "retro": RetroOSTemplate,
+  "retro-os": RetroOSTemplate,
+  "vision": VisionOSTemplate,
+  "vision-os": VisionOSTemplate,
+  "docsite": DocSiteTemplate,
+  "bento-os": BentoOsTemplate,
+  "tiling-os": TilingOSTemplate,
+  "minimalist-pro": MinimalistProTemplate,
+  
+};
+
+const hasValue = (value: any) =>
+  typeof value === "string" && value.trim().length > 0;
+
+const normalizeExperience = (experience: any[] = []) =>
+  (experience || [])
+    .map((item) => ({
+      company: item?.company || "",
+      role: item?.role || "",
+      duration: item?.duration || "",
+      location: item?.location || "",
+      description: item?.description || "",
+    }))
+    .filter(
+      (item) =>
+        hasValue(item.company) ||
+        hasValue(item.role) ||
+        hasValue(item.duration) ||
+        hasValue(item.location) ||
+        hasValue(item.description)
+    );
+
+const normalizeEducation = (education: any[] = []) =>
+  (education || [])
+    .map((item) => ({
+      school: item?.school || "",
+      degree: item?.degree || "",
+      duration: item?.duration || "",
+      location: item?.location || "",
+    }))
+    .filter(
+      (item) =>
+        hasValue(item.school) ||
+        hasValue(item.degree) ||
+        hasValue(item.duration) ||
+        hasValue(item.location)
+    );
+
+const normalizePortfolioPayload = (data: any) => ({
+  ...data,
+  experience: normalizeExperience(data?.experience),
+  education: normalizeEducation(data?.education),
+});
+
+const INITIAL_DATA = {
+  name: "Mukesh lala",
+  role: "Software Engineer",
+  location: "",
+  bio: "I build things for the web.",
+  email: "vamsi@example.com",
+  theme: "default", 
+  socials: { github: "", linkedin: "", twitter: "", resume: "" },
+  skills: ["React", "Next.js", "TypeScript"],
+  projects: [] as any[], // Fixes the typescript empty array error
+  experience: [] as any[],
+  education: [] as any[],
+};
+  
+export default function BuilderPage() {
+  const [activeTab, setActiveTab] = useState("personal");
+  const [userData, setUserData] = useState(INITIAL_DATA); 
+  const [skillInput, setSkillInput] = useState("");
+  const [isSaving, setIsSaving] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  
+  useEffect(() => {
+    const loadData = async () => {
+      try {
+        const dbPortfolio = await getPortfolio();
+        if (dbPortfolio) {
+          const projectsWithIds = dbPortfolio.projects?.map((p: any, i: number) => ({
+            ...p, id: p.id || `proj-${Date.now()}-${i}` 
+          })) || [];
+          const normalizedSocials = {
+            github: dbPortfolio.socials?.github || "",
+            linkedin: dbPortfolio.socials?.linkedin || "",
+            twitter: dbPortfolio.socials?.twitter || "",
+            resume: dbPortfolio.socials?.resume || dbPortfolio.resumeUrl || "",
+          };
+          setUserData((prev) => ({
+            ...prev,
+            ...dbPortfolio,
+            socials: normalizedSocials,
+            projects: projectsWithIds,
+            experience: dbPortfolio.experience || [],
+            education: dbPortfolio.education || [],
+          }));
+        }
+      } catch (error) {
+        console.error("Failed to load data", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    loadData();
+  }, []);
+
+  const handleInputChange = (e: any) => {
+    const { name, value } = e.target;
+    setUserData((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const addSkill = (e: any) => {
+    if (e.key === "Enter" && skillInput.trim() !== "") {
+      e.preventDefault();
+      if (!userData.skills.includes(skillInput.trim())) {
+        setUserData({ ...userData, skills: [...userData.skills, skillInput.trim()] });
+      }
+      setSkillInput("");
+    }
+  };
+
+  const removeSkill = (skillToRemove: string) => {
+    setUserData({ ...userData, skills: userData.skills.filter((skill) => skill !== skillToRemove) });
+  };
+
+  const addProject = () => {
+    setUserData({
+      ...userData,
+      projects: [...userData.projects, { id: `proj-${Date.now()}`, title: "New Architecture", desc: "", tech: [], link: "", github: "" }]
+    });
+  };
+
+  const updateProject = (index: number, field: string, value: any) => {
+    const newProjects: any = [...userData.projects];
+    if (field === "tech") newProjects[index][field] = value.split(",").map((t: string) => t.trim());
+    else newProjects[index][field] = value;
+    setUserData({ ...userData, projects: newProjects });
+  };
+
+  const removeProject = (index: number) => {
+    const newProjects = userData.projects.filter((_, i) => i !== index);
+    setUserData({ ...userData, projects: newProjects });
+  };
+
+  const addExperience = () => {
+    setUserData({
+      ...userData,
+      experience: [
+        ...(userData.experience || []),
+        { company: "", role: "", duration: "", location: "", description: "" },
+      ],
+    });
+  };
+
+  const updateExperience = (index: number, field: string, value: string) => {
+    const newExperience = [...(userData.experience || [])];
+    newExperience[index] = { ...(newExperience[index] || {}), [field]: value };
+    setUserData({ ...userData, experience: newExperience });
+  };
+
+  const removeExperience = (index: number) => {
+    const newExperience = (userData.experience || []).filter((_: any, i: number) => i !== index);
+    setUserData({ ...userData, experience: newExperience });
+  };
+
+  const addEducation = () => {
+    setUserData({
+      ...userData,
+      education: [
+        ...(userData.education || []),
+        { school: "", degree: "", duration: "", location: "" },
+      ],
+    });
+  };
+
+  const updateEducation = (index: number, field: string, value: string) => {
+    const newEducation = [...(userData.education || [])];
+    newEducation[index] = { ...(newEducation[index] || {}), [field]: value };
+    setUserData({ ...userData, education: newEducation });
+  };
+
+  const removeEducation = (index: number) => {
+    const newEducation = (userData.education || []).filter((_: any, i: number) => i !== index);
+    setUserData({ ...userData, education: newEducation });
+  };
+
+  const handleDragEnd = (result: any) => {
+    if (!result.destination) return; 
+    const items = Array.from(userData.projects);
+    const [reorderedItem] = items.splice(result.source.index, 1);
+    items.splice(result.destination.index, 0, reorderedItem);
+    setUserData({ ...userData, projects: items });
+  };
+
+  const handleSave = async () => {
+    const normalizedPayload = normalizePortfolioPayload(userData);
+    setIsSaving(true);
+    try {
+      const result = await savePortfolio(normalizedPayload);
+      if (result.success) alert("Architecture Deployed! 🎉"); 
+      else alert("Deployment Failed: " + result.error);
+    } catch (error) {
+      alert("System Error!");
+    } finally {
+      setIsSaving(false);
+    }
+  };
+
+  if (isLoading) {
+    return (
+      <div className="flex h-screen items-center justify-center bg-[#050505] text-violet-400 font-black animate-pulse text-2xl tracking-widest">
+        INITIALIZING STUDIO...
+      </div>
+    );
+  }
+
+  const previewData = normalizePortfolioPayload(userData);
+
+  return (
+    <div className="flex h-screen bg-[#050505] overflow-hidden font-sans selection:bg-violet-500/30">
+      
+      {/* ============================================== */}
+      {/* LEFT SIDE: DESIGN STUDIO PANEL                 */}
+      {/* ============================================== */}
+      {/* 👇 UX UPGRADE: Increased width to 45% (md:w-[45%]) for massive editorial space! */}
+      <div className="w-full md:w-[35%] min-w-[400px] flex flex-col border-r border-white/5 bg-[#0A0A0A] z-10 shadow-2xl flex-shrink-0 relative">
+         
+        <div className="p-6 border-b border-white/5 flex flex-col gap-6 bg-[#0A0A0A]">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <Wand2 className="w-6 h-6 text-violet-400" />
+                <h1 className="font-black text-2xl text-white tracking-tight">Design Studio</h1>
+              </div>
+              
+              <RippleButton 
+                onClick={handleSave} 
+                disabled={isSaving} 
+                rippleColor="rgba(255, 255, 255, 0.4)"
+                className={`px-8 py-2.5 text-sm text-white rounded-full font-black transition-all flex items-center gap-2 shadow-[0_0_20px_rgba(139,92,246,0.3)] hover:scale-105 active:scale-95 cursor-pointer ${isSaving ? 'bg-violet-500/50 cursor-not-allowed' : 'bg-violet-600'}`}
+              >
+                <Save className={`w-5 h-5 ${isSaving ? 'animate-pulse' : ''}`} /> 
+                {isSaving ? "Deploying..." : "Publish"}
+              </RippleButton>
+            </div>
+
+            {/* 👇 UX UPGRADE: Bolder, cleaner top navigation with hover scales */}
+            <div className="flex gap-4">
+              <Link href="/dashboard" className="flex-1 flex items-center justify-center gap-2 py-3 bg-white/5 hover:bg-white/10 text-gray-300 hover:text-white rounded-xl text-sm font-bold transition-all border border-white/5 cursor-pointer hover:scale-[1.02] active:scale-95">
+                  <ArrowLeft className="w-4 h-4" /> Dashboard
+              </Link>
+              <Link href="/templates" className="flex-1 flex items-center justify-center gap-2 py-3 bg-violet-500/10 hover:bg-violet-500/20 text-violet-300 hover:text-white rounded-xl text-sm font-bold transition-all border border-violet-500/20 cursor-pointer hover:scale-[1.02] active:scale-95">
+                  <LayoutTemplate className="w-4 h-4" /> Swap Template
+              </Link>
+            </div>
+        </div>
+
+        <div className="px-6 py-4 border-b border-white/5">
+          <div className="flex p-1.5 bg-white/5 rounded-2xl relative">
+              <TabButton active={activeTab} id="personal" icon={<User size={16} />} label="Profile" onClick={setActiveTab} />
+              <TabButton active={activeTab} id="skills" icon={<Code size={16} />} label="Stack" onClick={setActiveTab} />
+              <TabButton active={activeTab} id="projects" icon={<FolderGit2 size={16} />} label="Work" onClick={setActiveTab} />
+              <TabButton active={activeTab} id="experience" icon={<Briefcase size={16} />} label="Experience" onClick={setActiveTab} />
+              <TabButton active={activeTab} id="education" icon={<GraduationCap size={16} />} label="Education" onClick={setActiveTab} />
+              <TabButton active={activeTab} id="socials" icon={<Globe size={16} />} label="Links" onClick={setActiveTab} />
+          </div>
+        </div>
+
+        <div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-8 custom-scrollbar relative">
+            
+            {activeTab === "personal" && (
+                <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} className="space-y-6">
+                    <InputField label="Full Name" name="name" value={userData.name} onChange={handleInputChange} placeholder="e.g. John Doe" />
+                    <InputField label="Job Title" name="role" value={userData.role} onChange={handleInputChange} placeholder="e.g. Senior Architect" />
+                    <InputField label="Location" name="location" value={(userData as any).location || ""} onChange={handleInputChange} placeholder="e.g. San Francisco, CA" />
+                    <TextAreaField label="Biography" name="bio" value={userData.bio} onChange={handleInputChange} placeholder="Tell your story..." />
+                    <InputField label="Contact Email" name="email" value={userData.email} onChange={handleInputChange} placeholder="hello@example.com" />
+                </motion.div>
+            )}
+
+            {activeTab === "skills" && (
+                 <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} className="space-y-6">
+                    <div className="relative group">
+                        <label className="text-[11px] font-black text-gray-300 uppercase tracking-widest mb-2 block pl-1">Add Technology</label>
+                        <input type="text" value={skillInput} onChange={(e) => setSkillInput(e.target.value)} onKeyDown={addSkill} placeholder="Type skill & press Enter (e.g. Next.js)" className="w-full px-5 py-4 rounded-xl border border-white/10 bg-[#050505] text-white text-base focus:border-violet-400 focus:ring-1 focus:ring-violet-400/50 outline-none transition-all placeholder-gray-600 font-medium cursor-text" />
+                        <div className="absolute right-4 top-[42px] text-[11px] font-bold text-gray-400 bg-white/10 px-2.5 py-1.5 rounded-md">↵ Enter</div>
+                    </div>
+                    
+                    <div className="flex flex-wrap gap-2 pt-2">
+                        {userData.skills.map((skill) => (
+                            <span key={skill} className="px-4 py-2 bg-white/10 border border-white/20 text-white rounded-xl text-sm font-bold flex items-center gap-3 cursor-default hover:bg-white/20 transition-colors shadow-sm">
+                                {skill}
+                                <button onClick={() => removeSkill(skill)} className="text-gray-400 hover:text-red-400 transition-colors cursor-pointer"><X size={16} strokeWidth={3} /></button>
+                            </span>
+                        ))}
+                    </div>
+                 </motion.div>
+            )}
+
+            {activeTab === "projects" && (
+                <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} className="space-y-6">
+                    <button onClick={addProject} className="w-full py-5 border-2 border-dashed border-white/20 hover:border-violet-400 rounded-2xl text-gray-300 hover:text-white font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all group bg-white/5 hover:bg-violet-500/20 cursor-pointer hover:scale-[1.02] active:scale-[0.98]">
+                        <Plus size={20} className="group-hover:scale-125 transition-transform" /> Add New Project
+                    </button>
+
+                    <DragDropContext onDragEnd={handleDragEnd}>
+                        <Droppable droppableId="projects-list">
+                            {(provided) => (
+                                <div {...provided.droppableProps} ref={provided.innerRef} className="space-y-6">
+                                    {userData.projects.map((project: any, index: number) => (
+                                        <Draggable key={project.id} draggableId={project.id} index={index}>
+                                            {(provided, snapshot) => (
+                                                <div 
+                                                    ref={provided.innerRef} 
+                                                    {...provided.draggableProps} 
+                                                    className={`p-6 md:p-8 rounded-3xl border relative transition-all bg-[#111111] ${
+                                                        snapshot.isDragging 
+                                                        ? 'border-violet-400 shadow-[0_0_40px_rgba(139,92,246,0.3)] scale-[1.02] z-50' 
+                                                        : 'border-white/10 shadow-xl hover:border-white/30'
+                                                    }`}
+                                                >
+                                                    <div {...provided.dragHandleProps} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white cursor-grab active:cursor-grabbing p-2">
+                                                        <GripVertical size={20} />
+                                                    </div>
+
+                                                    <button onClick={() => removeProject(index)} className="absolute top-5 right-5 text-gray-500 hover:text-red-400 p-2 bg-white/5 hover:bg-red-500/10 rounded-full transition-colors z-10 cursor-pointer" title="Delete Project">
+                                                        <Trash2 size={18} />
+                                                    </button>
+                                                    
+                                                    <div className="space-y-6 pl-8">
+                                                        <InputField label="Project Title" value={project.title} onChange={(e: any) => updateProject(index, "title", e.target.value)} placeholder="e.g. E-Commerce Platform" />
+                                                        <TextAreaField label="Description" value={project.desc} onChange={(e: any) => updateProject(index, "desc", e.target.value)} placeholder="What did you build?" />
+                                                        <InputField label="Tech Stack (Comma Separated)" value={project.tech.join(", ")} onChange={(e: any) => updateProject(index, "tech", e.target.value)} placeholder="React, Node.js, Stripe" />
+
+                                                        <div className="grid grid-cols-1 gap-5 pt-2">
+                                                            <IconInputField icon={<Globe size={16}/>} label="Live URL" value={project.link} onChange={(e: any) => updateProject(index, "link", e.target.value)} placeholder="https://" />
+                                                            <IconInputField icon={<Github size={16}/>} label="GitHub URL" value={project.github} onChange={(e: any) => updateProject(index, "github", e.target.value)} placeholder="https://github.com/..." />
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            )}
+                                        </Draggable>
+                                    ))}
+                                    {provided.placeholder}
+                                </div>
+                            )}
+                        </Droppable>
+                    </DragDropContext>
+                </motion.div>
+            )}
+
+            {activeTab === "experience" && (
+                <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} className="space-y-6">
+                    <button onClick={addExperience} className="w-full py-5 border-2 border-dashed border-white/20 hover:border-violet-400 rounded-2xl text-gray-300 hover:text-white font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all group bg-white/5 hover:bg-violet-500/20 cursor-pointer hover:scale-[1.02] active:scale-[0.98]">
+                        <Plus size={20} className="group-hover:scale-125 transition-transform" /> Add Experience
+                    </button>
+
+                    <p className="text-xs text-gray-400">
+                      Empty entries are ignored automatically. If all fields are blank, this section stays hidden in preview.
+                    </p>
+
+                    {(userData.experience || []).map((job: any, index: number) => (
+                      <div key={`exp-${index}`} className="p-6 rounded-2xl border border-white/10 bg-[#111111] space-y-5 relative">
+                        <button onClick={() => removeExperience(index)} className="absolute top-4 right-4 text-gray-500 hover:text-red-400 p-2 bg-white/5 hover:bg-red-500/10 rounded-full transition-colors z-10 cursor-pointer" title="Delete Experience">
+                          <Trash2 size={16} />
+                        </button>
+                        <InputField label="Company" value={job.company || ""} onChange={(e: any) => updateExperience(index, "company", e.target.value)} placeholder="e.g. Acme Inc." />
+                        <InputField label="Role" value={job.role || ""} onChange={(e: any) => updateExperience(index, "role", e.target.value)} placeholder="e.g. Senior Software Engineer" />
+                        <InputField label="Duration" value={job.duration || ""} onChange={(e: any) => updateExperience(index, "duration", e.target.value)} placeholder="e.g. 2022 - Present" />
+                        <InputField label="Location" value={job.location || ""} onChange={(e: any) => updateExperience(index, "location", e.target.value)} placeholder="e.g. Remote, US" />
+                        <TextAreaField label="Description (Optional)" value={job.description || ""} onChange={(e: any) => updateExperience(index, "description", e.target.value)} placeholder="What did you work on?" />
+                      </div>
+                    ))}
+                </motion.div>
+            )}
+
+            {activeTab === "education" && (
+                <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} className="space-y-6">
+                    <button onClick={addEducation} className="w-full py-5 border-2 border-dashed border-white/20 hover:border-violet-400 rounded-2xl text-gray-300 hover:text-white font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all group bg-white/5 hover:bg-violet-500/20 cursor-pointer hover:scale-[1.02] active:scale-[0.98]">
+                        <Plus size={20} className="group-hover:scale-125 transition-transform" /> Add Education
+                    </button>
+
+                    <p className="text-xs text-gray-400">
+                      Empty entries are ignored automatically. If all fields are blank, this section stays hidden in preview.
+                    </p>
+
+                    {(userData.education || []).map((edu: any, index: number) => (
+                      <div key={`edu-${index}`} className="p-6 rounded-2xl border border-white/10 bg-[#111111] space-y-5 relative">
+                        <button onClick={() => removeEducation(index)} className="absolute top-4 right-4 text-gray-500 hover:text-red-400 p-2 bg-white/5 hover:bg-red-500/10 rounded-full transition-colors z-10 cursor-pointer" title="Delete Education">
+                          <Trash2 size={16} />
+                        </button>
+                        <InputField label="School / University" value={edu.school || ""} onChange={(e: any) => updateEducation(index, "school", e.target.value)} placeholder="e.g. Stanford University" />
+                        <InputField label="Degree" value={edu.degree || ""} onChange={(e: any) => updateEducation(index, "degree", e.target.value)} placeholder="e.g. B.S. in Computer Science" />
+                        <InputField label="Duration" value={edu.duration || ""} onChange={(e: any) => updateEducation(index, "duration", e.target.value)} placeholder="e.g. 2018 - 2022" />
+                        <InputField label="Location" value={edu.location || ""} onChange={(e: any) => updateEducation(index, "location", e.target.value)} placeholder="e.g. Boston, MA" />
+                      </div>
+                    ))}
+                </motion.div>
+            )}
+
+            {activeTab === "socials" && (
+                <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} className="space-y-6">
+                    <IconInputField icon={<Github size={16}/>} label="GitHub Profile" value={userData.socials.github || ""} onChange={(e: any) => setUserData({...userData, socials: {...userData.socials, github: e.target.value}})} placeholder="https://github.com/username" />
+                    <IconInputField icon={<Globe size={16}/>} label="LinkedIn Profile" value={userData.socials.linkedin || ""} onChange={(e: any) => setUserData({...userData, socials: {...userData.socials, linkedin: e.target.value}})} placeholder="https://linkedin.com/in/username" />
+                    <IconInputField icon={<User size={16}/>} label="Twitter / X Profile" value={userData.socials.twitter || ""} onChange={(e: any) => setUserData({...userData, socials: {...userData.socials, twitter: e.target.value}})} placeholder="https://twitter.com/username" />
+                    <IconInputField icon={<ExternalLink size={16}/>} label="Resume Link (PDF)" value={userData.socials.resume || ""} onChange={(e: any) => setUserData({...userData, socials: {...userData.socials, resume: e.target.value}})} placeholder="https://drive.google.com/..." />
+                </motion.div>
+            )}
+
+        </div>
+      </div>
+
+      {/* ============================================== */}
+      {/* RIGHT SIDE: LIVE PREVIEW                       */}
+      {/* ============================================== */}
+      <div className="flex-1 bg-[#050505] p-4 lg:p-10 flex items-center justify-center relative overflow-hidden">
+        <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "radial-gradient(#ffffff 1.5px, transparent 1.5px)", backgroundSize: "36px 36px" }}></div>
+        
+        <div className="w-full h-full max-w-[1400px] bg-[#0A0A0A] rounded-2xl shadow-[0_0_60px_rgba(0,0,0,0.9)] border border-white/10 overflow-hidden relative flex flex-col z-10 transform scale-[0.98] xl:scale-100">
+            <div className="h-12 bg-[#111111] border-b border-white/5 flex items-center px-5 gap-4 flex-shrink-0">
+                <div className="flex gap-2">
+                  <div className="w-3.5 h-3.5 rounded-full bg-red-500/80 border border-red-500" />
+                  <div className="w-3.5 h-3.5 rounded-full bg-yellow-500/80 border border-yellow-500" />
+                  <div className="w-3.5 h-3.5 rounded-full bg-green-500/80 border border-green-500" />
+                </div>
+                <div className="ml-4 flex-1 max-w-sm px-4 py-2 bg-black/60 border border-white/10 rounded-lg text-xs font-mono text-gray-400 flex items-center justify-center gap-2">
+                    <Lock size={12} className="text-green-400" /> devdeck.com/{((userData as any)?.username || "your-username").toLowerCase().replace(/ /g, "")}
+                </div>
+            </div>
+            
+            <div className="flex-1 overflow-y-auto custom-scrollbar relative bg-[#0A0A0A]">
+                {(() => {
+                  const activeTheme = userData.theme || "default";
+                  const SelectedTemplate = TEMPLATE_REGISTRY[activeTheme as keyof typeof TEMPLATE_REGISTRY] || TEMPLATE_REGISTRY["default"];
+                  return <SelectedTemplate data={previewData} />;
+                })()}
+            </div>
+        </div>
+      </div>
+
+    </div>
+  );
+}
+
+// --- 🌟 UX UPGRADE: BOLDER, BIGGER, MORE INTERACTIVE HELPER COMPONENTS ---
+
+// --- 🌟 UX UPGRADE: BOLDER, BIGGER, MORE INTERACTIVE HELPER COMPONENTS ---
+// --- 🌟 UX UPGRADE: HIGH-CONTRAST HIERARCHY HELPER COMPONENTS ---
+
+const TabButton = ({ active, id, icon, label, onClick }: any) => {
+  const isActive = active === id;
+  return (
+    <button 
+      onClick={() => onClick(id)} 
+      className={`relative flex-1 flex items-center justify-center gap-2 px-2 py-3 text-sm font-bold transition-all duration-300 z-10 cursor-pointer hover:bg-white/5 rounded-xl ${isActive ? "text-white" : "text-gray-400 hover:text-white"}`}
+    >
+      {isActive && (
+        <motion.div layoutId="activeEditorTab" className="absolute inset-0 bg-white/10 border border-white/10 rounded-xl -z-10 shadow-md" transition={{ type: "spring", bounce: 0.2, duration: 0.6 }} />
+      )}
+      {icon} <span className="hidden xl:block">{label}</span>
+    </button>
+  );
+};
+
+const InputField = ({ label, ...props }: any) => (
+  <div className="group">
+    {/* 👇 DISTINCT LABEL: text-xs, ultra-bold, spaced out, and gray-400 */}
+    <label className="text-xs font-black text-gray-400 uppercase tracking-[0.2em] mb-2.5 block pl-1 group-focus-within:text-violet-400 transition-colors cursor-pointer">{label}</label>
+    {/* 👇 DISTINCT DATA: text-base (larger), font-semibold, pure white */}
+    <input {...props} className="w-full px-5 py-3.5 rounded-xl border border-white/10 bg-[#050505] text-white text-base font-semibold focus:border-violet-500 focus:ring-1 focus:ring-violet-500/50 outline-none transition-all placeholder-gray-700 cursor-text shadow-inner" />
+  </div>
+);
+
+const TextAreaField = ({ label, ...props }: any) => (
+  <div className="group">
+    {/* 👇 DISTINCT LABEL */}
+    <label className="text-xs font-black text-gray-400 uppercase tracking-[0.2em] mb-2.5 block pl-1 group-focus-within:text-violet-400 transition-colors cursor-pointer">{label}</label>
+    {/* 👇 DISTINCT DATA */}
+    <textarea {...props} rows={4} className="w-full px-5 py-3.5 rounded-xl border border-white/10 bg-[#050505] text-white text-base font-semibold focus:border-violet-500 focus:ring-1 focus:ring-violet-500/50 outline-none transition-all placeholder-gray-700 resize-none cursor-text shadow-inner" />
+  </div>
+);
+
+const IconInputField = ({ label, icon, ...props }: any) => (
+  <div className="group">
+    {/* 👇 DISTINCT LABEL */}
+    <label className="text-xs font-black text-gray-400 uppercase tracking-[0.2em] mb-2.5 block pl-1 group-focus-within:text-violet-400 transition-colors cursor-pointer">{label}</label>
+    <div className="relative">
+      <div className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500 group-focus-within:text-violet-400 transition-colors pointer-events-none">{icon}</div>
+      {/* 👇 DISTINCT DATA */}
+      <input {...props} className="w-full pl-12 pr-5 py-3.5 rounded-xl border border-white/10 bg-[#050505] text-white text-base font-semibold focus:border-violet-500 focus:ring-1 focus:ring-violet-500/50 outline-none transition-all placeholder-gray-700 cursor-text shadow-inner" />
+    </div>
+  </div>
+);
+
+const Lock = ({ size, className }: { size: number, className: string }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={className}><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+);

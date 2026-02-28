@@ -9,17 +9,30 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@clerk/nextjs": "^6.37.5",
+    "@hello-pangea/dnd": "^18.0.1",
+    "clsx": "^2.1.1",
+    "framer-motion": "^12.34.3",
+    "lucide": "^0.574.0",
+    "lucide-react": "^0.574.0",
+    "mongodb": "^7.1.0",
+    "mongoose": "^9.2.1",
     "next": "16.1.6",
-    "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "next-themes": "^0.4.6",
+    "posthog-js": "^1.352.1",
+    "react": "^19.2.3",
+    "react-dom": "19.2.3",
+    "react-resizable-panels": "^4.6.5",
+    "svix": "^1.85.0",
+    "tailwind-merge": "^3.5.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.1.6",
+    "eslint": "^4.1.1",
+    "eslint-config-next": "^0.2.4",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
