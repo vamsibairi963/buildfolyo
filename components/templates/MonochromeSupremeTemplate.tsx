@@ -10,13 +10,13 @@ export default function MonochromeSupremeTemplate({ data }: any) {
       {/* Massive Typography Hero */}
       <header className="px-6 py-20 md:py-32 border-b border-white/10 relative overflow-hidden">
         <div className="max-w-[1400px] mx-auto">
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-xs font-mono uppercase tracking-[0.2em] text-gray-500 mb-8 flex items-center gap-4">
+          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-xs font-mono uppercase tracking-[0.2em] text-gray-500 mb-8 flex items-center gap-4 will-change-opacity">
             <span className="w-8 h-[1px] bg-gray-500"></span> Portfolio // {new Date().getFullYear()}
           </motion.p>
           
           <motion.h1 
             initial={{ y: 100, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="text-[12vw] leading-[0.85] font-black uppercase tracking-tighter"
+            className="text-[12vw] leading-[0.85] font-black uppercase tracking-tighter will-change-transform will-change-opacity"
           >
             {data?.name?.split(" ")[0] || "Jane"}<br/>
             <span className="text-gray-500">{data?.name?.split(" ").slice(1).join(" ") || "Doe"}</span>
@@ -65,7 +65,8 @@ export default function MonochromeSupremeTemplate({ data }: any) {
               </h3>
               <ul className="flex flex-col border-t border-white/10">
                 {data.skills.map((skill: string, i: number) => (
-                  <li key={i} className="py-4 border-b border-white/10 text-lg font-medium hover:pl-4 transition-all duration-300">
+                  // OPTIMIZED: hover:translate-x-4 replaces hover:pl-4 to save CPU reflows
+                  <li key={i} className="py-4 border-b border-white/10 text-lg font-medium hover:translate-x-4 transition-transform duration-300 will-change-transform cursor-default">
                     {skill}
                   </li>
                 ))}
@@ -95,7 +96,8 @@ export default function MonochromeSupremeTemplate({ data }: any) {
               {data?.projects?.map((project: any, i: number) => (
                 <div key={i} className="group flex flex-col md:flex-row py-12 border-b border-white/10 gap-8 hover:bg-white/[0.02] transition-colors -mx-6 px-6">
                    <div className="flex-1">
-                      <h4 className="text-3xl md:text-5xl font-black uppercase tracking-tight mb-4 group-hover:pl-4 transition-all duration-500">{project.title}</h4>
+                      {/* OPTIMIZED: group-hover:translate-x-4 replaces group-hover:pl-4 */}
+                      <h4 className="text-3xl md:text-5xl font-black uppercase tracking-tight mb-4 group-hover:translate-x-4 transition-transform duration-500 will-change-transform">{project.title}</h4>
                       <p className="text-gray-400 text-lg max-w-xl mb-6">{project.desc}</p>
                       <div className="flex flex-wrap gap-2 font-mono text-xs uppercase tracking-widest text-gray-500">
                         {project.tech?.map((t: string, j: number) => (
@@ -105,12 +107,12 @@ export default function MonochromeSupremeTemplate({ data }: any) {
                    </div>
                    <div className="flex md:flex-col gap-4 items-end justify-start">
                       {project.link && (
-                        <a href={project.link} target="_blank" rel="noreferrer" className="w-16 h-16 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-black transition-colors">
+                        <a href={project.link} target="_blank" rel="noreferrer" className="w-16 h-16 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-black transition-colors hover:scale-105 will-change-transform">
                            <ArrowDownRight className="w-6 h-6 -rotate-90" />
                         </a>
                       )}
                       {project.github && (
-                        <a href={project.github} target="_blank" rel="noreferrer" className="w-16 h-16 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-black transition-colors">
+                        <a href={project.github} target="_blank" rel="noreferrer" className="w-16 h-16 rounded-full border border-white/20 flex items-center justify-center hover:bg-white hover:text-black transition-colors hover:scale-105 will-change-transform">
                            <Github className="w-5 h-5" />
                         </a>
                       )}

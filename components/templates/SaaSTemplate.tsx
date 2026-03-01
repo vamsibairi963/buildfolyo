@@ -8,10 +8,7 @@ import DynamicNavbar from "@/components/portfolio-blocks/Navbars/DynamicNavbar";
 export default function SaaSTemplate({ data }: { data: any }) {
   if (!data) return null;
 
-  const resumeLink =
-    data.socials?.resume ||
-    data.resumeUrl ||
-    "";
+  const resumeLink = data.socials?.resume || data.resumeUrl || "";
   const hasResumeLink = Boolean(resumeLink);
 
   const fadeUp: Variants = {
@@ -19,32 +16,32 @@ export default function SaaSTemplate({ data }: { data: any }) {
     show: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
   };
 
-  // Add ": Variants" here 👇
   const stagger: Variants = {
     hidden: { opacity: 0 },
     show: { opacity: 1, transition: { staggerChildren: 0.2 } }
   };
+
   return (
     <div className="min-h-screen bg-[#0A0A0A] text-gray-300 font-sans selection:bg-fuchsia-500/30 relative">
       
       {/* 1. THE NAVBAR */}
       <DynamicNavbar resumeLink={resumeLink} mode="sticky" />
 
-      {/* 2. THE HERO SECTION (Full Page with Retro Grid) */}
+      {/* 2. THE HERO SECTION */}
       <section id="home" className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden w-full pt-20">
         
-        {/* Retro Grid Background - Only locked to this hero section! */}
+        {/* Retro Grid Background */}
         <RetroGrid className="z-0" opacity={0.6} />
 
-        {/* GLOWING BACKGROUND ORB */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] opacity-10 pointer-events-none z-0">
-          <div className="absolute inset-0 bg-gradient-to-r from-violet-600 to-fuchsia-600 blur-[120px] rounded-full mix-blend-screen"></div>
+        {/* OPTIMIZED: Reduced blur radius and removed mix-blend-screen on mobile to save GPU */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[300px] md:w-[600px] h-[300px] md:h-[400px] opacity-10 pointer-events-none z-0">
+          <div className="absolute inset-0 bg-gradient-to-r from-violet-600 to-fuchsia-600 blur-[60px] md:blur-[120px] md:mix-blend-screen"></div>
         </div>
 
         {/* Hero Content */}
         <motion.div 
           variants={stagger} initial="hidden" animate="show" 
-          className="relative z-10 max-w-5xl mx-auto px-6 text-center flex flex-col items-center"
+          className="relative z-10 max-w-5xl mx-auto px-6 text-center flex flex-col items-center will-change-transform will-change-opacity"
         >
           <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-sm font-semibold text-fuchsia-300 mb-8 backdrop-blur-md shadow-[0_0_20px_rgba(217,70,239,0.2)]">
             <Sparkles className="w-4 h-4 text-fuchsia-400" />
@@ -64,7 +61,7 @@ export default function SaaSTemplate({ data }: { data: any }) {
 
           <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center justify-center gap-4">
              {data.email && (
-               <a href={`mailto:${data.email}`} className="px-8 py-4 rounded-full bg-white text-black font-extrabold hover:scale-105 transition-transform flex items-center gap-2 text-lg shadow-[0_0_30px_rgba(255,255,255,0.3)]">
+               <a href={`mailto:${data.email}`} className="px-8 py-4 rounded-full bg-white text-black font-extrabold hover:scale-105 transition-transform flex items-center gap-2 text-lg shadow-[0_0_30px_rgba(255,255,255,0.3)] will-change-transform">
                  Get in touch <ArrowRight className="w-5 h-5" />
                </a>
              )}
@@ -89,7 +86,7 @@ export default function SaaSTemplate({ data }: { data: any }) {
 
         {/* 3. SKILLS SECTION */}
         {data.skills && data.skills.length > 0 && (
-          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="mb-40 text-center">
+          <motion.div initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger} className="mb-40 text-center will-change-transform will-change-opacity">
             <motion.p variants={fadeUp} className="text-sm font-black text-gray-600 uppercase tracking-[0.3em] mb-10">Powered by modern infrastructure</motion.p>
             <div className="flex flex-wrap justify-center gap-4 max-w-4xl mx-auto">
               {data.skills.map((skill: string, idx: number) => (
@@ -104,7 +101,7 @@ export default function SaaSTemplate({ data }: { data: any }) {
         {/* 4. PROJECTS SECTION */}
         {data.projects && data.projects.length > 0 && (
           <section id="work" className="mb-28 scroll-mt-28">
-            <motion.div initial="hidden" whileInView="show" viewport={{ once: true, margin: "-120px" }} variants={stagger}>
+            <motion.div initial="hidden" whileInView="show" viewport={{ once: true, margin: "-120px" }} variants={stagger} className="will-change-transform will-change-opacity">
               <motion.div variants={fadeUp} className="mb-12 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
                 <div>
                   <p className="text-xs font-black text-gray-600 uppercase tracking-[0.3em] mb-3">Case Studies</p>
@@ -127,9 +124,10 @@ export default function SaaSTemplate({ data }: { data: any }) {
                       variants={fadeUp}
                       whileHover={{ y: -4 }}
                       transition={{ type: "spring", stiffness: 260, damping: 22 }}
-                      className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#0f0f10] p-7 md:p-8 shadow-[0_14px_36px_rgba(0,0,0,0.35)]"
+                      // OPTIMIZED: Downgraded massive shadow to standard shadow on mobile
+                      className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#0f0f10] p-7 md:p-8 shadow-lg md:shadow-[0_14px_36px_rgba(0,0,0,0.35)] will-change-transform"
                     >
-                      <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 bg-[radial-gradient(circle_at_top_right,rgba(217,70,239,0.18),transparent_45%),radial-gradient(circle_at_bottom_left,rgba(124,58,237,0.14),transparent_40%)]" />
+                      <div className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100 bg-[radial-gradient(circle_at_top_right,rgba(217,70,239,0.18),transparent_45%),radial-gradient(circle_at_bottom_left,rgba(124,58,237,0.14),transparent_40%)] will-change-opacity" />
 
                       <div className="relative z-10 flex h-full flex-col">
                         <div className="mb-6 flex items-center justify-between gap-3">
@@ -205,7 +203,7 @@ export default function SaaSTemplate({ data }: { data: any }) {
       </div>
 
       {/* 5. CUSTOM FOOTER */}
-      <footer id="contact" className="w-full  border-t border-white/10 bg-[#050505] pt-20 pb-10 relative z-20">
+      <footer id="contact" className="w-full border-t border-white/10 bg-[#050505] pt-20 pb-10 relative z-20">
         <div className="max-w-5xl mx-auto px-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-10">
             
             <div>
@@ -215,17 +213,17 @@ export default function SaaSTemplate({ data }: { data: any }) {
 
             <div className="flex gap-4">
                 {data.email && (
-                    <a href={`mailto:${data.email}`} className="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-all text-white">
+                    <a href={`mailto:${data.email}`} className="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-all text-white will-change-transform hover:scale-110">
                         <Mail className="w-6 h-6" />
                     </a>
                 )}
                 {data.socials?.github && (
-                    <a href={data.socials.github} target="_blank" className="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-all text-white">
+                    <a href={data.socials.github} target="_blank" className="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-all text-white will-change-transform hover:scale-110">
                         <Github className="w-6 h-6" />
                     </a>
                 )}
                 {data.socials?.linkedin && (
-                    <a href={data.socials.linkedin} target="_blank" className="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-all text-white">
+                    <a href={data.socials.linkedin} target="_blank" className="w-14 h-14 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:bg-white hover:text-black transition-all text-white will-change-transform hover:scale-110">
                         <Linkedin className="w-6 h-6" />
                     </a>
                 )}

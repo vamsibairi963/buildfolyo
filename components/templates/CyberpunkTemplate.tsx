@@ -17,7 +17,8 @@ export default function CyberpunkTemplate({ data }: { data: any }) {
     .toUpperCase();
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-300 font-mono selection:bg-cyan-500/30 selection:text-cyan-200">
+    // OPTIMIZED: Added overflow-x-hidden to prevent accidental mobile scrolling
+    <div className="min-h-screen bg-zinc-950 text-zinc-300 font-mono selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
       
       {/* ========================================= */}
       {/* 1. THE TEMPLATE SPECIFIC NAVBAR           */}
@@ -51,7 +52,8 @@ export default function CyberpunkTemplate({ data }: { data: any }) {
             Interface Ready
           </div>
           <h1 className="text-5xl md:text-7xl font-semibold leading-[1.05] mb-6 tracking-tight">
-            <span className="bg-gradient-to-r from-cyan-200 via-white to-purple-300 bg-clip-text text-transparent drop-shadow-[0_0_18px_rgba(56,189,248,0.35)]">
+            {/* OPTIMIZED: Removed heavy text drop-shadow on mobile */}
+            <span className="bg-gradient-to-r from-cyan-200 via-white to-purple-300 bg-clip-text text-transparent drop-shadow-none md:drop-shadow-[0_0_18px_rgba(56,189,248,0.35)]">
               {firstName}
             </span>
             {remainingName && <span className="block md:inline md:ml-3 text-zinc-100">{remainingName}</span>}
@@ -70,7 +72,8 @@ export default function CyberpunkTemplate({ data }: { data: any }) {
               target={hasResumeLink ? "_blank" : undefined}
               rel={hasResumeLink ? "noreferrer" : undefined}
               onClick={!hasResumeLink ? (e) => e.preventDefault() : undefined}
-              className="inline-flex items-center gap-2 px-5 py-3 bg-cyan-500/10 border border-cyan-500/40 rounded-lg text-cyan-300 font-semibold hover:bg-cyan-500/20 hover:text-cyan-200 transition-all shadow-[0_0_24px_rgba(34,211,238,0.2)]"
+              // OPTIMIZED: Button shadow disabled on mobile
+              className="inline-flex items-center gap-2 px-5 py-3 bg-cyan-500/10 border border-cyan-500/40 rounded-lg text-cyan-300 font-semibold hover:bg-cyan-500/20 hover:text-cyan-200 transition-all shadow-none md:shadow-[0_0_24px_rgba(34,211,238,0.2)]"
             >
               Resume <ExternalLink className="w-4 h-4" />
             </a>
@@ -145,9 +148,11 @@ export default function CyberpunkTemplate({ data }: { data: any }) {
                 const primaryLink = liveLink || repoLink;
 
                 return (
-                  <article key={index} className="group relative overflow-hidden rounded-2xl border border-zinc-800/80 bg-gradient-to-b from-zinc-900/95 via-zinc-900/80 to-black/90 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-purple-500/60 hover:shadow-[0_18px_45px_rgba(168,85,247,0.18)]">
-                  <div className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[radial-gradient(circle_at_top_right,rgba(34,211,238,0.18),transparent_45%),radial-gradient(circle_at_bottom_left,rgba(168,85,247,0.2),transparent_40%)]"></div>
-                  <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-cyan-500/80 via-purple-500/70 to-transparent opacity-40 group-hover:opacity-100 transition-opacity"></div>
+                  // OPTIMIZED: Disabled heavy drop shadow on hover for mobile, kept for desktop
+                  <article key={index} className="group relative overflow-hidden rounded-2xl border border-zinc-800/80 bg-gradient-to-b from-zinc-900/95 via-zinc-900/80 to-black/90 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-purple-500/60 shadow-none md:hover:shadow-[0_18px_45px_rgba(168,85,247,0.18)]">
+                  {/* OPTIMIZED: Hardware accelerated opacity transitions */}
+                  <div className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[radial-gradient(circle_at_top_right,rgba(34,211,238,0.18),transparent_45%),radial-gradient(circle_at_bottom_left,rgba(168,85,247,0.2),transparent_40%)] will-change-opacity"></div>
+                  <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-cyan-500/80 via-purple-500/70 to-transparent opacity-40 group-hover:opacity-100 transition-opacity will-change-opacity"></div>
 
                   <div className="relative z-10 flex justify-between items-start gap-4 mb-4">
                     <div>
@@ -180,7 +185,7 @@ export default function CyberpunkTemplate({ data }: { data: any }) {
                     )}
                   </div>
 
-                  <div className="relative z-10 mt-6 pt-5 border-t border-zinc-800/80 flex items-center justify-between">
+                  <div className="relative z-10 mt-6 pt-5 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
                       {repoLink && (
                         <a href={repoLink} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-3 py-2 rounded-md border border-zinc-700 bg-zinc-900/60 text-zinc-300 hover:text-cyan-300 hover:border-cyan-500/50 transition-colors">

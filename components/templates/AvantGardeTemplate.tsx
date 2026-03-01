@@ -27,18 +27,18 @@ export default function AvantGardeTemplate({ data }: any) {
       {/* 🌟 2. KINETIC SCROLL HERO 🌟 */}
       <section id="about" className="h-screen flex flex-col justify-center overflow-hidden relative border-b border-black/10">
         
-        {/* Animated Background Element */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-[#FF4500]/10 rounded-full blur-[80px] pointer-events-none"></div>
+        {/* OPTIMIZATION: Scaled down blur for mobile GPUs, kept massive blur for desktop */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 md:w-96 md:h-96 bg-[#FF4500]/10 rounded-full blur-[50px] md:blur-[80px] pointer-events-none"></div>
 
         <div className="w-full flex flex-col items-center justify-center whitespace-nowrap">
-          {/* Slides Left on scroll */}
-          <motion.h1 style={{ x: textXLeft }} className="text-[18vw] font-black uppercase tracking-tighter leading-[0.85] text-[#111111]">
+          {/* OPTIMIZATION: will-change-transform forces GPU to handle the sliding text */}
+          <motion.h1 style={{ x: textXLeft }} className="text-[18vw] font-black uppercase tracking-tighter leading-[0.85] text-[#111111] will-change-transform">
             {data?.name?.split(" ")[0] || "CREATIVE"}
           </motion.h1>
           
           {/* Middle fixed text & bio */}
           <div className="w-full max-w-2xl mx-auto px-6 py-8 text-center relative z-10 flex flex-col items-center gap-6">
-             <div className="w-16 h-16 rounded-full bg-[#FF4500] text-white flex items-center justify-center font-bold text-xs uppercase tracking-widest animate-[spin_10s_linear_infinite]">
+             <div className="w-16 h-16 rounded-full bg-[#FF4500] text-white flex items-center justify-center font-bold text-xs uppercase tracking-widest animate-[spin_10s_linear_infinite] will-change-transform">
                 {data?.role ? data.role.slice(0, 4) : "PRO"}
              </div>
              <p className="text-xl md:text-2xl font-medium text-gray-700 leading-snug whitespace-normal">
@@ -46,8 +46,8 @@ export default function AvantGardeTemplate({ data }: any) {
              </p>
           </div>
 
-          {/* Slides Right on scroll */}
-          <motion.h1 style={{ x: textXRight, WebkitTextStroke: "2px #111111" }} className="text-[18vw] font-black uppercase tracking-tighter leading-[0.85] text-transparent">
+          {/* OPTIMIZATION: will-change-transform added here too */}
+          <motion.h1 style={{ x: textXRight, WebkitTextStroke: "2px #111111" }} className="text-[18vw] font-black uppercase tracking-tighter leading-[0.85] text-transparent will-change-transform">
             {data?.name?.split(" ")[1] || "DEVELOPER"}
           </motion.h1>
         </div>
@@ -116,13 +116,15 @@ export default function AvantGardeTemplate({ data }: any) {
                return (
                  <div 
                    key={i} 
-                   className="sticky w-full mb-24 drop-shadow-2xl"
+                   // OPTIMIZATION: drop-shadow-2xl was killing mobile scroll performance. Disabled on mobile, kept on desktop.
+                   className="sticky w-full mb-24 drop-shadow-none md:drop-shadow-2xl will-change-transform"
                    style={{ top: topOffset }}
                  >
-                   <div className="bg-[#111111] text-[#EBE9E0] rounded-[2rem] md:rounded-[3rem] p-8 md:p-16 h-[70vh] flex flex-col justify-between border border-white/10 relative overflow-hidden group">
+                   {/* OPTIMIZATION: Added standard shadow-xl on mobile to keep depth without the lag of drop-shadow */}
+                   <div className="bg-[#111111] text-[#EBE9E0] rounded-[2rem] md:rounded-[3rem] p-8 md:p-16 h-[70vh] flex flex-col justify-between border border-white/10 relative overflow-hidden group shadow-xl md:shadow-none">
                       
                       {/* Abstract Card Background Image replacement */}
-                      <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+                      <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 will-change-opacity"></div>
 
                       <div className="relative z-10 flex justify-between items-start">
                          <div>
@@ -138,7 +140,7 @@ export default function AvantGardeTemplate({ data }: any) {
                          </div>
 
                          {project.link && (
-                           <a href={project.link} target="_blank" rel="noreferrer" className="w-16 h-16 rounded-full bg-white text-black flex items-center justify-center hover:scale-110 hover:bg-[#FF4500] hover:text-white transition-all">
+                           <a href={project.link} target="_blank" rel="noreferrer" className="w-16 h-16 rounded-full bg-white text-black flex items-center justify-center hover:scale-110 hover:bg-[#FF4500] hover:text-white transition-all will-change-transform">
                              <ArrowUpRight className="w-6 h-6" />
                            </a>
                          )}

@@ -43,10 +43,11 @@ export default function RetroOSTemplate({ data }: any) {
       <main ref={constraintsRef} className="absolute inset-0 pt-12 pb-24 px-4 overflow-hidden font-[VT323,monospace] md:font-sans">
         
         {/* 🪟 RETRO WINDOW 1: ABOUT */}
+        {/* OPTIMIZED: Added will-change-transform to offload drag calculation to the GPU */}
         <motion.div 
           id="about" drag dragConstraints={constraintsRef} dragMomentum={false} onMouseDown={() => bringToFront("about")} style={{ zIndex: zIndexes.about }}
-          initial={{ opacity: 0, scale: 0.9, x: 100, y: 50 }} animate={{ opacity: 1, scale: 1 }}
-          className="absolute w-[90%] max-w-[400px] bg-[#c0c0c0] border-t-2 border-l-2 border-t-white border-l-white border-b-2 border-r-2 border-b-black border-r-black p-[2px] shadow-[2px_2px_0px_rgba(0,0,0,0.5)] cursor-default"
+          initial={{ opacity: 0, scale: 0.9, x: 20, y: 50 }} animate={{ opacity: 1, scale: 1 }}
+          className="absolute w-[90%] max-w-[400px] bg-[#c0c0c0] border-t-2 border-l-2 border-t-white border-l-white border-b-2 border-r-2 border-b-black border-r-black p-[2px] shadow-[2px_2px_0px_rgba(0,0,0,0.5)] cursor-default will-change-transform"
         >
           <RetroHeader title="System_Profile.exe" />
           <div className="p-4 bg-[#c0c0c0]">
@@ -74,8 +75,8 @@ export default function RetroOSTemplate({ data }: any) {
         {data?.skills?.length > 0 && (
           <motion.div 
             id="skills" drag dragConstraints={constraintsRef} dragMomentum={false} onMouseDown={() => bringToFront("skills")} style={{ zIndex: zIndexes.skills }}
-            initial={{ opacity: 0, scale: 0.9, x: 40, y: 350 }} animate={{ opacity: 1, scale: 1 }}
-            className="absolute w-[90%] max-w-[450px] bg-[#c0c0c0] border-t-2 border-l-2 border-t-white border-l-white border-b-2 border-r-2 border-b-black border-r-black p-[2px] shadow-[2px_2px_0px_rgba(0,0,0,0.5)] cursor-default"
+            initial={{ opacity: 0, scale: 0.9, x: 10, y: 350 }} animate={{ opacity: 1, scale: 1 }}
+            className="absolute w-[90%] max-w-[450px] bg-[#c0c0c0] border-t-2 border-l-2 border-t-white border-l-white border-b-2 border-r-2 border-b-black border-r-black p-[2px] shadow-[2px_2px_0px_rgba(0,0,0,0.5)] cursor-default will-change-transform"
           >
             <RetroHeader title="MS-DOS Prompt - Skills" />
             <div className="p-1 bg-[#c0c0c0]">
@@ -99,8 +100,8 @@ export default function RetroOSTemplate({ data }: any) {
         {data?.projects?.length > 0 && (
           <motion.div 
             id="projects" drag dragConstraints={constraintsRef} dragMomentum={false} onMouseDown={() => bringToFront("projects")} style={{ zIndex: zIndexes.projects }}
-            initial={{ opacity: 0, scale: 0.9, x: 300, y: 150 }} animate={{ opacity: 1, scale: 1 }}
-            className="absolute w-[90%] max-w-[600px] bg-[#c0c0c0] border-t-2 border-l-2 border-t-white border-l-white border-b-2 border-r-2 border-b-black border-r-black p-[2px] shadow-[2px_2px_0px_rgba(0,0,0,0.5)] cursor-default"
+            initial={{ opacity: 0, scale: 0.9, x: 40, y: 150 }} animate={{ opacity: 1, scale: 1 }}
+            className="absolute w-[90%] md:w-auto md:max-w-[600px] bg-[#c0c0c0] border-t-2 border-l-2 border-t-white border-l-white border-b-2 border-r-2 border-b-black border-r-black p-[2px] shadow-[2px_2px_0px_rgba(0,0,0,0.5)] cursor-default will-change-transform"
           >
             <RetroHeader title="C:\Projects" />
             
@@ -112,7 +113,7 @@ export default function RetroOSTemplate({ data }: any) {
             </div>
 
             <div className="bg-white p-4 h-[300px] overflow-y-auto border-2 border-t-gray-500 border-l-gray-500 border-b-white border-r-white">
-               <div className="grid grid-cols-2 gap-4">
+               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                  {data.projects.map((project: any, i: number) => (
                     <div key={i} className="flex items-start gap-3 p-2 hover:bg-[#000080] hover:text-white border border-transparent hover:border-dotted group cursor-pointer">
                        <FileText className="w-8 h-8 text-yellow-500 fill-yellow-200 flex-shrink-0" />
@@ -140,9 +141,9 @@ const RetroHeader = ({ title }: { title: string }) => (
   <div className="h-6 bg-gradient-to-r from-[#000080] to-[#1084d0] flex items-center justify-between px-1 cursor-grab active:cursor-grabbing">
     <div className="flex items-center gap-1">
        <TerminalSquare className="w-4 h-4 text-white" />
-       <span className="text-white font-bold text-xs tracking-wide">{title}</span>
+       <span className="text-white font-bold text-xs tracking-wide truncate">{title}</span>
     </div>
-    <div className="flex gap-[2px]">
+    <div className="flex gap-[2px] shrink-0">
       <div className="w-4 h-4 bg-[#c0c0c0] border-t-white border-l-white border-b-black border-r-black border shadow-sm flex items-center justify-center text-[10px] font-black leading-none">_</div>
       <div className="w-4 h-4 bg-[#c0c0c0] border-t-white border-l-white border-b-black border-r-black border shadow-sm flex items-center justify-center text-[10px] font-black leading-none">□</div>
       <div className="w-4 h-4 bg-[#c0c0c0] border-t-white border-l-white border-b-black border-r-black border shadow-sm flex items-center justify-center text-[10px] font-black leading-none">X</div>

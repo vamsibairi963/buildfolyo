@@ -6,15 +6,22 @@ import { TerminalSquare, Cpu, Terminal, ArrowRight } from "lucide-react";
 
 export default function TilingOSTemplate({ data }: any) {
   // Ultra-modern Cyber-Glass Palette
-  const tileBg = "bg-[#0A0A0A]/60 backdrop-blur-2xl";
-  const tileBorder = "border border-white/10 hover:border-cyan-500/50 shadow-[0_8px_32px_0_rgba(0,0,0,0.36)] hover:shadow-[0_0_30px_rgba(6,182,212,0.15)] transition-all duration-500";
+  // OPTIMIZED: Removed backdrop blur on mobile and downgraded shadow to save GPU
+  const tileBg = "bg-[#0A0A0A]/95 md:bg-[#0A0A0A]/60 md:backdrop-blur-2xl";
+  const tileBorder = "border border-white/10 hover:border-cyan-500/50 shadow-md md:shadow-[0_8px_32px_0_rgba(0,0,0,0.36)] md:hover:shadow-[0_0_30px_rgba(6,182,212,0.15)] transition-all duration-500";
 
   return (
     <div className="min-h-screen bg-[#020202] text-gray-300 font-mono overflow-hidden relative selection:bg-cyan-500/30">
       
       {/* --- AMBIENT NEON GLOWS --- */}
-      <div className="absolute top-0 left-[10%] w-[500px] h-[500px] bg-cyan-600/10 rounded-full blur-[120px] pointer-events-none mix-blend-screen" />
-      <div className="absolute bottom-[-10%] right-[10%] w-[600px] h-[600px] bg-purple-600/10 rounded-full blur-[150px] pointer-events-none mix-blend-screen" />
+      {/* Desktop */}
+      <div className="hidden md:block absolute top-0 left-[10%] w-[500px] h-[500px] bg-cyan-600/10 rounded-full blur-[120px] pointer-events-none mix-blend-screen" />
+      <div className="hidden md:block absolute bottom-[-10%] right-[10%] w-[600px] h-[600px] bg-purple-600/10 rounded-full blur-[150px] pointer-events-none mix-blend-screen" />
+      
+      {/* Mobile */}
+      <div className="md:hidden absolute top-[5%] left-[5%] w-[250px] h-[250px] bg-cyan-600/10 rounded-full blur-[60px] pointer-events-none" />
+      <div className="md:hidden absolute bottom-[5%] right-[5%] w-[250px] h-[250px] bg-purple-600/10 rounded-full blur-[60px] pointer-events-none" />
+      
       <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 pointer-events-none mix-blend-overlay"></div>
 
       {/* 1. IMPORTED MENU BAR */}
@@ -22,7 +29,6 @@ export default function TilingOSTemplate({ data }: any) {
 
       {/* --- TILING WORKSPACE --- */}
       <main className="absolute inset-0 pt-16 pb-32 px-4 md:px-8 flex items-center justify-center">
-        {/* FIX: Changed grid-rows-6 to grid-rows-8 to fit the new Experience tile perfectly! */}
         <div className="w-full h-full max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-12 md:grid-rows-8 gap-4 md:gap-6">
 
           {/* 🪟 TILE 1: SYSTEM PROFILE (Col 1-4) */}
@@ -30,7 +36,7 @@ export default function TilingOSTemplate({ data }: any) {
             <TileHeader title="neofetch --user" icon={<TerminalSquare className="w-4 h-4 text-cyan-400" />} />
             <div className="p-6 overflow-y-auto h-full flex flex-col">
               
-              <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-cyan-400 to-purple-500 p-[2px] mb-6 shadow-[0_0_20px_rgba(6,182,212,0.3)]">
+              <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-cyan-400 to-purple-500 p-[2px] mb-6 shadow-none md:shadow-[0_0_20px_rgba(6,182,212,0.3)]">
                  <div className="w-full h-full bg-[#0A0A0A] rounded-[14px] flex items-center justify-center text-4xl font-black text-transparent bg-clip-text bg-gradient-to-br from-cyan-400 to-purple-500">
                     {data?.name ? data.name.charAt(0).toUpperCase() : "U"}
                  </div>
@@ -71,7 +77,7 @@ export default function TilingOSTemplate({ data }: any) {
                     <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden border border-white/10">
                       <div 
                         suppressHydrationWarning
-                        className="h-full bg-gradient-to-r from-cyan-400 to-purple-500 shadow-[0_0_10px_rgba(6,182,212,0.8)]" 
+                        className="h-full bg-gradient-to-r from-cyan-400 to-purple-500 shadow-none md:shadow-[0_0_10px_rgba(6,182,212,0.8)]" 
                         style={{ width: `${usage}%` }}
                       ></div>
                     </div>
@@ -124,23 +130,23 @@ export default function TilingOSTemplate({ data }: any) {
               <div className="flex-1 p-6 overflow-y-auto flex flex-col gap-6">
                 {data?.projects?.map((project: any, i: number) => (
                   <div key={i} className="shrink-0 bg-[#050505]/50 border-y border-r border-l-4 border-white/5 border-l-transparent hover:border-l-cyan-400 hover:bg-white/5 transition-all group p-6 rounded-r-xl">
-                    <div className="pl-2">
+                    <div className="pl-0 md:pl-2">
                       <h3 className="font-bold text-lg mb-2 tracking-tight">
                         <span className="text-pink-500">const</span> <span className="text-cyan-400">{project.title.replace(/\s+/g, '')}</span> <span className="text-pink-500">=</span> <span className="text-yellow-300">()</span> <span className="text-pink-500">=&gt;</span> <span className="text-yellow-300">{`{`}</span>
                       </h3>
-                      <p className="text-sm text-gray-400 mb-4 ml-4 leading-relaxed border-l border-white/10 pl-4">
+                      <p className="text-sm text-gray-400 mb-4 ml-2 md:ml-4 leading-relaxed border-l border-white/10 pl-4">
                         <span className="text-green-400">{"//"} {project.desc}</span>
                       </p>
-                      <div className="flex flex-wrap gap-2 mb-6 ml-4">
+                      <div className="flex flex-wrap gap-2 mb-6 ml-2 md:ml-4">
                         {project.tech?.map((t: string, j: number) => (
                           <span key={j} className="text-[10px] bg-white/5 border border-white/10 text-cyan-300 px-2 py-1 rounded-md uppercase tracking-widest font-bold shadow-inner">
                             {t}
                           </span>
                         ))}
                       </div>
-                      <div className="flex gap-4 border-t border-white/10 pt-4 ml-4">
+                      <div className="flex flex-wrap gap-4 border-t border-white/10 pt-4 ml-2 md:ml-4">
                         {project.link && (
-                          <a href={project.link} target="_blank" rel="noreferrer" className="text-xs font-bold text-black bg-cyan-400 px-4 py-1.5 rounded-md hover:bg-white transition-colors flex items-center gap-2 shadow-[0_0_15px_rgba(6,182,212,0.4)]">
+                          <a href={project.link} target="_blank" rel="noreferrer" className="text-xs font-bold text-black bg-cyan-400 px-4 py-1.5 rounded-md hover:bg-white transition-colors flex items-center gap-2 shadow-none md:shadow-[0_0_15px_rgba(6,182,212,0.4)]">
                             [ EXECUTE ] <ArrowRight className="w-3 h-3" />
                           </a>
                         )}
@@ -159,9 +165,9 @@ export default function TilingOSTemplate({ data }: any) {
               </div>
             </div>
             {/* Vim Statusbar */}
-            <div className="bg-cyan-500/10 border-t border-cyan-500/30 text-cyan-400 px-6 py-2 text-xs font-bold flex justify-between tracking-widest">
+            <div className="bg-cyan-500/10 border-t border-cyan-500/30 text-cyan-400 px-4 md:px-6 py-2 text-xs font-bold flex justify-between tracking-widest">
               <span className="uppercase">NORMAL</span>
-              <span>~/projects.tsx</span>
+              <span className="hidden sm:inline-block">~/projects.tsx</span>
               <span>utf-8 [unix]</span>
             </div>
           </div>
@@ -175,6 +181,7 @@ export default function TilingOSTemplate({ data }: any) {
   );
 }
 
+// Beautiful Glassmorphic Window Header
 const TileHeader = ({ title, icon }: { title: string, icon: any }) => (
   <div className="bg-white/5 border-b border-white/10 px-4 py-3 flex items-center justify-between select-none">
     <div className="flex items-center gap-3">

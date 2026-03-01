@@ -16,11 +16,12 @@ export default function DesignerCanvasTemplate({ data }: any) {
         {/* 🌟 HERO SECTION 🌟 */}
         <section id="home" className="min-h-[100dvh] flex flex-col justify-end px-6 md:px-12 pb-24 pt-40 relative">
           <div className="max-w-[1600px] mx-auto w-full">
+            {/* OPTIMIZED: Hardware Accelerated the massive kinetic text */}
             <motion.h1 
               initial={{ y: 50, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-              className="text-[15vw] md:text-[11vw] font-black uppercase tracking-tighter leading-[0.8] mb-12"
+              className="text-[15vw] md:text-[11vw] font-black uppercase tracking-tighter leading-[0.8] mb-12 will-change-transform will-change-opacity"
             >
               Creative <br />
               <span className="text-gray-500 italic font-serif lowercase tracking-normal pr-4">visual</span> 
@@ -30,7 +31,7 @@ export default function DesignerCanvasTemplate({ data }: any) {
             <div className="grid grid-cols-1 md:grid-cols-12 gap-10 border-t border-white/10 pt-10">
               <motion.div 
                 initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}
-                className="md:col-span-4 text-sm font-bold uppercase tracking-widest text-gray-500 flex flex-col gap-2"
+                className="md:col-span-4 text-sm font-bold uppercase tracking-widest text-gray-500 flex flex-col gap-2 will-change-opacity"
               >
                 <span>Based in {data?.location || "Worldwide"}</span>
                 <span>Role: {data?.role || "Designer & Developer"}</span>
@@ -38,7 +39,7 @@ export default function DesignerCanvasTemplate({ data }: any) {
               
               <motion.div 
                 initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 }}
-                className="md:col-span-8 text-xl md:text-3xl font-medium leading-tight max-w-3xl"
+                className="md:col-span-8 text-xl md:text-3xl font-medium leading-tight max-w-3xl will-change-opacity"
               >
                 {data?.bio || "Bridging the gap between immaculate design and flawless technical execution. I build digital experiences that refuse to be ignored."}
               </motion.div>
@@ -62,16 +63,19 @@ export default function DesignerCanvasTemplate({ data }: any) {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-100px" }}
                     transition={{ duration: 0.8, ease: "easeOut" }}
-                    className="group flex flex-col md:flex-row items-stretch gap-8 md:gap-16 cursor-pointer"
+                    className="group flex flex-col md:flex-row items-stretch gap-8 md:gap-16 cursor-pointer will-change-transform will-change-opacity"
                   >
                     {/* The Visual "Canvas" (Left) */}
                     <div className="w-full md:w-3/5 aspect-video md:aspect-[4/3] bg-[#1A1A1A] rounded-2xl overflow-hidden relative border border-white/5">
+                      
                       {/* Abstract gradients representing project imagery */}
-                      <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent group-hover:scale-105 transition-transform duration-1000 ease-out"></div>
-                      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1/2 h-1/2 bg-white/10 rounded-full blur-[80px] group-hover:w-full group-hover:h-full transition-all duration-1000"></div>
+                      <div className="absolute inset-0 bg-gradient-to-br from-white/5 to-transparent group-hover:scale-105 transition-transform duration-1000 ease-out will-change-transform"></div>
+                      
+                      {/* OPTIMIZED: Blur reduced significantly on mobile to save GPU while expanding */}
+                      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1/2 h-1/2 bg-white/10 rounded-full blur-[40px] md:blur-[80px] group-hover:w-full group-hover:h-full transition-[width,height,transform] duration-1000 will-change-transform"></div>
                       
                       {/* Overlay Project Title */}
-                      <div className="absolute bottom-6 left-6 mix-blend-difference text-white opacity-0 group-hover:opacity-100 transition-opacity duration-500 hidden md:block">
+                      <div className="absolute bottom-6 left-6 mix-blend-difference text-white opacity-0 group-hover:opacity-100 transition-opacity duration-500 hidden md:block will-change-opacity">
                         <span className="font-bold uppercase tracking-widest text-sm">View Project</span>
                       </div>
                     </div>
@@ -97,7 +101,7 @@ export default function DesignerCanvasTemplate({ data }: any) {
                       </div>
 
                       {project.link && (
-                        <a href={project.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest hover:pl-4 transition-all duration-300">
+                        <a href={project.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest hover:pl-4 transition-all duration-300 will-change-transform">
                           Launch <ArrowRight className="w-4 h-4" />
                         </a>
                       )}

@@ -54,7 +54,8 @@ export default function TerminalTemplate({ data }: { data: any }) {
       {/* ================= PAGE 1: MAGIC UI TERMINAL HERO ================= */}
       <section id="boot" className="scroll-mt-24 min-h-screen w-full flex flex-col justify-center px-6 lg:px-12 relative z-10 pt-20 pb-10">
         
-        <Terminal className="shadow-[0_0_50px_rgba(34,197,94,0.1)]">
+        {/* OPTIMIZED: Disabled heavy drop-shadow on mobile */}
+        <Terminal className="shadow-none md:shadow-[0_0_50px_rgba(34,197,94,0.1)]">
             <TypingAnimation>&gt; ./initialize_portfolio.sh --user="{data.name}"</TypingAnimation>
             
             <AnimatedSpan className="text-green-400">

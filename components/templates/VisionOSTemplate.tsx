@@ -26,8 +26,13 @@ export default function VisionOSTemplate({ data }: any) {
     <div className="min-h-screen bg-[#000000] text-white font-sans overflow-hidden relative selection:bg-white/30">
       
       {/* Immersive Glowing Orbs */}
-      <div className="absolute top-[10%] left-[20%] w-[60vw] h-[60vw] max-w-[800px] max-h-[800px] bg-indigo-600/30 rounded-full blur-[120px] pointer-events-none mix-blend-screen animate-pulse" style={{ animationDuration: '8s' }} />
-      <div className="absolute bottom-[10%] right-[10%] w-[50vw] h-[50vw] max-w-[600px] max-h-[600px] bg-fuchsia-600/20 rounded-full blur-[120px] pointer-events-none mix-blend-screen animate-pulse" style={{ animationDuration: '12s' }} />
+      {/* Desktop */}
+      <div className="hidden md:block absolute top-[10%] left-[20%] w-[60vw] h-[60vw] max-w-[800px] max-h-[800px] bg-indigo-600/30 rounded-full blur-[120px] pointer-events-none mix-blend-screen animate-pulse will-change-opacity" style={{ animationDuration: '8s' }} />
+      <div className="hidden md:block absolute bottom-[10%] right-[10%] w-[50vw] h-[50vw] max-w-[600px] max-h-[600px] bg-fuchsia-600/20 rounded-full blur-[120px] pointer-events-none mix-blend-screen animate-pulse will-change-opacity" style={{ animationDuration: '12s' }} />
+
+      {/* Mobile */}
+      <div className="md:hidden absolute top-[10%] left-[10%] w-[300px] h-[300px] bg-indigo-600/20 rounded-full blur-[60px] pointer-events-none animate-pulse will-change-opacity" style={{ animationDuration: '8s' }} />
+      <div className="md:hidden absolute bottom-[10%] right-[10%] w-[250px] h-[250px] bg-fuchsia-600/20 rounded-full blur-[60px] pointer-events-none animate-pulse will-change-opacity" style={{ animationDuration: '12s' }} />
 
       {/* 1. IMPORTED MENU BAR */}
       <OSMenuBar data={data} />
@@ -39,7 +44,8 @@ export default function VisionOSTemplate({ data }: any) {
           id="about" drag dragConstraints={constraintsRef} dragMomentum={false} onMouseDown={() => bringToFront("about")} style={{ zIndex: zIndexes.about }}
           initial={{ opacity: 0, scale: 0.8, rotateX: 10 }} animate={{ opacity: 1, scale: 1, rotateX: 0 }}
           whileHover={{ scale: 1.02 }} // Gentle spatial float
-          className="absolute w-[90%] max-w-[500px] top-[10%] left-[5%] md:left-[10%] bg-white/[0.03] backdrop-blur-3xl border border-white/10 rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden cursor-grab active:cursor-grabbing p-8"
+          // OPTIMIZED: Downgraded blur on mobile, added will-change-transform for smooth dragging
+          className="absolute w-[90%] max-w-[500px] top-[10%] left-[5%] md:left-[10%] bg-white/[0.05] md:bg-white/[0.03] backdrop-blur-xl md:backdrop-blur-3xl border border-white/10 rounded-[2.5rem] shadow-lg md:shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden cursor-grab active:cursor-grabbing p-8 will-change-transform"
         >
           <div className="flex flex-col items-center text-center">
             <div className="w-32 h-32 rounded-full bg-gradient-to-tr from-white/20 to-white/5 border border-white/20 flex items-center justify-center text-5xl font-extralight mb-6 shadow-2xl backdrop-blur-md">
@@ -61,7 +67,7 @@ export default function VisionOSTemplate({ data }: any) {
             id="skills" drag dragConstraints={constraintsRef} dragMomentum={false} onMouseDown={() => bringToFront("skills")} style={{ zIndex: zIndexes.skills }}
             initial={{ opacity: 0, scale: 0.8, rotateY: -10 }} animate={{ opacity: 1, scale: 1, rotateY: 0 }}
             whileHover={{ scale: 1.02 }}
-            className="absolute w-[90%] max-w-[400px] bottom-[20%] right-[5%] md:right-[15%] bg-white/[0.03] backdrop-blur-3xl border border-white/10 rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden cursor-grab active:cursor-grabbing p-8"
+            className="absolute w-[90%] max-w-[400px] bottom-[20%] right-[5%] md:right-[15%] bg-white/[0.05] md:bg-white/[0.03] backdrop-blur-xl md:backdrop-blur-3xl border border-white/10 rounded-[2.5rem] shadow-lg md:shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden cursor-grab active:cursor-grabbing p-8 will-change-transform"
           >
             <div className="flex items-center gap-3 mb-8 text-white/80">
                <Code2 className="w-6 h-6" />
@@ -83,7 +89,7 @@ export default function VisionOSTemplate({ data }: any) {
             id="projects" drag dragConstraints={constraintsRef} dragMomentum={false} onMouseDown={() => bringToFront("projects")} style={{ zIndex: zIndexes.projects }}
             initial={{ opacity: 0, scale: 0.8 }} animate={{ opacity: 1, scale: 1 }}
             whileHover={{ scale: 1.02 }}
-            className="absolute w-[90%] max-w-[700px] top-[30%] left-[5%] md:left-[30%] bg-white/[0.03] backdrop-blur-3xl border border-white/10 rounded-[2.5rem] shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden cursor-grab active:cursor-grabbing flex flex-col h-[500px]"
+            className="absolute w-[90%] max-w-[700px] top-[30%] left-[5%] md:left-[30%] bg-white/[0.05] md:bg-white/[0.03] backdrop-blur-xl md:backdrop-blur-3xl border border-white/10 rounded-[2.5rem] shadow-lg md:shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden cursor-grab active:cursor-grabbing flex flex-col h-[500px] will-change-transform"
           >
             <div className="p-6 border-b border-white/10 flex items-center gap-3 text-white/80">
                <Layers className="w-5 h-5" />
@@ -108,7 +114,7 @@ export default function VisionOSTemplate({ data }: any) {
                        </div>
                     </div>
                     {project.link && (
-                      <a href={project.link} target="_blank" rel="noreferrer" className="px-5 py-2 rounded-full bg-white text-black text-xs font-bold hover:scale-105 transition-transform">
+                      <a href={project.link} target="_blank" rel="noreferrer" className="px-5 py-2 rounded-full bg-white text-black text-xs font-bold hover:scale-105 transition-transform will-change-transform">
                         Enter
                       </a>
                     )}

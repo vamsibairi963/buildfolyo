@@ -17,11 +17,16 @@ export default function AeroGlassTemplate({ data }: any) {
   return (
     <div className="min-h-screen bg-[#020202] text-white font-sans overflow-hidden relative selection:bg-cyan-500/30">
       
-      {/* --- MACRO BACKGROUND EFFECTS (Deep Space & Orbs) --- */}
-      <div className="fixed top-[-20%] left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-cyan-600/20 rounded-full blur-[150px] pointer-events-none mix-blend-screen z-0" />
-      <div className="fixed bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-teal-600/10 rounded-full blur-[120px] pointer-events-none mix-blend-screen z-0" />
-      <div className="fixed bottom-[20%] right-[-10%] w-[600px] h-[600px] bg-indigo-600/10 rounded-full blur-[150px] pointer-events-none mix-blend-screen z-0" />
+      {/* 🌟 OPTIMIZED MACRO BACKGROUND EFFECTS 🌟 */}
+      {/* Desktop: Heavy Blend Modes */}
+      <div className="hidden md:block fixed top-[-20%] left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-cyan-600/20 rounded-full blur-[150px] pointer-events-none mix-blend-screen z-0" />
+      <div className="hidden md:block fixed bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-teal-600/10 rounded-full blur-[120px] pointer-events-none mix-blend-screen z-0" />
+      <div className="hidden md:block fixed bottom-[20%] right-[-10%] w-[600px] h-[600px] bg-indigo-600/10 rounded-full blur-[150px] pointer-events-none mix-blend-screen z-0" />
       
+      {/* Mobile: Lightweight Static Glows */}
+      <div className="md:hidden fixed top-[10%] left-1/2 -translate-x-1/2 w-[300px] h-[300px] bg-cyan-600/20 rounded-full blur-[80px] pointer-events-none z-0" />
+      <div className="md:hidden fixed bottom-[10%] right-[-20%] w-[250px] h-[250px] bg-indigo-600/20 rounded-full blur-[80px] pointer-events-none z-0" />
+
       {/* Technical Grid Pattern */}
       <div className="fixed inset-0 opacity-[0.03] pointer-events-none z-0" style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "4rem 4rem" }}></div>
       <div className="fixed inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 pointer-events-none mix-blend-overlay z-0" />
@@ -31,7 +36,7 @@ export default function AeroGlassTemplate({ data }: any) {
         initial={{ y: -100, x: "-50%", opacity: 0 }}
         animate={{ y: 0, x: "-50%", opacity: 1 }}
         transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-        className="fixed top-6 left-1/2 z-50 px-6 py-3 bg-[#0A0A0A]/40 border border-white/10 backdrop-blur-3xl rounded-full flex items-center gap-6 shadow-[0_0_40px_rgba(34,211,238,0.15)]"
+        className="fixed top-6 left-1/2 z-50 px-6 py-3 bg-[#0A0A0A]/80 md:bg-[#0A0A0A]/40 border border-white/10 backdrop-blur-xl md:backdrop-blur-3xl rounded-full flex items-center gap-6 shadow-[0_0_40px_rgba(34,211,238,0.15)] will-change-transform"
       >
         <div className="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-400 to-teal-500 flex items-center justify-center text-black font-black text-sm shadow-[0_0_15px_rgba(34,211,238,0.4)]">
           {data?.name ? data.name.charAt(0).toUpperCase() : "D"}
@@ -59,10 +64,10 @@ export default function AeroGlassTemplate({ data }: any) {
       {/* --- MAIN WIDESCREEN CONTENT --- */}
       <main className="w-full max-w-6xl mx-auto px-6 pt-40 pb-24 relative z-10 flex flex-col items-center">
         
-        <motion.div variants={stagger} initial="hidden" animate="visible" className="w-full space-y-32 flex flex-col items-center">
+        <motion.div variants={stagger} initial="hidden" animate="visible" className="w-full space-y-32 flex flex-col items-center will-change-transform will-change-opacity">
           
           {/* 🌟 CINEMATIC HERO SECTION 🌟 */}
-          <motion.header id="about" variants={fadeUp} className="w-full flex flex-col items-center text-center space-y-8">
+          <motion.header id="about" variants={fadeUp} className="w-full flex flex-col items-center text-center space-y-8 will-change-transform will-change-opacity">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-xl shadow-inner">
               <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_10px_rgba(34,211,238,0.8)]" />
               <span className="text-xs font-semibold text-gray-300 tracking-widest uppercase">Available for New Opportunities</span>
@@ -81,7 +86,7 @@ export default function AeroGlassTemplate({ data }: any) {
 
             <div className="flex flex-wrap items-center justify-center gap-4 pt-8">
               {data?.email && (
-                <a href={`mailto:${data.email}`} className="group relative px-8 py-4 bg-white text-black font-black tracking-wide rounded-full hover:scale-105 transition-transform flex items-center gap-3 overflow-hidden shadow-[0_0_40px_rgba(255,255,255,0.15)]">
+                <a href={`mailto:${data.email}`} className="group relative px-8 py-4 bg-white text-black font-black tracking-wide rounded-full hover:scale-105 transition-transform flex items-center gap-3 overflow-hidden shadow-[0_0_40px_rgba(255,255,255,0.15)] will-change-transform">
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-500/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                   <Mail className="w-5 h-5 relative z-10" /> <span className="relative z-10">Start a Conversation</span>
                 </a>
@@ -96,7 +101,7 @@ export default function AeroGlassTemplate({ data }: any) {
 
           {/* 🌟 FLOATING TECH STACK 🌟 */}
           {data?.skills?.length > 0 && (
-            <motion.section id="stack" variants={fadeUp} className="w-full flex flex-col items-center space-y-10">
+            <motion.section id="stack" variants={fadeUp} className="w-full flex flex-col items-center space-y-10 will-change-transform will-change-opacity">
               <h3 className="text-sm font-black text-gray-500 uppercase tracking-[0.4em] flex items-center gap-4">
                 <span className="w-12 h-px bg-white/10"></span>
                 <Code2 className="w-4 h-4 text-teal-400" /> Core Stack
@@ -105,7 +110,7 @@ export default function AeroGlassTemplate({ data }: any) {
               
               <div className="flex flex-wrap justify-center gap-4 max-w-4xl">
                 {data.skills.map((skill: string, i: number) => (
-                  <div key={i} className="px-6 py-3 bg-[#0A0A0A]/60 border border-white/10 rounded-2xl backdrop-blur-xl text-white font-bold text-sm hover:-translate-y-1 hover:border-cyan-500/50 hover:shadow-[0_10px_30px_rgba(34,211,238,0.15)] transition-all cursor-default flex items-center gap-2">
+                  <div key={i} className="px-6 py-3 bg-[#0A0A0A]/80 md:bg-[#0A0A0A]/60 border border-white/10 rounded-2xl backdrop-blur-lg md:backdrop-blur-xl text-white font-bold text-sm hover:-translate-y-1 hover:border-cyan-500/50 hover:shadow-[0_10px_30px_rgba(34,211,238,0.15)] transition-all cursor-default flex items-center gap-2 will-change-transform">
                     <span className="w-1.5 h-1.5 rounded-full bg-cyan-500/50"></span>
                     {skill}
                   </div>
@@ -114,9 +119,9 @@ export default function AeroGlassTemplate({ data }: any) {
             </motion.section>
           )}
 
-          {/* 🌟 NEW: CAREER & EDUCATION (Aero Glass Style) 🌟 */}
+          {/* 🌟 CAREER & EDUCATION (Aero Glass Style) 🌟 */}
           {(data?.experience?.length > 0 || data?.education?.length > 0) && (
-            <motion.section id="experience" variants={fadeUp} className="w-full space-y-12 max-w-5xl mx-auto">
+            <motion.section id="experience" variants={fadeUp} className="w-full space-y-12 max-w-5xl mx-auto will-change-transform will-change-opacity">
               <h3 className="text-sm font-black text-gray-500 uppercase tracking-[0.4em] text-center flex items-center justify-center gap-4">
                 <span className="w-12 h-px bg-white/10"></span>
                 Career History
@@ -125,7 +130,6 @@ export default function AeroGlassTemplate({ data }: any) {
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                 
-                {/* Experience Column */}
                 {data?.experience?.length > 0 && (
                   <div className="space-y-6">
                     <div className="flex items-center gap-3 mb-8">
@@ -135,7 +139,7 @@ export default function AeroGlassTemplate({ data }: any) {
                       <h4 className="text-xl font-bold text-white">Experience</h4>
                     </div>
                     {data.experience.map((job: any, i: number) => (
-                      <div key={i} className="relative p-6 bg-[#050505]/40 border border-white/10 rounded-3xl backdrop-blur-xl hover:bg-white/5 transition-colors group">
+                      <div key={i} className="relative p-6 bg-[#050505]/80 md:bg-[#050505]/40 border border-white/10 rounded-3xl backdrop-blur-lg md:backdrop-blur-xl hover:bg-white/5 transition-colors group">
                         <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/5 rounded-full blur-[40px] group-hover:bg-cyan-500/10 transition-colors" />
                         <h5 className="text-lg font-bold text-white mb-1">{job.role}</h5>
                         <div className="flex justify-between items-center mb-4">
@@ -148,7 +152,6 @@ export default function AeroGlassTemplate({ data }: any) {
                   </div>
                 )}
 
-                {/* Education Column */}
                 {data?.education?.length > 0 && (
                   <div className="space-y-6">
                     <div className="flex items-center gap-3 mb-8">
@@ -158,7 +161,7 @@ export default function AeroGlassTemplate({ data }: any) {
                       <h4 className="text-xl font-bold text-white">Education</h4>
                     </div>
                     {data.education.map((edu: any, i: number) => (
-                      <div key={i} className="relative p-6 bg-[#050505]/40 border border-white/10 rounded-3xl backdrop-blur-xl hover:bg-white/5 transition-colors group">
+                      <div key={i} className="relative p-6 bg-[#050505]/80 md:bg-[#050505]/40 border border-white/10 rounded-3xl backdrop-blur-lg md:backdrop-blur-xl hover:bg-white/5 transition-colors group">
                         <div className="absolute top-0 right-0 w-32 h-32 bg-teal-500/5 rounded-full blur-[40px] group-hover:bg-teal-500/10 transition-colors" />
                         <h5 className="text-lg font-bold text-white mb-1">{edu.school}</h5>
                         <p className="text-sm font-medium text-teal-400 mb-4">{edu.degree}</p>
@@ -174,7 +177,7 @@ export default function AeroGlassTemplate({ data }: any) {
 
           {/* 🌟 HEAVY GLASS PROJECT CARDS 🌟 */}
           {data?.projects?.length > 0 && (
-            <motion.section id="work" variants={fadeUp} className="w-full space-y-12">
+            <motion.section id="work" variants={fadeUp} className="w-full space-y-12 will-change-transform will-change-opacity">
               <h3 className="text-sm font-black text-gray-500 uppercase tracking-[0.4em] text-center flex items-center justify-center gap-4">
                 <span className="w-12 h-px bg-white/10"></span>
                 Selected Work
@@ -183,17 +186,16 @@ export default function AeroGlassTemplate({ data }: any) {
               
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {data.projects.map((project: any, i: number) => (
-                  <div key={i} className="group relative p-10 bg-[#050505]/40 border border-white/10 rounded-[2.5rem] backdrop-blur-3xl hover:bg-white/5 hover:border-cyan-500/30 transition-all duration-500 overflow-hidden flex flex-col justify-between min-h-[350px]">
+                  <div key={i} className="group relative p-8 md:p-10 bg-[#050505]/80 md:bg-[#050505]/40 border border-white/10 rounded-[2.5rem] backdrop-blur-lg md:backdrop-blur-3xl hover:bg-white/5 hover:border-cyan-500/30 transition-all duration-500 overflow-hidden flex flex-col justify-between min-h-[350px]">
                     
-                    {/* Inner Glowing Corner */}
-                    <div className="absolute top-0 right-0 w-48 h-48 bg-cyan-500/10 rounded-full blur-[60px] group-hover:bg-cyan-500/20 transition-colors duration-700" />
+                    <div className="absolute top-0 right-0 w-48 h-48 bg-cyan-500/10 rounded-full blur-[60px] group-hover:bg-cyan-500/20 transition-colors duration-700 hidden md:block" />
                     
                     <div className="relative z-10">
-                      <div className="w-12 h-12 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center mb-6 shadow-inner group-hover:scale-110 transition-transform duration-500">
+                      <div className="w-12 h-12 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center mb-6 shadow-inner group-hover:scale-110 transition-transform duration-500 will-change-transform">
                           <Globe className="w-5 h-5 text-cyan-400" />
                       </div>
-                      <h4 className="text-3xl font-bold text-white mb-4">{project.title}</h4>
-                      <p className="text-gray-400 text-base leading-relaxed mb-8">{project.desc}</p>
+                      <h4 className="text-2xl md:text-3xl font-bold text-white mb-4">{project.title}</h4>
+                      <p className="text-gray-400 text-sm md:text-base leading-relaxed mb-8">{project.desc}</p>
                       
                       <div className="flex flex-wrap gap-2 mb-8">
                         {project.tech?.map((t: string, j: number) => (
@@ -204,16 +206,15 @@ export default function AeroGlassTemplate({ data }: any) {
                       </div>
                     </div>
 
-                    {/* Action Links */}
                     <div className="flex items-center gap-6 relative z-10 mt-auto pt-8 border-t border-white/10">
                       {project.link && (
                         <a href={project.link} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-sm font-bold text-white hover:text-cyan-300 transition-colors">
-                          Live Architecture <ArrowUpRight className="w-4 h-4" />
+                          Live <ArrowUpRight className="w-4 h-4" />
                         </a>
                       )}
                       {project.github && (
                         <a href={project.github} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-white transition-colors">
-                          <Github className="w-4 h-4" /> Repository
+                          <Github className="w-4 h-4" /> Source
                         </a>
                       )}
                     </div>
@@ -224,7 +225,7 @@ export default function AeroGlassTemplate({ data }: any) {
           )}
 
           {/* 🌟 SLEEK FOOTER 🌟 */}
-          <motion.footer variants={fadeUp} className="w-full pt-16 pb-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-gray-500">
+          <motion.footer variants={fadeUp} className="w-full pt-16 pb-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-gray-500 will-change-transform will-change-opacity">
              <div className="flex items-center gap-2">
                 <div className="w-6 h-6 rounded-full bg-gradient-to-br from-cyan-400 to-teal-500 flex items-center justify-center text-black font-black text-[10px]">
                   {data?.name ? data.name.charAt(0).toUpperCase() : "D"}
@@ -243,9 +244,8 @@ export default function AeroGlassTemplate({ data }: any) {
   );
 }
 
-// Hover-heavy Social Orb Helper
 const SocialOrb = ({ href, icon }: { href: string, icon: React.ReactNode }) => (
-  <a href={href} target="_blank" rel="noreferrer" className="w-14 h-14 flex items-center justify-center rounded-full bg-[#0A0A0A]/80 border border-white/10 text-gray-400 hover:text-cyan-400 hover:bg-cyan-500/10 hover:border-cyan-500/50 hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] transition-all duration-300 backdrop-blur-xl">
+  <a href={href} target="_blank" rel="noreferrer" className="w-14 h-14 flex items-center justify-center rounded-full bg-[#0A0A0A]/80 border border-white/10 text-gray-400 hover:text-cyan-400 hover:bg-cyan-500/10 hover:border-cyan-500/50 hover:shadow-[0_0_20px_rgba(34,211,238,0.3)] transition-all duration-300 backdrop-blur-xl will-change-transform">
     {icon}
   </a>
 );

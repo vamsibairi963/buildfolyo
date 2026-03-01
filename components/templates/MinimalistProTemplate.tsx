@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { 
   Github, Linkedin, Twitter, Mail, ExternalLink, Check, MapPin, 
   Home, Briefcase, GraduationCap, Terminal, Layers 
@@ -23,7 +22,7 @@ export default function MinimalistProTemplate({ data }: any) {
           <div className="font-bold text-lg">
             {data?.name ? data.name.split(" ")[0] : "Developer"}
           </div>
-          <ThemeToggle />
+         
         </div>
       </div>
 
