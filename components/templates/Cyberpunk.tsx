@@ -5,7 +5,7 @@ import CyberNavbar from "@/components/portfolio-blocks/Navbars/CyberNavbar";
 import CyberFooter from "@/components/portfolio-blocks/Footers/CyberFooter";
 import { Terminal, Database, Cpu, ExternalLink, Code, Briefcase } from "lucide-react";
 
-export default function CyberpunkTemplate({ data }: any) {
+export default function Cyberpunk({ data }: any) {
   return (
     <div className="min-h-screen bg-[#020202] text-lime-500 font-mono selection:bg-lime-500 selection:text-black relative overflow-hidden">
       

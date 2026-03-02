@@ -12,6 +12,7 @@ import {
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import dynamic from "next/dynamic";
 import RippleButton from "@/components/magicui/ripple-button"; 
+import { normalizeTemplateId } from "@/lib/config/templates";
 
 const ModernTemplate = dynamic(() => import("@/components/templates/ModernTemplate"), { loading: () => <LoadingState /> });
 const CyberpunkTemplate = dynamic(() => import("@/components/templates/CyberpunkTemplate"), { loading: () => <LoadingState /> });
@@ -32,6 +33,27 @@ const DocSiteTemplate = dynamic(() => import("@/components/templates/DocSiteTemp
 const BentoOsTemplate = dynamic(() => import("@/components/templates/BentoOSTemplate"), { loading: () => <LoadingState /> });
 const TilingOSTemplate = dynamic(() => import("@/components/templates/TilingOSTemplate"), { loading: () => <LoadingState /> });
 const MinimalistProTemplate = dynamic(() => import("@/components/templates/MinimalistProTemplate"), { loading: () => <LoadingState /> });
+const VsCodeTemplate = dynamic(() => import("@/components/templates/VSCodeTemplate"), { loading: () => <LoadingState /> });
+const AIAssistantTemplate = dynamic(() => import("@/components/templates/AIAssistantTemplate"), { loading: () => <LoadingState /> });
+const NotionTemplate = dynamic(() => import("@/components/templates/NotionTemplate"), { loading: () => <LoadingState /> });
+const ReceiptTemplate = dynamic(() => import("@/components/templates/ReceiptTemplate"), { loading: () => <LoadingState /> });
+const BlueprintTemplate = dynamic(() => import("@/components/templates/BlueprintTemplate"), { loading: () => <LoadingState /> });
+const MusicPlayerTemplate = dynamic(() => import("@/components/templates/MusicPlayerTemplate"), { loading: () => <LoadingState /> });
+const DevConsoleTemplate = dynamic(() => import("@/components/templates/DevConsoleTemplate"), { loading: () => <LoadingState /> });
+const DailyDeveloperTemplate = dynamic(() => import("@/components/templates/DailyDeveloperTemplate"), { loading: () => <LoadingState /> });
+const HeroSelectTemplate = dynamic(() => import("@/components/templates/HeroSelectTemplate"), { loading: () => <LoadingState /> });
+const ExecutiveSheetTemplate = dynamic(() => import("@/components/templates/ExecutiveSheetTemplate"), { loading: () => <LoadingState /> });
+const Bento3DTemplate = dynamic(() => import("@/components/templates/Bento3DTemplate"), { loading: () => <LoadingState /> });
+const GlitchTemplate = dynamic(() => import("@/components/templates/GlitchTemplate"), { loading: () => <LoadingState /> });
+const EditorialTemplate = dynamic(() => import("@/components/templates/EditorialTemplate"), { loading: () => <LoadingState /> });
+const PolaroidTemplate = dynamic(() => import("@/components/templates/PolaroidTemplate"), { loading: () => <LoadingState /> });
+const TerminalFluxTemplate = dynamic(() => import("@/components/templates/TerminalFluxTemplate"), { loading: () => <LoadingState /> });
+const HexagonHiveTemplate = dynamic(() => import("@/components/templates/HexagonHiveTemplate"), { loading: () => <LoadingState /> });
+const OrbitTemplate = dynamic(() => import("@/components/templates/OrbitTemplate"), { loading: () => <LoadingState /> });
+const SkewDivideTemplate = dynamic(() => import("@/components/templates/SkewDivideTemplate"), { loading: () => <LoadingState /> });
+const BauhausTemplate = dynamic(() => import("@/components/templates/BauhausTemplate"), { loading: () => <LoadingState /> });
+const VerticalTraceTemplate = dynamic(() => import("@/components/templates/VerticalTraceTemplate"), { loading: () => <LoadingState /> });
+
 
 const LoadingState = () => (
   <div className="flex h-full items-center justify-center p-8 text-violet-400 animate-pulse font-bold text-lg">
@@ -66,6 +88,34 @@ const TEMPLATE_REGISTRY: Record<string, any> = {
   "bento-os": BentoOsTemplate,
   "tiling-os": TilingOSTemplate,
   "minimalist-pro": MinimalistProTemplate,
+  "vscode-theme": VsCodeTemplate,
+  "ai-assistant": AIAssistantTemplate,
+  "notion": NotionTemplate,
+  "receipt": ReceiptTemplate,
+  "blueprint": BlueprintTemplate,
+  "music-player": MusicPlayerTemplate,
+  "dev-console": DevConsoleTemplate,
+  "daily-developer": DailyDeveloperTemplate,
+  "hero-select": HeroSelectTemplate,
+  "executive-sheet": ExecutiveSheetTemplate,
+    "bento-3d": Bento3DTemplate,
+  "glitch-canvas": GlitchTemplate,
+  "editorial-vogue": EditorialTemplate,
+  "analog-memory": PolaroidTemplate,
+  "matrix-scroll": TerminalFluxTemplate,
+  "glitch": GlitchTemplate,
+  "editorial": EditorialTemplate,
+  "polaroid": PolaroidTemplate,
+  "terminal-flux": TerminalFluxTemplate,
+  "hexagon-hive": HexagonHiveTemplate,
+  "hive-grid": HexagonHiveTemplate,
+  "orbit": OrbitTemplate,
+  "solar-system": OrbitTemplate,
+  "skew-divide": SkewDivideTemplate,
+  "bauhaus": BauhausTemplate,
+  "bauhaus-shape": BauhausTemplate,
+  "vertical-trace": VerticalTraceTemplate,
+
   
 };
 
@@ -490,7 +540,7 @@ export default function BuilderPage() {
             
             <div className="flex-1 overflow-y-auto custom-scrollbar relative bg-[#0A0A0A]">
                 {(() => {
-                  const activeTheme = userData.theme || "default";
+                  const activeTheme = normalizeTemplateId(userData.theme || "default");
                   const SelectedTemplate = TEMPLATE_REGISTRY[activeTheme as keyof typeof TEMPLATE_REGISTRY] || TEMPLATE_REGISTRY["default"];
                   return <SelectedTemplate data={previewData} />;
                 })()}

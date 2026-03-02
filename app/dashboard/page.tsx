@@ -1,6 +1,6 @@
 "use client";
 
-import { PORTFOLIO_TEMPLATES } from "@/lib/config/templates";
+import { PORTFOLIO_TEMPLATES, normalizeTemplateId } from "@/lib/config/templates";
 import { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
 import Link from "next/link";
@@ -33,6 +33,28 @@ const DocSiteTemplate = dynamic(() => import("@/components/templates/DocSiteTemp
 const BentoOsTemplate = dynamic(() => import("@/components/templates/BentoOSTemplate"));
 const TilingOSTemplate = dynamic(() => import("@/components/templates/TilingOSTemplate"));
 const MinimalistProTemplate = dynamic(() => import("@/components/templates/MinimalistProTemplate"));
+const VsCodeTemplate = dynamic(() => import("@/components/templates/VSCodeTemplate"));
+const AIAssistantTemplate = dynamic(() => import("@/components/templates/AIAssistantTemplate"));
+const NotionTemplate = dynamic(() => import("@/components/templates/NotionTemplate"));
+const ReceiptTemplate = dynamic(() => import("@/components/templates/ReceiptTemplate"));
+const BlueprintTemplate = dynamic(() => import("@/components/templates/BlueprintTemplate"));
+const MusicPlayerTemplate = dynamic(() => import("@/components/templates/MusicPlayerTemplate"));
+const DevConsoleTemplate = dynamic(() => import("@/components/templates/DevConsoleTemplate"));
+const DailyDeveloperTemplate = dynamic(() => import("@/components/templates/DailyDeveloperTemplate"));
+const HeroSelectTemplate = dynamic(() => import("@/components/templates/HeroSelectTemplate"));
+const ExecutiveSheetTemplate = dynamic(() => import("@/components/templates/ExecutiveSheetTemplate"));
+const Bento3DTemplate = dynamic(() => import("@/components/templates/Bento3DTemplate"));
+const GlitchTemplate = dynamic(() => import("@/components/templates/GlitchTemplate"));
+const EditorialTemplate = dynamic(() => import("@/components/templates/EditorialTemplate"));
+const PolaroidTemplate = dynamic(() => import("@/components/templates/PolaroidTemplate"));
+const TerminalFluxTemplate = dynamic(() => import("@/components/templates/TerminalFluxTemplate"));
+const HexagonHiveTemplate = dynamic(() => import("@/components/templates/HexagonHiveTemplate"));
+const OrbitTemplate = dynamic(() => import("@/components/templates/OrbitTemplate"));
+const SkewDivideTemplate = dynamic(() => import("@/components/templates/SkewDivideTemplate"));
+const BauhausTemplate = dynamic(() => import("@/components/templates/BauhausTemplate"));
+const VerticalTraceTemplate = dynamic(() => import("@/components/templates/VerticalTraceTemplate"));
+
+
 
 const TEMPLATE_REGISTRY: Record<string, any> = {
   "default": ModernTemplate,
@@ -60,7 +82,36 @@ const TEMPLATE_REGISTRY: Record<string, any> = {
   "docsite": DocSiteTemplate,
   "bento-os": BentoOsTemplate,
   "tiling-os": TilingOSTemplate,
-  "minimalist-pro": MinimalistProTemplate
+  "minimalist-pro": MinimalistProTemplate,
+  "vscode-theme": VsCodeTemplate,
+  "ai-assistant": AIAssistantTemplate,
+  "notion": NotionTemplate,
+  "receipt": ReceiptTemplate,
+  "blueprint": BlueprintTemplate,
+  "music-player": MusicPlayerTemplate,
+  "dev-console": DevConsoleTemplate,
+  "daily-developer": DailyDeveloperTemplate,
+  "hero-select": HeroSelectTemplate,
+  "executive-sheet": ExecutiveSheetTemplate,
+  "bento-3d": Bento3DTemplate,
+  "glitch-canvas": GlitchTemplate,
+  "editorial-vogue": EditorialTemplate,
+  "analog-memory": PolaroidTemplate,
+  "matrix-scroll": TerminalFluxTemplate,
+  "glitch": GlitchTemplate,
+  "editorial": EditorialTemplate,
+  "polaroid": PolaroidTemplate,
+  "terminal-flux": TerminalFluxTemplate,
+  "hexagon-hive": HexagonHiveTemplate,
+  "hive-grid": HexagonHiveTemplate,
+  "orbit": OrbitTemplate,
+  "solar-system": OrbitTemplate,
+  "skew-divide": SkewDivideTemplate,
+  "bauhaus": BauhausTemplate,
+  "bauhaus-shape": BauhausTemplate,
+  "vertical-trace": VerticalTraceTemplate,
+
+
 };
 
 interface DashboardState {
@@ -186,18 +237,7 @@ export default function DashboardPage() {
     setTimeout(() => setCopied(false), 2000);
   };
 
-  const normalizedTheme =
-    formData.theme === "designer" || formData.theme === "designer-canvas"
-      ? "canvas"
-      : formData.theme === "neo"
-        ? "neobrutalism"
-        : formData.theme === "monochrome"
-          ? "studio-supreme"
-        : formData.theme === "retro"
-          ? "retro-os"
-          : formData.theme === "vision"
-            ? "vision-os"
-            : formData.theme;
+  const normalizedTheme = normalizeTemplateId(formData.theme || "default");
   const activeTemplate = PORTFOLIO_TEMPLATES.find(t => t.id === normalizedTheme) || PORTFOLIO_TEMPLATES[0];
   const SelectedTemplate = TEMPLATE_REGISTRY[activeTemplate.id] || TEMPLATE_REGISTRY["default"];
 

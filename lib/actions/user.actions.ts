@@ -7,6 +7,7 @@ import { revalidatePath } from "next/cache";
 import Portfolio from "@/lib/models/Portfolios";
 import { getMockUserBySeed } from "@/lib/dummy-data";
 import { currentUser } from "@clerk/nextjs/server"; // Make sure this is imported at the top!
+import { normalizeTemplateId } from "@/lib/config/templates";
 
 const hasValue = (value: any) =>
   typeof value === "string" && value.trim().length > 0;
@@ -386,13 +387,14 @@ export async function updateUserTheme(themeId: string) {
 
     const dbUser = await User.findOne({ clerkId: clerkUser.id });
     if (!dbUser) return { success: false, error: "User not found" };
+    const normalizedThemeId = normalizeTemplateId(themeId);
 
     // Update the 'theme' field directly on their Portfolio document
     await Portfolio.findOneAndUpdate(
       { user: dbUser._id },
       { 
         $set: {
-          theme: themeId,
+          theme: normalizedThemeId,
           user: dbUser._id,
           clerkId: clerkUser.id,
         },

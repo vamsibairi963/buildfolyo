@@ -411,6 +411,64 @@ export const mockUsers: MockPortfolio[] = [
       },
     ],
   },
+  {
+    name: "Olivia Chen",
+    role: "UX/UI Designer",
+    location: "London, UK",
+    bio: "I design intuitive and beautiful user experiences that solve real problems.",
+    email: "olivia.chen@example.com",
+    socials: {
+      github: "https://github.com/oliviachen",
+      linkedin: "https://linkedin.com/in/oliviachen",
+      twitter: "https://twitter.com/oliviadesigns",
+      resume: "https://example.com/resume/olivia-chen.pdf",
+    },
+    experience: [
+      {
+        company: "FlowState",
+        role: "Lead Product Designer",
+        duration: "2022 - Present",
+        location: "London, UK",
+        description: "Leading the design of a new suite of productivity tools, focusing on user research and interaction design.",
+      },
+      {
+        company: "Creative Assembly",
+        role: "UI/UX Designer",
+        duration: "2019 - 2022",
+        location: "Horsham, UK",
+        description: "Designed and prototyped user interfaces for AAA games, ensuring a seamless player experience.",
+      },
+    ],
+    education: [
+      {
+        school: "Royal College of Art",
+        degree: "M.A. in Digital Direction",
+        duration: "2017 - 2019",
+        location: "London, UK",
+      },
+    ],
+    skills: ["Figma", "Sketch", "Adobe XD", "User Research", "Prototyping", "Design Systems"],
+    projects: [
+      {
+        title: "Productivity App Redesign",
+        desc: "A complete redesign of a popular productivity app, resulting in a 20% increase in user engagement.",
+        tech: ["Figma", "User Research", "A/B Testing"],
+        link: "https://example.com/productivity-app-redesign",
+      },
+      {
+        title: "Game UI System",
+        desc: "A modular and reusable UI system for a AAA game, improving consistency and reducing development time.",
+        tech: ["Figma", "Design System", "Prototyping"],
+        link: "https://example.com/game-ui-system",
+      },
+      {
+        title: "E-commerce Website",
+        desc: "A user-friendly e-commerce website with a focus on conversion rate optimization.",
+        tech: ["Sketch", "Magento", "CRO"],
+        link: "https://example.com/ecommerce-website",
+      },
+    ],
+  },
 ];
 
 // Backward-compatible single mock user for existing imports.

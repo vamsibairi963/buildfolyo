@@ -68,7 +68,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     thumbnail: "/templates/modern-3d.webp", // Placeholder
   },
   {
-    id: "DeveloperPremium",
+    id: "developer-premium",
     name: "Developer Premium",
     category: "Developer",
     shortDescription: "A vibrant, modern theme for developers.",
@@ -78,6 +78,17 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     tags: ["Developer", "Modern", "Vibrant", "Projects"],
     isPremium: true,
     thumbnail: "/templates/developer-preview.webp", // 👈 Here is your developer template image!
+  },
+  {
+    id: "student",
+    name: "Student Portfolio",
+    category: "Professional",
+    shortDescription: "A clean and professional theme for students.",
+    detailedDescription: "A clean and professional theme designed to help students showcase their projects and skills for internships and first jobs.",
+    themeColor: "bg-gray-100 dark:bg-gray-900 border-gray-200 text-gray-800",
+    tags: ["Student", "Professional", "Clean", "Projects"],
+    isPremium: false,
+    thumbnail: "/templates/student-preview.webp",
   },
 
   {
@@ -92,7 +103,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     thumbnail: "/templates/aeroglass.webp", // Add a placeholder image here later
   },
   {
-    id: "studio-supreme",
+    id: "monochrome",
     name: "Studio Supreme",
     category: "Creative", // Matches a category I see in your screenshot
     shortDescription: "Pure brutalism and massive typography.",
@@ -106,8 +117,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     id: "canvas",
     name: "Designer Canvas",
     category: "Creative", // Matches a category I see in your screenshot
-    shortDescription: "Pure brutalism and massive typography.",
-    detailedDescription: "Heavily inspired by high-end design agencies and editorial magazines. No blur, no gradients. Just massive typography, sharp 1px borders, and pure high contrast.",
+    shortDescription: "A digital canvas for designers.",
+    detailedDescription: "A digital canvas for designers to showcase their work. This template emphasizes a clean, visual layout with a focus on high-quality images and a minimalist design. It's perfect for graphic designers, illustrators, and artists.",
     themeColor: "bg-black border-white/20 text-white",
     tags: ["Premium", "Brutalism", "Monochrome", "Agency"],
     isPremium: true,
@@ -223,6 +234,234 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     tags: ["Minimal", "Clean", "Professional", "Text-focused"],
     isPremium: true,
     thumbnail: "/templates/minimalist-pro-preview.webp",
+  },
+ 
+  {
+    id: "vscode-theme",
+    name: "The IDE",
+    category: "Developer",
+    shortDescription: "A 1:1 replica of a modern code editor.",
+    detailedDescription: "Why build a website when you can invite recruiters into your code editor? Features a working file tree sidebar, syntax-highlighted data files, and interactive tabs. Pure developer flex.",
+    themeColor: "bg-[#1E1E1E] border-[#333333] text-[#D4D4D4]",
+    tags: ["VS Code", "IDE", "Hacker", "Interactive"],
+    isPremium: true,
+    thumbnail: "/templates/vscode-preview.webp",
+  },
+  {
+    id: "ai-assistant",
+    name: "Prompt Engineer",
+    category: "UI/UX",
+    shortDescription: "Your portfolio, presented as an AI Chatbot.",
+    detailedDescription: "Instead of scrolling, visitors 'prompt' your portfolio. Features streaming text responses, preset questions, and a sleek AI interface inspired by ChatGPT and Claude.",
+    themeColor: "bg-[#212121] border-[#2F2F2F] text-[#ECECEC]",
+    tags: ["AI", "Chatbot", "Streaming", "Trendy"],
+    isPremium: true,
+    thumbnail: "/templates/ai-preview.webp",
+  },
+  {
+    id: "notion",
+    name: "The Second Brain",
+    category: "Professional",
+    shortDescription: "Inspired by the ultimate productivity tool.",
+    detailedDescription: "Clean, block-based layout with cover images, emoji icons, and database-style project galleries. Perfect for organized professionals and product managers.",
+    themeColor: "bg-white dark:bg-[#191919] border-gray-200 text-gray-800",
+    tags: ["Notion", "Clean", "Productivity", "Minimal"],
+    isPremium: false,
+    thumbnail: "/templates/notion-preview.webp",
+  },
+  {
+    id: "receipt",
+    name: "Thermal Receipt",
+    category: "Creative",
+    shortDescription: "Your career, printed from a cash register.",
+    detailedDescription: "A highly experimental, narrow-column layout that mimics a CVS receipt. Monospace fonts, dotted lines, barcode headers, and skills listed as 'purchased items'.",
+    themeColor: "bg-[#F9F9F9] border-dashed border-gray-400 text-black",
+    tags: ["Brutalism", "Experimental", "Monochrome", "Physical"],
+    isPremium: true,
+    thumbnail: "/templates/receipt-preview.webp",
+  },
+  {
+    id: "blueprint",
+    name: "Architect's Draft",
+    category: "Creative",
+    shortDescription: "Technical drafting blueprints for software.",
+    detailedDescription: "Deep blue cyanotype background, white grid lines, and technical drafting typography. Treats your software career like a physical engineering marvel.",
+    themeColor: "bg-[#0B3A5C] border-white/20 text-white",
+    tags: ["Grid", "Technical", "Engineering", "Blue"],
+    isPremium: true,
+    thumbnail: "/templates/blueprint-preview.webp",
+  },
+
+  // This should be done 
+
+  {
+    id: "music-player",
+    name: "The Playback",
+    category: "Creative",
+    shortDescription: "A portfolio styled like a premium music player.",
+    detailedDescription: "Turn your professional life into a hit record. Your projects are featured tracks, your skills are curated playlists, and your bio is the artist bio. High engagement and very trendy.",
+    themeColor: "bg-[#121212] border-[#282828] text-[#1DB954]",
+    tags: ["Spotify-style", "Creative", "Dark Mode", "Interactive"],
+    isPremium: true,
+    thumbnail: "/templates/music-preview.webp",
+  },
+  {
+    id: "dev-console",
+    name: "System Monitor",
+    category: "Cyber Pookie",
+    shortDescription: "A server-side dashboard for your career.",
+    detailedDescription: "Designed for backend engineers. Features real-time status monitors, experience logs that 'tail' like a server, and a high-performance system aesthetic.",
+    themeColor: "bg-[#0A0A0A] border-green-500/30 text-green-400",
+    tags: ["Backend", "Infrastructure", "Technical", "Dark"],
+    isPremium: true,
+    thumbnail: "/templates/console-preview.webp",
+  },
+  {
+    id: "daily-developer",
+    name: "The Daily Developer",
+    category: "Creative",
+    shortDescription: "Retro newspaper aesthetic for storytelling.",
+    detailedDescription: "Treat your career like front-page news. Features a high-contrast black and white editorial layout, serif fonts, and unique multi-column project reporting.",
+    themeColor: "bg-[#F4F1EA] border-black text-black",
+    tags: ["Newspaper", "Editorial", "Retro", "Brutalist"],
+    isPremium: true,
+    thumbnail: "/templates/daily-developer-preview.webp",
+  },
+  {
+    id: "hero-select",
+    name: "Character Select",
+    category: "Professional",
+    shortDescription: "Your career as a gaming character sheet.",
+    detailedDescription: "Game-inspired UI where skills are stats (STR/INT/DEX) and projects are unlocked achievements. Perfect for game devs and front-end wizards.",
+    themeColor: "bg-blue-900 border-yellow-400 text-white",
+    tags: ["Gaming", "Stats", "Fun", "Interactive"],
+    isPremium: true,
+    thumbnail: "/templates/hero-preview.webp",
+  },
+  {
+    id: "executive-sheet",
+    name: "Executive Sheet",
+    category: "Minimalastic",
+    shortDescription: "The ultimate clean-slate physical paper UI.",
+    detailedDescription: "No noise, just signal. A white-paper aesthetic with perfect margins and crisp black borders. Built for maximum readability and extreme performance.",
+    themeColor: "bg-white border-zinc-200 text-zinc-900",
+    tags: ["Paper", "Minimal", "Fast", "Professional"],
+    isPremium: false,
+    thumbnail: "/templates/executive-sheet-preview.webp",
+  },
+ 
+  {
+    id: "bento-3d",
+    name: "Bento Dimension",
+    category: "UI/UX",
+    shortDescription: "A bento grid with perspective-based motion.",
+    detailedDescription: "The trendy bento layout, evolved. Features tiles that react to mouse movement or mobile tilt with hardware-accelerated 3D lift effects.",
+    themeColor: "bg-zinc-100 dark:bg-black border-zinc-200 text-black dark:text-white",
+    tags: ["3D", "Bento", "Interactive", "Premium"],
+    isPremium: true,
+    thumbnail: "/templates/bento3d-preview.webp",
+  },
+  {
+    id: "glitch-canvas",
+    name: "Glitch System",
+    category: "Cyber Pookie",
+    shortDescription: "High-energy cyber-brutalist glitch aesthetic.",
+    detailedDescription: "A disruptive architecture featuring CSS-only glitch effects, high-contrast neons, and rapid UI transitions. Designed for the bold.",
+    themeColor: "bg-black border-pink-500 text-pink-400",
+    tags: ["Glitch", "Cyber", "Bold", "Brutalist"],
+    isPremium: true,
+    thumbnail: "/templates/glitch-preview.webp",
+  },
+  {
+    id: "editorial-vogue",
+    name: "The Editorial",
+    category: "Creative",
+    shortDescription: "High-end magazine architecture for storytellers.",
+    detailedDescription: "Treat your career like a feature story in a premium magazine. Minimalist, massive typography, and smooth horizontal project galleries.",
+    themeColor: "bg-[#FAF9F6] border-black text-[#1A1A1A]",
+    tags: ["Magazine", "Typography", "Horizontal Scroll", "Clean"],
+    isPremium: true,
+    thumbnail: "/templates/vogue-preview.webp",
+  },
+  {
+    id: "analog-memory",
+    name: "Polaroid Stack",
+    category: "Creative",
+    shortDescription: "A nostalgic, gesture-based photo stack layout.",
+    detailedDescription: "Your projects are presented as physical Polaroid photos. Users can swipe through them like a real stack of memories. Highly tactile.",
+    themeColor: "bg-[#E5E5E5] border-white text-gray-800",
+    tags: ["Tactile", "Gesture", "Nostalgic", "Minimal"],
+    isPremium: true,
+    thumbnail: "/templates/polaroid-preview.webp",
+  },
+  {
+    id: "matrix-scroll",
+    name: "Terminal Flux",
+    category: "Developer",
+    shortDescription: "Data that decodes as you interact.",
+    detailedDescription: "A sophisticated blend of the terminal aesthetic with high-motion decoding effects. As you scroll, your data 'compiles' onto the page.",
+    themeColor: "bg-black border-green-500/20 text-green-400",
+    tags: ["Motion", "Terminal", "Developer", "Interactive"],
+    isPremium: true,
+    thumbnail: "/templates/flux-preview.webp",
+  },
+
+  // this still needs to be done
+
+  {
+    id: "hive-grid",
+    name: "The Hive",
+    category: "Creative",
+    shortDescription: "An interlocking hexagonal grid layout.",
+    detailedDescription: "A geometric masterpiece inspired by nature. Features hardware-accelerated hexagonal tiles that provide a unique, organic flow to your project gallery.",
+    themeColor: "bg-amber-50 dark:bg-zinc-950 border-amber-200 text-amber-900 dark:text-amber-400",
+    tags: ["Hexagon", "Geometric", "Unique", "Creative"],
+    isPremium: true,
+    thumbnail: "/templates/hive-preview.webp",
+  },
+  {
+    id: "solar-system",
+    name: "Orbit",
+    category: "UI/UX",
+    shortDescription: "A circular, motion-based project layout.",
+    detailedDescription: "You are the center of your professional universe. Projects orbit around your profile in a stunning, interactive spatial arrangement.",
+    themeColor: "bg-[#050505] border-white/10 text-white",
+    tags: ["Spatial", "Circular", "Motion", "Premium"],
+    isPremium: true,
+    thumbnail: "/templates/orbit-preview.webp",
+  },
+  {
+    id: "skew-divide",
+    name: "The Diagonal",
+    category: "Creative",
+    shortDescription: "Sharp 45-degree geometric splits.",
+    detailedDescription: "A high-contrast, aggressive layout that slices the screen into dynamic diagonal sections. Perfect for bold, high-energy portfolios.",
+    themeColor: "bg-white dark:bg-black border-zinc-200 text-black dark:text-white",
+    tags: ["Diagonal", "Bold", "Brutalist", "Modern"],
+    isPremium: true,
+    thumbnail: "/templates/skew-preview.webp",
+  },
+  {
+    id: "bauhaus-shape",
+    name: "Modern Bauhaus",
+    category: "Creative",
+    shortDescription: "Classic geometric art movements in UI.",
+    detailedDescription: "Inspired by the Bauhaus school. Uses primary colors and fundamental shapes to create a portfolio that looks like a piece of modern art.",
+    themeColor: "bg-[#F0F0F0] border-black text-black",
+    tags: ["Artistic", "Geometric", "Retro", "Clean"],
+    isPremium: true,
+    thumbnail: "/templates/bauhaus-preview.webp",
+  },
+  {
+    id: "vertical-trace",
+    name: "The Trace",
+    category: "Minimalastic",
+    shortDescription: "A single-line continuous vertical flow.",
+    detailedDescription: "Maximum minimalism. A single vertical line guides the recruiter through your bio, skills, and projects in one unbroken narrative thread.",
+    themeColor: "bg-white dark:bg-zinc-900 border-zinc-200 text-zinc-900",
+    tags: ["Timeline", "Minimal", "Fast", "Clean"],
+    isPremium: false,
+    thumbnail: "/templates/trace-preview.webp",
   }
   
 
@@ -231,6 +470,26 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
 
 export const CATEGORIES = ["All", "Minimalastic", "Developer", "Creative", "Professional", "UI/UX", "Cyber Pookie" ];
 
+export const TEMPLATE_ID_ALIASES: Record<string, string> = {
+  designer: "canvas",
+  "designer-canvas": "canvas",
+  neo: "neobrutalism",
+  retro: "retro-os",
+  vision: "vision-os",
+  glitch: "glitch-canvas",
+  editorial: "editorial-vogue",
+  polaroid: "analog-memory",
+  "terminal-flux": "matrix-scroll",
+  orbit: "solar-system",
+  "hexagon-hive": "hive-grid",
+  bauhaus: "bauhaus-shape",
+};
+
+export function normalizeTemplateId(id: string): string {
+  return TEMPLATE_ID_ALIASES[id] || id;
+}
+
 export function getTemplateById(id: string): TemplateConfig | undefined {
-  return PORTFOLIO_TEMPLATES.find((template) => template.id === id);
+  const normalizedId = normalizeTemplateId(id);
+  return PORTFOLIO_TEMPLATES.find((template) => template.id === normalizedId);
 }

@@ -8,89 +8,65 @@ import { useUser } from "@clerk/nextjs";
 import { ArrowLeft, CheckCircle2 } from "lucide-react";
 import { getMockUserByIndex, mockUser, mockUsers } from "@/lib/dummy-data";
 import { updateUserTheme } from "@/lib/actions/user.actions";
-
+import { normalizeTemplateId } from "@/lib/config/templates";
+import TemplateLoading from "@/components/TemplateLoading";
 // ==========================================
 // 1. THE LAZY LOAD REGISTRY
 // ==========================================
+const loading = () => <TemplateLoading />;
 const TEMPLATE_REGISTRY = {
-  "default": dynamic(() => import("@/components/templates/ModernTemplate"), {
-    loading: () => <div className="min-h-screen flex items-center justify-center text-violet-600 animate-pulse font-bold">Initializing Architecture...</div>
-  }),
-  "dark": dynamic(() => import("@/components/templates/CyberpunkTemplate"), {
-    loading: () => <div className="min-h-screen flex items-center justify-center text-violet-600 animate-pulse font-bold">Initializing Architecture...</div>
-  }),
-  "bento": dynamic(() => import("@/components/templates/BentoTemplate"), {
-    loading: () => <div className="min-h-screen flex items-center justify-center text-violet-600 animate-pulse font-bold">Initializing Architecture...</div>
-  }),
-  "terminal": dynamic(() => import("@/components/templates/TerminalTemplate"), {
-    loading: () => <div className="min-h-screen flex items-center justify-center text-violet-600 animate-pulse font-bold">Initializing Architecture...</div>
-  }),
-  "saas": dynamic(() => import("@/components/templates/SaaSTemplate"), {
-    loading: () => <div className="min-h-screen flex items-center justify-center text-violet-600 animate-pulse font-bold">Initializing Architecture...</div>
-  }),
-  "student": dynamic(() => import("@/components/templates/StudentPremiumTemplate"), {
-    loading: () => <div className="min-h-screen flex items-center justify-center text-violet-600 animate-pulse font-bold">Initializing Architecture...</div>
-  }),
-  "DeveloperPremium": dynamic(() => import("@/components/templates/StudentPremiumTemplate"), {
-    loading: () => <div className="min-h-screen flex items-center justify-center text-violet-600 animate-pulse font-bold">Initializing Architecture...</div>
-  }),
-  "aeroglass": dynamic(() => import("@/components/templates/AeroGlassTemplate"), {
-    loading: () => <div className="min-h-screen flex items-center justify-center text-violet-600 animate-pulse font-bold">Initializing Architecture...</div>
-  }),
-  "monochrome": dynamic(() => import("@/components/templates/MonochromeSupremeTemplate"), {
-    loading: () => <div className="min-h-screen flex items-center justify-center text-violet-600 animate-pulse font-bold">Initializing Architecture...</div>
-  }),
-  "studio-supreme": dynamic(() => import("@/components/templates/MonochromeSupremeTemplate"), {
-    loading: () => <div className="min-h-screen flex items-center justify-center text-violet-600 animate-pulse font-bold">Initializing Architecture...</div>
-  }),
-  "canvas": dynamic(() => import("@/components/templates/DesignerCanvasTemplate"), {
-    loading: () => <div className="min-h-screen flex items-center justify-center text-violet-600 animate-pulse font-bold">Initializing Architecture...</div>
-  }),
-  "designer": dynamic(() => import("@/components/templates/DesignerCanvasTemplate"), {
-    loading: () => <div className="min-h-screen flex items-center justify-center text-violet-600 animate-pulse font-bold">Initializing Architecture...</div>
-  }),
-  "designer-canvas": dynamic(() => import("@/components/templates/DesignerCanvasTemplate"), {
-    loading: () => <div className="min-h-screen flex items-center justify-center text-violet-600 animate-pulse font-bold">Initializing Architecture...</div>
-  }),
-  "cyberpunk": dynamic(() => import("@/components/templates/Cyberpunk"), { 
-    loading: () => <div className="min-h-screen flex items-center justify-center text-violet-600 animate-pulse font-bold">Initializing Architecture...</div>
-  }), // Added alias for easier URL access
-  "avantgarde": dynamic(() => import("@/components/templates/AvantGardeTemplate"), {
-    loading: () => <div className="min-h-screen flex items-center justify-center text-violet-600 animate-pulse font-bold">Initializing Architecture...</div>
-  }),
-  "neobrutalism": dynamic(() => import("@/components/templates/NeoBrutalistTemplate"), {
-    loading: () => <div className="min-h-screen flex items-center justify-center text-violet-600 animate-pulse font-bold">Initializing Architecture...</div>
-  }),
-  "neo": dynamic(() => import("@/components/templates/NeoBrutalistTemplate"), {
-    loading: () => <div className="min-h-screen flex items-center justify-center text-violet-600 animate-pulse font-bold">Initializing Architecture...</div>
-  }),
-  "desktop": dynamic(() => import("@/components/templates/DesktopOSTemplate"), {
-    loading: () => <div className="min-h-screen flex items-center justify-center text-violet-600 animate-pulse font-bold">Initializing Architecture...</div>
-  }),
-  "retro": dynamic(() => import("@/components/templates/RetroOSTemplate"), {
-    loading: () => <div className="min-h-screen flex items-center justify-center text-violet-600 animate-pulse font-bold">Initializing Architecture...</div>
-  }),
-  "retro-os": dynamic(() => import("@/components/templates/RetroOSTemplate"), {
-    loading: () => <div className="min-h-screen flex items-center justify-center text-violet-600 animate-pulse font-bold">Initializing Architecture...</div>
-  }),
-  "vision": dynamic(() => import("@/components/templates/VisionOSTemplate"), {
-    loading: () => <div className="min-h-screen flex items-center justify-center text-violet-600 animate-pulse font-bold">Initializing Architecture...</div>
-  }),
-  "vision-os": dynamic(() => import("@/components/templates/VisionOSTemplate"), {
-    loading: () => <div className="min-h-screen flex items-center justify-center text-violet-600 animate-pulse font-bold">Initializing Architecture...</div>
-  }),
-  "docsite": dynamic(() => import("@/components/templates/DocSiteTemplate"), {
-    loading: () => <div className="min-h-screen flex items-center justify-center text-violet-600 animate-pulse font-bold">Initializing Architecture...</div>
-  }),
-  "bento-os": dynamic(() => import("@/components/templates/BentoOSTemplate"), {
-    loading: () => <div className="min-h-screen flex items-center justify-center text-violet-600 animate-pulse font-bold">Initializing Architecture...</div>
-  }),
-  "tiling-os": dynamic(() => import("@/components/templates/TilingOSTemplate"), {
-    loading: () => <div className="min-h-screen flex items-center justify-center text-violet-600 animate-pulse font-bold">Initializing Architecture...</div>
-  }),
-  "minimalist-pro": dynamic(() => import("@/components/templates/MinimalistProTemplate"), {
-    loading: () => <div className="min-h-screen flex items-center justify-center text-violet-600 animate-pulse font-bold">Initializing Architecture...</div>
-  }),
+  "default": dynamic(() => import("@/components/templates/ModernTemplate"), { loading }),
+  "dark": dynamic(() => import("@/components/templates/CyberpunkTemplate"), { loading }),
+  "bento": dynamic(() => import("@/components/templates/BentoTemplate"), { loading }),
+  "terminal": dynamic(() => import("@/components/templates/TerminalTemplate"), { loading }),
+  "saas": dynamic(() => import("@/components/templates/SaaSTemplate"), { loading }),
+  "student": dynamic(() => import("@/components/templates/StudentPremiumTemplate"), { loading }),
+  "developer-premium": dynamic(() => import("@/components/templates/StudentPremiumTemplate"), { loading }),
+  "aeroglass": dynamic(() => import("@/components/templates/AeroGlassTemplate"), { loading }),
+  "monochrome": dynamic(() => import("@/components/templates/MonochromeSupremeTemplate"), { loading }),
+  "canvas": dynamic(() => import("@/components/templates/DesignerCanvasTemplate"), { loading }),
+  "designer": dynamic(() => import("@/components/templates/DesignerCanvasTemplate"), { loading }),
+  "designer-canvas": dynamic(() => import("@/components/templates/DesignerCanvasTemplate"), { loading }),
+  "cyberpunk": dynamic(() => import("@/components/templates/Cyberpunk"), { loading }), // Added alias for easier URL access
+  "avantgarde": dynamic(() => import("@/components/templates/AvantGardeTemplate"), { loading }),
+  "neobrutalism": dynamic(() => import("@/components/templates/NeoBrutalistTemplate"), { loading }),
+  "neo": dynamic(() => import("@/components/templates/NeoBrutalistTemplate"), { loading }),
+  "desktop": dynamic(() => import("@/components/templates/DesktopOSTemplate"), { loading }),
+  "retro": dynamic(() => import("@/components/templates/RetroOSTemplate"), { loading }),
+  "retro-os": dynamic(() => import("@/components/templates/RetroOSTemplate"), { loading }),
+  "vision": dynamic(() => import("@/components/templates/VisionOSTemplate"), { loading }),
+  "vision-os": dynamic(() => import("@/components/templates/VisionOSTemplate"), { loading }),
+  "docsite": dynamic(() => import("@/components/templates/DocSiteTemplate"), { loading }),
+  "bento-os": dynamic(() => import("@/components/templates/BentoOSTemplate"), { loading }),
+  "tiling-os": dynamic(() => import("@/components/templates/TilingOSTemplate"), { loading }),
+  "minimalist-pro": dynamic(() => import("@/components/templates/MinimalistProTemplate"), { loading }),
+  "vscode-theme": dynamic(() => import("@/components/templates/VSCodeTemplate"), { loading }),
+  "ai-assistant": dynamic(() => import("@/components/templates/AIAssistantTemplate"), { loading }),
+  "notion": dynamic(() => import("@/components/templates/NotionTemplate"), { loading }),
+  "receipt": dynamic(() => import("@/components/templates/ReceiptTemplate"), { loading }),
+  "blueprint": dynamic(() => import("@/components/templates/BlueprintTemplate"), { loading }),
+  "music-player": dynamic(() => import("@/components/templates/MusicPlayerTemplate"), { loading }),
+  "dev-console": dynamic(() => import("@/components/templates/DevConsoleTemplate"), { loading }),
+  "daily-developer": dynamic(() => import("@/components/templates/DailyDeveloperTemplate"), { loading }),
+  "hero-select": dynamic(() => import("@/components/templates/HeroSelectTemplate"), { loading }),
+   "executive-sheet": dynamic(() => import("@/components/templates/ExecutiveSheetTemplate"), { loading }),
+   "bento-3d": dynamic(() => import("@/components/templates/Bento3DTemplate"), { loading }),
+  "glitch-canvas": dynamic(() => import("@/components/templates/GlitchTemplate"), { loading }),
+  "editorial-vogue": dynamic(() => import("@/components/templates/EditorialTemplate"), { loading }),
+  "analog-memory": dynamic(() => import("@/components/templates/PolaroidTemplate"), { loading }),
+  "matrix-scroll": dynamic(() => import("@/components/templates/TerminalFluxTemplate"), { loading }),
+  "glitch": dynamic(() => import("@/components/templates/GlitchTemplate"), { loading }),
+  "editorial": dynamic(() => import("@/components/templates/EditorialTemplate"), { loading }),
+  "polaroid": dynamic(() => import("@/components/templates/PolaroidTemplate"), { loading }),
+  "terminal-flux": dynamic(() => import("@/components/templates/TerminalFluxTemplate"), { loading }),
+  "hexagon-hive": dynamic(() => import("@/components/templates/HexagonHiveTemplate"), { loading }),
+  "hive-grid": dynamic(() => import("@/components/templates/HexagonHiveTemplate"), { loading }),
+  "orbit": dynamic(() => import("@/components/templates/OrbitTemplate"), { loading }),
+  "solar-system": dynamic(() => import("@/components/templates/OrbitTemplate"), { loading }),
+  "skew-divide": dynamic(() => import("@/components/templates/SkewDivideTemplate"), { loading }),
+  "bauhaus": dynamic(() => import("@/components/templates/BauhausTemplate"), { loading }),
+  "bauhaus-shape": dynamic(() => import("@/components/templates/BauhausTemplate"), { loading }),
+  "vertical-trace": dynamic(() => import("@/components/templates/VerticalTraceTemplate"), { loading }),
 
 };
 
@@ -105,6 +81,7 @@ export default function PreviewPage({ params }: PreviewPageProps) {
   
   const resolvedParams = use(params);
   const templateId = resolvedParams.templateId;
+  const normalizedTemplateId = normalizeTemplateId(templateId);
   const router = useRouter();
   const { isLoaded, isSignedIn } = useUser();
 
@@ -121,7 +98,7 @@ export default function PreviewPage({ params }: PreviewPageProps) {
     }
 
     setIsDeploying(true);
-    const result = await updateUserTheme(templateId);
+    const result = await updateUserTheme(normalizedTemplateId);
 
     if (result.success) {
       router.push("/builder");
@@ -166,7 +143,8 @@ export default function PreviewPage({ params }: PreviewPageProps) {
     };
   }, [isHovering]);
 
-  const TemplateComponent = TEMPLATE_REGISTRY[templateId as keyof typeof TEMPLATE_REGISTRY];
+  const TemplateComponent =
+    TEMPLATE_REGISTRY[normalizedTemplateId as keyof typeof TEMPLATE_REGISTRY];
 
   if (!TemplateComponent) {
     notFound(); 
