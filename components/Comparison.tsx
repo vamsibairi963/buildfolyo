@@ -5,15 +5,15 @@ import { motion } from "framer-motion";
 
 const Comparison = () => {
   return (
-    <section className="relative py-32 bg-[#000] overflow-hidden font-sans">
+    <section className="relative isolate py-32 bg-[#000] overflow-hidden font-sans [contain:paint]">
       
       {/* 🌟 OPTIMIZED MACRO BACKGROUND EFFECTS 🌟 */}
       {/* Desktop: Full heavy blend mode */}
-      <div className="hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-violet-900/10 blur-[150px] rounded-full pointer-events-none mix-blend-screen" />
+      <div className="hidden md:block absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[600px] bg-violet-900/10 blur-[150px] rounded-full pointer-events-none" />
       {/* Mobile: Lightweight glow, no blend mode to save GPU */}
       <div className="md:hidden absolute top-1/4 left-1/2 -translate-x-1/2 w-[300px] h-[300px] bg-violet-900/20 blur-[80px] rounded-full pointer-events-none" />
       
-      <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 pointer-events-none mix-blend-overlay"></div>
+      <div className="hidden md:block absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.08] pointer-events-none"></div>
       
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 relative z-10">
         
@@ -27,7 +27,7 @@ const Comparison = () => {
             Stop building from <span className="text-gray-600 line-through decoration-red-500/50 decoration-[3px]">scratch.</span>
           </h2>
           <p className="text-lg text-gray-400 max-w-2xl font-medium">
-            Your time is too valuable for boilerplate code. See why top developers have shifted from manual engineering to the DevDeck architecture.
+            Your time is too valuable for boilerplate code. See why top developers have shifted from manual engineering to the Folyo architecture.
           </p>
         </div>
 
@@ -77,7 +77,7 @@ const Comparison = () => {
 
 
           {/* ========================================== */}
-          {/* RIGHT: THE DEVDECK WORKFLOW (Violet/Live)  */}
+          {/* RIGHT: THE FOLYO WORKFLOW (Violet/Live)  */}
           {/* ========================================== */}
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
@@ -91,7 +91,7 @@ const Comparison = () => {
             <div className="relative z-10">
                 <div className="flex items-center justify-between mb-12 border-b border-white/10 pb-8">
                    <div>
-                     <h3 className="text-2xl font-bold text-white mb-1">DevDeck Architecture</h3>
+                     <h3 className="text-2xl font-bold text-white mb-1">Folyo Architecture</h3>
                      <p className="text-sm text-violet-400 font-medium">The automated deployment pipeline.</p>
                    </div>
                    <div className="p-3 bg-white/10 rounded-2xl border border-white/20 text-white shadow-none md:shadow-[0_0_20px_rgba(255,255,255,0.2)] hidden sm:block">
@@ -109,7 +109,7 @@ const Comparison = () => {
                       />
                   </div>
                   
-                  <SmartStep icon={<Layout />} title="Select Framework" desc="Choose a premium, pre-optimized template architecture." />
+                  <SmartStep icon={<Layout />} title="Select Template" desc="Choose a premium, pre-optimized template architecture." />
                   <SmartStep icon={<Fingerprint />} title="Inject Identity Context" desc="Provide your GitHub link and developer bio." />
                   <SmartStep icon={<Globe />} title="Launch Production URL" desc="System auto-generates SEO, SSL, and live domain." isLast />
                 </div>

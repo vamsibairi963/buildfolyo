@@ -153,7 +153,7 @@ export default function DevConsoleTemplate({ data }: { data: any }) {
 
       {/* --- RECOVERY FOOTER --- */}
       <footer className="mt-12 pt-8 border-t border-green-900/50 flex flex-col md:flex-row gap-6 justify-between text-[10px] text-green-900 uppercase font-bold tracking-widest">
-         <div>© {new Date().getFullYear()} devdeck-core-engine // build v4.2.0</div>
+         <div>© {new Date().getFullYear()} folyo-core-engine // build v4.2.0</div>
          <div className="flex gap-8">
             <span className="hover:text-green-500 cursor-pointer transition-colors">Emergency Protocol</span>
             <span className="hover:text-green-500 cursor-pointer transition-colors">Terminals: Connected</span>

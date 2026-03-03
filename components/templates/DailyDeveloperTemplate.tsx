@@ -154,7 +154,7 @@ export default function DailyDeveloperTemplate({ data }: { data: any }) {
            </div>
            <div className="flex items-center gap-2">
               <Globe size={16} />
-              <span className="text-sm font-bold italic underline decoration-1 underline-offset-4">Read full profile at devdeck.com</span>
+              <span className="text-sm font-bold italic underline decoration-1 underline-offset-4">Read full profile at folyo.dev</span>
            </div>
         </footer>
 

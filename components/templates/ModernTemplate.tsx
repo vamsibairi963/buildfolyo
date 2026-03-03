@@ -2,7 +2,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowUpRight, Github, Linkedin, Twitter, Mail } from "lucide-react";
+import { ArrowUpRight, Github, Linkedin, Twitter, Mail, Code2 } from "lucide-react";
 import MinimalSideNavbar from "../portfolio-blocks/Navbars/MinimalSideNavbar";
 import { formatUrl } from "@/lib/utils";
 

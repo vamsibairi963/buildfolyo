@@ -5,7 +5,7 @@ import "./globals.css";
 import { CSPostHogProvider } from "@/components/PostHogProvider";
 
 export const metadata: Metadata = {
-  title: "DevDeck - Build Your Portfolio",
+  title: "Folyo - Build Your Portfolio",
   description: "The fastest way for developers to build a portfolio.",
 };
 

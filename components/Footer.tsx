@@ -10,7 +10,7 @@ const Footer = () => {
   const { isLoaded, isSignedIn } = useAuth();
 
   return (
-    <footer className="bg-gray-50 dark:bg-black border-t border-gray-200 dark:border-gray-800 pt-20 pb-10">
+    <footer className="dark bg-black border-t border-gray-800 pt-20 pb-10">
       <div className="max-w-7xl mx-auto px-6 md:px-12 lg:px-16">
         
         {/* --- 1. TOP SECTION: CTA (Call to Action) --- */}
@@ -22,7 +22,7 @@ const Footer = () => {
                 Ready to get hired?
               </h2>
               <p className="text-violet-100 text-lg max-w-md">
-                Join 500+ developers building their career with DevDeck today.
+                Join 500+ developers building their career with folyo today.
               </p>
             </div>
             <Link
@@ -44,7 +44,7 @@ const Footer = () => {
                 <Box className="w-6 h-6 text-white" />
               </div>
               <span className="text-xl font-bold text-gray-900 dark:text-white">
-                DevDeck
+                folyo
               </span>
             </Link>
             <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-6">
@@ -97,7 +97,7 @@ const Footer = () => {
         {/* --- 3. BOTTOM BAR: COPYRIGHT --- */}
         <div className="pt-8 border-t border-gray-200 dark:border-gray-800 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm text-gray-500 dark:text-gray-400">
-            © {new Date().getFullYear()} DevDeck Inc. All rights reserved.
+            © {new Date().getFullYear()} folyo Inc. All rights reserved.
           </p>
           <div className="flex items-center gap-2 text-sm text-gray-500 dark:text-gray-400">
             <span>Made with</span>

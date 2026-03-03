@@ -2,7 +2,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Github, ExternalLink, Terminal, Cpu, ChevronRight, FileText, Linkedin, Sparkles } from "lucide-react";
+import { Github, ExternalLink, Terminal, Cpu, ChevronRight, FileText, Linkedin, Sparkles, Code2 } from "lucide-react";
 
 import DynamicNavbar from "@/components/portfolio-blocks/Navbars/DynamicNavbar";
 import MassiveFooter from  "@/components/portfolio-blocks/Footers/MassiveFooter";

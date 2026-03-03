@@ -131,7 +131,7 @@ export default function EditorialTemplate({ data }: { data: any }) {
             <div className="text-right font-sans text-[10px] font-bold uppercase tracking-widest leading-loose">
                <p>© {currentYear} {data.name}</p>
                <p>All Rights Reserved</p>
-               <p>Designed on DevDeck</p>
+               <p>Designed on Folyo</p>
             </div>
          </div>
       </footer>

@@ -28,13 +28,13 @@ export default function TerminalTemplate({ data }: { data: any }) {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-12 py-3 flex items-center justify-between gap-4">
           <a href="#boot" className="hidden md:flex items-center gap-2 text-green-400 hover:text-green-300 transition-colors">
             <TerminalIcon size={16} />
-            <span className="text-zinc-500">root@devdeck:~#</span>
+            <span className="text-zinc-500">root@folyo:~#</span>
             <span>cd /home/{username}</span>
           </a>
 
           <div className="md:hidden flex items-center gap-2 text-green-400 shrink-0">
             <TerminalIcon size={15} />
-            <span className="text-xs text-zinc-500">root@devdeck:~#</span>
+            <span className="text-xs text-zinc-500">root@folyo:~#</span>
           </div>
 
           <div className="flex items-center gap-2 overflow-x-auto scrollbar-none">
@@ -98,7 +98,7 @@ export default function TerminalTemplate({ data }: { data: any }) {
         <div className="max-w-4xl w-full mx-auto">
             
             <div className="mb-10 text-xl font-bold flex items-center gap-3">
-                <span className="text-zinc-500">root@devdeck:~#</span> ls -la /projects
+                <span className="text-zinc-500">root@folyo:~#</span> ls -la /projects
             </div>
 
             <div className="flex flex-col border border-green-900/30 bg-[#020202] rounded-lg p-6 space-y-8">
@@ -145,7 +145,7 @@ export default function TerminalTemplate({ data }: { data: any }) {
         <div className="max-w-4xl w-full mx-auto">
             
             <div className="mb-10 text-xl font-bold flex items-center gap-3">
-                <span className="text-zinc-500">root@devdeck:~#</span> cat skills.json
+                <span className="text-zinc-500">root@folyo:~#</span> cat skills.json
             </div>
 
             <div className="border border-green-900/30 bg-[#020202] rounded-lg p-6 sm:p-10 font-mono text-sm sm:text-base leading-loose overflow-x-auto">
@@ -171,7 +171,7 @@ export default function TerminalTemplate({ data }: { data: any }) {
             
             <div className="text-xl font-bold flex flex-col gap-4">
                 <div className="flex items-center gap-3">
-                    <span className="text-zinc-500">root@devdeck:~#</span> ./connect.sh
+                    <span className="text-zinc-500">root@folyo:~#</span> ./connect.sh
                 </div>
                 <div className="text-green-500 animate-pulse">
                     Initiating secure handshake...

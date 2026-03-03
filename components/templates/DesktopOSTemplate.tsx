@@ -81,7 +81,7 @@ export default function DesktopOSTemplate({ data }: any) {
             transition={{ type: "spring", stiffness: 300, damping: 24, delay: 0.1 }}
             className="absolute w-[90%] max-w-[400px] bg-[#1E1E1E]/95 backdrop-blur-xl border border-white/20 rounded-xl shadow-2xl overflow-hidden cursor-grab active:cursor-grabbing"
           >
-            <WindowHeader title="bash — devdeck" dark />
+            <WindowHeader title="bash — folyo" dark />
             <div className="p-4 font-mono text-sm cursor-text h-[250px] overflow-y-auto">
               <p className="text-green-400 mb-2">Last login: {new Date().toDateString()} on ttys001</p>
               <p className="text-white mb-4"><span className="text-blue-400">~/Developer</span> $ cat skills.json</p>

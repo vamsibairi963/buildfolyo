@@ -334,6 +334,9 @@ export default function BuilderPage() {
   const [skillInput, setSkillInput] = useState("");
   const [isSaving, setIsSaving] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
+  const [savedSnapshot, setSavedSnapshot] = useState(
+    JSON.stringify(normalizePortfolioPayload(INITIAL_DATA))
+  );
 
   useEffect(() => {
     const loadData = async () => {
@@ -350,14 +353,18 @@ export default function BuilderPage() {
             leetcode: dbPortfolio.socials?.leetcode || "",
             resume: dbPortfolio.socials?.resume || dbPortfolio.resumeUrl || "",
           };
-          setUserData((prev) => ({
-            ...prev,
+          const nextData = {
+            ...INITIAL_DATA,
             ...dbPortfolio,
             socials: normalizedSocials,
             projects: projectsWithIds,
             experience: dbPortfolio.experience || [],
             education: dbPortfolio.education || [],
-          }));
+          };
+          setUserData(nextData);
+          setSavedSnapshot(JSON.stringify(normalizePortfolioPayload(nextData)));
+        } else {
+          setSavedSnapshot(JSON.stringify(normalizePortfolioPayload(INITIAL_DATA)));
         }
       } catch (error) {
         console.error("Failed to load data", error);
@@ -461,8 +468,10 @@ export default function BuilderPage() {
     setIsSaving(true);
     try {
       const result = await savePortfolio(normalizedPayload);
-      if (result.success) alert("Architecture Deployed! 🎉");
-      else alert("Deployment Failed: " + result.error);
+      if (result.success) {
+        setSavedSnapshot(JSON.stringify(normalizedPayload));
+        alert("Architecture Deployed! 🎉");
+      } else alert("Deployment Failed: " + result.error);
     } catch (error) {
       alert("System Error!");
     } finally {
@@ -479,6 +488,14 @@ export default function BuilderPage() {
   }
 
   const previewData = normalizePortfolioPayload(userData);
+  const currentSnapshot = JSON.stringify(previewData);
+  const hasUnsavedChanges = currentSnapshot !== savedSnapshot;
+  const usernameSlug = ((userData as any)?.username || "")
+    .toString()
+    .trim()
+    .toLowerCase()
+    .replace(/\s+/g, "-");
+  const livePreviewHref = usernameSlug ? `/${usernameSlug}` : "";
 
   return (
     <div className="flex h-screen bg-[#050505] overflow-hidden font-sans selection:bg-violet-500/30">
@@ -493,7 +510,7 @@ export default function BuilderPage() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <Wand2 className="w-6 h-6 text-violet-400" />
-              <h1 className="font-black text-2xl text-white tracking-tight">Edit And Build Your Template</h1>
+              <h1 className="font-black text-2xl text-white tracking-tight">Editor</h1>
             </div>
 
             <RippleButton
@@ -676,8 +693,29 @@ export default function BuilderPage() {
               <div className="w-3.5 h-3.5 rounded-full bg-green-500/80 border border-green-500" />
             </div>
             <div className="ml-4 flex-1 max-w-sm px-4 py-2 bg-black/60 border border-white/10 rounded-lg text-xs font-mono text-gray-400 flex items-center justify-center gap-2">
-              <Lock size={12} className="text-green-400" /> devdeck.com/{((userData as any)?.username || "your-username").toLowerCase().replace(/ /g, "")}
+              <Lock size={12} className="text-green-400" /> Folyo.dev/{usernameSlug || "your-username"}
             </div>
+            <a
+              href={livePreviewHref || "#"}
+              target="_blank"
+              rel="noreferrer"
+              onClick={(e) => {
+                if (!livePreviewHref) e.preventDefault();
+              }}
+              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border text-xs font-bold tracking-wide transition-all ${
+                livePreviewHref
+                  ? `text-violet-200 bg-violet-500/10 hover:bg-violet-500/20 hover:text-white ${
+                      hasUnsavedChanges
+                        ? "border-violet-300/60 shadow-[0_0_18px_rgba(139,92,246,0.25)]"
+                        : "border-violet-400/40"
+                    }`
+                  : "border-white/10 text-gray-500 bg-white/5 cursor-not-allowed"
+              }`}
+              title={livePreviewHref ? "Open public live portfolio" : "Set a username in Dashboard to enable live link"}
+            >
+              <ExternalLink size={13} />
+              Live Preview
+            </a>
           </div>
 
           <div className="flex-1 overflow-y-auto custom-scrollbar relative bg-[#0A0A0A]">

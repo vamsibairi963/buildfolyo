@@ -97,10 +97,10 @@ export const mockUsers: MockPortfolio[] = [
     skills: ["React", "Next.js", "TypeScript", "Tailwind CSS", "Node.js", "MongoDB"],
     projects: [
       {
-        title: "DevDeck SaaS",
+        title: "Folyo SaaS",
         desc: "A platform to build portfolios in seconds using Next.js and AI.",
         tech: ["Next.js", "Stripe", "Tailwind"],
-        link: "https://example.com/devdeck-saas",
+        link: "https://example.com/folyo-saas",
       },
       {
         title: "E-Commerce Dashboard",

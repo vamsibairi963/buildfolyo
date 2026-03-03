@@ -1,183 +1,156 @@
 "use client";
 
-import { useState } from "react";
-import { Check, Sparkles } from "lucide-react";
-import Link from "next/link";
+import { Check, Sparkles, Clock, Zap, ShieldCheck, ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import { motion,Variants } from "framer-motion";
 
 export default function PricingPage() {
-  const [isAnnual, setIsAnnual] = useState(true);
-
-  const plans = [
-    {
-      name: "Basic",
-      description: "Perfect for getting started and building your online presence.",
-      monthlyPrice: "0",
-      annualPrice: "0",
-      buttonText: "Get Started Free",
-      buttonVariant: "outline",
-      features: [
-        "1 Standard Template (Modern)",
-        "Basic Analytics (Total Views)",
-        "devdeck.com/username URL",
-        "Community Support",
-      ],
-      notIncluded: [
-        "Premium Templates (Bento, SaaS)",
-        "Advanced Analytics (Unique, Clicks)",
-        "Custom Domain Support",
-        "Remove DevDeck Branding",
-      ],
-    },
-    {
-      name: "Pro",
-      description: "Everything you need to stand out and land your dream role.",
-      monthlyPrice: "9",
-      annualPrice: "5", // $60/year
-      buttonText: "Upgrade to Pro",
-      buttonVariant: "solid",
-      isPopular: true,
-      features: [
-        "All Premium Templates",
-        "Advanced Analytics Engine",
-        "Custom Domain Support",
-        "Remove DevDeck Branding",
-        "Priority Email Support",
-        "SEO Optimization Tools",
-      ],
-      notIncluded: [],
-    },
-    {
-      name: "Lifetime",
-      description: "A one-time payment for forever access to all current and future features.",
-      monthlyPrice: "99",
-      annualPrice: "99",
-      buttonText: "Get Lifetime Access",
-      buttonVariant: "outline",
-      features: [
-        "Everything in Pro",
-        "One-time payment, no subscriptions",
-        "Early access to new templates",
-        "Direct 1-on-1 setup support",
-        "Feature request priority",
-      ],
-      notIncluded: [],
-    },
+  const features = [
+    "Full access to all Pro Templates",
+    "Download Source Code for Pro Templates",
+    "Advanced Portfolio Analytics Dashboard",
+    "Custom Domain Support",
+    "Remove all Folyo Branding",
+    "Priority Developer Support",
   ];
+
+  // Motion variants for smooth staggered entry
+  const containerVariants: Variants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.1, delayChildren: 0.2 },
+    },
+  };
+
+  const itemVariants: Variants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
+  };
 
   return (
     <>
-    
-    
-    <div className="min-h-screen bg-black text-white py-20 px-4 relative overflow-hidden">
-      <Navbar />
-      {/* Background Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-violet-600/20 blur-[120px] rounded-full pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto relative z-10">
+      <div className="min-h-screen bg-[#050505] text-white relative overflow-hidden flex flex-col">
+        <Navbar />
         
-        {/* Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <h1 className="text-4xl md:text-5xl font-black tracking-tight mb-6">
-            Simple, transparent pricing
-          </h1>
-          <p className="text-lg text-zinc-400">
-            Choose the perfect plan for your career stage. Build your portfolio for free, and upgrade when you need professional power.
-          </p>
-        </div>
+        {/* --- PREMIUM BACKGROUND EFFECTS --- */}
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
+        <div className="absolute top-1/4 left-0 w-[600px] h-[600px] bg-violet-600/10 blur-[120px] rounded-full pointer-events-none" />
+        <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" />
 
-        {/* Monthly / Annual Toggle */}
-        <div className="flex justify-center mb-16">
-          <div className="bg-zinc-900 p-1 rounded-full flex items-center border border-zinc-800">
-            <button
-              onClick={() => setIsAnnual(false)}
-              className={`px-6 py-2 rounded-full text-sm font-medium transition-all ${
-                !isAnnual ? "bg-zinc-800 text-white shadow-sm" : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              Monthly
-            </button>
-            <button
-              onClick={() => setIsAnnual(true)}
-              className={`px-6 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2 ${
-                isAnnual ? "bg-violet-600 text-white shadow-sm" : "text-zinc-400 hover:text-white"
-              }`}
-            >
-              Annually <span className="text-[10px] bg-white/20 px-2 py-0.5 rounded-full">Save 40%</span>
-            </button>
-          </div>
-        </div>
+        {/* --- MAIN CONTENT (TWO-COLUMN LAYOUT) --- */}
+        <div className="max-w-7xl mx-auto relative z-10 pt-28 pb-12 px-6 lg:px-12 flex-1 flex flex-col lg:flex-row items-center justify-center gap-16 lg:gap-8 w-full">
+          
+          {/* LEFT COLUMN: Copy & Value Prop */}
+          <motion.div 
+            className="flex-1 w-full max-w-2xl text-center lg:text-left"
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+          >
+            <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-400 text-sm font-bold mb-8">
+              <Sparkles size={16} />
+              <span>Folyo Pro Launch Special</span>
+            </motion.div>
+            
+            <motion.h1 variants={itemVariants} className="text-5xl lg:text-7xl font-black tracking-tighter mb-6 leading-[1.1]">
+              Unlock your full <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-fuchsia-400 to-indigo-400">
+                developer potential.
+              </span>
+            </motion.h1>
+            
+            <motion.p variants={itemVariants} className="text-lg md:text-xl text-zinc-400 mb-10 leading-relaxed max-w-xl mx-auto lg:mx-0 font-medium">
+              Join top developers building world-class portfolios in seconds. Get 3 months of full access to premium templates, source code, and advanced analytics for a fraction of the cost.
+            </motion.p>
 
-        {/* Pricing Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto items-center">
-          {plans.map((plan) => (
-            <div
-              key={plan.name}
-              className={`relative rounded-3xl p-8 transition-all duration-300 ${
-                plan.isPopular
-                  ? "bg-zinc-900 border-2 border-violet-500 shadow-2xl shadow-violet-500/20 md:-translate-y-4"
-                  : "bg-zinc-900/50 border border-zinc-800 hover:border-zinc-700"
-              }`}
-            >
-              {plan.isPopular && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-violet-500 text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider flex items-center gap-1">
-                  <Sparkles size={12} /> Most Popular
-                </div>
-              )}
+            <motion.div variants={itemVariants} className="flex items-center justify-center lg:justify-start gap-6 text-zinc-500 font-medium text-sm">
+               <div className="flex items-center gap-2">
+                 <ShieldCheck className="text-green-400" size={20} />
+                 Secure One-Time Payment
+               </div>
+               <div className="w-1.5 h-1.5 rounded-full bg-zinc-800" />
+               <div className="flex items-center gap-2">
+                 <Zap className="text-yellow-400" size={20} />
+                 Instant Access
+               </div>
+            </motion.div>
+          </motion.div>
 
-              <div className="mb-8">
-                <h3 className="text-xl font-bold mb-2">{plan.name}</h3>
-                <p className="text-sm text-zinc-400 h-10">{plan.description}</p>
-              </div>
-
-              <div className="mb-8 flex items-baseline gap-2">
-                <span className="text-4xl font-black">
-                  ${isAnnual ? plan.annualPrice : plan.monthlyPrice}
-                </span>
-                {plan.name !== "Lifetime" && plan.monthlyPrice !== "0" && (
-                  <span className="text-zinc-400 text-sm">/mo</span>
-                )}
-                {plan.monthlyPrice === "0" && (
-                  <span className="text-zinc-400 text-sm">forever</span>
-                )}
-              </div>
-
-              <button
-                className={`w-full py-3 rounded-xl font-bold mb-8 transition-all ${
-                  plan.buttonVariant === "solid"
-                    ? "bg-violet-600 hover:bg-violet-500 text-white"
-                    : "bg-zinc-800 hover:bg-zinc-700 text-white"
-                }`}
-              >
-                {plan.buttonText}
-              </button>
-
-              <div className="space-y-4">
-                <p className="text-xs font-semibold text-zinc-500 uppercase tracking-wider">Features</p>
-                {plan.features.map((feature) => (
-                  <div key={feature} className="flex items-start gap-3 text-sm text-zinc-300">
-                    <Check size={18} className="text-violet-500 shrink-0" />
-                    <span>{feature}</span>
-                  </div>
-                ))}
-                
-                {plan.notIncluded && plan.notIncluded.length > 0 && (
-                  <div className="pt-4 space-y-4 opacity-50">
-                    {plan.notIncluded.map((feature) => (
-                      <div key={feature} className="flex items-start gap-3 text-sm text-zinc-500">
-                        <div className="w-[18px] flex justify-center shrink-0">-</div>
-                        <span className="line-through">{feature}</span>
-                      </div>
-                    ))}
-                  </div>
-                )}
+          {/* RIGHT COLUMN: The Pricing Card */}
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.95, filter: "blur(10px)" }}
+            animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+            transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            className="w-full max-w-md lg:w-[480px] shrink-0 relative"
+          >
+            
+            {/* Limited Offer Floating Badge */}
+            <div className="absolute -top-5 left-1/2 -translate-x-1/2 z-20 w-[85%]">
+              <div className="bg-gradient-to-r from-orange-500 to-red-500 text-white text-sm font-bold py-2 px-4 rounded-xl shadow-lg shadow-red-500/25 flex items-center justify-center gap-2 w-full border border-white/20">
+                <Clock size={16} />
+                Limited Time Offer Ends Soon
               </div>
             </div>
-          ))}
-        </div>
 
+            {/* The Card (Buggy hover effects removed, replaced with static premium glow) */}
+            <div className="bg-zinc-950/80 backdrop-blur-2xl border border-white/10 rounded-[2rem] p-8 md:p-10 shadow-2xl relative overflow-hidden border-t-violet-500/30">
+              
+              <div className="absolute -top-24 -right-24 w-48 h-48 bg-violet-600/20 blur-[60px] rounded-full pointer-events-none" />
+
+              <div className="relative z-10 mt-2">
+                <div className="mb-8">
+                  <h3 className="text-2xl font-black text-white mb-2">Pro 3-Month Pass</h3>
+                  <p className="text-sm text-zinc-400 font-medium">One-time payment. 3 months of power.</p>
+                </div>
+
+                {/* Price Display */}
+                <div className="mb-10 flex flex-col">
+                  <span className="text-zinc-500 line-through text-lg font-bold decoration-red-500/50 decoration-2 mb-1">
+                    ₹999
+                  </span>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-6xl font-black tracking-tighter text-white">₹39</span>
+                    <span className="text-zinc-400 font-bold tracking-wide">/ 3 months</span>
+                  </div>
+                </div>
+
+                {/* Smooth CTA Button using Motion */}
+                <motion.button 
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  className="w-full py-4 cursor-pointer rounded-xl font-black text-lg mb-10 bg-white text-black hover:bg-violet-600 hover:text-white transition-colors duration-300 shadow-[0_0_20px_rgba(255,255,255,0.1)] flex items-center justify-center gap-2"
+                >
+                  Claim Offer Now <ArrowRight size={20} />
+                </motion.button>
+
+                {/* Features List */}
+                <div className="space-y-4">
+                  <p className="text-xs font-black text-zinc-500 uppercase tracking-widest mb-6">
+                    Everything Included:
+                  </p>
+                  {features.map((feature, idx) => (
+                    <motion.div 
+                      key={idx} 
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.6 + (idx * 0.1) }}
+                      className="flex items-start gap-4 text-sm text-zinc-300 font-medium"
+                    >
+                      <div className="bg-violet-500/20 rounded-full p-1 mt-0.5">
+                        <Check size={14} className="text-violet-400 shrink-0 stroke-[3]" />
+                      </div>
+                      <span className="leading-snug">{feature}</span>
+                    </motion.div>
+                  ))}
+                </div>
+
+              </div>
+            </div>
+          </motion.div>
+
+        </div>
       </div>
-    </div>
     </>
   );
 }

@@ -232,7 +232,7 @@ export default function SaaSTemplate({ data }: { data: any }) {
         
         <div className="max-w-5xl mx-auto px-6 mt-20 pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-sm font-semibold text-gray-600">
             <p>© {new Date().getFullYear()} {data.name}. All systems operational.</p>
-            <p>Designed with DevDeck</p>
+            <p>Designed with Folyo</p>
         </div>
       </footer>
 

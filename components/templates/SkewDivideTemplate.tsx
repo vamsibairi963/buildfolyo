@@ -110,7 +110,7 @@ export default function SkewDivideTemplate({ data }: { data: any }) {
               )}
            </div>
            <p className="mt-20 text-[10px] font-black uppercase tracking-[0.5em] opacity-40">
-             © {new Date().getFullYear()} {data?.name} // DEPLOYED_BY_DEVDECK
+             © {new Date().getFullYear()} {data?.name} // DEPLOYED_BY_
            </p>
         </div>
       </footer>

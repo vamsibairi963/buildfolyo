@@ -367,7 +367,7 @@ export default async function LivePortfolioPage({ params }: { params: Promise<{ 
           The developer <strong>"{username}"</strong> hasn't published their portfolio yet, or the link is incorrect.
         </p>
         <Link href="/" className="px-6 py-3 bg-violet-600 hover:bg-violet-700 text-white font-medium rounded-xl transition-all shadow-lg shadow-violet-500/30 hover:scale-105">
-          Build your own DevDeck
+          Build your own Folyo
         </Link>
       </div>
     );

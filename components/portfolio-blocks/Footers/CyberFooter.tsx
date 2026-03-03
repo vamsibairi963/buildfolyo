@@ -10,10 +10,10 @@ export default function CyberFooter({ data }: { data?: any }) {
 
         {/* Left: Terminal Output */}
         <div className="flex flex-col gap-2">
-          <p className="text-gray-500">root@devdeck:~$ ./terminate_session.sh</p>
+          <p className="text-gray-500">root@folyo:~$ ./terminate_session.sh</p>
           <p className="text-lime-400">Closing active connections...</p>
           <p className="text-lime-400">Saving system state to memory...</p>
-          <p className="text-gray-500 mt-4">root@devdeck:~$ echo "Goodbye."</p>
+          <p className="text-gray-500 mt-4">root@folyo:~$ echo "Goodbye."</p>
           <p className="text-white font-bold text-xl mt-2">Goodbye.</p>
           <div className="mt-8 text-xs text-gray-600">
             SYS_VER: 2.0.4 // © {new Date().getFullYear()} {data?.name || "Dev"}

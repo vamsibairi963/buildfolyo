@@ -7,13 +7,13 @@ import Footer from '@/components/Footer'
 
 const page = () => {
   return (
-    <>
-    <Navbar />
-    <Hero />
-    <Comparison />
-    <Features />
-    <Footer />
-    </>
+    <main className="bg-black overflow-x-hidden">
+      <Navbar />
+      <Hero />
+      <Comparison />
+      <Features />
+      <Footer />
+    </main>
   )
 }
 

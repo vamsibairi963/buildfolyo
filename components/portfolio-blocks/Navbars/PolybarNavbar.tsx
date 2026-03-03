@@ -29,7 +29,7 @@ export default function PolybarNavbar({ data }: { data?: any }) {
 
       {/* Center: Active Window Title */}
       <div className="hidden md:flex items-center font-bold text-[#A3BE8C]">
-        [{data?.name?.toLowerCase().replace(" ", "_") || "user"}@devdeck] ~ / portfolio
+        [{data?.name?.toLowerCase().replace(" ", "_") || "user"}@folyo] ~ / portfolio
       </div>
 
       {/* Right: Polybar Modules */}

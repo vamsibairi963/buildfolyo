@@ -9,7 +9,7 @@ import { motion, AnimatePresence } from "framer-motion"; // 👇 FIX: Added Anim
 import dynamic from "next/dynamic";
 import {
   Globe, ArrowRight, LayoutTemplate, Edit2, Check, X, Loader2,
-  Activity, ExternalLink, Copy, TerminalSquare, ShieldCheck, Zap
+  Activity, ExternalLink, Copy, TerminalSquare, ShieldCheck, Zap, Eye
 } from "lucide-react";
 import { getUserAccount, updateUserAccount, checkUsernameAvailability, getPortfolio } from "@/lib/actions/user.actions";
 import Footer from "@/components/Footer";
@@ -290,6 +290,7 @@ export default function DashboardPage() {
 
   // 👇 NEW: State for the sleek inline success popup
   const [showRoutingSuccess, setShowRoutingSuccess] = useState(false);
+  const [showHeroLivePreview, setShowHeroLivePreview] = useState(false);
 
   const { user, isLoaded } = useUser();
   const [totalViews, setTotalViews] = useState<number | string>("---");
@@ -317,6 +318,63 @@ export default function DashboardPage() {
     };
     fetchAnalytics();
   }, [isLoaded, user]);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const desktopQuery = window.matchMedia("(min-width: 1024px)");
+    const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let timeoutId: number | null = null;
+
+    const evaluatePreviewMode = () => {
+      if (timeoutId !== null) {
+        window.clearTimeout(timeoutId);
+      }
+
+      const navWithDeviceMemory = navigator as Navigator & { deviceMemory?: number };
+      const deviceMemory = navWithDeviceMemory.deviceMemory ?? 8;
+      const cpuCores = navigator.hardwareConcurrency ?? 8;
+      const isLowPowerDevice = deviceMemory <= 4 || cpuCores <= 4;
+      const shouldEnableLivePreview =
+        desktopQuery.matches && !reduceMotionQuery.matches && !isLowPowerDevice;
+
+      if (!shouldEnableLivePreview) {
+        setShowHeroLivePreview(false);
+        return;
+      }
+
+      // Defer heavy preview mount slightly to keep scrolling responsive on initial load.
+      timeoutId = window.setTimeout(() => {
+        setShowHeroLivePreview(true);
+      }, 240);
+    };
+
+    const handleMediaChange = () => {
+      evaluatePreviewMode();
+    };
+
+    evaluatePreviewMode();
+    if (typeof desktopQuery.addEventListener === "function") {
+      desktopQuery.addEventListener("change", handleMediaChange);
+      reduceMotionQuery.addEventListener("change", handleMediaChange);
+    } else {
+      desktopQuery.addListener(handleMediaChange);
+      reduceMotionQuery.addListener(handleMediaChange);
+    }
+
+    return () => {
+      if (timeoutId !== null) {
+        window.clearTimeout(timeoutId);
+      }
+      if (typeof desktopQuery.removeEventListener === "function") {
+        desktopQuery.removeEventListener("change", handleMediaChange);
+        reduceMotionQuery.removeEventListener("change", handleMediaChange);
+      } else {
+        desktopQuery.removeListener(handleMediaChange);
+        reduceMotionQuery.removeListener(handleMediaChange);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (!isEditingUsername || !formData.username || formData.username === originalUsername) {
@@ -383,7 +441,7 @@ export default function DashboardPage() {
   };
 
   const copyToClipboard = () => {
-    navigator.clipboard.writeText(`https://devdeck.com/${formData.username}`);
+    navigator.clipboard.writeText(`https://folyo.dev/${formData.username}`);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -391,6 +449,7 @@ export default function DashboardPage() {
   const normalizedTheme = normalizeTemplateId(formData.theme || "default");
   const activeTemplate = PORTFOLIO_TEMPLATES.find(t => t.id === normalizedTheme) || PORTFOLIO_TEMPLATES[0];
   const SelectedTemplate = TEMPLATE_REGISTRY[activeTemplate.id] || TEMPLATE_REGISTRY["default"];
+  const livePreviewHref = formData.username ? `/${formData.username}` : "";
 
   if (isLoading) {
     return (
@@ -425,6 +484,23 @@ export default function DashboardPage() {
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease: "easeOut" }}
           className="w-full bg-[#050505] border border-white/5 rounded-[3rem] p-8 md:p-16 relative overflow-hidden flex flex-col xl:flex-row items-center gap-16 shadow-[0_0_100px_rgba(0,0,0,1)]">
 
+          <Link
+            href={livePreviewHref || "#"}
+            target={livePreviewHref ? "_blank" : undefined}
+            onClick={(e) => {
+              if (!livePreviewHref) e.preventDefault();
+            }}
+            aria-label="Open live portfolio preview"
+            title={livePreviewHref ? "Open live portfolio" : "Set username to enable live preview"}
+            className={`absolute top-6 right-6 md:top-8 md:right-8 z-40 h-11 w-11 rounded-full border flex items-center justify-center transition-all ${
+              livePreviewHref
+                ? "border-violet-400/40 bg-violet-500/10 text-violet-300 hover:text-white hover:bg-violet-500/20 hover:scale-105 shadow-[0_0_24px_rgba(139,92,246,0.2)]"
+                : "border-white/10 bg-white/5 text-gray-600 cursor-not-allowed"
+            }`}
+          >
+            <Eye className="w-5 h-5" />
+          </Link>
+
           <div className="absolute inset-0 opacity-10 pointer-events-none" style={{ backgroundImage: "linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px)", backgroundSize: "4rem 4rem" }}></div>
 
           <div className="flex-1 relative z-10 w-full">
@@ -454,7 +530,7 @@ export default function DashboardPage() {
             </div>
           </div>
 
-          <div className="w-full xl:w-[540px] h-[400px] relative z-10 hidden md:flex items-center justify-center shrink-0 perspective-1000">
+          <div className="w-full xl:w-[540px] h-[400px] relative z-10 hidden lg:flex items-center justify-center shrink-0 perspective-1000">
             <div className="absolute inset-0 bg-violet-600/20 blur-[100px] rounded-full"></div>
 
             <motion.div animate={{ y: [-5, 5, -5] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
@@ -466,13 +542,32 @@ export default function DashboardPage() {
                   <div className="w-3 h-3 rounded-full bg-green-500/80"></div>
                 </div>
                 <div className="ml-4 px-3 py-1 bg-black/60 rounded-md border border-white/5 text-[10px] font-mono text-gray-500 flex items-center gap-2">
-                  <ShieldCheck size={12} className="text-green-400" /> devdeck.com/{formData.username || "preview"}
+                  <ShieldCheck size={12} className="text-green-400" /> folyo.dev/{formData.username || "preview"}
                 </div>
               </div>
               <div className="flex-1 relative bg-black overflow-hidden pointer-events-none">
-                <div className="absolute top-0 left-0 w-[1280px] h-[800px] origin-top-left" style={{ transform: 'scale(0.390625)' }}>
-                  {portfolioData ? <SelectedTemplate data={portfolioData} /> : <div className="w-full h-full flex items-center justify-center text-white/50 bg-zinc-950 text-2xl">Awaiting Builder Data...</div>}
-                </div>
+                {showHeroLivePreview ? (
+                  <div className="absolute top-0 left-0 w-[1280px] h-[800px] origin-top-left" style={{ transform: "scale(0.390625)" }}>
+                    {portfolioData ? (
+                      <SelectedTemplate data={portfolioData} />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-white/50 bg-zinc-950 text-2xl">Awaiting Builder Data...</div>
+                    )}
+                  </div>
+                ) : (
+                  <>
+                    <img
+                      src={activeTemplate.thumbnail || "/templates/default-preview.webp"}
+                      alt={`${activeTemplate.name} preview`}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover object-top opacity-90"
+                    />
+                    <div className="absolute bottom-3 right-3 px-3 py-1.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-black/60 border border-white/10 text-gray-300">
+                      Smooth Preview Mode
+                    </div>
+                  </>
+                )}
               </div>
             </motion.div>
 
@@ -521,7 +616,7 @@ export default function DashboardPage() {
                 <div className="p-3 bg-white/5 rounded-2xl border border-white/5 shadow-inner">
                   <TerminalSquare className="w-6 h-6 text-gray-300" />
                 </div>
-                <h2 className="text-3xl font-bold text-white tracking-tight"> Routing Link</h2>
+                <h2 className="text-3xl font-bold text-white tracking-tight">Routing Link</h2>
               </div>
 
               <div className="space-y-8">
@@ -533,7 +628,7 @@ export default function DashboardPage() {
                         'border-white/10 hover:border-white/20'}`}
                   >
                     <div className="px-6 py-5 border-b sm:border-b-0 sm:border-r border-white/5 bg-white/5 flex items-center justify-center shrink-0">
-                      <span className="font-mono text-sm text-gray-400">devdeck.com/</span>
+                      <span className="font-mono text-sm text-gray-400">folyo.dev/</span>
                     </div>
 
                     <input

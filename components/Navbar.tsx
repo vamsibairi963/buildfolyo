@@ -10,7 +10,7 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="fixed top-0 w-full z-50 border-b border-white/10 bg-white/5 backdrop-blur-md transition-all">
+    <nav className="fixed top-0 w-full z-50 border-b border-white/10 bg-black/85 md:bg-black/70 md:backdrop-blur-md transition-all [transform:translateZ(0)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           
@@ -20,7 +20,7 @@ const Navbar = () => {
               <Box className="w-6 h-6 text-white" />
             </div>
             <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-300">
-              DevDeck
+              Folyo
             </span>
           </Link>
 
@@ -28,7 +28,7 @@ const Navbar = () => {
           <div className="hidden md:flex items-center space-x-8">
             <NavLink href="/">Home</NavLink>
             <NavLink href="/templates">Templates</NavLink>
-            <NavLink href="#features">Features</NavLink>
+            <NavLink href="/#features">Features</NavLink>
             <NavLink href="/pricing">Pricing</NavLink>
           </div>
 
@@ -37,7 +37,7 @@ const Navbar = () => {
             
             {/* THE WAITING ROOM: Smooth loading skeleton */}
             <ClerkLoading>
-              <div className="w-32 h-10 bg-gray-200 dark:bg-zinc-800 rounded-full animate-pulse"></div>
+              <div className="w-32 h-10 bg-white/10 rounded-full animate-pulse"></div>
             </ClerkLoading>
 
             {/* THE REVEAL: Shows exact buttons once auth is verified */}
@@ -81,7 +81,7 @@ const Navbar = () => {
             
             {/* Small skeleton for mobile UserButton */}
             <ClerkLoading>
-               <div className="w-8 h-8 bg-gray-200 dark:bg-zinc-800 rounded-full animate-pulse"></div>
+               <div className="w-8 h-8 bg-white/10 rounded-full animate-pulse"></div>
             </ClerkLoading>
 
             <ClerkLoaded>

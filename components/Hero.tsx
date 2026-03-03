@@ -36,7 +36,7 @@ export default function Hero() {
   const [terminalStep, setTerminalStep] = useState(0);
 
   const terminalLogs = [
-    "> Initializing DevDeck Engine v2.0.4...",
+    "> Initializing Folyo Engine v2.0.4...",
     "> Establishing secure handshake with GitHub...",
     "> Fetching repository data & analyzing commits...",
     "> Compiling React architectures (342 modules)...",
@@ -68,16 +68,16 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative h-[100dvh] min-h-[850px] w-full overflow-hidden bg-[#000] flex flex-col items-center justify-between font-sans selection:bg-violet-500/30">
+    <section className="relative isolate h-[100dvh] min-h-[850px] w-full overflow-hidden bg-[#000] flex flex-col items-center justify-between font-sans selection:bg-violet-500/30 [contain:paint]">
       
       {/* =================================================== */}
       {/* MACRO BACKGROUND EFFECTS & KINETIC GRID             */}
       {/* =================================================== */}
       {/* 👇 FIX: Split into Desktop (Heavy) and Mobile (Light) */}
-      <div className="hidden md:block absolute top-[-20%] left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-violet-900/20 blur-[120px] rounded-full pointer-events-none mix-blend-screen" />
+      <div className="hidden md:block absolute top-[-20%] left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-violet-900/20 blur-[120px] rounded-full pointer-events-none" />
       <div className="md:hidden absolute top-[10%] left-1/2 -translate-x-1/2 w-[300px] h-[300px] bg-violet-900/30 blur-[80px] rounded-full pointer-events-none" />
       
-      <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 pointer-events-none mix-blend-overlay"></div>
+      <div className="hidden md:block absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.08] pointer-events-none"></div>
       
       <div className="absolute inset-0 opacity-[0.04] pointer-events-none z-0" style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "64px 64px" }}></div>
       
@@ -163,7 +163,7 @@ export default function Hero() {
                   </div>
                   <div className="mx-auto flex items-center gap-2 px-6 py-1.5 bg-[#000] border border-white/5 rounded-md shadow-inner">
                       <Globe className="w-3 h-3 text-violet-500 animate-pulse will-change-opacity" />
-                      <span className="text-[10px] font-mono text-gray-400">devdeck-deployment-engine</span>
+                      <span className="text-[10px] font-mono text-gray-400">folyo-deployment-engine</span>
                   </div>
                   <div className="w-16"></div> 
               </div>

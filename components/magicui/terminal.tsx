@@ -177,7 +177,7 @@ export const Terminal = ({
         <div className="w-3 h-3 rounded-full bg-red-500/80" />
         <div className="w-3 h-3 rounded-full bg-yellow-500/80" />
         <div className="w-3 h-3 rounded-full bg-green-500/80" />
-        <div className="ml-2 text-green-700 text-xs">root@devdeck:~</div>
+        <div className="ml-2 text-green-700 text-xs">root@folyo:~</div>
       </div>
       <div className="flex flex-col gap-2">
         {sequencedChildren}

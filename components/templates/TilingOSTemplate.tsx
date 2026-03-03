@@ -43,7 +43,7 @@ export default function TilingOSTemplate({ data }: any) {
               </div>
 
               <div className="mb-6 space-y-2 text-sm">
-                <p className="font-bold text-cyan-400 text-lg mb-2">{data?.name?.toLowerCase().replace(" ", "_") || "user"}@devdeck</p>
+                <p className="font-bold text-cyan-400 text-lg mb-2">{data?.name?.toLowerCase().replace(" ", "_") || "user"}@folyo</p>
                 <div className="grid grid-cols-[80px_1fr] gap-2 items-center">
                   <span className="text-purple-400 font-bold">OS</span> <span className="text-white">Cyber_Tiling_WM</span>
                   <span className="text-purple-400 font-bold">Host</span> <span className="text-white">{data?.location || "127.0.0.1"}</span>
@@ -95,7 +95,7 @@ export default function TilingOSTemplate({ data }: any) {
                 
                 {data?.experience?.length > 0 && (
                   <div className="flex-1">
-                    <p className="text-yellow-400 font-bold mb-4 text-xs">root@devdeck:~# ./print_experience.sh</p>
+                    <p className="text-yellow-400 font-bold mb-4 text-xs">root@folyo:~# ./print_experience.sh</p>
                     {data.experience.map((job: any, i: number) => (
                       <div key={i} className="mb-4 border-l-2 border-cyan-500/30 pl-4">
                         <p className="font-bold text-white text-sm">{job.role} <span className="text-purple-400">@ {job.company}</span></p>
@@ -108,7 +108,7 @@ export default function TilingOSTemplate({ data }: any) {
 
                 {data?.education?.length > 0 && (
                   <div className="flex-1 border-t md:border-t-0 md:border-l border-white/10 pt-4 md:pt-0 md:pl-8">
-                    <p className="text-yellow-400 font-bold mb-4 text-xs">root@devdeck:~# ./print_education.sh</p>
+                    <p className="text-yellow-400 font-bold mb-4 text-xs">root@folyo:~# ./print_education.sh</p>
                     {data.education.map((edu: any, i: number) => (
                       <div key={i} className="mb-4 border-l-2 border-green-500/30 pl-4">
                         <p className="font-bold text-white text-sm">{edu.school}</p>
