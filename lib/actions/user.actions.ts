@@ -1,4 +1,4 @@
-"use server"; 
+"use server";
 
 import { connectToDatabase } from "../db";
 import User from "../models/User";
@@ -50,7 +50,7 @@ export async function savePortfolioData(userData: any) {
   try {
     // FIX: Added 'await' here!
     const { userId } = await auth();
-    
+
     if (!userId) {
       throw new Error("You must be logged in to save.");
     }
@@ -58,11 +58,11 @@ export async function savePortfolioData(userData: any) {
     await connectToDatabase();
 
     const updatedUser = await User.findOneAndUpdate(
-      { clerkId: userId }, 
-      { 
+      { clerkId: userId },
+      {
         clerkId: userId,
-        ...userData 
-      }, 
+        ...userData
+      },
       { returnDocument: "after", upsert: true }
     );
 
@@ -80,7 +80,7 @@ export async function savePortfolioData(userData: any) {
 export async function getUserPortfolio() {
   try {
     const { userId } = await auth();
-    
+
     if (!userId) return null;
 
     await connectToDatabase();
@@ -106,9 +106,9 @@ export async function getUserPortfolio() {
 export async function getUserAccount() {
   try {
     await connectToDatabase();
-    
+
     // 1. Get the live, guaranteed user data directly from Clerk's active session
-    const clerkUser = await currentUser(); 
+    const clerkUser = await currentUser();
     if (!clerkUser) return null;
 
     // 2. Look for the user in our MongoDB (Use .lean() for faster JSON parsing)
@@ -122,10 +122,10 @@ export async function getUserAccount() {
       // ⚠️ Notice I removed portfolioDesign: "default" here. It's ghost data now!
       const newUser = new User({
         clerkId: clerkUser.id,
-        email: email, 
+        email: email,
         name: name,
       });
-      
+
       await newUser.save();
       dbUser = newUser.toObject();
       console.log("⚠️ Webhook was missed, but Dashboard successfully self-healed the account!");
@@ -163,9 +163,9 @@ export async function checkUsernameAvailability(username: string) {
     if (!formattedUsername) return { available: false };
 
     // Check if anyone ELSE has this username
-    const existingUser = await User.findOne({ 
-      username: formattedUsername, 
-      clerkId: { $ne: userId } 
+    const existingUser = await User.findOne({
+      username: formattedUsername,
+      clerkId: { $ne: userId }
     }).lean();
 
     if (existingUser) {
@@ -180,7 +180,7 @@ export async function checkUsernameAvailability(username: string) {
 }
 
 // 2. Save the user's updated Dashboard settings
-export async function updateUserAccount(accountData: { name: string; username: string;}) {
+export async function updateUserAccount(accountData: { name: string; username: string; }) {
   try {
     const { userId } = await auth();
     if (!userId) throw new Error("User not authenticated");
@@ -229,12 +229,12 @@ export async function getPortfolio() {
 
     // Next, find the portfolio attached to that specific User ID
     let portfolio = await Portfolio.findOne({ user: user._id }).lean();
-    
+
     // 🌟 SENIOR UX: THE AUTO-SEED INJECTION 🌟
     // If no portfolio exists, OR if it's empty (e.g. they only clicked "Quick Build" which only saves a theme)
     if (!portfolio || (!portfolio.name && (!portfolio.projects || portfolio.projects.length === 0))) {
       const selectedMockUser = getMockUserBySeed(userId);
-      
+
       // We preserve the theme if they selected one from the Templates page, otherwise default.
       const themeToKeep = portfolio?.theme || "default";
       const resumeToKeep =
@@ -246,7 +246,7 @@ export async function getPortfolio() {
       // Inject the dummy data directly into the database so it's permanently theirs to edit
       const seededPortfolio = await Portfolio.findOneAndUpdate(
         { user: user._id },
-        { 
+        {
           $set: {
             ...selectedMockUser,
             socials: {
@@ -254,9 +254,9 @@ export async function getPortfolio() {
               resume: resumeToKeep,
             },
             resumeUrl: resumeToKeep,
-            theme: themeToKeep,  
-            user: user._id,      
-            clerkId: userId       
+            theme: themeToKeep,
+            user: user._id,
+            clerkId: userId
           }
         },
         { new: true, upsert: true }
@@ -296,7 +296,7 @@ export async function getPortfolio() {
     // 👇 FIX 2: We merge the username from the User schema into the finalized Portfolio data!
     const finalPayload = portfolio ? {
       ...portfolio,
-      username: user.username 
+      username: user.username
     } : null;
 
     return finalPayload ? JSON.parse(JSON.stringify(finalPayload)) : null;
@@ -321,6 +321,7 @@ export async function savePortfolio(portfolioData: any) {
       github: portfolioData?.socials?.github || "",
       linkedin: portfolioData?.socials?.linkedin || "",
       twitter: portfolioData?.socials?.twitter || "",
+      leetcode: portfolioData?.socials?.leetcode || "",
       resume: portfolioData?.socials?.resume || portfolioData?.resumeUrl || "",
     };
     const normalizedExperience = normalizeExperience(portfolioData?.experience);
@@ -329,7 +330,7 @@ export async function savePortfolio(portfolioData: any) {
     // Create or Update the portfolio document linked to this user
     await Portfolio.findOneAndUpdate(
       { user: user._id },
-      { 
+      {
         $set: {
           ...portfolioData,
           socials: normalizedSocials,
@@ -358,13 +359,13 @@ export async function getPortfolioByUsername(username: string) {
 
     // 1. Find the User Wallet using the username
     const user = await User.findOne({ username: username.toLowerCase() });
-    
+
     // If no user claimed this username, return null
-    if (!user) return null; 
+    if (!user) return null;
 
     // 2. Find the Business Card (Portfolio) permanently attached to that user
     const portfolio = await Portfolio.findOne({ user: user._id }).lean();
-    
+
     // If they claimed a username but never clicked "Save" in the builder yet
     if (!portfolio) return null;
 
@@ -382,7 +383,7 @@ export async function updateUserTheme(themeId: string) {
   try {
     await connectToDatabase();
     const clerkUser = await currentUser();
-    
+
     if (!clerkUser) return { success: false, error: "Unauthorized" };
 
     const dbUser = await User.findOne({ clerkId: clerkUser.id });
@@ -392,7 +393,7 @@ export async function updateUserTheme(themeId: string) {
     // Update the 'theme' field directly on their Portfolio document
     await Portfolio.findOneAndUpdate(
       { user: dbUser._id },
-      { 
+      {
         $set: {
           theme: normalizedThemeId,
           user: dbUser._id,

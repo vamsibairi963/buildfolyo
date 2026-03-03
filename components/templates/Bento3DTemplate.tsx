@@ -1,7 +1,8 @@
 "use client";
 
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { Github, ExternalLink, Code2, Cpu, Globe, ArrowUpRight, Mail, User } from "lucide-react";
+import { Github, ExternalLink, Cpu, Globe, ArrowUpRight, Mail, User } from "lucide-react";
+import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
 export default function Bento3DTemplate({ data }: { data: any }) {
   const x = useMotionValue(0);
@@ -70,7 +71,7 @@ export default function Bento3DTemplate({ data }: { data: any }) {
           {data?.projects?.[0] && (
             <div className="md:col-span-2 md:row-span-2 bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-[2.5rem] p-8 flex flex-col justify-between group cursor-pointer hover:border-indigo-500 transition-colors">
                <div className="flex justify-between items-start">
-                  <div className="p-3 bg-zinc-100 dark:bg-zinc-800 rounded-2xl"><Code2 className="text-indigo-500" /></div>
+                  <div className="p-3 bg-zinc-100 dark:bg-zinc-800 rounded-2xl"><LeetCodeIcon className="text-indigo-500" /></div>
                   <ArrowUpRight className="text-zinc-300 group-hover:text-indigo-500 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all" />
                </div>
                <div>

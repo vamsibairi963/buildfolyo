@@ -4,7 +4,8 @@ import { useState, useRef, useEffect } from "react";
 import { motion } from "framer-motion";
 import OSMenuBar from "@/components/portfolio-blocks/Navbars/OSMenuBar";
 import OSDock from "@/components/portfolio-blocks/Footers/OSDock";
-import { Layers, Globe, Code2 } from "lucide-react";
+import { Layers, Globe } from "lucide-react";
+import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
 export default function VisionOSTemplate({ data }: any) {
   const constraintsRef = useRef(null);
@@ -70,7 +71,7 @@ export default function VisionOSTemplate({ data }: any) {
             className="absolute w-[90%] max-w-[400px] bottom-[20%] right-[5%] md:right-[15%] bg-white/[0.05] md:bg-white/[0.03] backdrop-blur-xl md:backdrop-blur-3xl border border-white/10 rounded-[2.5rem] shadow-lg md:shadow-[0_20px_50px_rgba(0,0,0,0.5)] overflow-hidden cursor-grab active:cursor-grabbing p-8 will-change-transform"
           >
             <div className="flex items-center gap-3 mb-8 text-white/80">
-               <Code2 className="w-6 h-6" />
+               <LeetCodeIcon className="w-6 h-6" />
                <h2 className="text-sm font-medium tracking-widest uppercase">System Stack</h2>
             </div>
             <div className="flex flex-wrap gap-3">

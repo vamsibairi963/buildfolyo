@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Github, ExternalLink, Hexagon, Code2, Briefcase, Mail, User } from "lucide-react";
+import { Github, ExternalLink, Hexagon, Briefcase, Mail, User } from "lucide-react";
+import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
 export default function HexagonHiveTemplate({ data }: { data: any }) {
   // Common hexagon clip path for GPU acceleration
@@ -66,7 +67,7 @@ export default function HexagonHiveTemplate({ data }: { data: any }) {
            {/* SKILLS */}
            <div>
               <div className="flex items-center gap-4 mb-10">
-                 <Code2 className="text-amber-500" />
+                 <LeetCodeIcon className="text-amber-500" />
                  <h3 className="text-xl font-bold uppercase tracking-widest">Stack.json</h3>
               </div>
               <div className="flex flex-wrap gap-4">

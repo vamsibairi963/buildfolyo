@@ -28,6 +28,7 @@ export type MockSocials = {
   linkedin: string;
   twitter: string;
   resume: string;
+  leetcode?: string;
 };
 
 export type MockPortfolio = {
@@ -60,7 +61,7 @@ export const mockUsers: MockPortfolio[] = [
     name: "Adam Smith",
     role: "Full Stack Developer",
     location: "San Francisco, CA",
-    
+
     bio: "I build pixel-perfect, engaging, and accessible digital experiences.",
     email: "adam.smith@example.com",
     socials: {

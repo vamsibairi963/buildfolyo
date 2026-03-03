@@ -1,4 +1,5 @@
 import { Github, Linkedin, ExternalLink, Briefcase, Zap, GraduationCap, Building2 } from "lucide-react";
+import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
 export default function BentoTemplate({ data }: { data: any }) {
   if (!data) return null;
@@ -8,7 +9,7 @@ export default function BentoTemplate({ data }: { data: any }) {
 
   return (
     <div className="min-h-screen bg-[#FCFCFC] text-gray-900 font-sans p-3 md:p-8 lg:p-12 selection:bg-violet-200 relative overflow-hidden">
-      
+
       <div className="fixed top-[-10%] left-[-10%] w-[50vw] h-[50vw] bg-violet-200/60 rounded-full blur-[120px] mix-blend-multiply pointer-events-none"></div>
       <div className="fixed top-[20%] right-[-10%] w-[40vw] h-[40vw] bg-fuchsia-200/50 rounded-full blur-[120px] mix-blend-multiply pointer-events-none"></div>
       <div className="fixed bottom-[-20%] left-[20%] w-[60vw] h-[60vw] bg-blue-200/50 rounded-full blur-[120px] mix-blend-multiply pointer-events-none"></div>
@@ -16,7 +17,7 @@ export default function BentoTemplate({ data }: { data: any }) {
 
       {/* OPTIMIZATION: Mobile grid is now 2 columns. auto-rows use minmax to prevent clipping */}
       <div className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 auto-rows-[minmax(180px,auto)] md:auto-rows-[minmax(220px,auto)] relative z-10">
-        
+
         {/* HERO */}
         <div className={`col-span-2 lg:col-span-2 row-span-2 flex flex-col justify-center relative group overflow-hidden ${cardStyle}`}>
           <div className="relative z-10 flex-1 flex flex-col justify-center">
@@ -63,6 +64,11 @@ export default function BentoTemplate({ data }: { data: any }) {
             {data.socials?.linkedin && (
               <a href={data.socials.linkedin} target="_blank" rel="noreferrer" className="w-10 h-10 md:w-12 md:h-12 bg-blue-500/20 lg:hover:bg-blue-500/40 rounded-full flex items-center justify-center text-blue-400 transition-colors border border-blue-500/10">
                 <Linkedin className="w-4 h-4 md:w-5 md:h-5" />
+              </a>
+            )}
+            {data.socials?.leetcode && (
+              <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="w-10 h-10 md:w-12 md:h-12 bg-yellow-500/20 lg:hover:bg-yellow-500/40 rounded-full flex items-center justify-center text-yellow-400 transition-colors border border-yellow-500/10">
+                <LeetCodeIcon className="w-4 h-4 md:w-5 md:h-5" />
               </a>
             )}
           </div>
@@ -117,8 +123,8 @@ export default function BentoTemplate({ data }: { data: any }) {
         {data.projects && data.projects.length > 0 && data.projects.map((project: any, index: number) => {
           const isLastOdd = data.projects.length % 2 !== 0 && index === data.projects.length - 1;
           return (
-            <div 
-              key={index} 
+            <div
+              key={index}
               className={`${isLastOdd ? 'col-span-2 lg:col-span-4' : 'col-span-2'} flex flex-col justify-between group ${cardStyle} lg:hover:border-violet-300/50`}
             >
               <div>

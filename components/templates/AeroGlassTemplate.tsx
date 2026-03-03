@@ -1,7 +1,8 @@
 "use client";
 
 import { motion, Variants } from "framer-motion";
-import { Github, Linkedin, Twitter, Mail, ArrowUpRight, Code2, FileText, Globe, Briefcase, GraduationCap } from "lucide-react";
+import { Github, Linkedin, Twitter, Mail, ArrowUpRight, FileText, Globe, Briefcase, GraduationCap } from "lucide-react";
+import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
 export default function AeroGlassTemplate({ data }: any) {
   const stagger: Variants = {
@@ -16,13 +17,13 @@ export default function AeroGlassTemplate({ data }: any) {
 
   return (
     <div className="min-h-screen bg-[#020202] text-white font-sans overflow-hidden relative selection:bg-cyan-500/30">
-      
+
       {/* 🌟 OPTIMIZED MACRO BACKGROUND EFFECTS 🌟 */}
       {/* Desktop: Heavy Blend Modes */}
       <div className="hidden md:block fixed top-[-20%] left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-cyan-600/20 rounded-full blur-[150px] pointer-events-none mix-blend-screen z-0" />
       <div className="hidden md:block fixed bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-teal-600/10 rounded-full blur-[120px] pointer-events-none mix-blend-screen z-0" />
       <div className="hidden md:block fixed bottom-[20%] right-[-10%] w-[600px] h-[600px] bg-indigo-600/10 rounded-full blur-[150px] pointer-events-none mix-blend-screen z-0" />
-      
+
       {/* Mobile: Lightweight Static Glows */}
       <div className="md:hidden fixed top-[10%] left-1/2 -translate-x-1/2 w-[300px] h-[300px] bg-cyan-600/20 rounded-full blur-[80px] pointer-events-none z-0" />
       <div className="md:hidden fixed bottom-[10%] right-[-20%] w-[250px] h-[250px] bg-indigo-600/20 rounded-full blur-[80px] pointer-events-none z-0" />
@@ -32,7 +33,7 @@ export default function AeroGlassTemplate({ data }: any) {
       <div className="fixed inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 pointer-events-none mix-blend-overlay z-0" />
 
       {/* --- FLOATING GLASS CAPSULE NAV --- */}
-      <motion.nav 
+      <motion.nav
         initial={{ y: -100, x: "-50%", opacity: 0 }}
         animate={{ y: 0, x: "-50%", opacity: 1 }}
         transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
@@ -41,7 +42,7 @@ export default function AeroGlassTemplate({ data }: any) {
         <div className="w-8 h-8 rounded-full bg-gradient-to-br from-cyan-400 to-teal-500 flex items-center justify-center text-black font-black text-sm shadow-[0_0_15px_rgba(34,211,238,0.4)]">
           {data?.name ? data.name.charAt(0).toUpperCase() : "D"}
         </div>
-        
+
         <div className="hidden md:flex items-center gap-6 text-sm font-medium text-gray-400">
           <a href="#about" className="hover:text-cyan-400 transition-colors">About</a>
           <a href="#stack" className="hover:text-cyan-400 transition-colors">Stack</a>
@@ -51,35 +52,35 @@ export default function AeroGlassTemplate({ data }: any) {
 
         <div className="flex items-center gap-3 pl-4 border-l border-white/10">
           {data?.email && (
-             <a href={`mailto:${data.email}`} className="text-gray-400 hover:text-cyan-400 transition-colors"><Mail className="w-4 h-4" /></a>
+            <a href={`mailto:${data.email}`} className="text-gray-400 hover:text-cyan-400 transition-colors"><Mail className="w-4 h-4" /></a>
           )}
           {data?.socials?.resume && (
-             <a href={data.socials.resume} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-4 py-1.5 bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-bold rounded-full hover:bg-cyan-500/20 transition-colors">
-               <FileText className="w-3 h-3" /> Resume
-             </a>
+            <a href={data.socials.resume} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-4 py-1.5 bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-bold rounded-full hover:bg-cyan-500/20 transition-colors">
+              <FileText className="w-3 h-3" /> Resume
+            </a>
           )}
         </div>
       </motion.nav>
 
       {/* --- MAIN WIDESCREEN CONTENT --- */}
       <main className="w-full max-w-6xl mx-auto px-6 pt-40 pb-24 relative z-10 flex flex-col items-center">
-        
+
         <motion.div variants={stagger} initial="hidden" animate="visible" className="w-full space-y-32 flex flex-col items-center will-change-transform will-change-opacity">
-          
+
           {/* 🌟 CINEMATIC HERO SECTION 🌟 */}
           <motion.header id="about" variants={fadeUp} className="w-full flex flex-col items-center text-center space-y-8 will-change-transform will-change-opacity">
             <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-xl shadow-inner">
               <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_10px_rgba(34,211,238,0.8)]" />
               <span className="text-xs font-semibold text-gray-300 tracking-widest uppercase">Available for New Opportunities</span>
             </div>
-            
+
             <h1 className="text-6xl md:text-8xl lg:text-[7rem] font-black tracking-tighter leading-[1.05]">
-              {data?.name || "Developer"} <br/>
+              {data?.name || "Developer"} <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-b from-cyan-300 via-teal-400 to-indigo-500 drop-shadow-[0_0_30px_rgba(34,211,238,0.3)]">
                 {data?.role || "Software Engineer"}
               </span>
             </h1>
-            
+
             <p className="text-xl text-gray-400 max-w-2xl font-medium leading-relaxed">
               {data?.bio || "Architecting digital products, brands, and experiences with a focus on performance and high-end engineering."}
             </p>
@@ -95,6 +96,7 @@ export default function AeroGlassTemplate({ data }: any) {
                 {data?.socials?.github && <SocialOrb href={data.socials.github} icon={<Github className="w-5 h-5" />} />}
                 {data?.socials?.linkedin && <SocialOrb href={data.socials.linkedin} icon={<Linkedin className="w-5 h-5" />} />}
                 {data?.socials?.twitter && <SocialOrb href={data.socials.twitter} icon={<Twitter className="w-5 h-5" />} />}
+                {data?.socials?.leetcode && <SocialOrb href={data.socials.leetcode} icon={<LeetCodeIcon className="w-5 h-5" />} />}
               </div>
             </div>
           </motion.header>
@@ -104,10 +106,10 @@ export default function AeroGlassTemplate({ data }: any) {
             <motion.section id="stack" variants={fadeUp} className="w-full flex flex-col items-center space-y-10 will-change-transform will-change-opacity">
               <h3 className="text-sm font-black text-gray-500 uppercase tracking-[0.4em] flex items-center gap-4">
                 <span className="w-12 h-px bg-white/10"></span>
-                <Code2 className="w-4 h-4 text-teal-400" /> Core Stack
+                <LeetCodeIcon className="w-4 h-4 text-teal-400" /> Core Stack
                 <span className="w-12 h-px bg-white/10"></span>
               </h3>
-              
+
               <div className="flex flex-wrap justify-center gap-4 max-w-4xl">
                 {data.skills.map((skill: string, i: number) => (
                   <div key={i} className="px-6 py-3 bg-[#0A0A0A]/80 md:bg-[#0A0A0A]/60 border border-white/10 rounded-2xl backdrop-blur-lg md:backdrop-blur-xl text-white font-bold text-sm hover:-translate-y-1 hover:border-cyan-500/50 hover:shadow-[0_10px_30px_rgba(34,211,238,0.15)] transition-all cursor-default flex items-center gap-2 will-change-transform">
@@ -129,7 +131,7 @@ export default function AeroGlassTemplate({ data }: any) {
               </h3>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                
+
                 {data?.experience?.length > 0 && (
                   <div className="space-y-6">
                     <div className="flex items-center gap-3 mb-8">
@@ -183,20 +185,20 @@ export default function AeroGlassTemplate({ data }: any) {
                 Selected Work
                 <span className="w-12 h-px bg-white/10"></span>
               </h3>
-              
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {data.projects.map((project: any, i: number) => (
                   <div key={i} className="group relative p-8 md:p-10 bg-[#050505]/80 md:bg-[#050505]/40 border border-white/10 rounded-[2.5rem] backdrop-blur-lg md:backdrop-blur-3xl hover:bg-white/5 hover:border-cyan-500/30 transition-all duration-500 overflow-hidden flex flex-col justify-between min-h-[350px]">
-                    
+
                     <div className="absolute top-0 right-0 w-48 h-48 bg-cyan-500/10 rounded-full blur-[60px] group-hover:bg-cyan-500/20 transition-colors duration-700 hidden md:block" />
-                    
+
                     <div className="relative z-10">
                       <div className="w-12 h-12 bg-white/5 border border-white/10 rounded-xl flex items-center justify-center mb-6 shadow-inner group-hover:scale-110 transition-transform duration-500 will-change-transform">
-                          <Globe className="w-5 h-5 text-cyan-400" />
+                        <Globe className="w-5 h-5 text-cyan-400" />
                       </div>
                       <h4 className="text-2xl md:text-3xl font-bold text-white mb-4">{project.title}</h4>
                       <p className="text-gray-400 text-sm md:text-base leading-relaxed mb-8">{project.desc}</p>
-                      
+
                       <div className="flex flex-wrap gap-2 mb-8">
                         {project.tech?.map((t: string, j: number) => (
                           <span key={j} className="text-[11px] font-bold uppercase tracking-wider text-cyan-300 bg-cyan-500/10 px-3 py-1.5 rounded-lg border border-cyan-500/20 shadow-inner">
@@ -226,16 +228,16 @@ export default function AeroGlassTemplate({ data }: any) {
 
           {/* 🌟 SLEEK FOOTER 🌟 */}
           <motion.footer variants={fadeUp} className="w-full pt-16 pb-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-gray-500 will-change-transform will-change-opacity">
-             <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded-full bg-gradient-to-br from-cyan-400 to-teal-500 flex items-center justify-center text-black font-black text-[10px]">
-                  {data?.name ? data.name.charAt(0).toUpperCase() : "D"}
-                </div>
-                <p>© {new Date().getFullYear()} {data?.name || "Developer"}.</p>
-             </div>
-             <div className="flex items-center gap-6">
-               <span className="hover:text-cyan-400 transition-colors cursor-pointer">Privacy Policy</span>
-               <span className="hover:text-cyan-400 transition-colors cursor-pointer">Terms of Service</span>
-             </div>
+            <div className="flex items-center gap-2">
+              <div className="w-6 h-6 rounded-full bg-gradient-to-br from-cyan-400 to-teal-500 flex items-center justify-center text-black font-black text-[10px]">
+                {data?.name ? data.name.charAt(0).toUpperCase() : "D"}
+              </div>
+              <p>© {new Date().getFullYear()} {data?.name || "Developer"}.</p>
+            </div>
+            <div className="flex items-center gap-6">
+              <span className="hover:text-cyan-400 transition-colors cursor-pointer">Privacy Policy</span>
+              <span className="hover:text-cyan-400 transition-colors cursor-pointer">Terms of Service</span>
+            </div>
           </motion.footer>
 
         </motion.div>

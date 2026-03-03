@@ -1,6 +1,7 @@
 "use client";
 
-import { Home, User, Code2, Briefcase, Mail } from "lucide-react";
+import { Home, User, Briefcase, Mail } from "lucide-react";
+import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
 export default function MinimalSideNavbar({ data }: { data?: any }) {
   return (
@@ -15,7 +16,7 @@ export default function MinimalSideNavbar({ data }: { data?: any }) {
       <div className="flex flex-col gap-8">
           <NavIcon href="#home" icon={<Home className="w-5 h-5" />} tooltip="Home" />
           <NavIcon href="#about" icon={<User className="w-5 h-5" />} tooltip="About" />
-          <NavIcon href="#skills" icon={<Code2 className="w-5 h-5" />} tooltip="Stack" />
+          <NavIcon href="#skills" icon={<LeetCodeIcon className="w-5 h-5" />} tooltip="Stack" />
           <NavIcon href="#projects" icon={<Briefcase className="w-5 h-5" />} tooltip="Work" />
       </div>
 

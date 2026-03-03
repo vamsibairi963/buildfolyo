@@ -1,4 +1,5 @@
-import { Github, Linkedin, Twitter, Mail, ExternalLink, Code2 } from "lucide-react";
+import { Github, Linkedin, Twitter, Mail, ExternalLink } from "lucide-react";
+import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
 export default function CyberpunkTemplate({ data }: { data: any }) {
   if (!data) return null;
@@ -19,7 +20,7 @@ export default function CyberpunkTemplate({ data }: { data: any }) {
   return (
     // OPTIMIZED: Added overflow-x-hidden to prevent accidental mobile scrolling
     <div className="min-h-screen bg-zinc-950 text-zinc-300 font-mono selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden">
-      
+
       {/* ========================================= */}
       {/* 1. THE TEMPLATE SPECIFIC NAVBAR           */}
       {/* ========================================= */}
@@ -43,7 +44,7 @@ export default function CyberpunkTemplate({ data }: { data: any }) {
       </nav>
 
       <main className="max-w-5xl mx-auto px-6">
-        
+
         {/* ========================================= */}
         {/* 2. HERO SECTION                           */}
         {/* ========================================= */}
@@ -60,7 +61,7 @@ export default function CyberpunkTemplate({ data }: { data: any }) {
           </h1>
           <div className="mb-8 h-px w-44 bg-gradient-to-r from-cyan-500/60 via-purple-500/40 to-transparent"></div>
           <h2 className="text-xl md:text-2xl text-purple-300/90 font-semibold mb-8 flex items-center gap-3">
-            <Code2 className="w-7 h-7" /> {data.role}
+            <LeetCodeIcon className="w-7 h-7" /> {data.role}
           </h2>
           <p className="text-lg text-zinc-400 max-w-2xl leading-relaxed mb-10 border-l-2 border-zinc-800 pl-6">
             {data.bio}
@@ -94,6 +95,11 @@ export default function CyberpunkTemplate({ data }: { data: any }) {
             {data.socials?.twitter && (
               <a href={data.socials.twitter} target="_blank" rel="noreferrer" className="p-3 bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-400 hover:text-white hover:border-cyan-500 transition-all shadow-lg hover:shadow-cyan-500/20">
                 <Twitter className="w-5 h-5" />
+              </a>
+            )}
+            {data.socials?.leetcode && (
+              <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="p-3 bg-zinc-900 border border-zinc-800 rounded-lg text-zinc-400 hover:text-yellow-400 hover:border-yellow-500 transition-all shadow-lg hover:shadow-yellow-500/20">
+                <LeetCodeIcon className="w-5 h-5" />
               </a>
             )}
             {data.email && (
@@ -140,7 +146,7 @@ export default function CyberpunkTemplate({ data }: { data: any }) {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              
+
               {data.projects.map((project: any, index: number) => {
                 const techStack = Array.isArray(project.tech) ? project.tech : [];
                 const liveLink = typeof project.link === "string" ? project.link : "";
@@ -150,61 +156,61 @@ export default function CyberpunkTemplate({ data }: { data: any }) {
                 return (
                   // OPTIMIZED: Disabled heavy drop shadow on hover for mobile, kept for desktop
                   <article key={index} className="group relative overflow-hidden rounded-2xl border border-zinc-800/80 bg-gradient-to-b from-zinc-900/95 via-zinc-900/80 to-black/90 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-purple-500/60 shadow-none md:hover:shadow-[0_18px_45px_rgba(168,85,247,0.18)]">
-                  {/* OPTIMIZED: Hardware accelerated opacity transitions */}
-                  <div className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[radial-gradient(circle_at_top_right,rgba(34,211,238,0.18),transparent_45%),radial-gradient(circle_at_bottom_left,rgba(168,85,247,0.2),transparent_40%)] will-change-opacity"></div>
-                  <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-cyan-500/80 via-purple-500/70 to-transparent opacity-40 group-hover:opacity-100 transition-opacity will-change-opacity"></div>
+                    {/* OPTIMIZED: Hardware accelerated opacity transitions */}
+                    <div className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-[radial-gradient(circle_at_top_right,rgba(34,211,238,0.18),transparent_45%),radial-gradient(circle_at_bottom_left,rgba(168,85,247,0.2),transparent_40%)] will-change-opacity"></div>
+                    <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-cyan-500/80 via-purple-500/70 to-transparent opacity-40 group-hover:opacity-100 transition-opacity will-change-opacity"></div>
 
-                  <div className="relative z-10 flex justify-between items-start gap-4 mb-4">
-                    <div>
-                      <p className="text-[10px] uppercase tracking-[0.26em] text-zinc-500 mb-2">
-                        Mission {String(index + 1).padStart(2, "0")}
-                      </p>
-                      <h4 className="text-xl font-bold text-white group-hover:text-purple-200 transition-colors">
-                        {project.title || "Untitled Project"}
-                      </h4>
+                    <div className="relative z-10 flex justify-between items-start gap-4 mb-4">
+                      <div>
+                        <p className="text-[10px] uppercase tracking-[0.26em] text-zinc-500 mb-2">
+                          Mission {String(index + 1).padStart(2, "0")}
+                        </p>
+                        <h4 className="text-xl font-bold text-white group-hover:text-purple-200 transition-colors">
+                          {project.title || "Untitled Project"}
+                        </h4>
+                      </div>
+                      <span className={`inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold tracking-[0.16em] uppercase border ${liveLink ? "border-cyan-500/40 bg-cyan-500/10 text-cyan-300" : "border-zinc-700 bg-zinc-800/70 text-zinc-400"}`}>
+                        {liveLink ? "Live" : "Archive"}
+                      </span>
                     </div>
-                    <span className={`inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold tracking-[0.16em] uppercase border ${liveLink ? "border-cyan-500/40 bg-cyan-500/10 text-cyan-300" : "border-zinc-700 bg-zinc-800/70 text-zinc-400"}`}>
-                      {liveLink ? "Live" : "Archive"}
-                    </span>
-                  </div>
-                  
-                  <p className="text-zinc-400 text-sm leading-relaxed mb-6 min-h-[72px] relative z-10">
-                    {project.desc || "No mission brief provided."}
-                  </p>
-                  
-                  <div className="flex flex-wrap gap-2 relative z-10">
-                    {techStack.slice(0, 6).map((tech: string, i: number) => (
-                      <span key={i} className="text-[10px] font-bold text-purple-300 bg-purple-500/10 border border-purple-500/20 px-2 py-1 rounded">
-                        {tech}
-                      </span>
-                    ))}
-                    {techStack.length > 6 && (
-                      <span className="text-[10px] font-bold text-zinc-300 bg-zinc-800/80 border border-zinc-700 px-2 py-1 rounded">
-                        +{techStack.length - 6}
-                      </span>
-                    )}
-                  </div>
 
-                  <div className="relative z-10 mt-6 pt-5 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-4">
-                    <div className="flex items-center gap-3">
-                      {repoLink && (
-                        <a href={repoLink} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-3 py-2 rounded-md border border-zinc-700 bg-zinc-900/60 text-zinc-300 hover:text-cyan-300 hover:border-cyan-500/50 transition-colors">
-                          <Github className="w-4 h-4" /> Code
-                        </a>
-                      )}
-                      {liveLink && (
-                        <a href={liveLink} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-3 py-2 rounded-md border border-cyan-500/40 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20 transition-colors">
-                          <ExternalLink className="w-4 h-4" /> Live
-                        </a>
+                    <p className="text-zinc-400 text-sm leading-relaxed mb-6 min-h-[72px] relative z-10">
+                      {project.desc || "No mission brief provided."}
+                    </p>
+
+                    <div className="flex flex-wrap gap-2 relative z-10">
+                      {techStack.slice(0, 6).map((tech: string, i: number) => (
+                        <span key={i} className="text-[10px] font-bold text-purple-300 bg-purple-500/10 border border-purple-500/20 px-2 py-1 rounded">
+                          {tech}
+                        </span>
+                      ))}
+                      {techStack.length > 6 && (
+                        <span className="text-[10px] font-bold text-zinc-300 bg-zinc-800/80 border border-zinc-700 px-2 py-1 rounded">
+                          +{techStack.length - 6}
+                        </span>
                       )}
                     </div>
 
-                    {primaryLink && (
-                      <a href={primaryLink} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-zinc-300 hover:text-purple-300 transition-colors">
-                        Inspect <ExternalLink className="w-4 h-4" />
-                      </a>
-                    )}
-                  </div>
+                    <div className="relative z-10 mt-6 pt-5 border-t border-zinc-800/80 flex flex-wrap items-center justify-between gap-4">
+                      <div className="flex items-center gap-3">
+                        {repoLink && (
+                          <a href={repoLink} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-3 py-2 rounded-md border border-zinc-700 bg-zinc-900/60 text-zinc-300 hover:text-cyan-300 hover:border-cyan-500/50 transition-colors">
+                            <Github className="w-4 h-4" /> Code
+                          </a>
+                        )}
+                        {liveLink && (
+                          <a href={liveLink} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-3 py-2 rounded-md border border-cyan-500/40 bg-cyan-500/10 text-cyan-300 hover:bg-cyan-500/20 transition-colors">
+                            <ExternalLink className="w-4 h-4" /> Live
+                          </a>
+                        )}
+                      </div>
+
+                      {primaryLink && (
+                        <a href={primaryLink} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-zinc-300 hover:text-purple-300 transition-colors">
+                          Inspect <ExternalLink className="w-4 h-4" />
+                        </a>
+                      )}
+                    </div>
                   </article>
                 );
               })}

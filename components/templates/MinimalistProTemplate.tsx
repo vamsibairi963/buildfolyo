@@ -1,10 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { 
-  Github, Linkedin, Twitter, Mail, ExternalLink, Check, MapPin, 
-  Home, Briefcase, GraduationCap, Terminal, Layers 
+import {
+  Github, Linkedin, Twitter, Mail, ExternalLink, Check, MapPin,
+  Home, Briefcase, GraduationCap, Terminal, Layers
 } from "lucide-react";
+import { formatUrl } from "@/lib/utils";
+import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
 export default function MinimalistProTemplate({ data }: any) {
   const fadeUp = {
@@ -15,19 +17,19 @@ export default function MinimalistProTemplate({ data }: any) {
   return (
     // Clean white or dark mode background, narrow column (max-w-2xl)
     <div className="min-h-screen bg-white dark:bg-[#09090B] text-gray-900 dark:text-gray-100 font-sans selection:bg-gray-200 dark:selection:bg-gray-800 relative">
-      
+
       {/* NAVBAR */}
       <div className="max-w-2xl mx-auto px-6 pt-8">
         <div className="flex justify-between items-center">
           <div className="font-bold text-lg">
             {data?.name ? data.name.split(" ")[0] : "Developer"}
           </div>
-         
+
         </div>
       </div>
 
       <main className="max-w-2xl mx-auto px-6 py-10 md:py-16 space-y-20 pb-40">
-        
+
         {/* 🌟 HERO & ABOUT SECTION */}
         <motion.section id="about" initial="hidden" animate="visible" variants={fadeUp} className="space-y-6 scroll-mt-24">
           <div className="flex items-center gap-6 mb-8">
@@ -38,7 +40,7 @@ export default function MinimalistProTemplate({ data }: any) {
               <h1 className="text-3xl font-bold tracking-tight mb-2">Hi, I'm {data?.name?.split(" ")[0] || "Developer"} 👋</h1>
               <div className="flex flex-wrap items-center gap-3 text-gray-600 dark:text-gray-400 font-medium">
                 <span>{data?.role || "Software Engineer"}</span>
-                
+
                 {/* Location Badge */}
                 {data?.location && (
                   <>
@@ -52,7 +54,7 @@ export default function MinimalistProTemplate({ data }: any) {
               </div>
             </div>
           </div>
-          
+
           <h2 className="text-xl font-bold tracking-tight mt-12 mb-4">About</h2>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm md:text-base">
             {data?.bio || "I am a software engineer focused on building high-quality, scalable digital experiences. I love building things and helping people."}
@@ -133,20 +135,20 @@ export default function MinimalistProTemplate({ data }: any) {
                 I've worked on a variety of projects, from simple websites to complex web applications. Here are a few of my favorites.
               </p>
             </div>
-            
+
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {data.projects.map((project: any, i: number) => (
                 <div key={i} className="flex flex-col h-full bg-white dark:bg-[#09090B] border border-gray-200 dark:border-white/10 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
                   <div className="w-full h-40 bg-gray-100 dark:bg-white/5 border-b border-gray-200 dark:border-white/10 flex items-center justify-center">
-                     <span className="text-xs text-gray-400 font-mono">Project Preview</span>
+                    <span className="text-xs text-gray-400 font-mono">Project Preview</span>
                   </div>
-                  
+
                   <div className="p-5 flex flex-col flex-1">
                     <h3 className="font-bold text-base mb-2">{project.title}</h3>
                     <p className="text-xs text-gray-600 dark:text-gray-400 mb-4 flex-1 line-clamp-3 leading-relaxed">
                       {project.desc}
                     </p>
-                    
+
                     <div className="flex flex-wrap gap-1.5 mb-4">
                       {project.tech?.slice(0, 4).map((t: string, j: number) => (
                         <span key={j} className="text-[10px] font-medium bg-gray-100 dark:bg-white/10 px-2 py-0.5 rounded">
@@ -180,7 +182,7 @@ export default function MinimalistProTemplate({ data }: any) {
           <p className="text-gray-600 dark:text-gray-400 text-sm max-w-md mx-auto mb-8">
             Want to chat? Just shoot me a direct message on Twitter or send an email and I'll respond whenever I can.
           </p>
-          
+
           <div className="flex items-center justify-center gap-4">
             {data?.email && (
               <a href={`mailto:${data.email}`} className="w-10 h-10 rounded-full bg-gray-100 dark:bg-white/10 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-white/20 transition-colors">
@@ -198,8 +200,13 @@ export default function MinimalistProTemplate({ data }: any) {
               </a>
             )}
             {data?.socials?.github && (
-              <a href={data.socials.github} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-gray-100 dark:bg-white/10 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-white/20 transition-colors">
+              <a href={formatUrl(data.socials.github)} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-gray-100 dark:bg-white/10 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-white/20 transition-colors">
                 <Github className="w-4 h-4" />
+              </a>
+            )}
+            {data?.socials?.leetcode && (
+              <a href={formatUrl(data.socials.leetcode)} target="_blank" rel="noreferrer" className="w-10 h-10 rounded-full bg-gray-100 dark:bg-white/10 flex items-center justify-center hover:bg-gray-200 dark:hover:bg-white/20 transition-colors">
+                <LeetCodeIcon className="w-4 h-4" />
               </a>
             )}
           </div>
@@ -208,21 +215,21 @@ export default function MinimalistProTemplate({ data }: any) {
       </main>
 
       {/* 🌟 MAGIC UI STYLE FLOATING DOCK 🌟 */}
-      <motion.div 
+      <motion.div
         initial={{ y: 100, opacity: 0, x: "-50%" }}
         animate={{ y: 0, opacity: 1, x: "-50%" }}
         transition={{ type: "spring", stiffness: 300, damping: 25, delay: 0.5 }}
         className="fixed bottom-6 left-1/2 z-50 px-4 py-2 bg-white/80 dark:bg-[#0A0A0A]/80 backdrop-blur-xl border border-gray-200 dark:border-white/10 rounded-full flex items-center gap-2 shadow-[0_10px_40px_rgba(0,0,0,0.1)] dark:shadow-[0_10px_40px_rgba(255,255,255,0.05)]"
       >
         <DockItem href="#about" label="Home" icon={<Home className="w-5 h-5" />} />
-        
+
         {data?.experience?.length > 0 && <DockItem href="#experience" label="Experience" icon={<Briefcase className="w-5 h-5" />} />}
         {data?.education?.length > 0 && <DockItem href="#education" label="Education" icon={<GraduationCap className="w-5 h-5" />} />}
         {data?.skills?.length > 0 && <DockItem href="#skills" label="Skills" icon={<Terminal className="w-5 h-5" />} />}
         {data?.projects?.length > 0 && <DockItem href="#projects" label="Projects" icon={<Layers className="w-5 h-5" />} />}
-        
+
         <div className="w-px h-6 bg-gray-200 dark:bg-white/10 mx-1"></div>
-        
+
         <DockItem href="#contact" label="Contact" icon={<Mail className="w-5 h-5" />} />
       </motion.div>
 
@@ -233,14 +240,14 @@ export default function MinimalistProTemplate({ data }: any) {
 // Micro-component for the interactive Dock Icons
 const DockItem = ({ href, label, icon }: { href: string, label: string, icon: React.ReactNode }) => (
   <a href={href} className="group relative">
-    <motion.div 
+    <motion.div
       whileHover={{ scale: 1.2, y: -4 }}
       whileTap={{ scale: 0.9 }}
       className="p-2.5 rounded-full text-gray-500 hover:text-gray-900 hover:bg-gray-100 dark:text-gray-400 dark:hover:text-white dark:hover:bg-white/10 transition-colors flex items-center justify-center"
     >
       {icon}
     </motion.div>
-    
+
     {/* Tooltip */}
     <div className="absolute -top-10 left-1/2 -translate-x-1/2 bg-black dark:bg-white text-white dark:text-black text-xs font-bold px-2.5 py-1 rounded-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap shadow-lg">
       {label}
