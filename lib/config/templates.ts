@@ -732,7 +732,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "bug-hunter",
     name: "Bug Hunter",
-    category: "Developer",
+    category: "Cyber Pookie",
     shortDescription: "Cyber-security themed, red and black high contrast.",
     detailedDescription: "Red/black cyber-security aesthetic with scanline overlay. Skills are a 'threat matrix', experience is an 'operation log', and projects are 'exploits & tools'. Perfect for security engineers.",
     themeColor: "bg-black border-[#FF0040] text-[#FF0040]",
@@ -894,7 +894,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "game-dev",
     name: "Game Dev",
-    category: "Developer",
+    category: "Creative",
     shortDescription: "Pixel font accents, green scanlines, game UI metaphors.",
     detailedDescription: "Retro-terminal gaming aesthetic. Pixel-style borders, green CRT scanlines, and vocabulary from games: Skill Tree, Quest Log, Character Select, and STATS block. For game developers who live the aesthetic.",
     themeColor: "bg-[#0A0E14] border-[#00FF41] text-[#00FF41]",

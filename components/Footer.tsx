@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { Box, Github, Twitter, Linkedin, Heart } from "lucide-react";
+import { Github, Twitter, Linkedin, Heart } from "lucide-react";
 // 👇 NEW: Import Clerk's auth hook to check login status
 import { useAuth } from "@clerk/nextjs"; 
+import FolyoLogo from "@/components/FolyoLogo";
 
 const Footer = () => {
   // 👇 NEW: Grab the auth state
@@ -40,11 +41,9 @@ const Footer = () => {
           {/* Brand Column */}
           <div className="col-span-2 md:col-span-1">
             <Link href="/" className="flex items-center gap-2 mb-6">
-              <div className="p-1.5 rounded-lg bg-violet-600">
-                <Box className="w-6 h-6 text-white" />
-              </div>
-              <span className="text-xl font-bold text-gray-900 dark:text-white">
-                folyo
+              <FolyoLogo className="h-10 w-10" />
+              <span className="text-xl font-bold text-white">
+                Folyo
               </span>
             </Link>
             <p className="text-gray-500 dark:text-gray-400 text-sm leading-relaxed mb-6">

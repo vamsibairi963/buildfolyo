@@ -19,3 +19,120 @@ body {
     scroll-behavior: auto;
   }
 }
+
+.folyo-logo {
+  transform: translateZ(0);
+  isolation: isolate;
+}
+
+.folyo-logo-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 10px 22px rgba(76, 24, 118, 0.36));
+  transform: translateZ(0);
+}
+
+.folyo-logo-f {
+  stroke: #fefaff;
+  stroke-width: 4.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  filter: drop-shadow(0 0 9px rgba(255, 255, 255, 0.22));
+}
+
+.folyo-logo-f-tail {
+  stroke: #f5d8a5;
+  stroke-width: 2.7;
+  stroke-linecap: round;
+  fill: none;
+  opacity: 0.96;
+}
+
+.folyo-logo-animated .folyo-logo-blob-wrap {
+  transform-origin: 40px 40px;
+  animation: folyo-blob-float 6.2s ease-in-out infinite;
+}
+
+.folyo-logo-animated .folyo-logo-blob {
+  animation: folyo-blob-tone 5.6s ease-in-out infinite;
+}
+
+.folyo-logo-animated .folyo-logo-f {
+  animation: folyo-f-glow 4.2s ease-in-out infinite;
+}
+
+.folyo-logo-animated .folyo-logo-spark {
+  animation: folyo-spark 2.1s ease-in-out infinite;
+}
+
+.folyo-logo-animated .folyo-logo-orbit {
+  transform-origin: 40px 40px;
+  animation: folyo-orbit 7.4s linear infinite;
+}
+
+@keyframes folyo-blob-float {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-1px) rotate(1deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes folyo-blob-tone {
+  0% {
+    filter: brightness(0.94) saturate(0.96);
+  }
+  50% {
+    filter: brightness(1.1) saturate(1.18);
+  }
+  100% {
+    filter: brightness(0.94) saturate(0.96);
+  }
+}
+
+@keyframes folyo-spark {
+  0%,
+  100% {
+    opacity: 0.34;
+    transform: scale(0.68);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes folyo-f-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.16));
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.34));
+  }
+}
+
+@keyframes folyo-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .folyo-logo-animated .folyo-logo-blob-wrap,
+  .folyo-logo-animated .folyo-logo-blob,
+  .folyo-logo-animated .folyo-logo-f,
+  .folyo-logo-animated .folyo-logo-spark,
+  .folyo-logo-animated .folyo-logo-orbit {
+    animation: none;
+  }
+}

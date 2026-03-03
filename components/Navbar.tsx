@@ -2,9 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Menu, X, Box, ChevronRight, Layout } from "lucide-react";
+import { Menu, X, ChevronRight, Layout } from "lucide-react";
 // 👇 FIX: Imported the correct Clerk UI components to prevent the auth flash
 import { UserButton, ClerkLoading, ClerkLoaded, SignedIn, SignedOut } from "@clerk/nextjs"; 
+import FolyoLogo from "@/components/FolyoLogo";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -16,10 +17,8 @@ const Navbar = () => {
           
           {/* --- LEFT: LOGO --- */}
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="p-1.5 rounded-lg bg-violet-600 group-hover:bg-violet-500 transition-colors">
-              <Box className="w-6 h-6 text-white" />
-            </div>
-            <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-gray-900 to-gray-600 dark:from-white dark:to-gray-300">
+            <FolyoLogo className="transition-transform duration-300 group-hover:scale-105" />
+            <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-300">
               Folyo
             </span>
           </Link>
