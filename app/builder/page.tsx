@@ -493,7 +493,7 @@ export default function BuilderPage() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <Wand2 className="w-6 h-6 text-violet-400" />
-              <h1 className="font-black text-2xl text-white tracking-tight">Design Studio</h1>
+              <h1 className="font-black text-2xl text-white tracking-tight">Edit And Build Your Template</h1>
             </div>
 
             <RippleButton
@@ -503,7 +503,7 @@ export default function BuilderPage() {
               className={`px-8 py-2.5 text-sm text-white rounded-full font-black transition-all flex items-center gap-2 shadow-[0_0_20px_rgba(139,92,246,0.3)] hover:scale-105 active:scale-95 cursor-pointer ${isSaving ? 'bg-violet-500/50 cursor-not-allowed' : 'bg-violet-600'}`}
             >
               <Save className={`w-5 h-5 ${isSaving ? 'animate-pulse' : ''}`} />
-              {isSaving ? "Deploying..." : "Publish"}
+              {isSaving ? "Deploying..." : "Save & Deploy"}
             </RippleButton>
           </div>
 
@@ -513,7 +513,7 @@ export default function BuilderPage() {
               <ArrowLeft className="w-4 h-4" /> Dashboard
             </Link>
             <Link href="/templates" className="flex-1 flex items-center justify-center gap-2 py-3 bg-violet-500/10 hover:bg-violet-500/20 text-violet-300 hover:text-white rounded-xl text-sm font-bold transition-all border border-violet-500/20 cursor-pointer hover:scale-[1.02] active:scale-95">
-              <LayoutTemplate className="w-4 h-4" /> Swap Template
+              <LayoutTemplate className="w-4 h-4" /> Change Template
             </Link>
           </div>
         </div>
@@ -524,7 +524,6 @@ export default function BuilderPage() {
             <TabButton active={activeTab} id="skills" icon={<Code size={16} />} label="Stack" onClick={setActiveTab} />
             <TabButton active={activeTab} id="projects" icon={<FolderGit2 size={16} />} label="Work" onClick={setActiveTab} />
             <TabButton active={activeTab} id="experience" icon={<Briefcase size={16} />} label="Experience" onClick={setActiveTab} />
-            <TabButton active={activeTab} id="education" icon={<GraduationCap size={16} />} label="Education" onClick={setActiveTab} />
             <TabButton active={activeTab} id="socials" icon={<Globe size={16} />} label="Links" onClick={setActiveTab} />
           </div>
         </div>
@@ -542,72 +541,62 @@ export default function BuilderPage() {
           )}
 
           {activeTab === "skills" && (
-            <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} className="space-y-6">
-              <div className="relative group">
-                <label className="text-[11px] font-black text-gray-300 uppercase tracking-widest mb-2 block pl-1">Add Technology</label>
-                <input type="text" value={skillInput} onChange={(e) => setSkillInput(e.target.value)} onKeyDown={addSkill} placeholder="Type skill & press Enter (e.g. Next.js)" className="w-full px-5 py-4 rounded-xl border border-white/10 bg-[#050505] text-white text-base focus:border-violet-400 focus:ring-1 focus:ring-violet-400/50 outline-none transition-all placeholder-gray-600 font-medium cursor-text" />
-                <div className="absolute right-4 top-[42px] text-[11px] font-bold text-gray-400 bg-white/10 px-2.5 py-1.5 rounded-md">↵ Enter</div>
+            <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} className="space-y-12">
+              
+              {/* --- 1. TECH STACK SECTION --- */}
+              <div className="space-y-6">
+                <div className="flex items-center gap-2 mb-2">
+                  <Code className="w-5 h-5 text-violet-400" />
+                  <h2 className="text-sm font-black text-white uppercase tracking-widest">Technologies</h2>
+                </div>
+                
+                <div className="relative group">
+                  <label className="text-[11px] font-black text-gray-300 uppercase tracking-widest mb-2 block pl-1">Add Technology</label>
+                  <input type="text" value={skillInput} onChange={(e) => setSkillInput(e.target.value)} onKeyDown={addSkill} placeholder="Type skill & press Enter (e.g. Next.js)" className="w-full px-5 py-4 rounded-xl border border-white/10 bg-[#050505] text-white text-base focus:border-violet-400 focus:ring-1 focus:ring-violet-400/50 outline-none transition-all placeholder-gray-600 font-medium cursor-text" />
+                  <div className="absolute right-4 top-[42px] text-[11px] font-bold text-gray-400 bg-white/10 px-2.5 py-1.5 rounded-md">↵ Enter</div>
+                </div>
+
+                <div className="flex flex-wrap gap-2 pt-2">
+                  {userData.skills.map((skill) => (
+                    <span key={skill} className="px-4 py-2 bg-white/10 border border-white/20 text-white rounded-xl text-sm font-bold flex items-center gap-3 cursor-default hover:bg-white/20 transition-colors shadow-sm">
+                      {skill}
+                      <button onClick={() => removeSkill(skill)} className="text-gray-400 hover:text-red-400 transition-colors cursor-pointer"><X size={16} strokeWidth={3} /></button>
+                    </span>
+                  ))}
+                </div>
               </div>
 
-              <div className="flex flex-wrap gap-2 pt-2">
-                {userData.skills.map((skill) => (
-                  <span key={skill} className="px-4 py-2 bg-white/10 border border-white/20 text-white rounded-xl text-sm font-bold flex items-center gap-3 cursor-default hover:bg-white/20 transition-colors shadow-sm">
-                    {skill}
-                    <button onClick={() => removeSkill(skill)} className="text-gray-400 hover:text-red-400 transition-colors cursor-pointer"><X size={16} strokeWidth={3} /></button>
-                  </span>
+              {/* --- VISUAL DIVIDER --- */}
+              <div className="w-full h-px bg-white/10" />
+
+              {/* --- 2. EDUCATION SECTION --- */}
+              <div className="space-y-6">
+                <div className="flex items-center gap-2 mb-2">
+                  <GraduationCap className="w-5 h-5 text-violet-400" />
+                  <h2 className="text-sm font-black text-white uppercase tracking-widest">Education History</h2>
+                </div>
+
+                <button onClick={addEducation} className="w-full py-5 border-2 border-dashed border-white/20 hover:border-violet-400 rounded-2xl text-gray-300 hover:text-white font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all group bg-white/5 hover:bg-violet-500/20 cursor-pointer hover:scale-[1.02] active:scale-[0.98]">
+                  <Plus size={20} className="group-hover:scale-125 transition-transform" /> Add Education
+                </button>
+
+                <p className="text-xs text-gray-400">
+                  Empty entries are ignored automatically. If all fields are blank, this section stays hidden in preview.
+                </p>
+
+                {(userData.education || []).map((edu: any, index: number) => (
+                  <div key={`edu-${index}`} className="p-6 rounded-2xl border border-white/10 bg-[#111111] space-y-5 relative">
+                    <button onClick={() => removeEducation(index)} className="absolute top-4 right-4 text-gray-500 hover:text-red-400 p-2 bg-white/5 hover:bg-red-500/10 rounded-full transition-colors z-10 cursor-pointer" title="Delete Education">
+                      <Trash2 size={16} />
+                    </button>
+                    <InputField label="School / University" value={edu.school || ""} onChange={(e: any) => updateEducation(index, "school", e.target.value)} placeholder="e.g. Stanford University" />
+                    <InputField label="Degree" value={edu.degree || ""} onChange={(e: any) => updateEducation(index, "degree", e.target.value)} placeholder="e.g. B.S. in Computer Science" />
+                    <InputField label="Duration" value={edu.duration || ""} onChange={(e: any) => updateEducation(index, "duration", e.target.value)} placeholder="e.g. 2018 - 2022" />
+                    <InputField label="Location" value={edu.location || ""} onChange={(e: any) => updateEducation(index, "location", e.target.value)} placeholder="e.g. Boston, MA" />
+                  </div>
                 ))}
               </div>
-            </motion.div>
-          )}
 
-          {activeTab === "projects" && (
-            <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} className="space-y-6">
-              <button onClick={addProject} className="w-full py-5 border-2 border-dashed border-white/20 hover:border-violet-400 rounded-2xl text-gray-300 hover:text-white font-black text-sm uppercase tracking-wider flex items-center justify-center gap-2 transition-all group bg-white/5 hover:bg-violet-500/20 cursor-pointer hover:scale-[1.02] active:scale-[0.98]">
-                <Plus size={20} className="group-hover:scale-125 transition-transform" /> Add New Project
-              </button>
-
-              <DragDropContext onDragEnd={handleDragEnd}>
-                <Droppable droppableId="projects-list">
-                  {(provided) => (
-                    <div {...provided.droppableProps} ref={provided.innerRef} className="space-y-6">
-                      {userData.projects.map((project: any, index: number) => (
-                        <Draggable key={project.id} draggableId={project.id} index={index}>
-                          {(provided, snapshot) => (
-                            <div
-                              ref={provided.innerRef}
-                              {...provided.draggableProps}
-                              className={`p-6 md:p-8 rounded-3xl border relative transition-all bg-[#111111] ${snapshot.isDragging
-                                ? 'border-violet-400 shadow-[0_0_40px_rgba(139,92,246,0.3)] scale-[1.02] z-50'
-                                : 'border-white/10 shadow-xl hover:border-white/30'
-                                }`}
-                            >
-                              <div {...provided.dragHandleProps} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white cursor-grab active:cursor-grabbing p-2">
-                                <GripVertical size={20} />
-                              </div>
-
-                              <button onClick={() => removeProject(index)} className="absolute top-5 right-5 text-gray-500 hover:text-red-400 p-2 bg-white/5 hover:bg-red-500/10 rounded-full transition-colors z-10 cursor-pointer" title="Delete Project">
-                                <Trash2 size={18} />
-                              </button>
-
-                              <div className="space-y-6 pl-8">
-                                <InputField label="Project Title" value={project.title} onChange={(e: any) => updateProject(index, "title", e.target.value)} placeholder="e.g. E-Commerce Platform" />
-                                <TextAreaField label="Description" value={project.desc} onChange={(e: any) => updateProject(index, "desc", e.target.value)} placeholder="What did you build?" />
-                                <InputField label="Tech Stack (Comma Separated)" value={project.tech.join(", ")} onChange={(e: any) => updateProject(index, "tech", e.target.value)} placeholder="React, Node.js, Stripe" />
-
-                                <div className="grid grid-cols-1 gap-5 pt-2">
-                                  <IconInputField icon={<Globe size={16} />} label="Live URL" value={project.link} onChange={(e: any) => updateProject(index, "link", e.target.value)} placeholder="https://" />
-                                  <IconInputField icon={<Github size={16} />} label="GitHub URL" value={project.github} onChange={(e: any) => updateProject(index, "github", e.target.value)} placeholder="https://github.com/..." />
-                                </div>
-                              </div>
-                            </div>
-                          )}
-                        </Draggable>
-                      ))}
-                      {provided.placeholder}
-                    </div>
-                  )}
-                </Droppable>
-              </DragDropContext>
             </motion.div>
           )}
 

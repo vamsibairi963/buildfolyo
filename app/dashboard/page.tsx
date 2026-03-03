@@ -449,7 +449,7 @@ export default function DashboardPage() {
                 Launch Studio <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Link>
               <Link href="/templates" className="px-8 py-4 bg-[#111] text-gray-300 text-sm font-bold uppercase tracking-widest rounded-2xl hover:bg-white/10 hover:text-white transition-colors border border-white/5 flex items-center gap-2">
-                <LayoutTemplate className="w-4 h-4" /> Swap Core
+                <LayoutTemplate className="w-4 h-4" /> Change Template
               </Link>
             </div>
           </div>
