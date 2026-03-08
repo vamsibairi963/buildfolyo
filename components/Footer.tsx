@@ -71,8 +71,8 @@ const Footer = () => {
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-violet-500 shrink-0 mt-0.5" />
                 <span>
-                  123 Builder Street, Tech Park<br />
-                  Hyderabad, Telangana 500081<br />
+                   
+                  Kakinada, Andhrapradesh 533005<br />
                   India
                 </span>
               </li>

@@ -36,7 +36,7 @@ export default function Hero() {
   const [terminalStep, setTerminalStep] = useState(0);
 
   const terminalLogs = [
-    "> Initializing Folyo Engine v2.0.4...",
+    "> Initializing Folyo Engine v1.0.4...",
     "> Establishing secure handshake with GitHub...",
     "> Fetching repository data & analyzing commits...",
     "> Compiling React architectures (342 modules)...",
@@ -105,7 +105,7 @@ export default function Hero() {
               <span className="flex items-center justify-center w-4 h-4 rounded-full bg-violet-500/20">
                   <Zap className="w-2.5 h-2.5 text-violet-400" />
               </span>
-              <span className="text-[11px] font-bold text-gray-300 uppercase tracking-widest">Engine 2.0 Live</span>
+              <span className="text-[11px] font-bold text-gray-300 uppercase tracking-widest">Engine 1.0 Live</span>
             </motion.div>
 
             <motion.div variants={fadeUp}>

@@ -3,9 +3,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Menu, X, ChevronRight, Layout } from "lucide-react";
-// 👇 FIX: Imported the correct Clerk UI components to prevent the auth flash
 import { UserButton, ClerkLoading, ClerkLoaded, SignedIn, SignedOut } from "@clerk/nextjs"; 
-import FolyoLogo from "@/components/FolyoLogo";
+import { motion } from "framer-motion";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -15,12 +14,76 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           
-          {/* --- LEFT: LOGO --- */}
-          <Link href="/" className="flex items-center gap-2 group">
-            <FolyoLogo className="transition-transform duration-300 group-hover:scale-105" />
-            <span className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white to-gray-300">
-              Folyo
-            </span>
+          {/* --- LEFT: SUPER EXCITING MOTION LOGO --- */}
+          <Link href="/" className="flex items-center gap-2.5 group">
+            {/* Animated Geometric Icon */}
+            <motion.svg
+              width="32"
+              height="32"
+              viewBox="0 0 32 32"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              className="text-white group-hover:text-violet-400 transition-colors duration-500"
+            >
+              <motion.path
+                d="M16 2 L30 9 L16 16 L2 9 L16 2Z"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 1.5, ease: "easeInOut" }}
+              />
+              <motion.path
+                d="M2 16 L16 23 L30 16"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 1.5, delay: 0.25, ease: "easeInOut" }}
+              />
+              <motion.path
+                d="M2 23 L16 30 L30 23"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{ duration: 1.5, delay: 0.5, ease: "easeInOut" }}
+              />
+            </motion.svg>
+
+            {/* Excellent White Typography */}
+            <div className="flex items-baseline overflow-hidden">
+              <motion.span 
+                initial={{ y: 20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.5, delay: 0.8 }}
+                className="text-2xl font-black text-white tracking-tighter"
+              >
+                Build
+              </motion.span>
+              <motion.span 
+                initial={{ y: 20, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.5, delay: 0.9 }}
+                className="text-2xl font-medium text-white/90 tracking-tighter"
+              >
+                Folyo
+              </motion.span>
+              <motion.span 
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ type: "spring", delay: 1.2 }}
+                className="text-violet-500 font-black text-3xl leading-[0]"
+              >
+                .
+              </motion.span>
+            </div>
           </Link>
 
           {/* --- CENTER: LINKS (Desktop Only) --- */}
@@ -46,7 +109,7 @@ const Navbar = () => {
                  <div className="flex items-center gap-4">
                     <Link 
                       href="/dashboard"
-                      className="flex items-center gap-2 px-4 py-2 text-sm font-bold text-white bg-violet-600 rounded-full hover:bg-violet-500 transition-all shadow-lg shadow-violet-500/20"
+                      className="flex items-center gap-2 px-4 py-2 text-sm font-bold text-white bg-violet-600 rounded-full hover:bg-violet-500 transition-all shadow-[0_0_20px_rgba(139,92,246,0.3)]"
                     >
                       <Layout className="w-4 h-4" />Dashboard
                     </Link>
@@ -58,13 +121,13 @@ const Navbar = () => {
                  <div className="flex items-center gap-4">
                     <Link 
                       href="/sign-in"
-                      className="text-base font-medium text-gray-700 hover:text-violet-600 hover:font-bold dark:text-gray-300 dark:hover:text-white transition-all"
+                      className="text-sm font-bold text-white/70 hover:text-white transition-all"
                     >
                       Log in
                     </Link>
                     <Link
                       href="/sign-up"
-                      className="flex items-center gap-1 px-5 py-2.5 text-base font-medium text-white bg-violet-600 rounded-full hover:bg-violet-500 transition-all shadow-lg shadow-violet-500/20 hover:scale-105 active:scale-95"
+                      className="flex items-center gap-1 px-5 py-2.5 text-sm font-bold text-black bg-white rounded-full hover:bg-gray-200 transition-all shadow-lg hover:scale-105 active:scale-95"
                     >
                       Sign up
                       <ChevronRight className="w-4 h-4" />
@@ -91,7 +154,7 @@ const Navbar = () => {
             
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-md text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
+              className="p-2 rounded-md text-white/70 hover:text-white hover:bg-white/10"
             >
               {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -101,23 +164,24 @@ const Navbar = () => {
 
       {/* --- MOBILE MENU (Slide Down) --- */}
       {isOpen && (
-        <div className="md:hidden border-t border-gray-200 dark:border-gray-800 bg-white/95 dark:bg-gray-950/95 backdrop-blur-xl">
+        <div className="md:hidden border-t border-white/10 bg-[#050505]/95 backdrop-blur-xl">
           <div className="px-4 pt-2 pb-6 space-y-2">
             <MobileLink href="/">Home</MobileLink>
             <MobileLink href="/templates">Templates</MobileLink>
             <MobileLink href="#features">Features</MobileLink>
+            <MobileLink href="/pricing">Pricing</MobileLink>
             
-            <div className="pt-4 mt-4 border-t border-gray-200 dark:border-gray-700 flex flex-col gap-3">
+            <div className="pt-4 mt-4 border-t border-white/10 flex flex-col gap-3">
               
               <ClerkLoading>
-                 <div className="w-full h-12 bg-gray-200 dark:bg-zinc-800 rounded-lg animate-pulse"></div>
+                 <div className="w-full h-12 bg-white/10 rounded-lg animate-pulse"></div>
               </ClerkLoading>
 
               <ClerkLoaded>
                 <SignedIn>
                    <Link
                     href="/dashboard"
-                    className="w-full text-center py-3 rounded-lg bg-violet-600 text-white font-medium hover:bg-violet-500 shadow-lg shadow-violet-500/25 text-base flex items-center justify-center gap-2"
+                    className="w-full text-center py-3 rounded-xl bg-violet-600 text-white font-bold shadow-lg flex items-center justify-center gap-2"
                    >
                      <Layout className="w-4 h-4" /> Dashboard
                    </Link>
@@ -126,13 +190,13 @@ const Navbar = () => {
                 <SignedOut>
                     <Link
                       href="/sign-in"
-                      className="w-full text-center py-3 rounded-lg border border-gray-200 dark:border-gray-700 text-gray-900 dark:text-white font-medium hover:bg-gray-50 dark:hover:bg-gray-800 text-base"
+                      className="w-full text-center py-3 rounded-xl border border-white/20 text-white font-bold hover:bg-white/5"
                     >
                       Log in
                     </Link>
                     <Link
                       href="/sign-up"
-                      className="w-full text-center py-3 rounded-lg bg-violet-600 text-white font-medium hover:bg-violet-500 shadow-lg shadow-violet-500/25 text-base"
+                      className="w-full text-center py-3 rounded-xl bg-white text-black font-bold hover:bg-gray-200 shadow-lg"
                     >
                       Sign up
                     </Link>
@@ -151,7 +215,7 @@ const Navbar = () => {
 const NavLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
   <Link 
     href={href} 
-    className="text-base font-medium text-gray-600 dark:text-gray-300 hover:text-violet-600 dark:hover:text-white hover:font-bold transition-all"
+    className="text-sm font-bold text-white/70 hover:text-white transition-all"
   >
     {children}
   </Link>
@@ -160,7 +224,7 @@ const NavLink = ({ href, children }: { href: string; children: React.ReactNode }
 const MobileLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
   <Link
     href={href}
-    className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 hover:text-violet-600 hover:font-bold transition-all"
+    className="block px-4 py-3 rounded-xl text-base font-bold text-white/70 hover:bg-white/10 hover:text-white transition-all"
   >
     {children}
   </Link>
