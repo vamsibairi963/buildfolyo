@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Github, Twitter, Linkedin, MapPin, Mail, Phone } from "lucide-react";
+import { Github, Linkedin, MapPin, Mail, Phone } from "lucide-react";
 import { useAuth } from "@clerk/nextjs"; 
-import FolyoLogo from "@/components/FolyoLogo";
 
 const Footer = () => {
   const { isLoaded, isSignedIn } = useAuth();
@@ -20,7 +19,7 @@ const Footer = () => {
                 Ready to get hired?
               </h2>
               <p className="text-violet-200 text-lg max-w-md font-medium">
-                Join top developers building their career with Folyo today.
+                Join top developers building their career with BuildFolyo today.
               </p>
             </div>
             <Link
@@ -37,20 +36,20 @@ const Footer = () => {
           
           {/* Brand Column */}
           <div className="lg:col-span-1">
-            <Link href="/" className="flex items-center gap-3 mb-6">
-              <FolyoLogo />
-              <span className="text-2xl font-black text-white tracking-tighter">
-                Folyo<span className="text-violet-500">.</span>
+            <Link href="/" className="flex items-center gap-3 mb-6 hover:opacity-80 transition-opacity">
+              {/* Replaced FolyoLogo with matching text logo from Navbar */}
+              <span className="text-3xl font-black text-white tracking-tighter">
+                Build<span className="text-violet-500">Folyo.</span>
               </span>
             </Link>
             <p className="text-gray-400 text-sm leading-relaxed mb-8 font-medium">
               The premium portfolio builder designed for developers. Turn your GitHub into a high-end resume in seconds.
             </p>
-            {/* Social Icons */}
+            {/* Social Icons - FIXED FOR PAYMENT GATEWAY REVIEW */}
             <div className="flex gap-3">
-              <SocialLink href="#" icon={<Twitter className="w-4 h-4" />} />
-              <SocialLink href="#" icon={<Github className="w-4 h-4" />} />
-              <SocialLink href="#" icon={<Linkedin className="w-4 h-4" />} />
+              {/* 👇 CHANGE THESE TO YOUR PERSONAL LINKS */}
+              <SocialLink href="https://github.com/vamsibairi963" icon={<Github className="w-5 h-5" />} />
+              <SocialLink href="https://linkedin.com/in/vamsibairi" icon={<Linkedin className="w-5 h-5" />} />
             </div>
           </div>
 
@@ -71,15 +70,15 @@ const Footer = () => {
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-violet-500 shrink-0 mt-0.5" />
                 <span>
-                   
-                  Kakinada, Andhrapradesh 533005<br />
+                  4-175, Manikyanagar<br />
+                  Kakinada, Andhra Pradesh 533005<br />
                   India
                 </span>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-4 h-4 text-violet-500 shrink-0" />
-                <a href="mailto:support@buildfolyo.in" className="hover:text-white transition-colors">
-                  support@buildfolyo.in
+                <a href="mailto:buildfolyo.support@gmail.com" className="hover:text-white transition-colors">
+                  buildfolyo.support@gmail.com  
                 </a>
               </li>
               <li className="flex items-center gap-3">
@@ -104,7 +103,8 @@ const Footer = () => {
         {/* --- 3. BOTTOM BAR: COPYRIGHT --- */}
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-sm font-medium text-gray-500">
-            © {new Date().getFullYear()} Folyo (buildfolyo.in). All rights reserved.
+            {/* 👇 THIS IS THE MOST IMPORTANT CHANGE FOR APPROVAL */}
+            © {new Date().getFullYear()} Bairi Labs. All rights reserved.
           </p>
           <div className="flex items-center gap-2 text-xs font-bold text-gray-500">
             <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse shadow-[0_0_10px_rgba(34,197,94,0.5)]" />
@@ -131,12 +131,14 @@ const FooterLink = ({ href, children }: { href: string; children: React.ReactNod
 );
 
 const SocialLink = ({ href, icon }: { href: string; icon: React.ReactNode }) => (
-  <Link
+  <a
     href={href}
+    target="_blank"
+    rel="noopener noreferrer"
     className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 text-gray-400 hover:bg-violet-600 hover:text-white transition-all duration-300"
   >
     {icon}
-  </Link>
+  </a>
 );
 
 export default Footer;
