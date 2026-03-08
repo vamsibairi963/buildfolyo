@@ -1,10 +1,23 @@
 "use client";
 
+import { useState } from "react";
 import { Check, Sparkles, Clock, Zap, ShieldCheck, ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
-import { motion,Variants } from "framer-motion";
+import { motion, Variants } from "framer-motion";
+
+import { load } from "@cashfreepayments/cashfree-js";
+
+type CashfreeMode = "sandbox" | "production";
+
+type CreateOrderResponse = {
+  payment_session_id?: string;
+  error?: string;
+};
 
 export default function PricingPage() {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
   const features = [
     "Full access to all Pro Templates",
     "Download Source Code for Pro Templates",
@@ -26,6 +39,41 @@ export default function PricingPage() {
   const itemVariants: Variants = {
     hidden: { opacity: 0, y: 20 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
+  };
+
+  const cashfreeMode: CashfreeMode =
+    process.env.NEXT_PUBLIC_CASHFREE_ENVIRONMENT?.toLowerCase() === "production"
+      ? "production"
+      : "sandbox";
+
+  const handlePayment = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/create-cashfree-order", { method: "POST" });
+      const data = ((await res.json().catch(() => ({}))) || {}) as CreateOrderResponse;
+
+      if (!res.ok || !data.payment_session_id) {
+        throw new Error(data.error || "Could not initialize payment. Please try again.");
+      }
+
+      const cashfree = await load({ mode: cashfreeMode });
+      if (!cashfree) {
+        throw new Error("Payment SDK failed to initialize. Please refresh and try again.");
+      }
+
+      await cashfree.checkout({
+        paymentSessionId: data.payment_session_id,
+        redirectTarget: "_modal",
+      });
+    } catch (error) {
+      const message =
+        error instanceof Error ? error.message : "Could not initialize payment. Please try again.";
+      console.error("Payment failed:", error);
+      setError(message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -93,7 +141,6 @@ export default function PricingPage() {
               </div>
             </div>
 
-            {/* The Card (Buggy hover effects removed, replaced with static premium glow) */}
             <div className="bg-zinc-950/80 backdrop-blur-2xl border border-white/10 rounded-[2rem] p-8 md:p-10 shadow-2xl relative overflow-hidden border-t-violet-500/30">
               
               <div className="absolute -top-24 -right-24 w-48 h-48 bg-violet-600/20 blur-[60px] rounded-full pointer-events-none" />
@@ -115,14 +162,17 @@ export default function PricingPage() {
                   </div>
                 </div>
 
-                {/* Smooth CTA Button using Motion */}
+                {/* --- UPDATED: The actual Checkout Button with onClick attached --- */}
                 <motion.button 
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.98 }}
-                  className="w-full py-4 cursor-pointer rounded-xl font-black text-lg mb-10 bg-white text-black hover:bg-violet-600 hover:text-white transition-colors duration-300 shadow-[0_0_20px_rgba(255,255,255,0.1)] flex items-center justify-center gap-2"
+                  onClick={handlePayment}
+                  disabled={loading}
+                  whileHover={!loading ? { scale: 1.02 } : undefined}
+                  whileTap={!loading ? { scale: 0.98 } : undefined}
+                  className="w-full py-4 cursor-pointer rounded-xl font-black text-lg mb-10 bg-white text-black hover:bg-violet-600 hover:text-white transition-colors duration-300 shadow-[0_0_20px_rgba(255,255,255,0.1)] flex items-center justify-center gap-2 disabled:opacity-75 disabled:cursor-not-allowed"
                 >
-                  Claim Offer Now <ArrowRight size={20} />
+                  {loading ? "Connecting securely..." : <>Claim Offer Now <ArrowRight size={20} /></>}
                 </motion.button>
+                {error ? <p className="mb-6 text-sm text-red-400">{error}</p> : null}
 
                 {/* Features List */}
                 <div className="space-y-4">
