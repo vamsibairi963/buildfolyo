@@ -5,8 +5,37 @@ import "./globals.css";
 import { CSPostHogProvider } from "@/components/PostHogProvider";
 
 export const metadata: Metadata = {
-  title: "Folyo - Build Your Portfolio",
-  description: "The fastest way for developers to build a portfolio.",
+  title: "BuildFolyo | Premium Developer Portfolios in Seconds",
+  description: "Turn your GitHub into a high-end, professional developer portfolio in seconds. Get hired faster with BuildFolyo.",
+  keywords: ["developer portfolio", "github resume", "software engineer portfolio builder", "nextjs portfolio", "BuildFolyo"],
+  authors: [{ name: "Vamsi Bairi" }],
+  creator: "Bairi Labs",
+  
+  // Open Graph (For WhatsApp, LinkedIn, Discord, etc.)
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://buildfolyo.in",
+    title: "BuildFolyo | Premium Developer Portfolios in Seconds",
+    description: "Turn your GitHub into a high-end, professional developer portfolio in seconds.",
+    siteName: "BuildFolyo",
+    images: [
+      {
+        url: "https://buildfolyo.in/og-image.png", // This is the banner image!
+        width: 1200,
+        height: 630,
+        alt: "BuildFolyo Dashboard Preview",
+      },
+    ],
+  },
+
+  // Twitter / X Cards
+  twitter: {
+    card: "summary_large_image",
+    title: "BuildFolyo | Premium Developer Portfolios",
+    description: "Turn your GitHub into a high-end developer portfolio in seconds.",
+    images: ["https://buildfolyo.in/og-image.png"], 
+  },
 };
 
 export default function RootLayout({
