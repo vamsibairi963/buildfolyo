@@ -3,6 +3,7 @@
 
 html,
 body {
+  min-height: 100%;
   background-color: #000;
 }
 
@@ -11,7 +12,7 @@ html {
 }
 
 body {
-  overscroll-behavior-y: none;
+  overflow-x: hidden;
 }
 
 @media (prefers-reduced-motion: reduce) {

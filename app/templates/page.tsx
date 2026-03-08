@@ -277,7 +277,7 @@ export default function TemplatesPage() {
                     </a>
 
                     {!selectedTemplate.isPremium ? (
-                      <a href="https://github.com/vamsi/folyo" target="_blank" className="flex flex-col items-center justify-center gap-1.5 py-4 bg-gray-900 dark:bg-zinc-800 border border-gray-800 text-white rounded-xl font-semibold hover:bg-black dark:hover:bg-zinc-700 transition-colors text-sm cursor-pointer">
+                      <a href="https://github.com/alexfypp/folyo" target="_blank" className="flex flex-col items-center justify-center gap-1.5 py-4 bg-gray-900 dark:bg-zinc-800 border border-gray-800 text-white rounded-xl font-semibold hover:bg-black dark:hover:bg-zinc-700 transition-colors text-sm cursor-pointer">
                         <Github className="w-5 h-5 text-gray-400" />
                         Source
                       </a>

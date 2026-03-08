@@ -319,7 +319,7 @@ const INITIAL_DATA = {
   role: "Software Engineer",
   location: "",
   bio: "I build things for the web.",
-  email: "vamsi@example.com",
+  email: "alexfyp@example.com",
   theme: "default",
   socials: { github: "", linkedin: "", twitter: "", leetcode: "", resume: "" },
   skills: ["React", "Next.js", "TypeScript"],
