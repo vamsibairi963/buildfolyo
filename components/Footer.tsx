@@ -70,7 +70,6 @@ const Footer = () => {
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-violet-500 shrink-0 mt-0.5" />
                 <span>
-                  4-175, Manikyanagar<br />
                   Kakinada, Andhra Pradesh 533005<br />
                   India
                 </span>
