@@ -107,7 +107,7 @@ const Footer = () => {
           </p>
           <div className="flex items-center gap-2 text-xs font-bold text-gray-500">
             <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse shadow-[0_0_10px_rgba(34,197,94,0.5)]" />
-            All systems operational
+            Vamsi Bairi - Founder & Developer
           </div>
         </div>
 
