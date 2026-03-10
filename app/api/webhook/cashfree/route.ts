@@ -1,31 +1,60 @@
 import { NextResponse } from "next/server";
-import { Cashfree } from "cashfree-pg";
+import { connectToDatabase } from "@/lib/db"; // Adjust to your DB connection path
+import User from "@/lib/models/User";
 
 export async function POST(req: Request) {
-  const rawBody = await req.text();
-  const signature = req.headers.get("x-cf-signature");
-
   try {
-    // 1. Verify the signature (Prevents hackers from faking payments)
-    // Note: Use your LIVE Secret Key here
-    
+    const rawBody = await req.text();
     const event = JSON.parse(rawBody);
 
+    // Verify this is a successful payment event
     if (event.type === "PAYMENT_SUCCESS_WEBHOOK") {
-      const orderId = event.data.order.order_id;
       const customerEmail = event.data.customer_details.customer_email;
+      const orderId = event.data.order.order_id;
+      const amountPaid = event.data.order.order_amount;
 
-      // 2. UPDATE YOUR DATABASE HERE
-      // await db.user.update({
-      //   where: { email: customerEmail },
-      //   data: { isPro: true, plan: "PRO_3_MONTHS" }
-      // });
+      await connectToDatabase();
 
-      console.log(`User ${customerEmail} upgraded to PRO for order ${orderId}`);
+      // Logic to determine plan duration based on amount paid
+      let planName = "FREE";
+      let expiryDate = null;
+
+      if (amountPaid === 999) { // Yearly Plan
+        planName = "PRO_YEARLY";
+        expiryDate = new Date();
+        expiryDate.setFullYear(expiryDate.getFullYear() + 1);
+      } else if (amountPaid === 2499) { // Lifetime Plan
+        planName = "PRO_LIFETIME";
+        expiryDate = new Date("2099-12-31"); 
+      }
+
+      // Find the user by email and upgrade them!
+      const updatedUser = await User.findOneAndUpdate(
+        { email: customerEmail },
+        { 
+          $set: { 
+            isPro: true, 
+            plan: planName,
+            "subscriptionDetails.orderId": orderId,
+            "subscriptionDetails.activatedAt": new Date(),
+            "subscriptionDetails.expiresAt": expiryDate
+          } 
+        },
+        { new: true }
+      );
+
+      if (updatedUser) {
+        console.log(`🎉 SUCCESS: Upgraded ${customerEmail} to ${planName}`);
+      } else {
+        console.error(`🚨 ALERT: Paid user ${customerEmail} not found in database!`);
+      }
     }
 
-    return NextResponse.json({ status: "ok" });
-  } catch (err) {
-    return NextResponse.json({ error: "Webhook Error" }, { status: 400 });
+    // Always return 200 OK so Cashfree knows you received the message
+    return NextResponse.json({ status: "Webhook Processed" });
+    
+  } catch (error) {
+    console.error("Webhook Error:", error);
+    return NextResponse.json({ error: "Webhook Failed" }, { status: 500 });
   }
 }

@@ -1,37 +1,69 @@
 import { NextResponse } from "next/server";
 import { Cashfree, CFEnvironment } from "cashfree-pg";
+import { currentUser } from "@clerk/nextjs/server"; 
 
-// Initialize with PRODUCTION environment
+// 1. DYNAMIC ENVIRONMENT: Reads from .env.local automatically
+const cashfreeEnvironment = 
+  process.env.NEXT_PUBLIC_CASHFREE_ENVIRONMENT === "PRODUCTION" 
+    ? CFEnvironment.PRODUCTION 
+    : CFEnvironment.SANDBOX;
+
+// Initialize Cashfree
 const cashfree = new Cashfree(
-  CFEnvironment.PRODUCTION, 
+  cashfreeEnvironment, 
   process.env.CASHFREE_APP_ID!,
   process.env.CASHFREE_SECRET_KEY!
 );
 
 export async function POST(req: Request) {
   try {
-    const orderId = "order_" + Date.now();
+    const user = await currentUser();
+    if (!user) {
+      return NextResponse.json({ error: "Unauthorized. Please log in." }, { status: 401 });
+    }
+
+    const body = await req.json();
+    const { plan } = body; 
+
+    // Pricing Logic
+    let amount = 0;
+    if (plan === "yearly") {
+      amount = 39;
+    } else if (plan === "lifetime") {
+      amount = 99;
+    } else {
+      return NextResponse.json({ error: "Invalid plan selected" }, { status: 400 });
+    }
+
+    const orderId = `order_${Date.now()}_${user.id.slice(-6)}`;
+    const primaryEmail = user.emailAddresses.find(
+      (email) => email.id === user.primaryEmailAddressId
+    )?.emailAddress || "developer@buildfolyo.in";
+
+    const customerName = user.firstName 
+      ? `${user.firstName} ${user.lastName || ""}`.trim() 
+      : "Folyo Developer";
+
     const request = {
-      order_amount: 39, // Real launch price
+      order_amount: amount, 
       order_currency: "INR",
       order_id: orderId,
       customer_details: {
-        customer_id: "cust_" + Date.now(),
+        customer_id: user.id, 
+        customer_name: customerName,
+        customer_email: primaryEmail,
         customer_phone: "9999999999", 
-        customer_name: "Folyo Customer",
-        customer_email: "vamsi@buildfolyo.in",
       },
       order_meta: {
-        return_url: "https://buildfolyo.in/dashboard?order_id={order_id}",
+        return_url: "https://buildfolyo.in/pricing?status={order_status}",
       },
     };
 
-    // Correct V5 Method (No version string)
     const response = await cashfree.PGCreateOrder(request); 
     return NextResponse.json(response.data);
     
   } catch (error: any) {
-    console.error("Cashfree Prod Error:", error.response?.data || error.message);
+    console.error("Cashfree API Error:", error.response?.data || error.message);
     return NextResponse.json({ error: "Order creation failed" }, { status: 500 });
   }
 }

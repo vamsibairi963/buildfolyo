@@ -109,8 +109,9 @@ const Features = () => {
             </div>
             <div className="mt-6 flex items-center bg-[#0A0A0A] border border-white/10 rounded-xl p-3 shadow-inner transform group-hover:-translate-y-1 transition-transform duration-500 will-change-transform">
                 <span className="w-2 h-2 rounded-full bg-green-500 mr-2 shadow-[0_0_8px_rgba(34,197,94,0.6)] animate-pulse will-change-opacity"></span>
-                <span className="text-xs font-mono text-gray-500">folyo.dev/</span>
                 <span className="text-xs font-mono text-white font-bold">{typedName}<span className="animate-pulse text-fuchsia-400 will-change-opacity">|</span></span>
+                <span className="text-xs font-mono text-gray-500">.folyo.dev</span>
+                
             </div>
           </motion.div>
 

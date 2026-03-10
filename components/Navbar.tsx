@@ -1,13 +1,39 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, X, ChevronRight, Layout } from "lucide-react";
-import { UserButton, ClerkLoading, ClerkLoaded, SignedIn, SignedOut } from "@clerk/nextjs"; 
+import { Menu, X, ChevronRight, Layout, Sparkles } from "lucide-react";
+import { UserButton, ClerkLoading, ClerkLoaded, SignedIn, SignedOut, useAuth } from "@clerk/nextjs"; 
 import { motion } from "framer-motion";
+import { getUserPortfolio } from "@/lib/actions/user.actions";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [isPro, setIsPro] = useState(false);
+  const { isLoaded, isSignedIn } = useAuth();
+
+  useEffect(() => {
+    if (!isLoaded) return;
+    if (!isSignedIn) {
+      setIsPro(false);
+      return;
+    }
+
+    let isMounted = true;
+
+    const loadProStatus = async () => {
+      const dbUser = await getUserPortfolio();
+      if (isMounted) {
+        setIsPro(Boolean(dbUser?.isPro));
+      }
+    };
+
+    loadProStatus();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [isLoaded, isSignedIn]);
 
   return (
     <nav className="fixed top-0 w-full z-50 border-b border-white/10 bg-black/85 md:bg-black/70 md:backdrop-blur-md transition-all [transform:translateZ(0)]">
@@ -113,6 +139,21 @@ const Navbar = () => {
                     >
                       <Layout className="w-4 h-4" />Dashboard
                     </Link>
+                    {isPro && (
+                      <motion.div 
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        className="relative group cursor-default flex items-center justify-center"
+                      >
+                        <div className="absolute inset-0 bg-gradient-to-r from-violet-600 to-fuchsia-600 blur-md opacity-40 group-hover:opacity-75 transition-opacity duration-500 rounded-full" />
+                        <div className="relative flex items-center gap-1.5 px-3 py-1 bg-zinc-950/80 border border-violet-500/30 rounded-full backdrop-blur-sm">
+                          <Sparkles size={14} className="text-violet-400" />
+                          <span className="text-xs font-black uppercase tracking-widest bg-clip-text text-transparent bg-gradient-to-r from-violet-400 to-fuchsia-400">
+                            PRO
+                          </span>
+                        </div>
+                      </motion.div>
+                    )}
                     <UserButton afterSignOutUrl="/" />
                  </div>
               </SignedIn>
