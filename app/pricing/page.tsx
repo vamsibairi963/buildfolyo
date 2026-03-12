@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect, Suspense } from "react";
-import { useSearchParams } from "next/navigation";
-import { Check, Sparkles, Clock, Zap, ShieldCheck, ArrowRight, Infinity } from "lucide-react";
+import { useSearchParams, useRouter } from "next/navigation";
+import { Check, Sparkles, Zap, ShieldCheck, ArrowRight, Code2, Globe, Infinity, Terminal } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import { motion, Variants } from "framer-motion";
 import { load } from "@cashfreepayments/cashfree-js";
@@ -16,22 +16,13 @@ type CreateOrderResponse = {
   error?: string;
 };
 
-type BillingCycle = "yearly" | "lifetime";
+type PlanTier = "pro" | "developer";
 
 function PricingContent() {
-  const [loading, setLoading] = useState(false);
+  const router = useRouter();
+  const [loading, setLoading] = useState<PlanTier | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [billingCycle, setBillingCycle] = useState<BillingCycle>("yearly");
   const searchParams = useSearchParams();
-
-  const features = [
-    "Full access to all Pro Templates",
-    "Custom Domain & Wildcard Support",
-    "Remove all Folyo Branding",
-    "Download Template Source Code",
-    "Advanced Analytics Dashboard",
-    "Priority Developer Support",
-  ];
 
   // --- Handle Post-Payment Popups & Effects ---
   useEffect(() => {
@@ -48,8 +39,8 @@ function PricingContent() {
       };
       frame();
 
-      toast.success("Welcome to BuildFolyo Pro!", {
-        description: "Your account has been upgraded. All premium features are unlocked.",
+      toast.success("Welcome to BuildFolyo Premium!", {
+        description: "Your account has been upgraded successfully.",
         icon: <Sparkles className="text-violet-400" />,
         style: { background: '#050505', border: '1px solid rgba(139, 92, 246, 0.3)', color: '#fff' }
       });
@@ -68,25 +59,24 @@ function PricingContent() {
 
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.2 } },
+    visible: { opacity: 1, transition: { staggerChildren: 0.15, delayChildren: 0.1 } },
   };
 
   const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { opacity: 0, y: 30 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
   };
 
   const cashfreeMode: CashfreeMode = process.env.NEXT_PUBLIC_CASHFREE_ENVIRONMENT?.toLowerCase() === "production" ? "production" : "sandbox";
 
-  const handlePayment = async () => {
-    setLoading(true);
+  const handlePayment = async (plan: PlanTier) => {
+    setLoading(plan);
     setError(null);
     try {
-      // Send the selected billing cycle to the backend
       const res = await fetch("/api/create-cashfree-order", { 
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan: billingCycle })
+        body: JSON.stringify({ plan })
       });
       const data = ((await res.json().catch(() => ({}))) || {}) as CreateOrderResponse;
 
@@ -106,111 +96,172 @@ function PricingContent() {
       console.error("Payment failed:", error);
       setError(message);
     } finally {
-      setLoading(false);
+      setLoading(null);
     }
   };
 
   return (
-    <div className="max-w-7xl mx-auto relative z-10 pt-28 pb-12 px-6 lg:px-12 flex-1 flex flex-col lg:flex-row items-center justify-center gap-16 lg:gap-8 w-full">
-      {/* LEFT COLUMN: Copy & Value Prop */}
-      <motion.div className="flex-1 w-full max-w-2xl text-center lg:text-left" variants={containerVariants} initial="hidden" animate="visible">
-        <motion.div variants={itemVariants} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-400 text-sm font-bold mb-8">
-          <Sparkles size={16} />
-          <span>Folyo Pro Launch Special</span>
-        </motion.div>
-        
-        <motion.h1 variants={itemVariants} className="text-5xl lg:text-7xl font-black tracking-tighter mb-6 leading-[1.1]">
-          Unlock your full <br />
+    <div className="max-w-[1400px] mx-auto relative z-10 pt-24 pb-20 px-6 lg:px-12 w-full flex flex-col items-center">
+      
+      {/* HEADER SECTION */}
+      <motion.div className="text-center max-w-3xl mb-16" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-400 text-sm font-bold mb-6">
+          <Zap size={16} />
+          <span>Limited Time Launch Prices</span>
+        </div>
+        <h1 className="text-5xl lg:text-6xl font-black tracking-tighter mb-6 leading-[1.1]">
+          Deploy your portfolio.<br />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 via-fuchsia-400 to-indigo-400">
-            developer potential.
+            Scale your career.
           </span>
-        </motion.h1>
-        
-        <motion.p variants={itemVariants} className="text-lg md:text-xl text-zinc-400 mb-10 leading-relaxed max-w-xl mx-auto lg:mx-0 font-medium">
-          Join top developers building world-class portfolios in seconds. Upgrade to Pro for custom domains, premium templates, and zero branding.
-        </motion.p>
-
-        <motion.div variants={itemVariants} className="flex items-center justify-center lg:justify-start gap-6 text-zinc-500 font-medium text-sm">
-           <div className="flex items-center gap-2"><ShieldCheck className="text-green-400" size={20} /> Secure Checkout</div>
-           <div className="w-1.5 h-1.5 rounded-full bg-zinc-800" />
-           <div className="flex items-center gap-2"><Zap className="text-yellow-400" size={20} /> Instant Access</div>
-        </motion.div>
+        </h1>
+        <p className="text-lg text-zinc-400 font-medium">
+          Choose the perfect architecture for your next big opportunity. Upgrade once, deploy forever.
+        </p>
+        {error && (
+          <div className="mt-6 p-4 bg-red-500/10 border border-red-500/20 text-red-400 rounded-xl text-sm font-bold">
+            {error}
+          </div>
+        )}
       </motion.div>
 
-      {/* RIGHT COLUMN: The Pricing Card */}
-      <motion.div initial={{ opacity: 0, scale: 0.95, filter: "blur(10px)" }} animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }} transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }} className="w-full max-w-md lg:w-[480px] shrink-0 relative">
-        
-        {/* The Animated Toggle */}
-        <div className="absolute -top-14 left-1/2 -translate-x-1/2 z-20 w-full max-w-[280px]">
-          <div className="bg-zinc-900/80 backdrop-blur-xl border border-white/10 p-1 rounded-full flex relative shadow-xl">
-            {/* Active Highlight Background */}
-            <motion.div 
-              className="absolute top-1 bottom-1 w-[calc(50%-4px)] bg-violet-600 rounded-full"
-              animate={{ left: billingCycle === "yearly" ? "4px" : "50%" }}
-              transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
-            />
-            <button onClick={() => setBillingCycle("yearly")} className={`relative z-10 w-1/2 py-2 text-sm font-bold transition-colors ${billingCycle === "yearly" ? "text-white" : "text-zinc-400 hover:text-white"}`}>
-              Yearly
-            </button>
-            <button onClick={() => setBillingCycle("lifetime")} className={`relative z-10 w-1/2 py-2 text-sm font-bold flex items-center justify-center gap-1 transition-colors ${billingCycle === "lifetime" ? "text-white" : "text-zinc-400 hover:text-white"}`}>
-              Lifetime <Infinity size={14} />
-            </button>
+      {/* PRICING GRID */}
+      <motion.div 
+        variants={containerVariants} 
+        initial="hidden" 
+        animate="visible" 
+        className="grid grid-cols-1 md:grid-cols-3 gap-8 w-full items-stretch"
+      >
+        {/* ========================================= */}
+        {/* 1. STARTER TIER                           */}
+        {/* ========================================= */}
+        <motion.div variants={itemVariants} className="bg-zinc-950/50 backdrop-blur-xl border border-white/10 rounded-[2rem] p-8 flex flex-col hover:border-white/20 transition-colors">
+          <div className="mb-6">
+            <h3 className="text-xl font-bold text-white mb-2 flex items-center gap-2"><Terminal size={20} className="text-zinc-400"/> Community</h3>
+            <p className="text-sm text-zinc-400 font-medium">Perfect for students and absolute beginners.</p>
           </div>
-        </div>
-
-        <div className="bg-zinc-950/80 backdrop-blur-2xl border border-white/10 rounded-[2rem] p-8 md:p-10 shadow-2xl relative overflow-hidden border-t-violet-500/30">
-          <div className="absolute -top-24 -right-24 w-48 h-48 bg-violet-600/20 blur-[60px] rounded-full pointer-events-none" />
-          
-          <div className="relative z-10 mt-2">
-            <div className="mb-8">
-              <h3 className="text-2xl font-black text-white mb-2">
-                {billingCycle === "yearly" ? "Pro Developer" : "Founder's Pass"}
-              </h3>
-              <p className="text-sm text-zinc-400 font-medium">
-                {billingCycle === "yearly" ? "Billed annually. Cancel anytime." : "Pay once. Yours forever."}
-              </p>
+          <div className="mb-8 flex flex-col h-[80px] justify-center">
+            <div className="flex items-baseline gap-2">
+              <span className="text-5xl font-black tracking-tighter text-white">₹0</span>
+              <span className="text-zinc-500 font-bold">/ forever</span>
             </div>
+          </div>
+          <button 
+            onClick={() => router.push("/sign-up")}
+            className="w-full py-3.5 rounded-xl font-bold text-base mb-8 bg-white/5 border border-white/10 text-white hover:bg-white/10 transition-colors flex items-center justify-center gap-2"
+          >
+            Start Building <ArrowRight size={18} />
+          </button>
+          <div className="space-y-4 flex-1">
+            <p className="text-xs font-black text-zinc-500 uppercase tracking-widest mb-4">Core Infrastructure:</p>
+            {[
+              "Access to 20+ Free Modules",
+              "Standard folyo.dev/username routing",
+              "Basic Analytics Dashboard",
+              "Community Support",
+            ].map((feature, idx) => (
+              <div key={idx} className="flex items-start gap-3 text-sm text-zinc-300 font-medium">
+                <Check size={16} className="text-zinc-500 shrink-0 mt-0.5" />
+                <span className="leading-snug">{feature}</span>
+              </div>
+            ))}
+          </div>
+        </motion.div>
 
-            {/* Dynamic Price Display */}
-            <div className="mb-10 flex flex-col h-[80px] justify-center">
-              <span className="text-zinc-500 line-through text-lg font-bold decoration-red-500/50 decoration-2 mb-1">
-                {billingCycle === "yearly" ? "₹999" : "₹1,999"}
-              </span>
+        {/* ========================================= */}
+        {/* 2. PRO ARCHITECT TIER                     */}
+        {/* ========================================= */}
+        <motion.div variants={itemVariants} className="bg-zinc-900/80 backdrop-blur-2xl border border-violet-500/30 rounded-[2rem] p-8 flex flex-col relative shadow-[0_0_40px_rgba(139,92,246,0.15)] transform md:-translate-y-4">
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-violet-600 text-white px-4 py-1 rounded-full text-xs font-black uppercase tracking-widest shadow-lg">
+            Most Popular
+          </div>
+          <div className="mb-6">
+            <h3 className="text-xl font-bold text-white mb-2 flex items-center gap-2"><Globe size={20} className="text-violet-400"/> Pro User</h3>
+            <p className="text-sm text-zinc-400 font-medium">For professionals ready to stand out.</p>
+          </div>
+          <div className="mb-8 flex flex-col h-[80px] justify-center">
+            <span className="text-zinc-500 line-through text-sm font-bold decoration-red-500/50 decoration-2 mb-1">₹499 (Save 92%)</span>
+            <div className="flex items-baseline gap-2">
+              <span className="text-5xl font-black tracking-tighter text-white">₹39</span>
+              <span className="text-violet-400 font-bold">/ lifetime</span>
+            </div>
+          </div>
+          <button 
+            onClick={() => handlePayment("pro")}
+            disabled={loading !== null}
+            className="w-full py-3.5 rounded-xl font-black text-base mb-8 bg-violet-600 text-white hover:bg-violet-500 transition-all shadow-[0_0_20px_rgba(139,92,246,0.3)] hover:shadow-[0_0_30px_rgba(139,92,246,0.5)] flex items-center justify-center gap-2 disabled:opacity-50"
+          >
+            {loading === "pro" ? "Processing..." : <>Claim Pro Deal <ArrowRight size={18} /></>}
+          </button>
+          <div className="space-y-4 flex-1">
+            <p className="text-xs font-black text-violet-400 uppercase tracking-widest mb-4">Everything in Free, plus:</p>
+            {[
+              "Unlock 60+ Premium Pro Modules",
+              "Custom Subdomain Integration",
+              "Remove all Folyo Branding",
+              "Advanced Visitor Analytics",
+              "Priority Email Support",
+            ].map((feature, idx) => (
+              <div key={idx} className="flex items-start gap-3 text-sm text-zinc-200 font-medium">
+                <div className="bg-violet-500/20 rounded-full p-0.5 mt-0.5"><Check size={12} className="text-violet-400 shrink-0 stroke-[3]" /></div>
+                <span className="leading-snug">{feature}</span>
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* ========================================= */}
+        {/* 3. PRO DEVELOPER TIER                     */}
+        {/* ========================================= */}
+        <motion.div variants={itemVariants} className="bg-zinc-950/80 backdrop-blur-xl border border-white/10 rounded-[2rem] p-8 flex flex-col relative hover:border-fuchsia-500/30 transition-colors group">
+          <div className="absolute -inset-0.5 bg-gradient-to-b from-fuchsia-500/20 to-transparent rounded-[2rem] opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+          
+          <div className="relative z-10">
+            <div className="mb-6">
+              <h3 className="text-xl font-bold text-white mb-2 flex items-center gap-2"><Code2 size={20} className="text-fuchsia-400"/> Pro Developer</h3>
+              <p className="text-sm text-zinc-400 font-medium">Own the code. Ultimate flexibility.</p>
+            </div>
+            <div className="mb-8 flex flex-col h-[80px] justify-center">
+              <span className="text-zinc-500 line-through text-sm font-bold decoration-red-500/50 decoration-2 mb-1">₹999 (Save 92%)</span>
               <div className="flex items-baseline gap-2">
-                <span className="text-6xl font-black tracking-tighter text-white">
-                  {billingCycle === "yearly" ? "₹39" : "₹999"}
-                </span>
-                <span className="text-zinc-400 font-bold tracking-wide">
-                  {billingCycle === "yearly" ? "/ year" : "/ forever"}
-                </span>
+                <span className="text-5xl font-black tracking-tighter text-white">₹79</span>
+                <span className="text-fuchsia-400 font-bold">/ lifetime</span>
               </div>
             </div>
-
-            <motion.button 
-              onClick={handlePayment}
-              disabled={loading}
-              whileHover={!loading ? { scale: 1.02 } : undefined}
-              whileTap={!loading ? { scale: 0.98 } : undefined}
-              className="w-full py-4 cursor-pointer rounded-xl font-black text-lg mb-10 bg-white text-black hover:bg-violet-600 hover:text-white transition-colors duration-300 shadow-[0_0_20px_rgba(255,255,255,0.1)] flex items-center justify-center gap-2 disabled:opacity-75 disabled:cursor-not-allowed"
+            <button 
+              onClick={() => handlePayment("developer")}
+              disabled={loading !== null}
+              className="w-full py-3.5 rounded-xl font-black text-base mb-8 bg-white text-black hover:bg-gray-200 transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)] flex items-center justify-center gap-2 disabled:opacity-50"
             >
-              {loading ? "Connecting securely..." : <>Claim {billingCycle === "yearly" ? "Yearly" : "Lifetime"} Deal <ArrowRight size={20} /></>}
-            </motion.button>
-            {error ? <p className="mb-6 text-sm text-red-400 font-medium text-center">{error}</p> : null}
-
-            <div className="space-y-4">
-              <p className="text-xs font-black text-zinc-500 uppercase tracking-widest mb-6">Everything Included:</p>
-              {features.map((feature, idx) => (
-                <div key={idx} className="flex items-start gap-4 text-sm text-zinc-300 font-medium">
-                  <div className="bg-violet-500/20 rounded-full p-1 mt-0.5">
-                    <Check size={14} className="text-violet-400 shrink-0 stroke-[3]" />
-                  </div>
+              {loading === "developer" ? "Processing..." : <>Claim Dev Deal <Code2 size={18} /></>}
+            </button>
+            <div className="space-y-4 flex-1">
+              <p className="text-xs font-black text-fuchsia-400 uppercase tracking-widest mb-4">Everything in Pro, plus:</p>
+              {[
+                "Download full Next.js Source Code",
+                "Self-host anywhere (Vercel, Netlify)",
+                "Commercial Usage Rights",
+                "Early access to beta templates",
+                "Direct Developer Discord Access",
+              ].map((feature, idx) => (
+                <div key={idx} className="flex items-start gap-3 text-sm text-zinc-200 font-medium">
+                  <div className="bg-fuchsia-500/20 rounded-full p-0.5 mt-0.5"><Check size={12} className="text-fuchsia-400 shrink-0 stroke-[3]" /></div>
                   <span className="leading-snug">{feature}</span>
                 </div>
               ))}
             </div>
           </div>
-        </div>
+        </motion.div>
+
       </motion.div>
+
+      {/* TRUST FOOTER */}
+      <motion.div variants={itemVariants} initial="hidden" animate="visible" className="mt-16 flex flex-wrap items-center justify-center gap-6 text-zinc-500 font-medium text-sm">
+         <div className="flex items-center gap-2"><ShieldCheck className="text-green-400" size={18} /> Bank-grade Security via Cashfree</div>
+         <div className="hidden sm:block w-1.5 h-1.5 rounded-full bg-zinc-800" />
+         <div className="flex items-center gap-2"><Infinity className="text-blue-400" size={18} /> One-time payment, yours forever</div>
+      </motion.div>
+
     </div>
   );
 }
@@ -220,11 +271,12 @@ export default function PricingPage() {
     <>
       <div className="min-h-screen bg-[#050505] text-white relative overflow-hidden flex flex-col">
         <Navbar />
+        {/* Background Grid & Blobs */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
         <div className="absolute top-1/4 left-0 w-[600px] h-[600px] bg-violet-600/10 blur-[120px] rounded-full pointer-events-none" />
-        <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none" />
+        <div className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-fuchsia-600/10 blur-[120px] rounded-full pointer-events-none" />
         
-        <Suspense fallback={<div className="flex-1 flex items-center justify-center">Loading...</div>}>
+        <Suspense fallback={<div className="flex-1 flex items-center justify-center font-bold tracking-widest text-violet-500 animate-pulse">INITIALIZING SECURE CHECKOUT...</div>}>
           <PricingContent />
         </Suspense>
       </div>
