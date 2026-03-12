@@ -25,12 +25,12 @@ export async function POST(req: Request) {
     const body = await req.json();
     const { plan } = body; 
 
-    // Pricing Logic
+    // 👇 UPDATED: Pricing Logic perfectly matches the new 3-Tier system
     let amount = 0;
-    if (plan === "yearly") {
+    if (plan === "pro") {
       amount = 39;
-    } else if (plan === "lifetime") {
-      amount = 99;
+    } else if (plan === "developer") {
+      amount = 79;
     } else {
       return NextResponse.json({ error: "Invalid plan selected" }, { status: 400 });
     }
@@ -55,6 +55,7 @@ export async function POST(req: Request) {
         customer_phone: "9999999999", 
       },
       order_meta: {
+        // Change this to http://localhost:3000/pricing?status={order_status} if testing locally!
         return_url: "https://buildfolyo.in/pricing?status={order_status}",
       },
     };
