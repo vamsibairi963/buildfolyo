@@ -1,10 +1,26 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion, Variants } from "framer-motion";
 import { Github, Linkedin, Twitter, Mail, ArrowUpRight, FileText, Globe, Briefcase, GraduationCap } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
 export default function AeroGlassTemplate({ data }: any) {
+  // 1. Hydration Error Prevention
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!data || !mounted) return null;
+
+  // 2. Strict Existence Checks for Constraints
+  const hasSkills = data.skills && data.skills.length > 0;
+  const hasExperience = data.experience && data.experience.length > 0;
+  const hasEducation = data.education && data.education.length > 0;
+  const hasProjects = data.projects && data.projects.length > 0;
+
   const stagger: Variants = {
     hidden: { opacity: 0 },
     visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
@@ -19,16 +35,13 @@ export default function AeroGlassTemplate({ data }: any) {
     <div className="min-h-screen bg-[#020202] text-white font-sans overflow-hidden relative selection:bg-cyan-500/30">
 
       {/* 🌟 OPTIMIZED MACRO BACKGROUND EFFECTS 🌟 */}
-      {/* Desktop: Heavy Blend Modes */}
       <div className="hidden md:block fixed top-[-20%] left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-cyan-600/20 rounded-full blur-[150px] pointer-events-none mix-blend-screen z-0" />
       <div className="hidden md:block fixed bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-teal-600/10 rounded-full blur-[120px] pointer-events-none mix-blend-screen z-0" />
       <div className="hidden md:block fixed bottom-[20%] right-[-10%] w-[600px] h-[600px] bg-indigo-600/10 rounded-full blur-[150px] pointer-events-none mix-blend-screen z-0" />
 
-      {/* Mobile: Lightweight Static Glows */}
       <div className="md:hidden fixed top-[10%] left-1/2 -translate-x-1/2 w-[300px] h-[300px] bg-cyan-600/20 rounded-full blur-[80px] pointer-events-none z-0" />
       <div className="md:hidden fixed bottom-[10%] right-[-20%] w-[250px] h-[250px] bg-indigo-600/20 rounded-full blur-[80px] pointer-events-none z-0" />
 
-      {/* Technical Grid Pattern */}
       <div className="fixed inset-0 opacity-[0.03] pointer-events-none z-0" style={{ backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)", backgroundSize: "4rem 4rem" }}></div>
       <div className="fixed inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 pointer-events-none mix-blend-overlay z-0" />
 
@@ -43,11 +56,12 @@ export default function AeroGlassTemplate({ data }: any) {
           {data?.name ? data.name.charAt(0).toUpperCase() : "D"}
         </div>
 
+        {/* Conditionally rendering nav links based on data existence */}
         <div className="hidden md:flex items-center gap-6 text-sm font-medium text-gray-400">
           <a href="#about" className="hover:text-cyan-400 transition-colors">About</a>
-          <a href="#stack" className="hover:text-cyan-400 transition-colors">Stack</a>
-          {data?.experience?.length > 0 && <a href="#experience" className="hover:text-cyan-400 transition-colors">Experience</a>}
-          <a href="#work" className="hover:text-cyan-400 transition-colors">Work</a>
+          {hasSkills && <a href="#stack" className="hover:text-cyan-400 transition-colors">Stack</a>}
+          {(hasExperience || hasEducation) && <a href="#experience" className="hover:text-cyan-400 transition-colors">Experience</a>}
+          {hasProjects && <a href="#work" className="hover:text-cyan-400 transition-colors">Work</a>}
         </div>
 
         <div className="flex items-center gap-3 pl-4 border-l border-white/10">
@@ -102,11 +116,11 @@ export default function AeroGlassTemplate({ data }: any) {
           </motion.header>
 
           {/* 🌟 FLOATING TECH STACK 🌟 */}
-          {data?.skills?.length > 0 && (
+          {hasSkills && (
             <motion.section id="stack" variants={fadeUp} className="w-full flex flex-col items-center space-y-10 will-change-transform will-change-opacity">
               <h3 className="text-sm font-black text-gray-500 uppercase tracking-[0.4em] flex items-center gap-4">
                 <span className="w-12 h-px bg-white/10"></span>
-                <LeetCodeIcon className="w-4 h-4 text-teal-400" /> Core Stack
+                <span>Tech Stack</span> 
                 <span className="w-12 h-px bg-white/10"></span>
               </h3>
 
@@ -122,17 +136,18 @@ export default function AeroGlassTemplate({ data }: any) {
           )}
 
           {/* 🌟 CAREER & EDUCATION (Aero Glass Style) 🌟 */}
-          {(data?.experience?.length > 0 || data?.education?.length > 0) && (
+          {(hasExperience || hasEducation) && (
             <motion.section id="experience" variants={fadeUp} className="w-full space-y-12 max-w-5xl mx-auto will-change-transform will-change-opacity">
               <h3 className="text-sm font-black text-gray-500 uppercase tracking-[0.4em] text-center flex items-center justify-center gap-4">
                 <span className="w-12 h-px bg-white/10"></span>
-                Career History
+                Career & Education
                 <span className="w-12 h-px bg-white/10"></span>
               </h3>
 
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {/* Dynamic grid: 2 columns if both exist, otherwise centered max-w */}
+              <div className={`grid grid-cols-1 gap-8 ${hasExperience && hasEducation ? 'lg:grid-cols-2' : 'max-w-2xl mx-auto'}`}>
 
-                {data?.experience?.length > 0 && (
+                {hasExperience && (
                   <div className="space-y-6">
                     <div className="flex items-center gap-3 mb-8">
                       <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center">
@@ -154,7 +169,7 @@ export default function AeroGlassTemplate({ data }: any) {
                   </div>
                 )}
 
-                {data?.education?.length > 0 && (
+                {hasEducation && (
                   <div className="space-y-6">
                     <div className="flex items-center gap-3 mb-8">
                       <div className="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center">
@@ -178,7 +193,7 @@ export default function AeroGlassTemplate({ data }: any) {
           )}
 
           {/* 🌟 HEAVY GLASS PROJECT CARDS 🌟 */}
-          {data?.projects?.length > 0 && (
+          {hasProjects && (
             <motion.section id="work" variants={fadeUp} className="w-full space-y-12 will-change-transform will-change-opacity">
               <h3 className="text-sm font-black text-gray-500 uppercase tracking-[0.4em] text-center flex items-center justify-center gap-4">
                 <span className="w-12 h-px bg-white/10"></span>

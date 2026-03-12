@@ -2,97 +2,101 @@
 
 import React from "react";
 import { motion, Variants } from "framer-motion";
-import { Github, Linkedin, Download, MapPin, Mail } from "lucide-react"; // Using generic icons for missing ones
+import { Github, Linkedin, Download, MapPin, Mail, ExternalLink } from "lucide-react"; 
 import { formatUrl } from "@/lib/utils";
-
-/**
- * Category 1: Academic & Clean
- * Template 6: uni-standard
- * Vibe: Classic, robust, high-information density standard university format. Safe and highly legible.
- */
+import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
 export default function UniStandardTemplate({ data }: { data: any }) {
     const fadeUp: Variants = {
-        hidden: { opacity: 0, y: 10 },
+        hidden: { opacity: 0, y: 15 },
         show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
     };
 
     const stagger: Variants = {
         hidden: { opacity: 0 },
-        show: { opacity: 1, transition: { staggerChildren: 0.05 } }
+        show: { opacity: 1, transition: { staggerChildren: 0.1 } }
     };
 
+    // Strict, bulletproof checks to prevent .map() crashes
+    const hasEducation = Array.isArray(data?.education) && data.education.length > 0;
+    const hasExperience = Array.isArray(data?.experience) && data.experience.length > 0;
+    const hasProjects = Array.isArray(data?.projects) && data.projects.length > 0;
+    const hasSkills = Array.isArray(data?.skills) && data.skills.length > 0;
+
     return (
-        <div className="min-h-screen bg-white text-gray-900 font-serif antialiased selection:bg-blue-100">
-            {/* Header Area */}
-            <header className="bg-slate-50 border-b border-slate-200 py-16 px-6">
-                <div className="max-w-4xl mx-auto flex flex-col md:flex-row gap-8 justify-between items-start md:items-end p-4">
-                    <motion.div initial="hidden" animate="show" variants={stagger} className="space-y-4">
-                        <motion.h1 variants={fadeUp} className="text-4xl md:text-5xl font-bold tracking-tight text-slate-900">
+        <div className="min-h-screen bg-[#FAF9F6] text-stone-900 font-serif antialiased selection:bg-stone-200 overflow-x-hidden">
+            
+            {/* Elegant Academic Header */}
+            <header className="bg-white border-b border-stone-200 py-16 md:py-24 px-6 shadow-[0_4px_20px_-15px_rgba(0,0,0,0.05)]">
+                <div className="max-w-4xl mx-auto flex flex-col gap-8 md:gap-10">
+                    <motion.div initial="hidden" animate="show" variants={stagger} className="text-center md:text-left space-y-4">
+                        <motion.h1 variants={fadeUp} className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-stone-900 leading-tight">
                             {data?.name || "Student Name"}
                         </motion.h1>
-                        <motion.h2 variants={fadeUp} className="text-xl md:text-2xl text-slate-600 font-medium">
+                        <motion.h2 variants={fadeUp} className="text-xl md:text-2xl text-stone-500 font-medium italic">
                             {data?.role || "University Student"}
                         </motion.h2>
-                        <motion.div variants={fadeUp} className="flex flex-wrap gap-4 text-sm font-sans text-slate-500 pt-2">
-                            {data?.location && <span className="flex items-center gap-1"><MapPin className="w-4 h-4" /> {data.location}</span>}
-                            {data?.email && <span className="flex items-center gap-1"><Mail className="w-4 h-4" /> {data.email}</span>}
+                        
+                        <motion.div variants={fadeUp} className="flex flex-wrap items-center justify-center md:justify-start gap-4 md:gap-6 text-sm font-sans text-stone-600 pt-4">
+                            {data?.location && <span className="flex items-center gap-1.5"><MapPin className="w-4 h-4 text-stone-400" /> {data.location}</span>}
+                            {data?.email && <a href={`mailto:${data.email}`} className="flex items-center gap-1.5 hover:text-stone-900 transition-colors"><Mail className="w-4 h-4 text-stone-400" /> {data.email}</a>}
                         </motion.div>
                     </motion.div>
 
-                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="flex flex-col gap-3 font-sans w-full md:w-auto">
-                        {data?.resumeUrl && (
-                            <a href={formatUrl(data.resumeUrl)} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-slate-900 text-white px-6 py-3 rounded hover:bg-slate-800 transition-colors shadow-sm font-medium">
+                    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="flex flex-col md:flex-row items-center justify-center md:justify-start gap-4 font-sans border-t border-stone-200 pt-8">
+                        {(data?.resumeUrl || data?.socials?.resume) && (
+                            <a href={formatUrl(data.socials?.resume || data.resumeUrl)} target="_blank" rel="noopener noreferrer" className="w-full md:w-auto flex items-center justify-center gap-2 bg-stone-900 text-white px-6 py-2.5 rounded hover:bg-stone-800 transition-colors font-medium text-sm shadow-sm">
                                 <Download className="w-4 h-4" /> Curriculum Vitae
                             </a>
                         )}
-                        <div className="flex gap-2 w-full">
+                        <div className="flex flex-wrap justify-center gap-3 w-full md:w-auto">
                             {data?.socials?.linkedin && (
-                                <a href={formatUrl(data.socials.linkedin)} target="_blank" rel="noopener noreferrer" className="flex-1 flex items-center justify-center gap-2 bg-blue-50 text-blue-700 px-4 py-2 border border-blue-200 rounded hover:bg-blue-100 transition-colors">
-                                    <Linkedin className="w-4 h-4" /> LinkedIn
+                                <a href={formatUrl(data.socials.linkedin)} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-[#FAF9F6] text-stone-700 px-4 py-2.5 border border-stone-200 rounded hover:bg-stone-100 hover:border-stone-300 transition-all text-sm font-medium">
+                                    <Linkedin className="w-4 h-4 text-[#0077b5]" /> LinkedIn
                                 </a>
                             )}
                             {data?.socials?.github && (
-                                <a href={formatUrl(data.socials.github)} target="_blank" rel="noopener noreferrer" className="flex-1 flex items-center justify-center gap-2 bg-slate-100 text-slate-700 px-4 py-2 border border-slate-200 rounded hover:bg-slate-200 transition-colors">
+                                <a href={formatUrl(data.socials.github)} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-[#FAF9F6] text-stone-700 px-4 py-2.5 border border-stone-200 rounded hover:bg-stone-100 hover:border-stone-300 transition-all text-sm font-medium">
                                     <Github className="w-4 h-4" /> GitHub
                                 </a>
                             )}
+                            {data?.socials?.leetcode && (
+                                <a href={formatUrl(data.socials.leetcode)} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-[#FFFAF0] text-[#D97706] px-4 py-2.5 border border-[#FDE68A] rounded hover:bg-[#FEF3C7] transition-all text-sm font-medium">
+                                    <LeetCodeIcon className="w-4 h-4" /> LeetCode
+                                </a>
+                            )}
                         </div>
-                        {data?.socials?.leetcode && (
-                            <a href={formatUrl(data.socials.leetcode)} target="_blank" rel="noopener noreferrer" className="flex items-center justify-center gap-2 bg-[#f8f9fa] text-[#ffa116] px-4 py-2 border border-[#ffa116]/30 rounded hover:bg-[#ffa116]/10 transition-colors font-medium">
-                                LeetCode Profile
-                            </a>
-                        )}
                     </motion.div>
                 </div>
             </header>
 
-            <main className="max-w-4xl mx-auto px-6 py-12 space-y-16">
+            <main className="max-w-4xl mx-auto px-6 py-16 md:py-20 space-y-20 md:space-y-24">
 
                 {/* Abstract/Bio */}
                 {data?.bio && (
-                    <motion.section initial="hidden" whileInView="show" viewport={{ once: true }} variants={fadeUp}>
-                        <h3 className="uppercase tracking-widest text-sm font-bold text-slate-400 border-b border-slate-200 pb-2 mb-6 font-sans">Professional Summary</h3>
-                        <p className="text-lg leading-relaxed text-slate-700">
+                    <motion.section initial="hidden" whileInView="show" viewport={{ once: true, margin: "-50px" }} variants={fadeUp}>
+                        <h3 className="uppercase tracking-[0.15em] text-xs font-bold text-stone-400 border-b border-stone-200 pb-3 mb-8 font-sans">Professional Summary</h3>
+                        <p className="text-base md:text-lg leading-relaxed text-stone-700">
                             {data.bio}
                         </p>
                     </motion.section>
                 )}
 
                 {/* Education */}
-                {data?.education && data.education.length > 0 && (
-                    <motion.section initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger}>
-                        <h3 className="uppercase tracking-widest text-sm font-bold text-slate-400 border-b border-slate-200 pb-2 mb-6 font-sans">Education</h3>
-                        <div className="space-y-8">
+                {hasEducation && (
+                    <motion.section initial="hidden" whileInView="show" viewport={{ once: true, margin: "-50px" }} variants={stagger}>
+                        <h3 className="uppercase tracking-[0.15em] text-xs font-bold text-stone-400 border-b border-stone-200 pb-3 mb-8 font-sans">Education</h3>
+                        <div className="space-y-10">
                             {data.education.map((edu: any, i: number) => (
-                                <motion.div key={i} variants={fadeUp} className="flex flex-col sm:flex-row justify-between items-start sm:items-baseline gap-2">
-                                    <div>
-                                        <h4 className="text-xl font-bold text-slate-900">{edu.school}</h4>
-                                        <p className="text-lg text-slate-700 italic mt-1">{edu.degree}</p>
+                                <motion.div key={i} variants={fadeUp} className="flex flex-col md:flex-row justify-between items-start gap-4">
+                                    <div className="flex-1">
+                                        <h4 className="text-xl font-bold text-stone-900 leading-snug">{edu.school || edu.institution}</h4>
+                                        <p className="text-lg text-stone-600 italic mt-1">{edu.degree}</p>
+                                        {edu.description && <p className="text-sm text-stone-500 font-sans mt-3 leading-relaxed">{edu.description}</p>}
                                     </div>
-                                    <div className="text-right sm:min-w-[150px]">
-                                        <p className="font-sans font-medium text-slate-600">{edu.duration}</p>
-                                        {edu.location && <p className="font-sans text-sm text-slate-500 mt-1">{edu.location}</p>}
+                                    <div className="md:text-right md:min-w-[180px] shrink-0">
+                                        <p className="font-sans font-medium text-stone-800 text-sm md:text-base">{edu.duration}</p>
+                                        {edu.location && <p className="font-sans text-xs text-stone-400 mt-1 uppercase tracking-widest">{edu.location}</p>}
                                     </div>
                                 </motion.div>
                             ))}
@@ -101,18 +105,18 @@ export default function UniStandardTemplate({ data }: { data: any }) {
                 )}
 
                 {/* Experience */}
-                {data?.experience && data.experience.length > 0 && (
-                    <motion.section initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger}>
-                        <h3 className="uppercase tracking-widest text-sm font-bold text-slate-400 border-b border-slate-200 pb-2 mb-6 font-sans">Experience</h3>
-                        <div className="space-y-10">
+                {hasExperience && (
+                    <motion.section initial="hidden" whileInView="show" viewport={{ once: true, margin: "-50px" }} variants={stagger}>
+                        <h3 className="uppercase tracking-[0.15em] text-xs font-bold text-stone-400 border-b border-stone-200 pb-3 mb-8 font-sans">Experience</h3>
+                        <div className="space-y-12">
                             {data.experience.map((exp: any, i: number) => (
                                 <motion.div key={i} variants={fadeUp} className="space-y-3">
-                                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-baseline gap-2">
-                                        <h4 className="text-xl font-bold text-slate-900">{exp.role}</h4>
-                                        <p className="font-sans font-medium text-slate-600 bg-slate-100 px-3 py-1 rounded-sm text-sm">{exp.duration}</p>
+                                    <div className="flex flex-col md:flex-row justify-between items-start md:items-baseline gap-2 mb-1">
+                                        <h4 className="text-xl font-bold text-stone-900 leading-snug">{exp.role}</h4>
+                                        <p className="font-sans font-medium text-stone-600 text-sm">{exp.duration}</p>
                                     </div>
-                                    <h5 className="text-lg text-blue-700 font-medium">{exp.company}</h5>
-                                    {exp.description && <p className="text-slate-700 leading-relaxed text-base">{exp.description}</p>}
+                                    <h5 className="text-lg text-stone-600 font-medium italic">{exp.company}</h5>
+                                    {exp.description && <p className="text-stone-700 leading-relaxed text-sm md:text-base pt-2">{exp.description}</p>}
                                 </motion.div>
                             ))}
                         </div>
@@ -120,24 +124,24 @@ export default function UniStandardTemplate({ data }: { data: any }) {
                 )}
 
                 {/* Projects */}
-                {data?.projects && data.projects.length > 0 && (
-                    <motion.section initial="hidden" whileInView="show" viewport={{ once: true }} variants={stagger}>
-                        <h3 className="uppercase tracking-widest text-sm font-bold text-slate-400 border-b border-slate-200 pb-2 mb-6 font-sans">Selected Projects</h3>
-                        <div className="space-y-10">
+                {hasProjects && (
+                    <motion.section initial="hidden" whileInView="show" viewport={{ once: true, margin: "-50px" }} variants={stagger}>
+                        <h3 className="uppercase tracking-[0.15em] text-xs font-bold text-stone-400 border-b border-stone-200 pb-3 mb-8 font-sans">Selected Works</h3>
+                        <div className="space-y-12">
                             {data.projects.map((project: any, i: number) => (
-                                <motion.div key={i} variants={fadeUp} className="group">
-                                    <div className="flex items-center gap-4 mb-2">
-                                        <h4 className="text-xl font-bold text-slate-900">{project.title}</h4>
-                                        <div className="flex gap-2 ml-auto">
-                                            {project.github && <a href={formatUrl(project.github)} target="_blank" className="text-slate-400 hover:text-slate-900 transition-colors"><Github className="w-5 h-5" /></a>}
-                                            {project.link && <a href={formatUrl(project.link)} target="_blank" className="text-sm font-sans font-medium text-blue-600 hover:text-blue-800 transition-colors border max-w-min border-blue-200 px-2 py-0.5 rounded">Link</a>}
+                                <motion.div key={i} variants={fadeUp} className="group flex flex-col">
+                                    <div className="flex flex-wrap items-baseline gap-4 mb-3">
+                                        <h4 className="text-xl font-bold text-stone-900">{project.title}</h4>
+                                        <div className="flex items-center gap-3 md:ml-auto">
+                                            {project.github && <a href={formatUrl(project.github)} target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-stone-900 transition-colors flex items-center gap-1.5 text-sm font-sans font-medium"><Github className="w-4 h-4" /> Code</a>}
+                                            {project.link && <a href={formatUrl(project.link)} target="_blank" rel="noopener noreferrer" className="text-stone-400 hover:text-blue-700 transition-colors flex items-center gap-1.5 text-sm font-sans font-medium"><ExternalLink className="w-4 h-4" /> Live</a>}
                                         </div>
                                     </div>
-                                    {project.desc && <p className="text-slate-700 leading-relaxed mb-4">{project.desc}</p>}
-                                    {project.tech && project.tech.length > 0 && (
-                                        <div className="flex flex-wrap gap-2 font-sans">
+                                    {project.desc && <p className="text-stone-700 leading-relaxed text-sm md:text-base mb-5">{project.desc}</p>}
+                                    {Array.isArray(project.tech) && project.tech.length > 0 && (
+                                        <div className="flex flex-wrap gap-2 font-sans mt-auto">
                                             {project.tech.map((t: string, j: number) => (
-                                                <span key={j} className="text-xs font-semibold uppercase tracking-wider text-slate-500 bg-slate-50 px-2 py-1 border border-slate-200 rounded">{t}</span>
+                                                <span key={j} className="text-[10px] md:text-xs font-semibold uppercase tracking-widest text-stone-500 bg-white px-2.5 py-1 rounded-sm border border-stone-200 shadow-sm">{t}</span>
                                             ))}
                                         </div>
                                     )}
@@ -148,18 +152,22 @@ export default function UniStandardTemplate({ data }: { data: any }) {
                 )}
 
                 {/* Technical Skills */}
-                {data?.skills && data.skills.length > 0 && (
-                    <motion.section initial="hidden" whileInView="show" viewport={{ once: true }} variants={fadeUp}>
-                        <h3 className="uppercase tracking-widest text-sm font-bold text-slate-400 border-b border-slate-200 pb-2 mb-4 font-sans">Technical Skills</h3>
-                        <p className="text-slate-800 leading-relaxed font-sans font-medium">
-                            {data.skills.join(" • ")}
-                        </p>
+                {hasSkills && (
+                    <motion.section initial="hidden" whileInView="show" viewport={{ once: true, margin: "-50px" }} variants={fadeUp}>
+                        <h3 className="uppercase tracking-[0.15em] text-xs font-bold text-stone-400 border-b border-stone-200 pb-3 mb-6 font-sans">Technical Skills</h3>
+                        <div className="flex flex-wrap gap-2">
+                            {data.skills.map((skill: string, i: number) => (
+                                <span key={i} className="font-sans text-sm font-medium text-stone-700 bg-white border border-stone-200 px-3 py-1.5 rounded shadow-sm hover:border-stone-300 transition-colors cursor-default">
+                                    {skill}
+                                </span>
+                            ))}
+                        </div>
                     </motion.section>
                 )}
             </main>
 
-            <footer className="max-w-4xl mx-auto px-6 py-8 border-t border-slate-200 text-center font-sans text-sm text-slate-500 mt-12">
-                <p>{data?.name} — {new Date().getFullYear()}</p>
+            <footer className="max-w-4xl mx-auto px-6 py-12 border-t border-stone-200 text-center font-sans text-xs uppercase tracking-widest text-stone-400 font-bold mb-8">
+                <p suppressHydrationWarning>{data?.name} &copy; {new Date().getFullYear()}</p>
             </footer>
         </div>
     );

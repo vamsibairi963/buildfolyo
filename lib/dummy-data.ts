@@ -69,6 +69,7 @@ export const mockUsers: MockPortfolio[] = [
       linkedin: "https://linkedin.com/in/adamsmith",
       twitter: "https://twitter.com/adamsmith",
       resume: "https://example.com/resume/adam-smith.pdf",
+      leetcode: "https://leetcode.com/adamsmith/",
     },
     experience: [
       {
@@ -127,6 +128,7 @@ export const mockUsers: MockPortfolio[] = [
       linkedin: "https://linkedin.com/in/priyanair",
       twitter: "https://twitter.com/priyanairdev",
       resume: "https://example.com/resume/priya-nair.pdf",
+      leetcode: "https://leetcode.com/priyanair/",
     },
     experience: [
       {
@@ -185,6 +187,7 @@ export const mockUsers: MockPortfolio[] = [
       linkedin: "https://linkedin.com/in/masonlee",
       twitter: "https://twitter.com/masonleecodes",
       resume: "https://example.com/resume/mason-lee.pdf",
+      leetcode: "https://leetcode.com/masonlee/",
     },
     experience: [
       {
@@ -243,6 +246,7 @@ export const mockUsers: MockPortfolio[] = [
       linkedin: "https://linkedin.com/in/sofiamartinez",
       twitter: "https://twitter.com/sofiaonmobile",
       resume: "https://example.com/resume/sofia-martinez.pdf",
+      leetcode: "https://leetcode.com/sofiamartinez/",
     },
     experience: [
       {
@@ -301,6 +305,7 @@ export const mockUsers: MockPortfolio[] = [
       linkedin: "https://linkedin.com/in/ethanbrown",
       twitter: "https://twitter.com/ethanops",
       resume: "https://example.com/resume/ethan-brown.pdf",
+      leetcode: "https://leetcode.com/ethanbrown/",
     },
     experience: [
       {
@@ -359,6 +364,7 @@ export const mockUsers: MockPortfolio[] = [
       linkedin: "https://linkedin.com/in/aishakhan",
       twitter: "https://twitter.com/aishaml",
       resume: "https://example.com/resume/aisha-khan.pdf",
+      leetcode: "https://leetcode.com/aishakhan/",
     },
     experience: [
       {
@@ -423,6 +429,7 @@ export const mockUsers: MockPortfolio[] = [
       linkedin: "https://linkedin.com/in/oliviachen",
       twitter: "https://twitter.com/oliviadesigns",
       resume: "https://example.com/resume/olivia-chen.pdf",
+      leetcode: "https://leetcode.com/oliviachen/",
     },
     experience: [
       {

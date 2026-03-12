@@ -1,9 +1,8 @@
 "use client";
 import { motion, useInView } from "framer-motion";
-import { useRef, useState, useEffect, useCallback } from "react";
+import { useRef, useState, useEffect, useCallback, useMemo } from "react";
 import { Download, Mail, Github, ExternalLink, MapPin, Linkedin, Twitter, User, Briefcase, GraduationCap, FolderOpen } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
-
 
 // Text unscramble effect on entry
 function ScrambleText({ text, trigger }: { text: string; trigger: boolean }) {
@@ -40,22 +39,10 @@ function ScrambleReveal({ text, className = "" }: { text: string; className?: st
     return <span ref={ref} className={className}><ScrambleText text={text} trigger={inView} /></span>;
 }
 
-// Left sticky profile card
-function ProfileCard({ data, activeSection }: { data: any; activeSection: string }) {
-    const scrollTo = useCallback((id: string) => {
-        const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }, []);
-
-    const navItems = [
-        { icon: <User className="w-3.5 h-3.5" />, label: "Bio", id: "section-bio" },
-        { icon: <Briefcase className="w-3.5 h-3.5" />, label: "Experience", id: "section-experience" },
-        { icon: <GraduationCap className="w-3.5 h-3.5" />, label: "Education", id: "section-education" },
-        { icon: <FolderOpen className="w-3.5 h-3.5" />, label: "Projects", id: "section-projects" },
-    ];
-
+// Left fixed profile card (Desktop/Tablet)
+function ProfileCard({ data, activeSection, scrollTo, navItems }: { data: any; activeSection: string, scrollTo: (id: string) => void, navItems: any[] }) {
     return (
-        <div className="sticky top-0 h-screen flex flex-col justify-center p-8 border-r border-white/8">
+        <div className="h-full flex flex-col justify-center p-8 bg-[#06060E]">
             {/* Avatar placeholder with initials */}
             <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center mb-6 shadow-xl shadow-violet-500/20">
                 <span className="text-white font-black text-xl">
@@ -137,13 +124,50 @@ function Chapter({ title, icon, sectionId, children }: { title: string; icon: Re
 }
 
 export default function ScrollyTellerTemplate({ data }: { data: any }) {
-    const [activeSection, setActiveSection] = useState("section-bio");
+    const [mounted, setMounted] = useState(false);
+    const [activeSection, setActiveSection] = useState("");
+
+    useEffect(() => {
+        setMounted(true);
+    }, []);
+
+    // Strict existence checks for conditional rendering
+    const hasData = (arr: any) => arr && Array.isArray(arr) && arr.length > 0;
+    
+    const hasBio = Boolean(data?.bio);
+    const hasExperience = hasData(data?.experience);
+    const hasEducation = hasData(data?.education);
+    const hasProjects = hasData(data?.projects);
+
+    // Dynamic Navigation Generation - ONLY creates links for sections that exist
+    const navItems = useMemo(() => {
+        const items = [];
+        if (hasBio) items.push({ icon: <User className="w-4 h-4" />, label: "Bio", id: "section-bio" });
+        if (hasExperience) items.push({ icon: <Briefcase className="w-4 h-4" />, label: "Experience", id: "section-experience" });
+        if (hasEducation) items.push({ icon: <GraduationCap className="w-4 h-4" />, label: "Education", id: "section-education" });
+        if (hasProjects) items.push({ icon: <FolderOpen className="w-4 h-4" />, label: "Projects", id: "section-projects" });
+        return items;
+    }, [hasBio, hasExperience, hasEducation, hasProjects]);
+
+    const scrollTo = useCallback((id: string) => {
+        const el = document.getElementById(id);
+        if (el) {
+            // Offset for mobile so the header/footer doesn't cover content
+            const yOffset = -20; 
+            const y = el.getBoundingClientRect().top + window.scrollY + yOffset;
+            window.scrollTo({ top: y, behavior: "smooth" });
+        }
+    }, []);
 
     // Track which section is currently in view
     useEffect(() => {
-        const sectionIds = ["section-bio", "section-experience", "section-education", "section-projects"];
+        if (!mounted || navItems.length === 0) return;
+
+        // Set initial active section
+        setActiveSection(navItems[0].id);
+
         const observers: IntersectionObserver[] = [];
-        sectionIds.forEach((id) => {
+        navItems.forEach(({ id }) => {
             const el = document.getElementById(id);
             if (!el) return;
             const obs = new IntersectionObserver(
@@ -154,44 +178,82 @@ export default function ScrollyTellerTemplate({ data }: { data: any }) {
             observers.push(obs);
         });
         return () => observers.forEach((o) => o.disconnect());
-    }, []);
+    }, [mounted, navItems]);
+
+    if (!mounted || !data) return null;
 
     return (
-        <div className="bg-[#06060E] text-white font-sans overflow-x-hidden">
-            <div className="flex min-h-screen">
-
-                {/* ── LEFT: Fixed profile card (hidden on mobile) ── */}
-                <div className="hidden md:block w-64 lg:w-72 flex-shrink-0">
-                    <ProfileCard data={data} activeSection={activeSection} />
+        <div className="bg-[#06060E] text-white font-sans overflow-x-hidden min-h-screen relative">
+            
+            {/* ── MOBILE FIXED BOTTOM NAVIGATION ── */}
+            {navItems.length > 0 && (
+                <div className="md:hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-sm bg-black/60 backdrop-blur-2xl border border-white/10 rounded-full p-2 flex justify-between shadow-2xl">
+                    {navItems.map(({ icon, label, id }) => {
+                        const isActive = activeSection === id;
+                        return (
+                            <button 
+                                key={id} 
+                                onClick={() => scrollTo(id)}
+                                className={`flex flex-col items-center justify-center gap-1 w-16 h-12 rounded-full transition-all ${
+                                    isActive ? "bg-violet-500/20 text-violet-400" : "text-white/40 hover:text-white"
+                                }`}
+                                aria-label={label}
+                            >
+                                {icon}
+                            </button>
+                        );
+                    })}
                 </div>
+            )}
 
-                {/* ── RIGHT: Scrollable chapters ── */}
-                <div className="flex-1 px-6 md:px-12 py-12">
+            <div className="flex w-full">
 
-                    {/* Mobile hero (shown only on mobile) */}
-                    <div className="md:hidden mb-12">
-                        <h1 className="font-black text-3xl text-white mb-1">{data?.name || "Developer"}</h1>
-                        <p className="text-violet-400 font-bold text-sm mb-4">{data?.role}</p>
-                        <div className="flex flex-wrap gap-2">
+                {/* ── LEFT: Fixed Profile Sidebar (Hidden on Mobile) ── */}
+                <aside className="hidden md:flex flex-col w-64 lg:w-80 fixed top-0 left-0 h-screen border-r border-white/10 z-40 overflow-y-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+                    <ProfileCard 
+                        data={data} 
+                        activeSection={activeSection} 
+                        scrollTo={scrollTo} 
+                        navItems={navItems} 
+                    />
+                </aside>
+
+                {/* ── RIGHT: Scrollable Content Area ── */}
+                {/* ml-0 on mobile, shifts right on desktop to clear the fixed sidebar */}
+                <main className="ml-0 md:ml-64 lg:ml-80 flex-1 px-6 md:px-12 lg:px-24 py-12 md:py-20 pb-32">
+
+                    {/* Mobile Hero (Shown only on mobile since sidebar is hidden) */}
+                    <div className="md:hidden mb-16 pt-4">
+                        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center mb-6 shadow-xl shadow-violet-500/20">
+                            <span className="text-white font-black text-xl">
+                                {(data?.name || "?").split(" ").map((n: string) => n[0]).join("").slice(0, 2).toUpperCase()}
+                            </span>
+                        </div>
+                        <h1 className="font-black text-4xl text-white mb-2 leading-tight">{data?.name || "Developer"}</h1>
+                        <p className="text-violet-400 font-bold text-base mb-6">{data?.role}</p>
+                        
+                        <div className="flex flex-wrap gap-3">
                             {(data?.socials?.resume || data?.resumeUrl) && (
-                                <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 bg-violet-600 text-white text-xs font-bold px-4 py-2 rounded-xl"><Download className="w-3 h-3" /> Resume</a>
+                                <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-violet-600 text-white text-sm font-bold px-5 py-3 rounded-xl shadow-lg shadow-violet-500/20"><Download className="w-4 h-4" /> Resume</a>
                             )}
                             {data?.socials?.leetcode && (
-                                <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 bg-yellow-400 text-gray-900 text-xs font-bold px-4 py-2 rounded-xl"><LeetCodeIcon className="w-3 h-3" /> LeetCode</a>
+                                <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-yellow-400 text-gray-900 text-sm font-bold px-5 py-3 rounded-xl shadow-lg shadow-yellow-400/20"><LeetCodeIcon className="w-4 h-4" /> LeetCode</a>
                             )}
                         </div>
                     </div>
 
-                    {/* BIO chapter */}
-                    {data?.bio && (
+                    {/* DYNAMIC SECTIONS - Strictly rendered based on data existence */}
+                    
+                    {/* BIO */}
+                    {hasBio && (
                         <Chapter title="About" sectionId="section-bio" icon={<User className="w-4 h-4" />}>
-                            <p className="text-white/60 text-lg leading-relaxed font-light">
+                            <p className="text-white/60 text-lg lg:text-xl leading-relaxed font-light">
                                 <ScrambleReveal text={data.bio} />
                             </p>
-                            {data?.skills?.length > 0 && (
-                                <div className="flex flex-wrap gap-2 mt-6">
+                            {hasData(data.skills) && (
+                                <div className="flex flex-wrap gap-2 mt-8">
                                     {data.skills.map((s: string, i: number) => (
-                                        <span key={i} className="text-sm font-bold border border-white/10 bg-white/[0.04] text-white/55 px-4 py-2 rounded-2xl">
+                                        <span key={i} className="text-sm font-bold border border-white/10 bg-white/[0.04] text-white/60 px-4 py-2 rounded-2xl transition-colors hover:bg-white/10">
                                             <ScrambleReveal text={s} />
                                         </span>
                                     ))}
@@ -200,22 +262,23 @@ export default function ScrollyTellerTemplate({ data }: { data: any }) {
                         </Chapter>
                     )}
 
-                    {/* EXPERIENCE chapter */}
-                    {data?.experience?.length > 0 && (
+                    {/* EXPERIENCE */}
+                    {hasExperience && (
                         <Chapter title="Experience" sectionId="section-experience" icon={<Briefcase className="w-4 h-4" />}>
-                            <div className="space-y-8">
+                            <div className="space-y-10">
                                 {data.experience.map((j: any, i: number) => (
-                                    <div key={i} className="flex gap-4">
-                                        <div className="mt-2 w-1.5 flex-shrink-0">
+                                    <div key={i} className="flex gap-5">
+                                        <div className="mt-2 w-1.5 flex-shrink-0 flex flex-col items-center">
                                             <div className="w-1.5 h-1.5 rounded-full bg-violet-500" />
+                                            {i !== data.experience.length - 1 && <div className="w-[1px] h-full bg-white/10 mt-2" />}
                                         </div>
-                                        <div>
-                                            <h3 className="font-black text-white text-lg">
+                                        <div className="pb-4">
+                                            <h3 className="font-black text-white text-xl">
                                                 <ScrambleReveal text={j.role} />
                                             </h3>
-                                            <p className="text-violet-400 font-bold text-sm mb-0.5">{j.company}</p>
-                                            <p className="text-white/25 text-xs font-mono mb-2">{j.duration}</p>
-                                            {j.description && <p className="text-white/45 text-sm leading-relaxed">{j.description}</p>}
+                                            <p className="text-violet-400 font-bold text-base mt-1 mb-1">{j.company}</p>
+                                            <p className="text-white/30 text-xs font-mono mb-3">{j.duration}</p>
+                                            {j.description && <p className="text-white/50 text-base leading-relaxed max-w-2xl">{j.description}</p>}
                                         </div>
                                     </div>
                                 ))}
@@ -223,47 +286,50 @@ export default function ScrollyTellerTemplate({ data }: { data: any }) {
                         </Chapter>
                     )}
 
-                    {/* EDUCATION chapter */}
-                    {data?.education?.length > 0 && (
+                    {/* EDUCATION */}
+                    {hasEducation && (
                         <Chapter title="Education" sectionId="section-education" icon={<GraduationCap className="w-4 h-4" />}>
                             <div className="space-y-5">
                                 {data.education.map((e: any, i: number) => (
-                                    <div key={i} className="border border-white/8 bg-white/[0.03] rounded-2xl p-5">
-                                        <p className="font-black text-white">
-                                            <ScrambleReveal text={e.school} />
+                                    <div key={i} className="border border-white/10 bg-white/[0.02] hover:bg-white/[0.04] transition-colors rounded-3xl p-6 md:p-8">
+                                        <p className="font-black text-white text-xl">
+                                            <ScrambleReveal text={e.degree} />
                                         </p>
-                                        <p className="text-violet-400 text-sm font-semibold mt-0.5">{e.degree}</p>
-                                        <p className="text-white/20 text-xs mt-1 font-mono">{e.duration}</p>
+                                        <p className="text-violet-400 text-base font-semibold mt-1">{e.school || e.institution}</p>
+                                        <div className="flex items-center gap-4 mt-3">
+                                            <p className="text-white/30 text-xs font-mono bg-white/5 px-3 py-1 rounded-md">{e.year || e.duration}</p>
+                                            {e.grade && <p className="text-white/40 text-xs font-mono">Grade: {e.grade}</p>}
+                                        </div>
                                     </div>
                                 ))}
                             </div>
                         </Chapter>
                     )}
 
-                    {/* PROJECTS chapter */}
-                    {data?.projects?.length > 0 && (
+                    {/* PROJECTS */}
+                    {hasProjects && (
                         <Chapter title="Projects" sectionId="section-projects" icon={<FolderOpen className="w-4 h-4" />}>
-                            <div className="grid sm:grid-cols-2 gap-4">
+                            <div className="grid lg:grid-cols-2 gap-5">
                                 {data.projects.map((p: any, i: number) => (
                                     <motion.div key={i}
                                         initial={{ opacity: 0, y: 20 }}
                                         whileInView={{ opacity: 1, y: 0 }}
                                         viewport={{ once: true, margin: "-40px" }}
                                         transition={{ delay: i * 0.08, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                                        whileHover={{ y: -4, borderColor: "rgba(139,92,246,0.4)" }}
-                                        className="will-change-transform border border-white/8 bg-white/[0.04] rounded-2xl p-5 group flex flex-col">
-                                        <div className="flex justify-between items-start gap-3 mb-2">
-                                            <h3 className="font-black text-white group-hover:text-violet-300 transition-colors">
+                                        whileHover={{ y: -4, borderColor: "rgba(139,92,246,0.5)", backgroundColor: "rgba(255,255,255,0.06)" }}
+                                        className="will-change-transform border border-white/10 bg-white/[0.03] rounded-3xl p-6 md:p-8 group flex flex-col transition-all">
+                                        <div className="flex justify-between items-start gap-4 mb-4">
+                                            <h3 className="font-black text-white text-xl group-hover:text-violet-300 transition-colors">
                                                 <ScrambleReveal text={p.title} />
                                             </h3>
-                                            <div className="flex gap-1.5 flex-shrink-0">
-                                                {p.github && <a href={p.github} target="_blank" rel="noreferrer" className="text-white/20 hover:text-white transition-colors"><Github className="w-4 h-4" /></a>}
-                                                {p.link && <a href={p.link} target="_blank" rel="noreferrer" className="text-white/20 hover:text-violet-400 transition-colors"><ExternalLink className="w-4 h-4" /></a>}
+                                            <div className="flex gap-2 flex-shrink-0 bg-black/20 rounded-full p-1.5">
+                                                {p.github && <a href={p.github} target="_blank" rel="noreferrer" className="p-1.5 text-white/40 hover:text-white hover:bg-white/10 rounded-full transition-all"><Github className="w-4 h-4" /></a>}
+                                                {p.link && <a href={p.link} target="_blank" rel="noreferrer" className="p-1.5 text-white/40 hover:text-violet-400 hover:bg-white/10 rounded-full transition-all"><ExternalLink className="w-4 h-4" /></a>}
                                             </div>
                                         </div>
-                                        <p className="text-white/40 text-sm leading-relaxed flex-1 mb-3">{p.desc}</p>
-                                        <div className="flex flex-wrap gap-1.5">
-                                            {p.tech?.map((t: string, j: number) => <span key={j} className="text-[11px] font-bold bg-violet-500/10 text-violet-300/70 border border-violet-500/20 px-2.5 py-1 rounded-lg">{t}</span>)}
+                                        <p className="text-white/50 text-base leading-relaxed flex-1 mb-6">{p.desc}</p>
+                                        <div className="flex flex-wrap gap-2">
+                                            {p.tech?.map((t: string, j: number) => <span key={j} className="text-xs font-bold bg-violet-500/10 text-violet-300 border border-violet-500/20 px-3 py-1.5 rounded-lg">{t}</span>)}
                                         </div>
                                     </motion.div>
                                 ))}
@@ -272,22 +338,24 @@ export default function ScrollyTellerTemplate({ data }: { data: any }) {
                     )}
 
                     {/* FOOTER */}
-                    <div className="py-16">
-                        <h2 className="font-black text-3xl md:text-4xl text-white mb-3">Let's build something.</h2>
-                        <p className="text-white/30 mb-6 font-light">Open to opportunities and collaborations.</p>
-                        <div className="flex flex-wrap gap-3">
+                    <div className="pt-24 pb-12">
+                        <h2 className="font-black text-4xl md:text-5xl text-white mb-4">Let's build something.</h2>
+                        <p className="text-white/40 text-lg mb-8 font-light max-w-md">Open to opportunities and collaborations. Feel free to reach out.</p>
+                        <div className="flex flex-wrap gap-4">
                             {data?.email && (
-                                <a href={`mailto:${data.email}`} className="flex items-center gap-2 bg-white text-gray-900 font-black text-sm px-6 py-3 rounded-2xl hover:bg-gray-100 transition-colors shadow-lg">
-                                    <Mail className="w-4 h-4" /> {data.email}
+                                <a href={`mailto:${data.email}`} className="flex items-center gap-2 bg-white text-gray-900 font-black text-sm px-6 py-4 rounded-2xl hover:bg-gray-200 hover:-translate-y-1 transition-all shadow-xl shadow-white/10">
+                                    <Mail className="w-5 h-5" /> Say Hello
                                 </a>
                             )}
-                            {data?.socials?.github && <a href={data.socials.github} target="_blank" rel="noreferrer" className="text-white/25 hover:text-white transition-colors mt-3"><Github className="w-5 h-5" /></a>}
-                            {data?.socials?.linkedin && <a href={data.socials.linkedin} target="_blank" rel="noreferrer" className="text-white/25 hover:text-blue-400 transition-colors mt-3"><Linkedin className="w-5 h-5" /></a>}
-                            {data?.socials?.twitter && <a href={data.socials.twitter} target="_blank" rel="noreferrer" className="text-white/25 hover:text-sky-400 transition-colors mt-3"><Twitter className="w-5 h-5" /></a>}
-                            {data?.socials?.leetcode && <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="text-yellow-400/50 hover:text-yellow-400 transition-colors mt-3"><LeetCodeIcon className="w-5 h-5" /></a>}
+                            <div className="flex items-center gap-2 px-2">
+                                {data?.socials?.github && <a href={data.socials.github} target="_blank" rel="noreferrer" className="p-3 text-white/40 hover:text-white hover:bg-white/10 rounded-xl transition-all"><Github className="w-6 h-6" /></a>}
+                                {data?.socials?.linkedin && <a href={data.socials.linkedin} target="_blank" rel="noreferrer" className="p-3 text-white/40 hover:text-blue-400 hover:bg-blue-400/10 rounded-xl transition-all"><Linkedin className="w-6 h-6" /></a>}
+                                {data?.socials?.twitter && <a href={data.socials.twitter} target="_blank" rel="noreferrer" className="p-3 text-white/40 hover:text-sky-400 hover:bg-sky-400/10 rounded-xl transition-all"><Twitter className="w-6 h-6" /></a>}
+                            </div>
                         </div>
                     </div>
-                </div>
+                    
+                </main>
             </div>
         </div>
     );

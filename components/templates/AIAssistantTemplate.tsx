@@ -3,6 +3,8 @@
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Send, User, Bot, Sparkles, TerminalSquare, Briefcase, Code, Mail } from "lucide-react";
+// 1. IMPORT YOUR CUSTOM ICON
+import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
 type Message = {
   id: string;
@@ -11,6 +13,10 @@ type Message = {
 };
 
 export default function AIAssistantTemplate({ data }: { data: any }) {
+  const [mounted, setMounted] = useState(false);
+  const [isTyping, setIsTyping] = useState(false);
+  const chatEndRef = useRef<HTMLDivElement>(null);
+
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "intro",
@@ -23,13 +29,20 @@ export default function AIAssistantTemplate({ data }: { data: any }) {
       ),
     },
   ]);
-  const [isTyping, setIsTyping] = useState(false);
-  const chatEndRef = useRef<HTMLDivElement>(null);
+
+  // Prevent Hydration Errors
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Auto-scroll to bottom when new messages arrive
   useEffect(() => {
-    chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  }, [messages, isTyping]);
+    if (mounted) {
+      chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
+    }
+  }, [messages, isTyping, mounted]);
+
+  if (!mounted) return null;
 
   const handlePrompt = (promptType: string) => {
     if (isTyping) return;
@@ -50,6 +63,29 @@ export default function AIAssistantTemplate({ data }: { data: any }) {
           </div>
         );
         break;
+      case "experience":
+        userText = "Can you detail your professional experience?";
+        aiResponse = (
+          <div className="space-y-4">
+            <h3 className="text-xl font-bold text-white flex items-center gap-2"><Briefcase className="w-5 h-5" /> Work History</h3>
+            <div className="space-y-4">
+              {data.experience.map((exp: any, i: number) => (
+                <div key={i} className="bg-[#212121] border border-[#3F3F3F] p-4 rounded-xl relative overflow-hidden group hover:border-emerald-500/50 transition-colors">
+                  <div className="absolute left-0 top-0 bottom-0 w-1 bg-emerald-500/50"></div>
+                  <div className="flex flex-col md:flex-row md:justify-between md:items-start mb-2 gap-2">
+                    <div>
+                      <h4 className="font-bold text-white">{exp.role}</h4>
+                      <p className="text-sm text-emerald-400 font-medium">{exp.company}</p>
+                    </div>
+                    <span className="text-[10px] uppercase tracking-wider text-gray-400 bg-[#2F2F2F] px-2 py-1 rounded w-fit">{exp.duration}</span>
+                  </div>
+                  {exp.description && <p className="text-sm text-gray-400 mt-2 leading-relaxed">{exp.description}</p>}
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+        break;
       case "projects":
         userText = "Show me your most recent projects.";
         aiResponse = (
@@ -60,11 +96,13 @@ export default function AIAssistantTemplate({ data }: { data: any }) {
                 <div key={i} className="bg-[#212121] border border-[#3F3F3F] p-4 rounded-xl hover:border-gray-500 transition-colors">
                   <h4 className="font-bold text-white mb-2">{project.title}</h4>
                   <p className="text-sm text-gray-400 mb-4">{project.desc}</p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.tech?.map((t: string, j: number) => (
-                      <span key={j} className="text-[10px] uppercase tracking-wider bg-[#2F2F2F] px-2 py-1 rounded text-gray-300">{t}</span>
-                    ))}
-                  </div>
+                  {project.tech && (
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      {project.tech.map((t: string, j: number) => (
+                        <span key={j} className="text-[10px] uppercase tracking-wider bg-[#2F2F2F] px-2 py-1 rounded text-gray-300">{t}</span>
+                      ))}
+                    </div>
+                  )}
                   <div className="flex gap-3">
                     {project.link && <a href={project.link} target="_blank" rel="noreferrer" className="text-xs text-blue-400 hover:text-blue-300 underline">View Live</a>}
                     {project.github && <a href={project.github} target="_blank" rel="noreferrer" className="text-xs text-gray-400 hover:text-white underline">Source Code</a>}
@@ -101,10 +139,14 @@ export default function AIAssistantTemplate({ data }: { data: any }) {
                   <Mail className="w-4 h-4 text-gray-400" /> <span className="text-blue-400">{data.email}</span>
                 </a>
               )}
-              <div className="flex gap-3 mt-2">
-                 {data?.socials?.linkedin && <a href={data.socials.linkedin} target="_blank" rel="noreferrer" className="px-4 py-2 bg-[#2F2F2F] hover:bg-white hover:text-black transition-colors rounded-lg text-sm font-bold">LinkedIn</a>}
-                 {data?.socials?.github && <a href={data.socials.github} target="_blank" rel="noreferrer" className="px-4 py-2 bg-[#2F2F2F] hover:bg-white hover:text-black transition-colors rounded-lg text-sm font-bold">GitHub</a>}
-                 {data?.socials?.resume && <a href={data.socials.resume} target="_blank" rel="noreferrer" className="px-4 py-2 bg-blue-600 hover:bg-blue-500 text-white transition-colors rounded-lg text-sm font-bold">Download Resume</a>}
+              <div className="flex flex-wrap gap-3 mt-2">
+                 {data?.socials?.linkedin && <a href={data.socials.linkedin} target="_blank" rel="noreferrer" className="px-4 py-2 bg-[#2F2F2F] hover:bg-blue-600 hover:border-blue-600 hover:text-white transition-colors rounded-lg text-sm font-bold border border-[#3F3F3F]">LinkedIn</a>}
+                 {data?.socials?.github && <a href={data.socials.github} target="_blank" rel="noreferrer" className="px-4 py-2 bg-[#2F2F2F] hover:bg-white hover:text-black transition-colors rounded-lg text-sm font-bold border border-[#3F3F3F]">GitHub</a>}
+                 
+                 {/* 2. IMPLEMENTED YOUR COMPONENT HERE */}
+                 {data?.socials?.leetcode && <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="px-4 py-2 bg-[#2F2F2F] hover:bg-orange-500 hover:border-orange-500 hover:text-white transition-colors rounded-lg text-sm font-bold border border-[#3F3F3F] flex items-center gap-2"><LeetCodeIcon className="w-4 h-4"/> LeetCode</a>}
+                 
+                 {data?.socials?.resume && <a href={data.socials.resume} target="_blank" rel="noreferrer" className="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white transition-colors rounded-lg text-sm font-bold">Download Resume</a>}
               </div>
             </div>
           </div>
@@ -159,7 +201,7 @@ export default function AIAssistantTemplate({ data }: { data: any }) {
 
         {/* Chat Stream */}
         <div className="flex-1 overflow-y-auto p-4 md:p-8 scroll-smooth">
-          <div className="max-w-3xl mx-auto space-y-6 pb-32">
+          <div className="max-w-3xl mx-auto space-y-6 pb-36">
             <AnimatePresence initial={false}>
               {messages.map((msg) => (
                 <motion.div 
@@ -178,7 +220,7 @@ export default function AIAssistantTemplate({ data }: { data: any }) {
                   {/* Message Bubble */}
                   <div className={`max-w-[85%] md:max-w-[75%] p-4 md:p-5 rounded-2xl ${
                     msg.role === "user" 
-                      ? "bg-[#2F2F2F] text-white rounded-tr-sm" 
+                      ? "bg-[#2F2F2F] text-white rounded-tr-sm shadow-md" 
                       : "bg-transparent text-gray-200"
                   }`}>
                     {msg.content}
@@ -186,7 +228,7 @@ export default function AIAssistantTemplate({ data }: { data: any }) {
 
                   {/* User Avatar */}
                   {msg.role === "user" && (
-                    <div className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-blue-600 flex items-center justify-center shrink-0 mt-1">
+                    <div className="w-8 h-8 md:w-10 md:h-10 rounded-full bg-blue-600 flex items-center justify-center shrink-0 mt-1 shadow-md">
                       <User className="w-5 h-5 text-white" />
                     </div>
                   )}
@@ -213,15 +255,20 @@ export default function AIAssistantTemplate({ data }: { data: any }) {
         </div>
 
         {/* --- INPUT AREA (Fixed to bottom) --- */}
-        <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-[#212121] via-[#212121] to-transparent pt-10 pb-6 px-4 md:px-8">
+        <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-[#212121] via-[#212121] to-transparent pt-12 pb-6 px-4 md:px-8">
           <div className="max-w-3xl mx-auto flex flex-col gap-3">
             
-            {/* Prompt Buttons */}
+            {/* Prompt Buttons - Conditionally Rendered Based on Data */}
             <div className="flex overflow-x-auto gap-2 pb-2 scrollbar-none">
-               <PromptButton icon={<User className="w-4 h-4"/>} text="About Me" onClick={() => handlePrompt("bio")} />
-               <PromptButton icon={<TerminalSquare className="w-4 h-4"/>} text="View Projects" onClick={() => handlePrompt("projects")} />
-               <PromptButton icon={<Code className="w-4 h-4"/>} text="Tech Stack" onClick={() => handlePrompt("skills")} />
-               <PromptButton icon={<Mail className="w-4 h-4"/>} text="Contact Info" onClick={() => handlePrompt("contact")} />
+               {(data?.bio || data?.role) && <PromptButton icon={<User className="w-4 h-4"/>} text="About Me" onClick={() => handlePrompt("bio")} />}
+               
+               {data?.experience?.length > 0 && <PromptButton icon={<Briefcase className="w-4 h-4"/>} text="Experience" onClick={() => handlePrompt("experience")} />}
+               
+               {data?.projects?.length > 0 && <PromptButton icon={<TerminalSquare className="w-4 h-4"/>} text="View Projects" onClick={() => handlePrompt("projects")} />}
+               
+               {data?.skills?.length > 0 && <PromptButton icon={<Code className="w-4 h-4"/>} text="Tech Stack" onClick={() => handlePrompt("skills")} />}
+               
+               {(data?.email || data?.socials) && <PromptButton icon={<Mail className="w-4 h-4"/>} text="Contact Info" onClick={() => handlePrompt("contact")} />}
             </div>
 
             {/* Fake Input Box */}
@@ -237,7 +284,7 @@ export default function AIAssistantTemplate({ data }: { data: any }) {
                </div>
             </div>
             <div className="text-center text-[10px] text-gray-500">
-               AI responses are generated based on {data?.name}'s verified portfolio data.
+               AI responses are generated based on {data?.name || "the developer"}'s verified portfolio data.
             </div>
 
           </div>

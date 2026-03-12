@@ -2,15 +2,9 @@
 
 import React from "react";
 import { motion, Variants } from "framer-motion";
-import { Github, Linkedin, Twitter, Download, BookOpen, Briefcase, GraduationCap, MapPin, Mail, LayoutDashboard, Database } from "lucide-react";
-import Link from "next/link";
+import { Github, Linkedin, Download, BookOpen, Briefcase, GraduationCap, MapPin, Mail, LayoutDashboard, TerminalSquare } from "lucide-react";
+import LeetCodeIcon from "@/components/icons/LeetCodeIcon"; // Adjust path if needed
 import { formatUrl } from "@/lib/utils";
-
-/**
- * Category 1: Academic & Clean
- * Template 1: scholar-base
- * Vibe: Classic academic layout, heavy focus on education timeline, rigid structure.
- */
 
 export default function ScholarBaseTemplate({ data }: { data: any }) {
     const customEase = [0.16, 1, 0.3, 1] as any;
@@ -53,8 +47,8 @@ export default function ScholarBaseTemplate({ data }: { data: any }) {
 
                     <motion.div variants={fadeUp} className="mt-8">
                         <div className="flex flex-wrap gap-4 font-sans text-sm">
-                            {data?.resumeUrl && (
-                                <a href={formatUrl(data.resumeUrl)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 px-4 py-2 hover:bg-zinc-700 hover:text-white dark:hover:bg-white transition-colors rounded-sm">
+                            {(data?.resumeUrl || data?.socials?.resume) && (
+                                <a href={formatUrl(data.socials?.resume || data.resumeUrl)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 px-4 py-2 hover:bg-zinc-700 hover:text-white dark:hover:bg-white transition-colors rounded-sm shadow-sm">
                                     <Download className="w-4 h-4" /> Curriculum Vitae
                                 </a>
                             )}
@@ -70,7 +64,7 @@ export default function ScholarBaseTemplate({ data }: { data: any }) {
                             )}
                             {data?.socials?.leetcode && (
                                 <a href={formatUrl(data.socials.leetcode)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-zinc-200 dark:bg-zinc-800 px-4 py-2 hover:bg-zinc-300 dark:hover:bg-zinc-700 transition-colors rounded-sm text-zinc-800 dark:text-zinc-200">
-                                    <Database className="w-4 h-4" /> LeetCode
+                                    <LeetCodeIcon className="w-4 h-4" /> LeetCode
                                 </a>
                             )}
                         </div>
@@ -88,18 +82,21 @@ export default function ScholarBaseTemplate({ data }: { data: any }) {
 
                     {/* EDUCATION */}
                     {hasEducation && (
-                        <motion.section initial="hidden" animate="show" variants={staggerChildren}>
+                        <motion.section initial="hidden" whileInView="show" viewport={{ once: true }} variants={staggerChildren}>
                             <motion.h2 variants={fadeUp} className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 mb-6 border-b border-zinc-200 dark:border-zinc-800 pb-2 flex items-center gap-2"><GraduationCap className="w-5 h-5 text-rose-700 dark:text-rose-400" /> Education</motion.h2>
-                            <div className="space-y-6">
+                            <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-zinc-200 dark:before:via-zinc-800 before:to-transparent">
                                 {data.education.map((edu: any, i: number) => (
-                                    <motion.div key={i} variants={fadeUp} className="grid grid-cols-1 md:grid-cols-[1fr_3fr] gap-2 md:gap-8 group">
-                                        <div className="text-sm font-sans text-zinc-500 dark:text-zinc-400 mt-1 uppercase tracking-wider">
-                                            {edu.duration || "N/A"}
+                                    <motion.div key={i} variants={fadeUp} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                                        <div className="flex items-center justify-center w-10 h-10 rounded-full border border-white dark:border-zinc-900 bg-zinc-100 dark:bg-zinc-800 text-zinc-500 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                                            <GraduationCap className="w-4 h-4" />
                                         </div>
-                                        <div>
-                                            <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">{edu.degree}</h3>
-                                            <p className="text-zinc-700 dark:text-zinc-300 italic">{edu.school}</p>
-                                            {edu.location && <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1 font-sans">{edu.location}</p>}
+                                        <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white dark:bg-zinc-900/50 p-6 border border-zinc-200 dark:border-zinc-800 rounded shadow-sm hover:shadow-md transition-shadow">
+                                            <div className="flex flex-col mb-1">
+                                                <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">{edu.degree}</h3>
+                                                <span className="text-xs font-sans text-rose-700 dark:text-rose-400 uppercase tracking-wider font-semibold">{edu.duration || "N/A"}</span>
+                                            </div>
+                                            <p className="text-zinc-700 dark:text-zinc-300 italic mb-2">{edu.school || edu.institution}</p>
+                                            {edu.description && <p className="text-sm text-zinc-600 dark:text-zinc-400 font-sans leading-relaxed">{edu.description}</p>}
                                         </div>
                                     </motion.div>
                                 ))}
@@ -109,18 +106,21 @@ export default function ScholarBaseTemplate({ data }: { data: any }) {
 
                     {/* EXPERIENCE */}
                     {hasExperience && (
-                        <motion.section initial="hidden" animate="show" variants={staggerChildren}>
+                        <motion.section initial="hidden" whileInView="show" viewport={{ once: true }} variants={staggerChildren}>
                             <motion.h2 variants={fadeUp} className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 mb-6 border-b border-zinc-200 dark:border-zinc-800 pb-2 flex items-center gap-2"><Briefcase className="w-5 h-5 text-rose-700 dark:text-rose-400" /> Experience</motion.h2>
-                            <div className="space-y-8">
+                            <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-zinc-200 dark:before:via-zinc-800 before:to-transparent">
                                 {data.experience.map((exp: any, i: number) => (
-                                    <motion.div key={i} variants={fadeUp} className="grid grid-cols-1 md:grid-cols-[1fr_3fr] gap-2 md:gap-8">
-                                        <div className="text-sm font-sans text-zinc-500 dark:text-zinc-400 mt-1 uppercase tracking-wider">
-                                            {exp.duration || "N/A"}
+                                    <motion.div key={i} variants={fadeUp} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                                        <div className="flex items-center justify-center w-10 h-10 rounded-full border border-white dark:border-zinc-900 bg-zinc-100 dark:bg-zinc-800 text-zinc-500 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
+                                            <Briefcase className="w-4 h-4" />
                                         </div>
-                                        <div>
-                                            <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">{exp.role}</h3>
-                                            <p className="text-zinc-800 dark:text-zinc-200 font-medium mb-2">{exp.company}</p>
-                                            {exp.description && <p className="text-zinc-600 dark:text-zinc-400 font-sans text-sm leading-relaxed">{exp.description}</p>}
+                                        <div className="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] bg-white dark:bg-zinc-900/50 p-6 border border-zinc-200 dark:border-zinc-800 rounded shadow-sm hover:shadow-md transition-shadow">
+                                            <div className="flex flex-col mb-1">
+                                                <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">{exp.role}</h3>
+                                                <span className="text-xs font-sans text-rose-700 dark:text-rose-400 uppercase tracking-wider font-semibold">{exp.duration || "N/A"}</span>
+                                            </div>
+                                            <p className="text-zinc-800 dark:text-zinc-200 font-medium mb-3">{exp.company}</p>
+                                            {exp.description && <p className="text-sm text-zinc-600 dark:text-zinc-400 font-sans leading-relaxed">{exp.description}</p>}
                                         </div>
                                     </motion.div>
                                 ))}
@@ -130,34 +130,34 @@ export default function ScholarBaseTemplate({ data }: { data: any }) {
 
                     {/* PROJECTS / PUBLICATIONS */}
                     {hasProjects && (
-                        <motion.section initial="hidden" animate="show" variants={staggerChildren}>
+                        <motion.section initial="hidden" whileInView="show" viewport={{ once: true }} variants={staggerChildren}>
                             <motion.h2 variants={fadeUp} className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 mb-6 border-b border-zinc-200 dark:border-zinc-800 pb-2 flex items-center gap-2"><LayoutDashboard className="w-5 h-5 text-rose-700 dark:text-rose-400" /> Selected Works</motion.h2>
-                            <div className="space-y-8">
+                            <div className="space-y-6">
                                 {data.projects.map((project: any, i: number) => (
-                                    <motion.div key={i} variants={fadeUp} className="p-6 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors">
+                                    <motion.div key={i} variants={fadeUp} className="p-6 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors rounded-sm shadow-sm">
                                         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                                             <div>
-                                                <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">{project.title}</h3>
+                                                <h3 className="text-xl font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-rose-700 transition-colors">{project.title}</h3>
                                                 {project.desc && <p className="text-zinc-600 dark:text-zinc-400 font-sans text-sm leading-relaxed mt-2">{project.desc}</p>}
                                             </div>
-                                            <div className="flex gap-2">
+                                            <div className="flex gap-2 shrink-0 mt-4 md:mt-0">
                                                 {project.github && (
-                                                    <a href={formatUrl(project.github)} target="_blank" rel="noopener noreferrer" className="p-2 bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-rose-700 dark:hover:text-rose-400 transition-colors">
+                                                    <a href={formatUrl(project.github)} target="_blank" rel="noopener noreferrer" className="p-2 bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-rose-700 dark:hover:text-rose-400 transition-colors rounded">
                                                         <Github className="w-4 h-4" />
                                                     </a>
                                                 )}
                                                 {project.link && (
-                                                    <a href={formatUrl(project.link)} target="_blank" rel="noopener noreferrer" className="font-sans text-sm border-b border-rose-700 dark:border-rose-400 text-rose-700 dark:text-rose-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:border-zinc-900 dark:hover:border-zinc-100 transition-colors whitespace-nowrap">
-                                                        View Source
+                                                    <a href={formatUrl(project.link)} target="_blank" rel="noopener noreferrer" className="font-sans text-sm border border-zinc-200 dark:border-zinc-700 px-4 py-2 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors whitespace-nowrap rounded">
+                                                        View Details
                                                     </a>
                                                 )}
                                             </div>
                                         </div>
                                         {project.tech && project.tech.length > 0 && (
-                                            <div className="flex flex-wrap gap-2 mt-4">
+                                            <div className="flex flex-wrap gap-2 mt-5">
                                                 {project.tech.map((tech: string, j: number) => (
-                                                    <span key={j} className="text-xs font-sans text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
-                                                        {tech}{j < project.tech.length - 1 ? " • " : ""}
+                                                    <span key={j} className="text-xs font-sans text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800/80 px-2 py-1 rounded">
+                                                        {tech}
                                                     </span>
                                                 ))}
                                             </div>
@@ -170,17 +170,19 @@ export default function ScholarBaseTemplate({ data }: { data: any }) {
 
                     {/* SKILLS */}
                     {hasSkills && (
-                        <motion.section initial="hidden" animate="show" variants={staggerChildren}>
-                            <motion.h2 variants={fadeUp} className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 mb-6 border-b border-zinc-200 dark:border-zinc-800 pb-2">Technical Proficiencies</motion.h2>
-                            <motion.div variants={fadeUp} className="font-sans text-zinc-700 dark:text-zinc-300 leading-relaxed text-sm">
-                                {data.skills.join(", ")}
+                        <motion.section initial="hidden" whileInView="show" viewport={{ once: true }} variants={staggerChildren}>
+                            <motion.h2 variants={fadeUp} className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 mb-6 border-b border-zinc-200 dark:border-zinc-800 pb-2 flex items-center gap-2"><TerminalSquare className="w-5 h-5 text-rose-700 dark:text-rose-400"/> Technical Proficiencies</motion.h2>
+                            <motion.div variants={fadeUp} className="flex flex-wrap gap-2 font-sans text-sm">
+                                {data.skills.map((skill: string, idx: number) => (
+                                   <span key={idx} className="border border-zinc-200 dark:border-zinc-800 px-3 py-1.5 rounded-sm bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 shadow-sm">{skill}</span>
+                                ))}
                             </motion.div>
                         </motion.section>
                     )}
                 </main>
 
                 <footer className="mt-24 pt-8 border-t border-zinc-200 dark:border-zinc-800 text-center font-sans text-sm text-zinc-500 dark:text-zinc-500">
-                    <p>© {new Date().getFullYear()} {data?.name}. All rights reserved.</p>
+                    <p suppressHydrationWarning>© {new Date().getFullYear()} {data?.name}. All rights reserved.</p>
                 </footer>
             </div>
         </div>

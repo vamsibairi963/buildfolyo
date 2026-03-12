@@ -1,192 +1,161 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import OSMenuBar from "@/components/portfolio-blocks/Navbars/OSMenuBar";
 import OSDock from "@/components/portfolio-blocks/Footers/OSDock";
-import { TerminalSquare, Cpu, Terminal, ArrowRight } from "lucide-react";
+import { TerminalSquare, Cpu, Terminal, ArrowRight, Code, Maximize2 } from "lucide-react";
+import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
 export default function TilingOSTemplate({ data }: any) {
+  const [mounted, setMounted] = useState(false);
+  const [activeTile, setActiveTile] = useState<string | null>(null);
+
+  useEffect(() => setMounted(true), []);
+
+  if (!mounted || !data) return null;
+
+  // STRICT EXISTENCE CHECKS
+  const hasSkills = data.skills && data.skills.length > 0;
+  const hasExperience = data.experience && data.experience.length > 0;
+  const hasEducation = data.education && data.education.length > 0;
+  const hasProjects = data.projects && data.projects.length > 0;
+
   // Ultra-modern Cyber-Glass Palette
-  // OPTIMIZED: Removed backdrop blur on mobile and downgraded shadow to save GPU
   const tileBg = "bg-[#0A0A0A]/95 md:bg-[#0A0A0A]/60 md:backdrop-blur-2xl";
-  const tileBorder = "border border-white/10 hover:border-cyan-500/50 shadow-md md:shadow-[0_8px_32px_0_rgba(0,0,0,0.36)] md:hover:shadow-[0_0_30px_rgba(6,182,212,0.15)] transition-all duration-500";
+  const tileBorder = "border border-white/10 shadow-[0_8px_32px_0_rgba(0,0,0,0.36)]";
 
   return (
-    <div className="min-h-screen bg-[#020202] text-gray-300 font-mono overflow-hidden relative selection:bg-cyan-500/30">
+    <div className="min-h-screen bg-[#020202] text-gray-300 font-mono overflow-hidden relative selection:bg-cyan-500/30 flex flex-col">
       
       {/* --- AMBIENT NEON GLOWS --- */}
-      {/* Desktop */}
       <div className="hidden md:block absolute top-0 left-[10%] w-[500px] h-[500px] bg-cyan-600/10 rounded-full blur-[120px] pointer-events-none mix-blend-screen" />
       <div className="hidden md:block absolute bottom-[-10%] right-[10%] w-[600px] h-[600px] bg-purple-600/10 rounded-full blur-[150px] pointer-events-none mix-blend-screen" />
-      
-      {/* Mobile */}
-      <div className="md:hidden absolute top-[5%] left-[5%] w-[250px] h-[250px] bg-cyan-600/10 rounded-full blur-[60px] pointer-events-none" />
-      <div className="md:hidden absolute bottom-[5%] right-[5%] w-[250px] h-[250px] bg-purple-600/10 rounded-full blur-[60px] pointer-events-none" />
-      
       <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 pointer-events-none mix-blend-overlay"></div>
 
-      {/* 1. IMPORTED MENU BAR */}
+      {/* 1. TOP MENU BAR */}
       <OSMenuBar data={data} />
 
-      {/* --- TILING WORKSPACE --- */}
-      <main className="absolute inset-0 pt-16 pb-32 px-4 md:px-8 flex items-center justify-center">
-        <div className="w-full h-full max-w-[1400px] mx-auto grid grid-cols-1 md:grid-cols-12 md:grid-rows-8 gap-4 md:gap-6">
+      {/* --- TILING WORKSPACE (No Scrollbars, Hover to Expand) --- */}
+      <main className="flex-1 relative pt-12 pb-24 px-4 md:px-8 flex items-center justify-center">
+        <div className="w-full h-full max-w-[1400px] mx-auto flex flex-col md:flex-row gap-4 md:gap-6">
 
-          {/* 🪟 TILE 1: SYSTEM PROFILE (Col 1-4) */}
-          <div id="profile" className={`md:col-span-4 md:row-span-8 ${tileBg} ${tileBorder} rounded-2xl flex flex-col overflow-hidden`}>
+          {/* 🪟 LEFT COL: PROFILE (Always 1/3 width, full height) */}
+          <div 
+            className={`w-full md:w-1/3 flex flex-col group cursor-pointer ${tileBg} ${tileBorder} rounded-2xl overflow-hidden hover:border-cyan-500/50 transition-all duration-300 relative`} 
+            onClick={() => setActiveTile('profile')}
+          >
             <TileHeader title="neofetch --user" icon={<TerminalSquare className="w-4 h-4 text-cyan-400" />} />
-            <div className="p-6 overflow-y-auto h-full flex flex-col">
-              
-              <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-cyan-400 to-purple-500 p-[2px] mb-6 shadow-none md:shadow-[0_0_20px_rgba(6,182,212,0.3)]">
-                 <div className="w-full h-full bg-[#0A0A0A] rounded-[14px] flex items-center justify-center text-4xl font-black text-transparent bg-clip-text bg-gradient-to-br from-cyan-400 to-purple-500">
-                    {data?.name ? data.name.charAt(0).toUpperCase() : "U"}
-                 </div>
-              </div>
+            <div className="relative flex-1 overflow-hidden">
+               <div className="p-6 h-full"><ProfileContent data={data} /></div>
+               <ExpandOverlay />
+            </div>
+          </div>
 
-              <div className="mb-6 space-y-2 text-sm">
-                <p className="font-bold text-cyan-400 text-lg mb-2">{data?.name?.toLowerCase().replace(" ", "_") || "user"}@folyo</p>
-                <div className="grid grid-cols-[80px_1fr] gap-2 items-center">
-                  <span className="text-purple-400 font-bold">OS</span> <span className="text-white">Cyber_Tiling_WM</span>
-                  <span className="text-purple-400 font-bold">Host</span> <span className="text-white">{data?.location || "127.0.0.1"}</span>
-                  <span className="text-purple-400 font-bold">Uptime</span> <span className="text-white">99.99%</span>
-                  <span className="text-purple-400 font-bold">Shell</span> <span className="text-white">zsh 5.8</span>
-                  <span className="text-purple-400 font-bold">Role</span> <span className="text-white">{data?.role || "Engineer"}</span>
+          {/* 🪟 RIGHT COL: DYNAMIC CONTENT (2/3 width, flex col distributes height dynamically) */}
+          <div className="w-full md:w-2/3 h-full flex flex-col gap-4 md:gap-6 overflow-hidden">
+            
+            {hasSkills && (
+              <div 
+                className={`flex-[1] flex flex-col group cursor-pointer ${tileBg} ${tileBorder} rounded-2xl overflow-hidden hover:border-purple-500/50 transition-all duration-300 relative`} 
+                onClick={() => setActiveTile('skills')}
+              >
+                <TileHeader title="htop - dependencies" icon={<Cpu className="w-4 h-4 text-purple-400" />} />
+                <div className="relative flex-1 overflow-hidden">
+                   <div className="p-6 h-full"><SkillsContent data={data} /></div>
+                   <ExpandOverlay />
                 </div>
               </div>
+            )}
 
-              <div className="p-4 bg-white/5 border border-white/10 rounded-xl text-sm leading-relaxed text-gray-400 mt-auto">
-                <span className="text-green-400">/* BIO */</span><br/>
-                {data?.bio || "A highly optimized engineer building scalable systems and immersive interfaces."}
+            {(hasExperience || hasEducation) && (
+              <div 
+                className={`flex-[1.5] flex flex-col group cursor-pointer ${tileBg} ${tileBorder} rounded-2xl overflow-hidden hover:border-yellow-500/50 transition-all duration-300 relative`} 
+                onClick={() => setActiveTile('career')}
+              >
+                <TileHeader title="cat /var/log/career.log" icon={<Terminal className="w-4 h-4 text-yellow-400" />} />
+                <div className="relative flex-1 overflow-hidden">
+                   <div className="p-6 h-full"><CareerContent data={data} /></div>
+                   <ExpandOverlay />
+                </div>
               </div>
-            </div>
-          </div>
+            )}
 
-          {/* 🪟 TILE 2: SYSTEM RESOURCES / SKILLS */}
-          <div id="skills" className={`md:col-span-8 md:row-span-2 ${tileBg} ${tileBorder} rounded-2xl flex flex-col overflow-hidden`}>
-            <TileHeader title="htop - dependencies" icon={<Cpu className="w-4 h-4 text-purple-400" />} />
-            <div className="p-6 overflow-y-auto grid grid-cols-2 sm:grid-cols-4 gap-x-8 gap-y-4 items-center h-full">
-              {data?.skills?.map((skill: any, i: number) => {
-                const skillName = typeof skill === "string" ? skill : skill.name;
-                const usage = typeof skill === "object" && skill.level ? skill.level : 80 + ((i * 13) % 19); 
-
-                return (
-                  <div key={i} className="text-xs">
-                    <div className="flex justify-between mb-2">
-                      <span className="font-bold text-white line-clamp-1">{skillName}</span>
-                      <span suppressHydrationWarning className="text-cyan-400 font-bold">{usage}%</span>
-                    </div>
-                    <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden border border-white/10">
-                      <div 
-                        suppressHydrationWarning
-                        className="h-full bg-gradient-to-r from-cyan-400 to-purple-500 shadow-none md:shadow-[0_0_10px_rgba(6,182,212,0.8)]" 
-                        style={{ width: `${usage}%` }}
-                      ></div>
-                    </div>
-                  </div>
-                )
-              })}
-            </div>
-          </div>
-
-          {/* 🪟 TILE 3: CAREER LOGS (Experience & Education) */}
-          {(data?.experience?.length > 0 || data?.education?.length > 0) && (
-            <div id="experience" className={`md:col-span-8 md:row-span-2 ${tileBg} ${tileBorder} rounded-2xl flex flex-col overflow-hidden`}>
-              <TileHeader title="cat /var/log/career.log" icon={<Terminal className="w-4 h-4 text-yellow-400" />} />
-              <div className="p-6 overflow-y-auto h-full flex flex-col md:flex-row gap-8">
-                
-                {data?.experience?.length > 0 && (
-                  <div className="flex-1">
-                    <p className="text-yellow-400 font-bold mb-4 text-xs">root@folyo:~# ./print_experience.sh</p>
-                    {data.experience.map((job: any, i: number) => (
-                      <div key={i} className="mb-4 border-l-2 border-cyan-500/30 pl-4">
-                        <p className="font-bold text-white text-sm">{job.role} <span className="text-purple-400">@ {job.company}</span></p>
-                        <p className="text-xs text-cyan-400 mb-1">[{job.duration}]</p>
-                        <p className="text-xs text-gray-400">{job.description}</p>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
-                {data?.education?.length > 0 && (
-                  <div className="flex-1 border-t md:border-t-0 md:border-l border-white/10 pt-4 md:pt-0 md:pl-8">
-                    <p className="text-yellow-400 font-bold mb-4 text-xs">root@folyo:~# ./print_education.sh</p>
-                    {data.education.map((edu: any, i: number) => (
-                      <div key={i} className="mb-4 border-l-2 border-green-500/30 pl-4">
-                        <p className="font-bold text-white text-sm">{edu.school}</p>
-                        <p className="text-xs text-gray-300">{edu.degree}</p>
-                        <p className="text-xs text-green-400">[{edu.duration}]</p>
-                      </div>
-                    ))}
-                  </div>
-                )}
-
+            {hasProjects && (
+              <div 
+                className={`flex-[2] flex flex-col group cursor-pointer ${tileBg} ${tileBorder} rounded-2xl overflow-hidden hover:border-green-500/50 transition-all duration-300 relative`} 
+                onClick={() => setActiveTile('projects')}
+              >
+                <TileHeader title="nvim ~/projects.tsx" icon={<Code className="w-4 h-4 text-green-400" />} />
+                <div className="relative flex-1 overflow-hidden flex flex-col">
+                   <div className="p-0 flex-1"><ProjectsContent data={data} /></div>
+                   <div className="bg-cyan-500/10 border-t border-cyan-500/30 text-cyan-400 px-6 py-2 text-xs font-bold flex justify-between tracking-widest shrink-0">
+                     <span className="uppercase">NORMAL</span><span className="hidden sm:inline-block">~/projects.tsx</span><span>utf-8 [unix]</span>
+                   </div>
+                   <ExpandOverlay />
+                </div>
               </div>
-            </div>
-          )}
+            )}
 
-          {/* 🪟 TILE 4: CODE EXPLORER / PROJECTS */}
-          <div id="projects" className={`md:col-span-8 md:row-span-4 ${tileBg} ${tileBorder} rounded-2xl flex flex-col overflow-hidden`}>
-            <TileHeader title="nvim ~/projects.tsx" icon={<Terminal className="w-4 h-4 text-green-400" />} />
-            <div className="flex h-full overflow-hidden">
-              <div className="flex-1 p-6 overflow-y-auto flex flex-col gap-6">
-                {data?.projects?.map((project: any, i: number) => (
-                  <div key={i} className="shrink-0 bg-[#050505]/50 border-y border-r border-l-4 border-white/5 border-l-transparent hover:border-l-cyan-400 hover:bg-white/5 transition-all group p-6 rounded-r-xl">
-                    <div className="pl-0 md:pl-2">
-                      <h3 className="font-bold text-lg mb-2 tracking-tight">
-                        <span className="text-pink-500">const</span> <span className="text-cyan-400">{project.title.replace(/\s+/g, '')}</span> <span className="text-pink-500">=</span> <span className="text-yellow-300">()</span> <span className="text-pink-500">=&gt;</span> <span className="text-yellow-300">{`{`}</span>
-                      </h3>
-                      <p className="text-sm text-gray-400 mb-4 ml-2 md:ml-4 leading-relaxed border-l border-white/10 pl-4">
-                        <span className="text-green-400">{"//"} {project.desc}</span>
-                      </p>
-                      <div className="flex flex-wrap gap-2 mb-6 ml-2 md:ml-4">
-                        {project.tech?.map((t: string, j: number) => (
-                          <span key={j} className="text-[10px] bg-white/5 border border-white/10 text-cyan-300 px-2 py-1 rounded-md uppercase tracking-widest font-bold shadow-inner">
-                            {t}
-                          </span>
-                        ))}
-                      </div>
-                      <div className="flex flex-wrap gap-4 border-t border-white/10 pt-4 ml-2 md:ml-4">
-                        {project.link && (
-                          <a href={project.link} target="_blank" rel="noreferrer" className="text-xs font-bold text-black bg-cyan-400 px-4 py-1.5 rounded-md hover:bg-white transition-colors flex items-center gap-2 shadow-none md:shadow-[0_0_15px_rgba(6,182,212,0.4)]">
-                            [ EXECUTE ] <ArrowRight className="w-3 h-3" />
-                          </a>
-                        )}
-                        {project.github && (
-                          <a href={project.github} target="_blank" rel="noreferrer" className="text-xs text-gray-400 hover:text-white px-4 py-1.5 border border-white/10 rounded-md hover:bg-white/10 transition-colors flex items-center gap-1">
-                            [ SOURCE ]
-                          </a>
-                        )}
-                      </div>
-                      <h3 className="font-bold text-lg mt-4 text-yellow-300 tracking-tight">
-                        <span className="text-yellow-300">{`}`}</span>
-                      </h3>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-            {/* Vim Statusbar */}
-            <div className="bg-cyan-500/10 border-t border-cyan-500/30 text-cyan-400 px-4 md:px-6 py-2 text-xs font-bold flex justify-between tracking-widest">
-              <span className="uppercase">NORMAL</span>
-              <span className="hidden sm:inline-block">~/projects.tsx</span>
-              <span>utf-8 [unix]</span>
-            </div>
           </div>
-
         </div>
       </main>
 
-      {/* 2. IMPORTED DOCK */}
+      {/* 2. DOCK */}
       <OSDock data={data} />
+
+      {/* --- POPUP MODAL (Active Expanded Tile) --- */}
+      <AnimatePresence>
+        {activeTile && (
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.95 }}
+            className="fixed inset-0 z-[200] p-4 md:p-12 flex items-center justify-center bg-black/80 backdrop-blur-md"
+            onClick={() => setActiveTile(null)}
+          >
+            <motion.div
+              className={`w-full max-w-5xl max-h-full flex flex-col ${tileBg} border border-cyan-500/50 rounded-2xl shadow-[0_0_50px_rgba(6,182,212,0.3)] overflow-hidden cursor-default`}
+              onClick={(e) => e.stopPropagation()} // Prevent clicking inside modal from closing it
+            >
+              {activeTile === 'profile' && <TileHeader title="neofetch --user" icon={<TerminalSquare className="w-4 h-4 text-cyan-400" />} isModal onClose={() => setActiveTile(null)} />}
+              {activeTile === 'skills' && <TileHeader title="htop - dependencies" icon={<Cpu className="w-4 h-4 text-purple-400" />} isModal onClose={() => setActiveTile(null)} />}
+              {activeTile === 'career' && <TileHeader title="cat /var/log/career.log" icon={<Terminal className="w-4 h-4 text-yellow-400" />} isModal onClose={() => setActiveTile(null)} />}
+              {activeTile === 'projects' && <TileHeader title="nvim ~/projects.tsx" icon={<Code className="w-4 h-4 text-green-400" />} isModal onClose={() => setActiveTile(null)} />}
+              
+              {/* Invisible scrollbars, but totally scrollable! */}
+              <div className="overflow-y-auto flex-1 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
+                <div className="p-6 md:p-10 h-full">
+                  {activeTile === 'profile' && <ProfileContent data={data} />}
+                  {activeTile === 'skills' && <SkillsContent data={data} />}
+                  {activeTile === 'career' && <CareerContent data={data} />}
+                  {activeTile === 'projects' && <ProjectsContent data={data} isModal />}
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
     </div>
   );
 }
 
-// Beautiful Glassmorphic Window Header
-const TileHeader = ({ title, icon }: { title: string, icon: any }) => (
-  <div className="bg-white/5 border-b border-white/10 px-4 py-3 flex items-center justify-between select-none">
+// --- HELPER UI COMPONENTS ---
+
+const ExpandOverlay = () => (
+  <div className="absolute inset-0 bg-black/40 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center z-10">
+    <span className="bg-cyan-500 text-black px-5 py-2.5 rounded-full font-black text-xs uppercase tracking-widest flex items-center gap-2 shadow-[0_0_20px_rgba(6,182,212,0.5)]">
+       <Maximize2 className="w-4 h-4" /> Expand
+    </span>
+  </div>
+);
+
+const TileHeader = ({ title, icon, isModal = false, onClose }: any) => (
+  <div className="bg-white/5 border-b border-white/10 px-4 py-3 flex items-center justify-between select-none shrink-0">
     <div className="flex items-center gap-3">
        <div className="flex gap-1.5">
-         <div className="w-3 h-3 rounded-full bg-red-500/80 shadow-[0_0_8px_rgba(239,68,68,0.8)] border border-white/20"></div>
+         <button onClick={onClose} className={`w-3 h-3 rounded-full ${isModal ? 'bg-red-500 hover:bg-red-400 shadow-[0_0_8px_rgba(239,68,68,0.8)] cursor-pointer' : 'bg-red-500/50'} border border-white/20 transition-colors`}></button>
          <div className="w-3 h-3 rounded-full bg-yellow-500/80 shadow-[0_0_8px_rgba(234,179,8,0.8)] border border-white/20"></div>
          <div className="w-3 h-3 rounded-full bg-green-500/80 shadow-[0_0_8px_rgba(34,197,94,0.8)] border border-white/20"></div>
        </div>
@@ -195,5 +164,135 @@ const TileHeader = ({ title, icon }: { title: string, icon: any }) => (
       {icon} {title}
     </div>
     <div className="w-12"></div>
+  </div>
+);
+
+// --- CONTENT RENDERERS (Reused for Grid & Modal) ---
+
+const ProfileContent = ({ data }: { data: any }) => (
+  <div className="flex flex-col h-full">
+    <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-cyan-400 to-purple-500 p-[2px] mb-6 shadow-[0_0_20px_rgba(6,182,212,0.3)] shrink-0">
+       <div className="w-full h-full bg-[#0A0A0A] rounded-[14px] flex items-center justify-center text-4xl font-black text-transparent bg-clip-text bg-gradient-to-br from-cyan-400 to-purple-500">
+          {data?.name ? data.name.charAt(0).toUpperCase() : "U"}
+       </div>
+    </div>
+    <div className="mb-6 space-y-2 text-sm">
+      <p className="font-bold text-cyan-400 text-lg mb-4">{data?.name?.toLowerCase().replace(" ", "_") || "user"}@folyo</p>
+      <div className="grid grid-cols-[80px_1fr] gap-3 items-center">
+        <span className="text-purple-400 font-bold">OS</span> <span className="text-white">Cyber_Tiling_WM</span>
+        <span className="text-purple-400 font-bold">Host</span> <span className="text-white">{data?.location || "127.0.0.1"}</span>
+        <span className="text-purple-400 font-bold">Uptime</span> <span className="text-white">99.99%</span>
+        <span className="text-purple-400 font-bold">Role</span> <span className="text-white">{data?.role || "Engineer"}</span>
+      </div>
+    </div>
+
+    <div className="p-4 bg-white/5 border border-white/10 rounded-xl text-sm leading-relaxed text-gray-400">
+      <span className="text-green-400">/* BIO */</span><br/>
+      {data?.bio || "A highly optimized engineer building scalable systems and immersive interfaces."}
+    </div>
+
+    {/* Leetcode & Socials mapped in profile tile */}
+    <div className="mt-auto pt-6 flex gap-4 items-center">
+      {data.socials?.leetcode && (
+        <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-yellow-500 hover:text-white transition-colors">
+          <LeetCodeIcon className="w-5 h-5" /> LeetCode
+        </a>
+      )}
+    </div>
+  </div>
+);
+
+const SkillsContent = ({ data }: { data: any }) => (
+  <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-6 items-start h-full">
+    {data?.skills?.map((skill: any, i: number) => {
+      const skillName = typeof skill === "string" ? skill : skill.name;
+      const usage = typeof skill === "object" && skill.level ? skill.level : 75 + ((i * 17) % 25); 
+      return (
+        <div key={i} className="text-xs">
+          <div className="flex justify-between mb-2">
+            <span className="font-bold text-white line-clamp-1">{skillName}</span>
+            <span className="text-cyan-400 font-bold">{usage}%</span>
+          </div>
+          <div className="h-1.5 w-full bg-white/5 rounded-full overflow-hidden border border-white/10">
+            <div className="h-full bg-gradient-to-r from-cyan-400 to-purple-500 shadow-[0_0_10px_rgba(6,182,212,0.8)]" style={{ width: `${usage}%` }}></div>
+          </div>
+        </div>
+      )
+    })}
+  </div>
+);
+
+const CareerContent = ({ data }: { data: any }) => (
+  <div className="flex flex-col md:flex-row gap-8 h-full">
+    {data?.experience?.length > 0 && (
+      <div className="flex-1">
+        <p className="text-yellow-400 font-bold mb-6 text-xs bg-yellow-500/10 px-3 py-1.5 inline-block rounded border border-yellow-500/20">root@folyo:~# ./print_experience.sh</p>
+        <div className="space-y-6">
+          {data.experience.map((job: any, i: number) => (
+            <div key={i} className="border-l-2 border-cyan-500/30 pl-4 relative">
+              <div className="absolute top-0 -left-[5px] w-2 h-2 bg-cyan-400 rounded-full shadow-[0_0_10px_rgba(34,211,238,0.8)]"></div>
+              <p className="font-bold text-white text-base leading-tight mb-1">{job.role}</p>
+              <p className="text-sm text-purple-400 font-bold mb-1">@ {job.company} <span className="text-cyan-400 text-xs ml-2 font-normal">[{job.duration}]</span></p>
+              <p className="text-sm text-gray-400 leading-relaxed mt-2">{job.description || job.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+    {data?.education?.length > 0 && (
+      <div className="flex-1 border-t md:border-t-0 md:border-l border-white/10 pt-6 md:pt-0 md:pl-8">
+        <p className="text-green-400 font-bold mb-6 text-xs bg-green-500/10 px-3 py-1.5 inline-block rounded border border-green-500/20">root@folyo:~# ./print_education.sh</p>
+        <div className="space-y-6">
+          {data.education.map((edu: any, i: number) => (
+            <div key={i} className="border-l-2 border-green-500/30 pl-4 relative">
+              <div className="absolute top-0 -left-[5px] w-2 h-2 bg-green-400 rounded-full shadow-[0_0_10px_rgba(74,222,128,0.8)]"></div>
+              <p className="font-bold text-white text-base leading-tight mb-1">{edu.school || edu.institution}</p>
+              <p className="text-sm text-gray-300 font-bold">{edu.degree}</p>
+              <p className="text-xs text-green-400 mt-1">[{edu.duration || edu.year}]</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+);
+
+const ProjectsContent = ({ data, isModal = false }: { data: any, isModal?: boolean }) => (
+  <div className="flex flex-col gap-0 h-full">
+    {data?.projects?.map((project: any, i: number) => (
+      <div key={i} className="shrink-0 bg-[#050505]/50 border-b border-white/5 hover:bg-white/5 transition-all p-6 md:px-8">
+        <div>
+          <h3 className="font-bold text-lg mb-2 tracking-tight">
+            <span className="text-pink-500">const</span> <span className="text-cyan-400">{project.title.replace(/\s+/g, '')}</span> <span className="text-pink-500">=</span> <span className="text-yellow-300">()</span> <span className="text-pink-500">=&gt;</span> <span className="text-yellow-300">{`{`}</span>
+          </h3>
+          <p className="text-sm text-gray-400 mb-4 ml-4 leading-relaxed border-l border-white/10 pl-4 py-1">
+            <span className="text-green-400">{"//"} {project.desc}</span>
+          </p>
+          <div className="flex flex-wrap gap-2 mb-6 ml-4">
+            {project.tech?.map((t: string, j: number) => (
+              <span key={j} className="text-[10px] bg-white/5 border border-white/10 text-cyan-300 px-2 py-1 rounded-md uppercase tracking-widest font-bold shadow-inner">
+                {t}
+              </span>
+            ))}
+          </div>
+          {/* Action Buttons: Only functional if in Modal view to prevent overlay conflicts */}
+          <div className="flex flex-wrap gap-4 border-t border-white/10 pt-4 ml-4">
+            {project.link && (
+              <a href={project.link} target="_blank" rel="noreferrer" className={`text-xs font-bold text-black bg-cyan-400 px-4 py-2 rounded-md transition-colors flex items-center gap-2 ${isModal ? 'hover:bg-white cursor-pointer shadow-[0_0_15px_rgba(6,182,212,0.4)]' : 'opacity-80 pointer-events-none'}`}>
+                [ EXECUTE LIVE ] <ArrowRight className="w-3 h-3" />
+              </a>
+            )}
+            {project.github && (
+              <a href={project.github} target="_blank" rel="noreferrer" className={`text-xs text-gray-400 px-4 py-2 border border-white/10 rounded-md transition-colors flex items-center gap-1 ${isModal ? 'hover:text-white hover:bg-white/10 cursor-pointer' : 'opacity-80 pointer-events-none'}`}>
+                [ SOURCE ]
+              </a>
+            )}
+          </div>
+          <h3 className="font-bold text-lg mt-4 text-yellow-300 tracking-tight">
+            <span className="text-yellow-300">{`}`}</span>
+          </h3>
+        </div>
+      </div>
+    ))}
   </div>
 );

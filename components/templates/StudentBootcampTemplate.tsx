@@ -5,10 +5,11 @@ import { motion } from "framer-motion";
 import StudentNavbar from "../portfolio-templates/shared/StudentNavbar";
 import StudentProjectCard from "../portfolio-templates/shared/StudentProjectCard";
 import EducationSection from "../portfolio-templates/shared/EducationSection";
-import { ArrowUpRight, CheckCircle2, BookOpen } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, BookOpen, Briefcase, Github } from "lucide-react";
+import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
 export default function StudentBootcampTemplate({ data }: { data: any }) {
-    const customEase = [0.22, 1, 0.36, 1] as any; // Brisk ease
+    const customEase = [0.22, 1, 0.36, 1] as any;
 
     const slideUp = {
         hidden: { opacity: 0, y: 40 },
@@ -21,47 +22,52 @@ export default function StudentBootcampTemplate({ data }: { data: any }) {
     };
 
     return (
-        <div className="min-h-screen bg-[#FDFDFD] dark:bg-[#0C0C0C] text-zinc-900 dark:text-zinc-50 font-sans selection:bg-emerald-500/30 overflow-x-hidden">
+        <div className="min-h-screen bg-[#FDFDFD] dark:bg-[#0A0A0A] text-zinc-900 dark:text-zinc-50 font-sans selection:bg-emerald-500/30 overflow-x-hidden">
 
             <StudentNavbar
-                name={data.name}
-                resumeUrl={data.socials?.resume || data.resumeUrl}
-                githubUrl={data.socials?.github}
-                linkedinUrl={data.socials?.linkedin}
-                leetcodeUrl={data.socials?.leetcode}
+                name={data?.name}
+                resumeUrl={data?.socials?.resume || data?.resumeUrl}
+                githubUrl={data?.socials?.github}
+                linkedinUrl={data?.socials?.linkedin}
+                leetcodeUrl={data?.socials?.leetcode}
             />
 
-            {/* Subtle grid background for the "bootcamp/learning" vibe */}
-            <div className="absolute inset-0 pointer-events-none opacity-[0.03] dark:opacity-[0.05] z-0"
-                style={{ backgroundImage: 'linear-gradient(to right, #000 1px, transparent 1px), linear-gradient(to bottom, #000 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
+            {/* Refined subtle grid background */}
+            <div className="absolute inset-0 pointer-events-none opacity-[0.04] dark:opacity-[0.06] z-0"
+                style={{ backgroundImage: 'linear-gradient(to right, #888 1px, transparent 1px), linear-gradient(to bottom, #888 1px, transparent 1px)', backgroundSize: '48px 48px' }} />
+            <div className="absolute top-0 left-0 w-full h-[500px] bg-gradient-to-b from-emerald-500/5 to-transparent pointer-events-none" />
 
             <main className="pt-32 pb-20 px-6 sm:px-12 max-w-6xl mx-auto w-full relative z-10">
 
                 {/* HERO SECTION */}
-                <section className="min-h-[60vh] flex flex-col justify-center py-20">
+                <section className="min-h-[60vh] flex flex-col justify-center py-20 relative">
                     <motion.div variants={stagger} initial="hidden" animate="show" className="max-w-4xl">
 
-                        <motion.div variants={slideUp} className="mb-6 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-100 dark:bg-emerald-900/30 text-emerald-800 dark:text-emerald-400 text-xs font-bold tracking-wide border border-emerald-200 dark:border-emerald-800/50 will-change-transform opacity-0">
+                        <motion.div variants={slideUp} className="mb-8 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-50 dark:bg-emerald-900/20 text-emerald-800 dark:text-emerald-400 text-xs font-bold tracking-wide border border-emerald-200/50 dark:border-emerald-800/30 shadow-sm">
                             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                             Recently Graduated / Actively Interviewing
                         </motion.div>
 
-                        <motion.h1 variants={slideUp} className="text-5xl md:text-7xl font-bold tracking-tight leading-[1.1] mb-8 text-zinc-900 dark:text-white will-change-transform will-change-opacity">
-                            Hi, I'm {data.name ? data.name.split(' ')[0] : 'a Developer'}.<br />
-                            <span className="text-zinc-400 dark:text-zinc-500 font-medium">I transform complex problems into clean code.</span>
+                        <motion.h1 variants={slideUp} className="text-5xl md:text-7xl lg:text-[5rem] font-bold tracking-tight leading-[1.05] mb-8 text-zinc-900 dark:text-white">
+                            Hi, I'm {data?.name ? data.name.split(' ')[0] : 'a Developer'}.<br />
+                            <span className="text-zinc-400 dark:text-zinc-600 font-medium">I transform complex problems into clean code.</span>
                         </motion.h1>
 
-                        <motion.p variants={slideUp} className="text-xl text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl mb-10 font-medium will-change-transform will-change-opacity">
-                            {data.bio || `I'm a passionate ${data.role} who recently completed an intensive coding bootcamp. I specialize in full-stack web development and am eager to contribute to a collaborative engineering team.`}
-                        </motion.p>
+                        {data?.bio && (
+                            <motion.p variants={slideUp} className="text-xl md:text-2xl text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-3xl mb-12 font-medium">
+                                {data.bio}
+                            </motion.p>
+                        )}
 
-                        <motion.div variants={slideUp} className="flex flex-wrap gap-4 will-change-transform will-change-opacity">
-                            <a href={`mailto:${data.email}`} className="px-6 py-3 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 text-sm font-bold rounded-xl hover:scale-105 transition-transform flex items-center gap-2 shadow-sm">
-                                Get in touch <ArrowUpRight size={16} />
-                            </a>
-                            {data.socials?.github && (
-                                <a href={data.socials.github} target="_blank" rel="noreferrer" className="px-6 py-3 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white border border-zinc-200 dark:border-zinc-800 text-sm font-bold rounded-xl hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors shadow-sm">
-                                    View GitHub
+                        <motion.div variants={slideUp} className="flex flex-wrap gap-4">
+                            {data?.email && (
+                                <a href={`mailto:${data.email}`} className="px-8 py-4 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 text-sm font-bold rounded-xl hover:scale-[1.02] active:scale-95 transition-all flex items-center gap-2 shadow-lg shadow-zinc-900/10 dark:shadow-white/10">
+                                    Get in touch <ArrowUpRight size={18} />
+                                </a>
+                            )}
+                            {data?.socials?.github && (
+                                <a href={data.socials.github} target="_blank" rel="noreferrer" className="px-8 py-4 bg-white dark:bg-zinc-900 text-zinc-900 dark:text-white border border-zinc-200 dark:border-zinc-800 text-sm font-bold rounded-xl hover:bg-zinc-50 dark:hover:bg-zinc-800 transition-colors shadow-sm flex items-center gap-2">
+                                    <Github size={18} /> View GitHub
                                 </a>
                             )}
                         </motion.div>
@@ -69,55 +75,106 @@ export default function StudentBootcampTemplate({ data }: { data: any }) {
                     </motion.div>
                 </section>
 
-                {/* INTENSIVE SKILLS GRID */}
-                <section className="py-20 border-t border-zinc-200 dark:border-zinc-800 relative z-10 w-full">
-                    <motion.div initial="hidden" whileInView="show" viewport={{ once: true, margin: "-100px" }} variants={stagger}>
-                        <motion.div variants={slideUp} className="mb-10">
-                            <h2 className="text-2xl font-bold tracking-tight flex items-center gap-3">
-                                <BookOpen className="text-emerald-500" size={24} /> Technical Arsenal
-                            </h2>
-                            <p className="text-zinc-500 dark:text-zinc-400 mt-2">Technologies mastered through 1000+ hours of hands-on coding.</p>
-                        </motion.div>
-
-                        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 w-full">
-                            {data.skills?.map((skill: string, i: number) => (
-                                <motion.div
-                                    key={i} variants={slideUp}
-                                    className="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 shadow-sm will-change-transform will-change-opacity"
-                                >
-                                    <CheckCircle2 size={18} className="text-emerald-500 shrink-0" />
-                                    <span className="font-semibold text-zinc-700 dark:text-zinc-300 text-sm">{skill}</span>
-                                </motion.div>
-                            ))}
-                        </div>
-                    </motion.div>
-                </section>
-
                 {/* PROJECTS SECTION */}
-                <section id="projects" className="py-20 border-t border-zinc-200 dark:border-zinc-800 relative z-10 w-full">
-                    <motion.div initial="hidden" whileInView="show" viewport={{ once: true, margin: "-100px" }} variants={stagger}>
-                        <motion.div variants={slideUp} className="mb-12">
-                            <h2 className="text-3xl font-bold tracking-tight mb-2">Capstone & Core Projects</h2>
-                            <p className="text-zinc-500 dark:text-zinc-400">Full-stack applications built from scratch.</p>
-                        </motion.div>
+                {data?.projects && data.projects.length > 0 && (
+                    <section id="projects" className="py-24 border-t border-zinc-200 dark:border-zinc-800/50 relative z-10 w-full">
+                        <motion.div initial="hidden" whileInView="show" viewport={{ once: true, margin: "-100px" }} variants={stagger}>
+                            <motion.div variants={slideUp} className="mb-12">
+                                <h2 className="text-3xl md:text-4xl font-bold tracking-tight mb-3 text-zinc-900 dark:text-white">Capstone & Core Projects</h2>
+                                <p className="text-zinc-500 dark:text-zinc-400 text-lg">Full-stack applications built from scratch.</p>
+                            </motion.div>
 
-                        <div className="flex flex-col gap-8 w-full">
-                            {data.projects?.map((project: any, i: number) => (
-                                <StudentProjectCard key={i} project={project} index={i} />
-                            ))}
-                        </div>
-                    </motion.div>
-                </section>
+                            <div className="flex flex-col gap-12 w-full">
+                                {data.projects.map((project: any, i: number) => (
+                                    <StudentProjectCard key={i} project={project} index={i} />
+                                ))}
+                            </div>
+                        </motion.div>
+                    </section>
+                )}
+
+                {/* EXPERIENCE SECTION */}
+                {data?.experience && data.experience.length > 0 && (
+                    <section className="py-24 border-t border-zinc-200 dark:border-zinc-800/50 relative z-10 w-full">
+                        <motion.div initial="hidden" whileInView="show" viewport={{ once: true, margin: "-100px" }} variants={stagger}>
+                            <motion.div variants={slideUp} className="mb-12">
+                                <h2 className="text-3xl md:text-4xl font-bold tracking-tight flex items-center gap-3 text-zinc-900 dark:text-white">
+                                    <Briefcase className="text-emerald-500" size={32} /> Experience
+                                </h2>
+                                <p className="text-zinc-500 dark:text-zinc-400 mt-3 text-lg">Professional roles and software internships.</p>
+                            </motion.div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+                                {data.experience.map((exp: any, i: number) => (
+                                    <motion.div key={i} variants={slideUp} className="p-8 rounded-2xl bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800/80 shadow-sm hover:shadow-md transition-shadow group">
+                                        <div className="flex flex-col mb-4">
+                                            <h3 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">{exp.role}</h3>
+                                            <div className="flex items-center gap-3 mt-2">
+                                                <span className="text-emerald-600 dark:text-emerald-500 font-medium">{exp.company}</span>
+                                                <span className="w-1.5 h-1.5 rounded-full bg-zinc-300 dark:bg-zinc-700" />
+                                                <span className="text-sm font-semibold text-zinc-500 dark:text-zinc-400 bg-zinc-100 dark:bg-zinc-800/80 px-3 py-1 rounded-full">{exp.duration}</span>
+                                            </div>
+                                        </div>
+                                        <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed">{exp.description}</p>
+                                    </motion.div>
+                                ))}
+                            </div>
+                        </motion.div>
+                    </section>
+                )}
+
+                {/* INTENSIVE SKILLS GRID */}
+                {data?.skills && data.skills.length > 0 && (
+                    <section className="py-24 border-t border-zinc-200 dark:border-zinc-800/50 relative z-10 w-full">
+                        <motion.div initial="hidden" whileInView="show" viewport={{ once: true, margin: "-100px" }} variants={stagger}>
+                            <motion.div variants={slideUp} className="mb-12">
+                                <h2 className="text-3xl md:text-4xl font-bold tracking-tight flex items-center gap-3 text-zinc-900 dark:text-white">
+                                    <BookOpen className="text-emerald-500" size={32} /> Technical Arsenal
+                                </h2>
+                                <p className="text-zinc-500 dark:text-zinc-400 mt-3 text-lg">Technologies mastered through 1000+ hours of hands-on coding.</p>
+                            </motion.div>
+
+                            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 w-full">
+                                {data.skills.map((skill: string, i: number) => (
+                                    <motion.div
+                                        key={i} variants={slideUp}
+                                        className="flex items-center gap-3 p-4 rounded-xl bg-white dark:bg-[#111] border border-zinc-200 dark:border-zinc-800 shadow-sm hover:border-emerald-500/50 dark:hover:border-emerald-500/50 hover:-translate-y-1 transition-all group"
+                                    >
+                                        <CheckCircle2 size={18} className="text-zinc-300 dark:text-zinc-700 group-hover:text-emerald-500 transition-colors shrink-0" />
+                                        <span className="font-semibold text-zinc-700 dark:text-zinc-200 text-sm">{skill}</span>
+                                    </motion.div>
+                                ))}
+                            </div>
+                        </motion.div>
+                    </section>
+                )}
 
                 {/* EDUCATION SECTION */}
-                <EducationSection education={data.education || []} />
+                {data?.education && data.education.length > 0 && (
+                    <div className="py-12 border-t border-zinc-200 dark:border-zinc-800/50">
+                        <EducationSection education={data.education} />
+                    </div>
+                )}
 
                 {/* FOOTER */}
-                <footer className="py-10 border-t border-zinc-200 dark:border-zinc-800/50 flex flex-col md:flex-row items-center justify-between text-zinc-500 dark:text-zinc-400 text-sm font-medium mt-10 relative z-10">
-                    <p>© {new Date().getFullYear()} {data.name}. Available for work.</p>
-                    <div className="flex gap-4 mt-4 md:mt-0">
-                        {data.socials?.github && <a href={data.socials.github} className="hover:text-zinc-900 dark:hover:text-white transition-colors">GitHub</a>}
-                        {data.socials?.linkedin && <a href={data.socials.linkedin} className="hover:text-zinc-900 dark:hover:text-white transition-colors">LinkedIn</a>}
+                <footer className="py-12 border-t border-zinc-200 dark:border-zinc-800/50 flex flex-col md:flex-row items-center justify-between gap-6 text-zinc-500 dark:text-zinc-400 text-sm font-medium mt-10 relative z-10">
+                    <p suppressHydrationWarning>© {new Date().getFullYear()} {data?.name || "Developer"}. Available for work.</p>
+                    <div className="flex flex-wrap items-center justify-center gap-6">
+                        {data?.socials?.github && (
+                            <a href={data.socials.github} target="_blank" rel="noreferrer" className="hover:text-zinc-900 dark:hover:text-white transition-colors flex items-center gap-2">
+                                <Github size={18} /> GitHub
+                            </a>
+                        )}
+                        {data?.socials?.linkedin && (
+                            <a href={data.socials.linkedin} target="_blank" rel="noreferrer" className="hover:text-zinc-900 dark:hover:text-white transition-colors flex items-center gap-2">
+                                LinkedIn
+                            </a>
+                        )}
+                        {data?.socials?.leetcode && (
+                            <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="hover:text-zinc-900 dark:hover:text-white transition-colors flex items-center gap-2">
+                                <span className="w-5 h-5 flex items-center justify-center"><LeetCodeIcon className="w-full h-full fill-current" /></span> LeetCode
+                            </a>
+                        )}
                     </div>
                 </footer>
 

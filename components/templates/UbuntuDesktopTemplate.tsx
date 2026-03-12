@@ -1,27 +1,30 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { Github, ExternalLink, Download, Mail, MonitorIcon } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Github, ExternalLink, Download, Mail, MonitorIcon, Terminal, User, Briefcase, GraduationCap, Code2 } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
+import { formatUrl } from "@/lib/utils";
 
 function Taskbar({ name }: { name: string }) {
     const [time, setTime] = useState("");
+    
     useEffect(() => {
         const update = () => setTime(new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
         update();
         const t = setInterval(update, 1000);
         return () => clearInterval(t);
     }, []);
+
     return (
-        <div className="h-8 bg-[#2C001E] flex items-center justify-between px-4 text-white text-xs select-none">
+        <div className="h-8 bg-[#2C001E]/90 backdrop-blur-md flex items-center justify-between px-4 text-white text-xs select-none sticky top-0 z-[100]">
             <div className="flex items-center gap-3">
-                <span className="text-orange-400 font-bold flex items-center gap-1">
+                <span className="text-orange-400 font-bold flex items-center gap-1 cursor-default">
                     <MonitorIcon className="w-3.5 h-3.5" /> Activities
                 </span>
             </div>
-            <span className="font-bold text-white/80">{name}</span>
-            <span suppressHydrationWarning className="text-white/60">{time}</span>
+            <span className="font-bold text-white/90 hidden sm:block">{name}</span>
+            <span suppressHydrationWarning className="text-white/80 font-medium">{time}</span>
         </div>
     );
 }
@@ -29,143 +32,184 @@ function Taskbar({ name }: { name: string }) {
 export default function UbuntuDesktopTemplate({ data }: { data: any }) {
     const [openWindow, setOpenWindow] = useState<string>("about");
 
-    const windows: Record<string, { title: string; content: React.ReactNode }> = {
-        about: {
-            title: "about.txt — Text Editor",
-            content: (
-                <div className="font-mono text-sm p-4 h-full overflow-y-auto bg-white text-gray-900">
-                    <p className="text-orange-600 font-bold mb-4"># {data?.name || "Developer"}</p>
-                    <p className="text-gray-700 mb-2"><span className="text-blue-600">Role:</span> {data?.role || "Software Engineer"}</p>
-                    {data?.location && <p className="text-gray-700 mb-2"><span className="text-blue-600">Location:</span> {data.location}</p>}
-                    {data?.email && <p className="text-gray-700 mb-2"><span className="text-blue-600">Email:</span> <a href={`mailto:${data.email}`} className="text-orange-500 hover:underline">{data.email}</a></p>}
-                    {data?.socials?.github && <p className="text-gray-700 mb-2"><span className="text-blue-600">GitHub:</span> <a href={data.socials.github} target="_blank" rel="noreferrer" className="text-orange-500 hover:underline">{data.socials.github}</a></p>}
-                    {data?.socials?.leetcode && <p className="text-gray-700 mb-2"><span className="text-blue-600">LeetCode:</span> <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="text-orange-500 hover:underline">{data.socials.leetcode}</a></p>}
-                    <div className="mt-4 border-t border-gray-200 pt-4">
-                        <p className="text-gray-600 leading-relaxed">{data?.bio || "A passionate developer."}</p>
-                    </div>
-                    {(data?.socials?.resume || data?.resumeUrl) && (
-                        <div className="mt-4">
-                            <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 bg-orange-500 text-white px-4 py-2 text-xs font-bold hover:bg-orange-600 transition-colors">
-                                <Download className="w-3 h-3" /> Download Resume
-                            </a>
-                        </div>
-                    )}
-                </div>
-            ),
-        },
-        skills: {
-            title: "Files — skills/",
-            content: (
-                <div className="p-4 h-full overflow-y-auto bg-[#FAF9F8]">
-                    <div className="grid grid-cols-3 md:grid-cols-4 gap-3">
-                        {data?.skills?.map((skill: string, i: number) => (
-                            <div key={i} className="flex flex-col items-center gap-1 p-3 rounded hover:bg-gray-200 cursor-default transition-colors">
-                                <div className="w-10 h-10 bg-gradient-to-br from-orange-400 to-red-500 rounded-lg flex items-center justify-center text-white font-black text-sm">
-                                    {skill.charAt(0)}
-                                </div>
-                                <span className="text-xs text-center font-medium text-gray-700">{skill}</span>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            ),
-        },
-        terminal: {
-            title: "Terminal",
-            content: (
-                <div className="font-mono text-sm p-4 bg-[#300A24] text-white h-full overflow-y-auto">
-                    <div className="text-green-400 mb-3">
-                        <span className="text-[#E07400]">user@ubuntu</span>:<span className="text-blue-400">~</span>$ cat experience.log
-                    </div>
-                    {data?.experience?.map((job: any, i: number) => (
-                        <div key={i} className="mb-4">
-                            <p className="text-[#E07400]">[{job.duration}]</p>
-                            <p className="text-white font-bold">{job.role}</p>
-                            <p className="text-green-400">@ {job.company}</p>
-                            {job.description && <p className="text-gray-400 mt-1 leading-relaxed">{job.description}</p>}
-                        </div>
-                    ))}
-                    <div className="text-green-400 mt-4 mb-3">
-                        <span className="text-[#E07400]">user@ubuntu</span>:<span className="text-blue-400">~</span>$ cat education.log
-                    </div>
-                    {data?.education?.map((edu: any, i: number) => (
-                        <div key={i} className="mb-3">
-                            <p className="text-[#E07400]">[{edu.duration}]</p>
-                            <p className="text-white font-bold">{edu.school}</p>
-                            <p className="text-green-400">{edu.degree}</p>
-                        </div>
-                    ))}
-                    <div className="text-green-400 mt-2">
-                        <span className="text-[#E07400]">user@ubuntu</span>:<span className="text-blue-400">~</span>$ <span className="animate-pulse">_</span>
-                    </div>
-                </div>
-            ),
-        },
-        projects: {
-            title: "Projects — Nautilus",
-            content: (
-                <div className="p-4 h-full overflow-y-auto bg-white">
-                    <div className="space-y-3">
-                        {data?.projects?.map((project: any, i: number) => (
-                            <div key={i} className="flex items-start gap-3 p-3 rounded hover:bg-gray-100 transition-colors group border border-transparent hover:border-gray-200">
-                                <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-blue-500 rounded-lg flex items-center justify-center text-white font-black text-sm flex-shrink-0">
-                                    {project.title?.charAt(0) || "P"}
-                                </div>
-                                <div className="flex-1 min-w-0">
-                                    <p className="font-bold text-sm text-gray-900">{project.title}</p>
-                                    <p className="text-xs text-gray-500 line-clamp-2">{project.desc}</p>
-                                    <div className="flex gap-2 mt-1">
-                                        {project.tech?.slice(0, 3).map((t: string, j: number) => (
-                                            <span key={j} className="text-[10px] text-gray-400">{t}</span>
-                                        ))}
-                                    </div>
-                                </div>
-                                <div className="flex gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
-                                    {project.github && <a href={project.github} target="_blank" rel="noreferrer" className="text-gray-400 hover:text-gray-700"><Github className="w-4 h-4" /></a>}
-                                    {project.link && <a href={project.link} target="_blank" rel="noreferrer" className="text-gray-400 hover:text-gray-700"><ExternalLink className="w-4 h-4" /></a>}
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            ),
-        },
-    };
-
-    const activeWin = windows[openWindow];
+    // Strict Data Constraints: Only render if data exists
+    const hasProjects = Array.isArray(data?.projects) && data.projects.length > 0;
+    const hasExperience = Array.isArray(data?.experience) && data.experience.length > 0;
+    const hasEducation = Array.isArray(data?.education) && data.education.length > 0;
+    const hasSkills = Array.isArray(data?.skills) && data.skills.length > 0;
 
     return (
-        <div className="min-h-screen flex flex-col bg-[#2C001E] text-white" style={{ backgroundImage: "radial-gradient(circle at 20% 50%, rgba(116,0,184,0.15) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(224,116,0,0.1) 0%, transparent 40%)" }}>
-            <Taskbar name={data?.name || "Developer"} />
+        <div className="min-h-screen bg-[#400B36] bg-gradient-to-br from-[#400B36] to-[#772953] font-sans selection:bg-orange-500/40 overflow-hidden flex flex-col">
+            <Taskbar name={data?.name || "User"} />
 
-            {/* Desktop icons */}
-            <div className="flex gap-4 p-4">
-                {Object.entries(windows).map(([id, win]) => (
-                    <button key={id} onDoubleClick={() => setOpenWindow(id)} onClick={() => setOpenWindow(id)}
-                        className={`flex flex-col items-center gap-1 p-2 rounded cursor-pointer ${openWindow === id ? "bg-white/10" : "hover:bg-white/5"} transition-colors`}
+            <div className="flex-1 flex flex-col md:flex-row p-4 gap-4 overflow-hidden">
+                
+                {/* Side Dock - Responsive for Mobile/Tablet */}
+                <div className="bg-black/20 backdrop-blur-lg border border-white/10 rounded-2xl p-2 flex flex-row md:flex-col gap-2 justify-center items-center h-fit md:h-full">
+                    <button 
+                        onClick={() => setOpenWindow("about")}
+                        className={`p-3 rounded-xl transition-all ${openWindow === 'about' ? 'bg-orange-600 shadow-lg' : 'hover:bg-white/10'}`}
+                        title="About Me"
                     >
-                        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center text-2xl">
-                            {id === "about" ? "📄" : id === "skills" ? "📁" : id === "terminal" ? "⬛" : "🚀"}
-                        </div>
-                        <span className="text-xs text-white/80 text-center font-medium capitalize">{id}</span>
+                        <User className="text-white w-6 h-6" />
                     </button>
-                ))}
-            </div>
+                    
+                    {hasProjects && (
+                        <button 
+                            onClick={() => setOpenWindow("projects")}
+                            className={`p-3 rounded-xl transition-all ${openWindow === 'projects' ? 'bg-orange-600 shadow-lg' : 'hover:bg-white/10'}`}
+                            title="Projects"
+                        >
+                            <Terminal className="text-white w-6 h-6" />
+                        </button>
+                    )}
 
-            {/* Window */}
-            <div className="mx-4 mb-4 flex-1 min-h-[500px] border border-white/10 rounded-xl overflow-hidden shadow-2xl flex flex-col">
-                {/* Window chrome */}
-                <div className="bg-[#3E3E3E] flex items-center gap-2 px-4 py-2.5 border-b border-black/20">
-                    <div className="flex gap-1.5">
-                        <div className="w-3 h-3 rounded-full bg-[#FF5F56]" />
-                        <div className="w-3 h-3 rounded-full bg-[#FFBD2E]" />
-                        <div className="w-3 h-3 rounded-full bg-[#27C93F]" />
-                    </div>
-                    <span className="flex-1 text-center text-xs text-white/60 font-medium">{activeWin.title}</span>
+                    {hasExperience && (
+                        <button 
+                            onClick={() => setOpenWindow("experience")}
+                            className={`p-3 rounded-xl transition-all ${openWindow === 'experience' ? 'bg-orange-600 shadow-lg' : 'hover:bg-white/10'}`}
+                            title="Experience"
+                        >
+                            <Briefcase className="text-white w-6 h-6" />
+                        </button>
+                    )}
+
+                    {hasEducation && (
+                        <button 
+                            onClick={() => setOpenWindow("education")}
+                            className={`p-3 rounded-xl transition-all ${openWindow === 'education' ? 'bg-orange-600 shadow-lg' : 'hover:bg-white/10'}`}
+                            title="Education"
+                        >
+                            <GraduationCap className="text-white w-6 h-6" />
+                        </button>
+                    )}
                 </div>
-                {/* Window content */}
-                <div className="flex-1 overflow-hidden">
-                    {activeWin.content}
+
+                {/* Main Window Area */}
+                <div className="flex-1 relative">
+                    <AnimatePresence mode="wait">
+                        <motion.div
+                            key={openWindow}
+                            initial={{ opacity: 0, scale: 0.98, y: 10 }}
+                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                            exit={{ opacity: 0, scale: 0.98, y: -10 }}
+                            className="w-full h-full max-h-[80vh] md:max-h-none bg-[#300A24] border border-white/10 rounded-xl overflow-hidden shadow-2xl flex flex-col"
+                        >
+                            {/* Window Top Bar */}
+                            <div className="bg-[#3E3E3E] flex items-center gap-2 px-4 py-3 border-b border-black/30 shrink-0">
+                                <div className="flex gap-2">
+                                    <div className="w-3 h-3 rounded-full bg-[#FF5F56]" />
+                                    <div className="w-3 h-3 rounded-full bg-[#FFBD2E]" />
+                                    <div className="w-3 h-3 rounded-full bg-[#27C93F]" />
+                                </div>
+                                <span className="flex-1 text-center text-xs text-white/50 font-mono tracking-widest uppercase">
+                                    {openWindow}.sh — terminal
+                                </span>
+                            </div>
+
+                            {/* Window Content */}
+                            <div className="flex-1 overflow-y-auto p-5 md:p-10 custom-scrollbar bg-[#300A24]">
+                                
+                                {openWindow === "about" && (
+                                    <div className="max-w-2xl mx-auto space-y-8">
+                                        <div className="flex flex-col items-center text-center space-y-4">
+                                            <div className="w-24 h-24 rounded-full bg-gradient-to-tr from-orange-500 to-red-600 p-1">
+                                                <div className="w-full h-full rounded-full bg-[#300A24] flex items-center justify-center text-4xl">
+                                                    {data.name?.charAt(0) || "U"}
+                                                </div>
+                                            </div>
+                                            <div>
+                                                <h1 className="text-3xl font-black text-white">{data.name}</h1>
+                                                <p className="text-orange-400 font-mono text-sm">{data.role || "Software Engineer"}</p>
+                                            </div>
+                                            {data.bio && <p className="text-white/70 leading-relaxed font-light italic">"{data.bio}"</p>}
+                                        </div>
+
+                                        {hasSkills && (
+                                            <div className="space-y-4">
+                                                <h3 className="text-white/40 text-[10px] font-bold uppercase tracking-widest flex items-center gap-2">
+                                                    <Code2 size={14} /> Installed Skills
+                                                </h3>
+                                                <div className="flex flex-wrap gap-2">
+                                                    {data.skills.map((skill: string, i: number) => (
+                                                        <span key={i} className="px-3 py-1.5 bg-white/5 border border-white/10 rounded-lg text-xs text-orange-200 font-mono">
+                                                            {skill}
+                                                        </span>
+                                                    ))}
+                                                </div>
+                                            </div>
+                                        )}
+
+                                        <div className="pt-8 border-t border-white/5 flex flex-wrap justify-center gap-6">
+                                            {data.socials?.github && <a href={formatUrl(data.socials.github)} target="_blank" className="text-white/50 hover:text-white transition-colors"><Github size={22}/></a>}
+                                            {data.socials?.leetcode && <a href={formatUrl(data.socials.leetcode)} target="_blank" className="text-white/50 hover:text-[#FFA116] transition-colors"><LeetCodeIcon className="w-5 h-5 fill-current"/></a>}
+                                            {data.email && <a href={`mailto:${data.email}`} className="text-white/50 hover:text-white transition-colors"><Mail size={22}/></a>}
+                                            {(data.resumeUrl || data.socials?.resume) && (
+                                                <a href={formatUrl(data.resumeUrl || data.socials?.resume)} target="_blank" className="text-white/50 hover:text-orange-400 transition-colors flex items-center gap-1 text-sm font-bold">
+                                                    <Download size={18}/> CV
+                                                </a>
+                                            )}
+                                        </div>
+                                    </div>
+                                )}
+
+                                {openWindow === "projects" && hasProjects && (
+                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        {data.projects.map((p: any, i: number) => (
+                                            <div key={i} className="bg-black/20 border border-white/5 p-6 rounded-xl hover:border-orange-500/40 transition-all group">
+                                                <div className="flex justify-between items-start mb-4">
+                                                    <h3 className="text-white font-bold text-lg group-hover:text-orange-400 transition-colors">{p.title}</h3>
+                                                    <div className="flex gap-3">
+                                                        {p.github && <a href={formatUrl(p.github)} target="_blank"><Github size={18} className="text-white/40 hover:text-white" /></a>}
+                                                        {p.link && <a href={formatUrl(p.link)} target="_blank"><ExternalLink size={18} className="text-white/40 hover:text-white" /></a>}
+                                                    </div>
+                                                </div>
+                                                <p className="text-white/60 text-sm mb-6 line-clamp-3">{p.desc}</p>
+                                                {p.tech && (
+                                                    <div className="flex flex-wrap gap-2">
+                                                        {p.tech.map((t: string, j: number) => (
+                                                            <span key={j} className="text-[10px] font-mono text-orange-400/80 bg-orange-400/10 px-2 py-0.5 rounded-md">{t}</span>
+                                                        ))}
+                                                    </div>
+                                                )}
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+
+                                {openWindow === "experience" && hasExperience && (
+                                    <div className="space-y-8 max-w-3xl mx-auto">
+                                        {data.experience.map((job: any, i: number) => (
+                                            <div key={i} className="relative pl-8 border-l border-white/10">
+                                                <div className="absolute top-0 -left-1.5 w-3 h-3 rounded-full bg-orange-500 shadow-[0_0_10px_rgba(249,115,22,0.5)]" />
+                                                <span className="text-xs font-mono text-orange-400/60 uppercase tracking-widest">{job.duration}</span>
+                                                <h3 className="text-xl font-bold text-white mt-1">{job.role}</h3>
+                                                <p className="text-white/80 font-medium mb-3">{job.company}</p>
+                                                <p className="text-white/50 text-sm leading-relaxed">{job.description}</p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+
+                                {openWindow === "education" && hasEducation && (
+                                    <div className="grid grid-cols-1 gap-4 max-w-2xl mx-auto">
+                                        {data.education.map((edu: any, i: number) => (
+                                            <div key={i} className="bg-white/5 border border-white/10 p-6 rounded-2xl flex items-start gap-4">
+                                                <div className="p-3 bg-orange-500/10 rounded-xl">
+                                                    <GraduationCap className="text-orange-500" size={24} />
+                                                </div>
+                                                <div>
+                                                    <h3 className="text-white font-bold text-lg">{edu.school || edu.institution}</h3>
+                                                    <p className="text-white/70">{edu.degree}</p>
+                                                    <p className="text-white/30 text-xs mt-2 font-mono">{edu.duration}</p>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                )}
+                            </div>
+                        </motion.div>
+                    </AnimatePresence>
                 </div>
             </div>
         </div>

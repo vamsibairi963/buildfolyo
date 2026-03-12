@@ -232,7 +232,8 @@ export default function MinimalistProTemplate({ data }: any) {
 
         <DockItem href="#contact" label="Contact" icon={<Mail className="w-5 h-5" />} />
       </motion.div>
-
+      
+      <br /><br />
     </div>
   );
 }

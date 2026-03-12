@@ -1177,17 +1177,6 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     thumbnail: "/templates/dynamic-gradient.webp",
   },
   {
-    id: "magnetic-flow",
-    name: "Magnetic Flow",
-    category: "Creative",
-    shortDescription: "Every button, pill, and card magnetically pulls toward your cursor.",
-    detailedDescription: "Physics-based UI where every interactive element — hero buttons, skill pills, tech tags, social links, and project cards — uses useMotionValue + useSpring to pull toward the user's cursor and snap back on mouse leave. Tactile and satisfying.",
-    themeColor: "bg-[#08080F] border-white/10 text-white",
-    tags: ["Magnetic", "Physics", "Interactive", "Dark"],
-    isPremium: true,
-    thumbnail: "/templates/magnetic-flow.webp",
-  },
-  {
     id: "scrolly-teller",
     name: "Scrolly Teller",
     category: "Minimal",
@@ -1198,6 +1187,18 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     isPremium: true,
     thumbnail: "/templates/scrolly-teller.webp",
   },
+  {
+    id: "magnetic-flow",
+    name: "Magnetic Flow",
+    category: "Creative",
+    shortDescription: "Every button, pill, and card magnetically pulls toward your cursor.",
+    detailedDescription: "Physics-based UI where every interactive element — hero buttons, skill pills, tech tags, social links, and project cards — uses useMotionValue + useSpring to pull toward the user's cursor and snap back on mouse leave. Tactile and satisfying.",
+    themeColor: "bg-[#08080F] border-white/10 text-white",
+    tags: ["Magnetic", "Physics", "Interactive", "Dark"],
+    isPremium: true,
+    thumbnail: "/templates/magnetic-flow.webp",
+  },
+  
 ];
 
 
@@ -1234,6 +1235,7 @@ export const TEMPLATE_ID_ALIASES: Record<string, string> = {
   "freshman": "freshman-base",
   "senior": "senior-capstone",
   "degree": "degree-canvas",
+  "agency-prep": "agency-starter",
 };
 
 export function normalizeTemplateId(id: string): string {

@@ -3,14 +3,22 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, X, ChevronRight, Layout, Sparkles, Zap } from "lucide-react";
-import { UserButton, ClerkLoading, ClerkLoaded, SignedIn, SignedOut, useAuth } from "@clerk/nextjs"; 
+// Removed ClerkLoading and ClerkLoaded as they are no longer needed
+import { UserButton, SignedIn, SignedOut, useAuth } from "@clerk/nextjs"; 
 import { motion, AnimatePresence } from "framer-motion";
 import { getUserPortfolio } from "@/lib/actions/user.actions";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isPro, setIsPro] = useState(false);
+  // 1. Add a mounted state to track client hydration
+  const [mounted, setMounted] = useState(false);
   const { isLoaded, isSignedIn } = useAuth();
+
+  // 2. Set mounted to true once the component has successfully hydrated
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (!isLoaded) return;
@@ -123,84 +131,83 @@ const Navbar = () => {
           {/* --- RIGHT: AUTH BUTTONS & NEW BADGES (Desktop Only) --- */}
           <div className="hidden md:flex items-center gap-5">
             
-            <ClerkLoading>
+            {/* 3. Conditional rendering based on hydration and auth state */}
+            {!mounted || !isLoaded ? (
               <div className="w-32 h-10 bg-white/10 rounded-full animate-pulse"></div>
-            </ClerkLoading>
+            ) : (
+              <>
+                <SignedIn>
+                   <div className="flex items-center gap-5">
+                      
+                      {/* --- THE HYPER-PREMIUM PRO BADGE vs UPGRADE --- */}
+                      {isPro ? (
+                        <div className="relative inline-flex h-[32px] overflow-hidden rounded-full p-[1.5px] cursor-default shadow-[0_0_20px_rgba(139,92,246,0.3)] hover:shadow-[0_0_30px_rgba(139,92,246,0.5)] transition-shadow duration-500 group">
+                          <span className="absolute inset-[-1000%] animate-[spin_2.5s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] group-hover:bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#d946ef_50%,#E2CBFF_100%)] transition-colors duration-500" />
+                          <span className="inline-flex h-full w-full items-center justify-center rounded-full bg-[#050505] px-3 py-1 text-sm font-medium backdrop-blur-3xl gap-1.5 border border-white/5">
+                            <Sparkles size={12} className="text-[#E2CBFF]" />
+                            <span className="text-[10px] font-black uppercase tracking-[0.25em] text-white pt-px">PRO</span>
+                          </span>
+                        </div>
+                      ) : (
+                        <Link 
+                          href="/pricing" 
+                          className="group relative flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-yellow-500/50 hover:bg-yellow-500/10 transition-all duration-300"
+                        >
+                          <Zap size={14} className="text-zinc-500 group-hover:text-yellow-400 transition-colors" />
+                          <span className="text-xs font-bold text-zinc-400 group-hover:text-yellow-400 transition-colors tracking-wide pt-px">Upgrade</span>
+                        </Link>
+                      )}
 
-            <ClerkLoaded>
-              <SignedIn>
-                 <div className="flex items-center gap-5">
-                    
-                    {/* --- THE HYPER-PREMIUM PRO BADGE vs UPGRADE --- */}
-                    {isPro ? (
-                      <div className="relative inline-flex h-[32px] overflow-hidden rounded-full p-[1.5px] cursor-default shadow-[0_0_20px_rgba(139,92,246,0.3)] hover:shadow-[0_0_30px_rgba(139,92,246,0.5)] transition-shadow duration-500 group">
-                        <span className="absolute inset-[-1000%] animate-[spin_2.5s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] group-hover:bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#d946ef_50%,#E2CBFF_100%)] transition-colors duration-500" />
-                        <span className="inline-flex h-full w-full items-center justify-center rounded-full bg-[#050505] px-3 py-1 text-sm font-medium backdrop-blur-3xl gap-1.5 border border-white/5">
-                          <Sparkles size={12} className="text-[#E2CBFF]" />
-                          <span className="text-[10px] font-black uppercase tracking-[0.25em] text-white pt-px">PRO</span>
-                        </span>
-                      </div>
-                    ) : (
+                      {/* --- DASHBOARD --- */}
                       <Link 
-                        href="/pricing" 
-                        className="group relative flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-yellow-500/50 hover:bg-yellow-500/10 transition-all duration-300"
+                        href="/dashboard"
+                        className="flex items-center gap-2 px-4 py-2 text-sm font-bold text-black bg-white rounded-full hover:bg-zinc-200 transition-all shadow-[0_0_20px_rgba(255,255,255,0.15)]"
                       >
-                        <Zap size={14} className="text-zinc-500 group-hover:text-yellow-400 transition-colors" />
-                        <span className="text-xs font-bold text-zinc-400 group-hover:text-yellow-400 transition-colors tracking-wide pt-px">Upgrade</span>
+                        <Layout className="w-4 h-4" />Dashboard
                       </Link>
-                    )}
 
-                    {/* --- DASHBOARD --- */}
-                    <Link 
-                      href="/dashboard"
-                      className="flex items-center gap-2 px-4 py-2 text-sm font-bold text-black bg-white rounded-full hover:bg-zinc-200 transition-all shadow-[0_0_20px_rgba(255,255,255,0.15)]"
-                    >
-                      <Layout className="w-4 h-4" />Dashboard
-                    </Link>
+                      {/* --- CLERK AVATAR --- */}
+                      <div className="pl-3 border-l border-white/10">
+                        <UserButton 
+                          afterSignOutUrl="/" 
+                          appearance={{
+                            elements: { avatarBox: "w-8 h-8 border border-white/10 hover:border-white/30 transition-colors shadow-lg" }
+                          }}
+                        />
+                      </div>
+                   </div>
+                </SignedIn>
 
-                    {/* --- CLERK AVATAR --- */}
-                    <div className="pl-3 border-l border-white/10">
-                      <UserButton 
-                        afterSignOutUrl="/" 
-                        appearance={{
-                          elements: { avatarBox: "w-8 h-8 border border-white/10 hover:border-white/30 transition-colors shadow-lg" }
-                        }}
-                      />
-                    </div>
-                 </div>
-              </SignedIn>
-
-              <SignedOut>
-                 <div className="flex items-center gap-6">
-                    <Link 
-                      href="/sign-in"
-                      className="text-sm font-bold text-zinc-400 hover:text-white transition-all"
-                    >
-                      Log in
-                    </Link>
-                    <Link
-                      href="/sign-up"
-                      className="flex items-center gap-1 px-5 py-2.5 text-sm font-bold text-black bg-white rounded-full hover:bg-zinc-200 transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:scale-105 active:scale-95"
-                    >
-                      Sign up
-                      <ChevronRight className="w-4 h-4" />
-                    </Link>
-                 </div>
-              </SignedOut>
-
-            </ClerkLoaded>
+                <SignedOut>
+                   <div className="flex items-center gap-6">
+                      <Link 
+                        href="/sign-in"
+                        className="text-sm font-bold text-zinc-400 hover:text-white transition-all"
+                      >
+                        Log in
+                      </Link>
+                      <Link
+                        href="/sign-up"
+                        className="flex items-center gap-1 px-5 py-2.5 text-sm font-bold text-black bg-white rounded-full hover:bg-zinc-200 transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:scale-105 active:scale-95"
+                      >
+                        Sign up
+                        <ChevronRight className="w-4 h-4" />
+                      </Link>
+                   </div>
+                </SignedOut>
+              </>
+            )}
           </div>
 
           {/* --- MOBILE TOGGLE --- */}
           <div className="md:hidden flex items-center gap-4">
-            <ClerkLoading>
+            {!mounted || !isLoaded ? (
                <div className="w-8 h-8 bg-white/10 rounded-full animate-pulse"></div>
-            </ClerkLoading>
-            <ClerkLoaded>
+            ) : (
               <SignedIn>
                 <UserButton afterSignOutUrl="/" appearance={{ elements: { avatarBox: "w-8 h-8 border border-white/10" } }} />
               </SignedIn>
-            </ClerkLoaded>
+            )}
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="p-2 rounded-md text-zinc-400 hover:text-white hover:bg-white/10 transition-colors"
@@ -226,40 +233,40 @@ const Navbar = () => {
               
               <div className="pt-6 mt-4 border-t border-white/10 flex flex-col gap-4">
                 
-                <ClerkLoading>
+                {!mounted || !isLoaded ? (
                    <div className="w-full h-12 bg-white/5 rounded-xl animate-pulse"></div>
-                </ClerkLoading>
-
-                <ClerkLoaded>
-                  <SignedIn>
-                    {!isPro && (
-                      <Link href="/pricing" className="w-full text-center py-3.5 rounded-xl border border-yellow-500/30 text-yellow-500 font-bold bg-yellow-500/5 hover:bg-yellow-500/10 flex items-center justify-center gap-2 transition-colors">
-                        <Zap className="w-4 h-4" /> Upgrade to Pro
+                ) : (
+                  <>
+                    <SignedIn>
+                      {!isPro && (
+                        <Link href="/pricing" className="w-full text-center py-3.5 rounded-xl border border-yellow-500/30 text-yellow-500 font-bold bg-yellow-500/5 hover:bg-yellow-500/10 flex items-center justify-center gap-2 transition-colors">
+                          <Zap className="w-4 h-4" /> Upgrade to Pro
+                        </Link>
+                      )}
+                      <Link
+                        href="/dashboard"
+                        className="w-full text-center py-3.5 rounded-xl bg-white text-black font-bold shadow-lg flex items-center justify-center gap-2 hover:bg-zinc-200 transition-colors"
+                      >
+                        <Layout className="w-4 h-4" /> Go to Dashboard
                       </Link>
-                    )}
-                    <Link
-                      href="/dashboard"
-                      className="w-full text-center py-3.5 rounded-xl bg-white text-black font-bold shadow-lg flex items-center justify-center gap-2 hover:bg-zinc-200 transition-colors"
-                    >
-                      <Layout className="w-4 h-4" /> Go to Dashboard
-                    </Link>
-                  </SignedIn>
+                    </SignedIn>
 
-                  <SignedOut>
-                    <Link
-                      href="/sign-up"
-                      className="w-full text-center py-3.5 rounded-xl bg-white text-black font-bold hover:bg-zinc-200 shadow-lg transition-colors"
-                    >
-                      Create Account
-                    </Link>
-                    <Link
-                      href="/sign-in"
-                      className="w-full text-center py-3.5 rounded-xl border border-white/10 text-zinc-300 font-bold hover:bg-white/5 hover:text-white transition-colors"
-                    >
-                      Log in
-                    </Link>
-                  </SignedOut>
-                </ClerkLoaded>
+                    <SignedOut>
+                      <Link
+                        href="/sign-up"
+                        className="w-full text-center py-3.5 rounded-xl bg-white text-black font-bold hover:bg-zinc-200 shadow-lg transition-colors"
+                      >
+                        Create Account
+                      </Link>
+                      <Link
+                        href="/sign-in"
+                        className="w-full text-center py-3.5 rounded-xl border border-white/10 text-zinc-300 font-bold hover:bg-white/5 hover:text-white transition-colors"
+                      >
+                        Log in
+                      </Link>
+                    </SignedOut>
+                  </>
+                )}
 
               </div>
             </div>
@@ -274,7 +281,6 @@ const Navbar = () => {
 const NavLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
   <Link 
     href={href} 
-    // INCREASED from text-sm to text-base (16px), made font-semibold
     className="text-base font-semibold text-zinc-400 hover:text-white transition-colors"
   >
     {children}
@@ -284,7 +290,6 @@ const NavLink = ({ href, children }: { href: string; children: React.ReactNode }
 const MobileLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
   <Link
     href={href}
-    // INCREASED to text-lg for mobile menu
     className="block px-4 py-3 rounded-xl text-lg font-semibold text-zinc-400 hover:bg-white/5 hover:text-white transition-colors"
   >
     {children}

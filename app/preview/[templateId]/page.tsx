@@ -126,7 +126,7 @@ const TEMPLATE_REGISTRY = {
 
   // PHASE 3 BATCH 2: PROFESSIONAL
   "corporate-starter": dynamic(() => import("@/components/templates/CorporateStarterTemplate"), { loading }),
-  "agency-prep": dynamic(() => import("@/components/templates/AgencyPrepTemplate"), { loading }),
+  "agency-starter": dynamic(() => import("@/components/templates/AgencyPrepTemplate"), { loading }),
   "freelance-junior": dynamic(() => import("@/components/templates/FreelanceJuniorTemplate"), { loading }),
   "the-intern": dynamic(() => import("@/components/templates/TheInternTemplate"), { loading }),
   "first-job": dynamic(() => import("@/components/templates/FirstJobTemplate"), { loading }),

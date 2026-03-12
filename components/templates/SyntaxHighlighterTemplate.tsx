@@ -3,8 +3,9 @@
 import { motion } from "framer-motion";
 import { Github, ExternalLink, Download } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
+import { formatUrl } from "@/lib/utils";
 
-// VS Code Dark+ color tokens
+// Authentic VS Code Dark+ color tokens
 const T = {
     keyword: "text-[#C586C0]",   // purple
     fn: "text-[#DCDCAA]",        // yellow
@@ -14,222 +15,275 @@ const T = {
     comment: "text-[#6A9955]",   // green
     num: "text-[#B5CEA8]",       // light green
     var: "text-[#9CDCFE]",       // light blue
+    bracket: "text-[#D4D4D4]",   // gray/white
 };
 
 export default function SyntaxHighlighterTemplate({ data }: { data: any }) {
-    const lineNums = Array.from({ length: 40 }, (_, i) => i + 1);
+    // Bulletproof array checks
+    const hasEducation = Array.isArray(data?.education) && data.education.length > 0;
+    const hasExperience = Array.isArray(data?.experience) && data.experience.length > 0;
+    const hasProjects = Array.isArray(data?.projects) && data.projects.length > 0;
+    const hasSkills = Array.isArray(data?.skills) && data.skills.length > 0;
+
+    // Generate enough line numbers
+    const lineNums = Array.from({ length: 100 }, (_, i) => i + 1);
 
     return (
-        <div className="min-h-screen bg-[#1E1E1E] text-[#D4D4D4] font-mono text-sm selection:bg-[#264F78]">
-            {/* Tab bar */}
-            <div className="bg-[#252526] border-b border-[#1E1E1E] flex items-center gap-0 text-xs sticky top-0 z-20">
-                <div className="px-4 py-2.5 bg-[#1E1E1E] border-t-2 border-t-[#007ACC] text-white flex items-center gap-2">
-                    <span className="text-[#519ABA]">TSX</span> portfolio.tsx
+        <div className="min-h-screen bg-[#1E1E1E] text-[#D4D4D4] font-mono text-xs md:text-sm selection:bg-[#264F78] flex flex-col overflow-hidden">
+            
+            {/* VS Code Tab Bar */}
+            <div className="bg-[#252526] border-b border-[#1E1E1E] flex items-center gap-0 text-xs sticky top-0 z-30 overflow-x-auto no-scrollbar">
+                <div className="px-4 py-2.5 bg-[#1E1E1E] border-t-2 border-t-[#007ACC] text-white flex items-center gap-2 min-w-max cursor-pointer">
+                    <span className="text-[#519ABA] font-bold">TSX</span> portfolio.tsx
                 </div>
-                <div className="px-4 py-2.5 text-[#858585] flex items-center gap-2 hover:bg-[#2D2D2D] cursor-pointer">
-                    <span className="text-[#4EC9B0]">JSON</span> skills.json
-                </div>
+                {hasSkills && (
+                    <div className="px-4 py-2.5 text-[#858585] flex items-center gap-2 hover:bg-[#2D2D2D] transition-colors min-w-max cursor-pointer">
+                        <span className="text-[#4EC9B0] font-bold">JSON</span> skills.json
+                    </div>
+                )}
             </div>
 
-            <div className="flex">
-                {/* Line numbers */}
-                <div className="hidden md:flex flex-col items-end px-4 py-6 text-[#858585] text-xs select-none min-w-[50px] bg-[#1E1E1E]">
-                    {lineNums.map(n => <div key={n} className="leading-6">{n}</div>)}
+            <div className="flex flex-1 overflow-hidden relative">
+                {/* Fixed Line Numbers */}
+                <div className="flex flex-col items-end px-2 md:px-4 py-6 text-[#858585] text-[10px] md:text-xs select-none min-w-[40px] md:min-w-[50px] bg-[#1E1E1E] sticky left-0 z-20 border-r border-[#333]">
+                    {lineNums.map(n => <div key={n} className="leading-6 md:leading-7">{n}</div>)}
                 </div>
 
-                {/* Code content */}
-                <div className="flex-1 px-4 md:px-8 py-6 overflow-x-auto leading-6">
-                    {/* import line */}
-                    <div>
-                        <span className={T.keyword}>import</span>{" "}
-                        <span className={T.var}>{"{ Developer }"}</span>{" "}
-                        <span className={T.keyword}>from</span>{" "}
-                        <span className={T.str}>'world/engineers'</span>;
-                    </div>
-                    <div className="mt-4" />
-
-                    {/* const profile */}
-                    <div>
-                        <span className={T.comment}>{"// === PROFILE ==="}</span>
-                    </div>
-                    <div>
-                        <span className={T.keyword}>export const</span>{" "}
-                        <span className={T.const}>profile</span>
-                        <span>: </span>
-                        <span className={T.type}>Developer</span>
-                        <span> = {"{"}</span>
-                    </div>
-                    <div className="pl-6">
-                        <span className={T.var}>name</span>
-                        <span>: </span>
-                        <span className={T.str}>"{data?.name || "Developer"}"</span>,
-                    </div>
-                    <div className="pl-6">
-                        <span className={T.var}>role</span>
-                        <span>: </span>
-                        <span className={T.str}>"{data?.role || "Software Engineer"}"</span>,
-                    </div>
-                    {data?.location && (
-                        <div className="pl-6">
-                            <span className={T.var}>location</span>
-                            <span>: </span>
-                            <span className={T.str}>"{data.location}"</span>,
+                {/* Scrollable Code Content */}
+                <div className="flex-1 px-4 md:px-8 py-6 overflow-x-auto leading-6 md:leading-7 relative">
+                    
+                    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
+                        {/* Imports */}
+                        <div className="whitespace-nowrap">
+                            <span className={T.keyword}>import</span> <span className={T.var}>{"{ Developer }"}</span> <span className={T.keyword}>from</span> <span className={T.str}>'@/types/engineers'</span>;
                         </div>
-                    )}
-                    {data?.email && (
-                        <div className="pl-6">
-                            <span className={T.var}>email</span>
-                            <span>: </span>
-                            <a href={`mailto:${data.email}`} className={`${T.str} hover:underline`}>"{data.email}"</a>,
+                        <div className="mt-4 md:mt-6" />
+
+                        {/* Profile Const */}
+                        <div className="whitespace-nowrap"><span className={T.comment}>{"// === PROFILE DATA ==="}</span></div>
+                        <div className="whitespace-nowrap">
+                            <span className={T.keyword}>export const</span> <span className={T.const}>profile</span><span className={T.bracket}>:</span> <span className={T.type}>Developer</span> <span className={T.bracket}>= {"{"}</span>
                         </div>
-                    )}
-                    <div>{"}"}</div>
-
-                    <div className="mt-6" />
-
-                    {/* bio */}
-                    {data?.bio && (
-                        <>
-                            <div><span className={T.comment}>{"// === BIO ==="}</span></div>
-                            <div>
-                                <span className={T.keyword}>const</span>{" "}
-                                <span className={T.const}>bio</span>
-                                <span> = </span>
-                                <span className={T.str}>@`</span>
+                        <div className="pl-6 md:pl-8 whitespace-nowrap">
+                            <span className={T.var}>name</span><span className={T.bracket}>:</span> <span className={T.str}>"{data?.name || "Developer"}"</span>,
+                        </div>
+                        <div className="pl-6 md:pl-8 whitespace-nowrap">
+                            <span className={T.var}>role</span><span className={T.bracket}>:</span> <span className={T.str}>"{data?.role || "Software Engineer"}"</span>,
+                        </div>
+                        {data?.location && (
+                            <div className="pl-6 md:pl-8 whitespace-nowrap">
+                                <span className={T.var}>location</span><span className={T.bracket}>:</span> <span className={T.str}>"{data.location}"</span>,
                             </div>
-                            <div className="pl-6 text-gray-400">{data.bio}</div>
-                            <div><span className={T.str}>`</span>;</div>
-                            <div className="mt-6" />
-                        </>
-                    )}
-
-                    {/* Skills */}
-                    {data?.skills?.length > 0 && (
-                        <>
-                            <div><span className={T.comment}>{"// === SKILLS ==="}</span></div>
-                            <div>
-                                <span className={T.keyword}>const</span>{" "}
-                                <span className={T.const}>skills</span>
-                                <span>: </span>
-                                <span className={T.type}>string[]</span>
-                                <span> = [</span>
+                        )}
+                        {data?.email && (
+                            <div className="pl-6 md:pl-8 whitespace-nowrap">
+                                <span className={T.var}>email</span><span className={T.bracket}>:</span> <a href={`mailto:${data.email}`} className={`${T.str} hover:underline`}>"{data.email}"</a>,
                             </div>
-                            <div className="pl-6 flex flex-wrap gap-x-0">
-                                {data.skills.map((s: string, i: number) => (
-                                    <span key={i} className={T.str}>
-                                        &ldquo;{s}&rdquo;{i < data.skills.length - 1 ? ", " : ""}
-                                    </span>
+                        )}
+                        <div className={T.bracket}>{"}"};</div>
+
+                        <div className="mt-6 md:mt-8" />
+
+                        {/* Bio */}
+                        {data?.bio && (
+                            <>
+                                <div className="whitespace-nowrap"><span className={T.comment}>{"// === BIO ==="}</span></div>
+                                <div className="whitespace-nowrap">
+                                    <span className={T.keyword}>const</span> <span className={T.const}>bio</span> <span className={T.bracket}>=</span> <span className={T.str}>`</span>
+                                </div>
+                                <div className="pl-6 md:pl-8 text-[#CE9178] opacity-80 whitespace-pre-wrap max-w-3xl leading-relaxed">{data.bio}</div>
+                                <div className="whitespace-nowrap"><span className={T.str}>`</span>;</div>
+                                <div className="mt-6 md:mt-8" />
+                            </>
+                        )}
+
+                        {/* Social Links */}
+                        <div className="whitespace-nowrap"><span className={T.comment}>{"// === CONNECT ==="}</span></div>
+                        <div className="whitespace-nowrap">
+                            <span className={T.keyword}>const</span> <span className={T.const}>links</span> <span className={T.bracket}>= {"{"}</span>
+                        </div>
+                        {data?.socials?.github && (
+                            <div className="pl-6 md:pl-8 whitespace-nowrap flex items-center gap-2">
+                                <span className={T.var}>github</span><span className={T.bracket}>:</span> 
+                                <a href={formatUrl(data.socials.github)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-[#CE9178] hover:underline">
+                                    <Github className="w-3 h-3 md:w-4 md:h-4 text-[#D4D4D4]" /> "{data.socials.github}"
+                                </a>,
+                            </div>
+                        )}
+                        {data?.socials?.leetcode && (
+                            <div className="pl-6 md:pl-8 whitespace-nowrap flex items-center gap-2">
+                                <span className={T.var}>leetcode</span><span className={T.bracket}>:</span> 
+                                <a href={formatUrl(data.socials.leetcode)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-[#CE9178] hover:underline">
+                                    <LeetCodeIcon className="w-3 h-3 md:w-4 md:h-4 text-yellow-500" /> "{data.socials.leetcode}"
+                                </a>,
+                            </div>
+                        )}
+                        {data?.socials?.linkedin && (
+                            <div className="pl-6 md:pl-8 whitespace-nowrap flex items-center gap-2">
+                                <span className={T.var}>linkedin</span><span className={T.bracket}>:</span> 
+                                <a href={formatUrl(data.socials.linkedin)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-[#CE9178] hover:underline">
+                                    <span className="font-bold text-blue-400 text-[10px] md:text-xs">in</span> "{data.socials.linkedin}"
+                                </a>,
+                            </div>
+                        )}
+                        {(data?.socials?.resume || data?.resumeUrl) && (
+                            <div className="pl-6 md:pl-8 whitespace-nowrap flex items-center gap-2">
+                                <span className={T.var}>resume</span><span className={T.bracket}>:</span> 
+                                <a href={formatUrl(data.socials?.resume || data.resumeUrl)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-[#CE9178] hover:underline">
+                                    <Download className="w-3 h-3 md:w-4 md:h-4 text-green-400" /> "download_pdf"
+                                </a>,
+                            </div>
+                        )}
+                        <div className={T.bracket}>{"}"};</div>
+
+                        <div className="mt-6 md:mt-8" />
+
+                        {/* Skills */}
+                        {hasSkills && (
+                            <>
+                                <div className="whitespace-nowrap"><span className={T.comment}>{"// === SKILLS MAP ==="}</span></div>
+                                <div className="whitespace-nowrap">
+                                    <span className={T.keyword}>const</span> <span className={T.const}>skills</span><span className={T.bracket}>:</span> <span className={T.type}>string[]</span> <span className={T.bracket}>= [</span>
+                                </div>
+                                <div className="pl-6 md:pl-8 flex flex-wrap gap-x-2 max-w-3xl leading-relaxed">
+                                    {data.skills.map((s: string, i: number) => (
+                                        <span key={i} className={T.str}>
+                                            "{s}"{i < data.skills.length - 1 ? <span className={T.bracket}>,</span> : ""}
+                                        </span>
+                                    ))}
+                                </div>
+                                <div className={T.bracket}>];</div>
+                                <div className="mt-6 md:mt-8" />
+                            </>
+                        )}
+
+                        {/* Education */}
+                        {hasEducation && (
+                            <>
+                                <div className="whitespace-nowrap"><span className={T.comment}>{"// === EDUCATION ==="}</span></div>
+                                <div className="whitespace-nowrap">
+                                    <span className={T.keyword}>const</span> <span className={T.const}>education</span><span className={T.bracket}>:</span> <span className={T.type}>Degree[]</span> <span className={T.bracket}>= [</span>
+                                </div>
+                                {data.education.map((edu: any, i: number) => (
+                                    <div key={i} className="pl-6 md:pl-8 mb-4 whitespace-nowrap">
+                                        <div className={T.bracket}>{"{"}</div>
+                                        <div className="pl-6 md:pl-8">
+                                            <span className={T.var}>institution</span><span className={T.bracket}>:</span> <span className={T.str}>"{edu.school || edu.institution}"</span><span className={T.bracket}>,</span>
+                                        </div>
+                                        <div className="pl-6 md:pl-8">
+                                            <span className={T.var}>degree</span><span className={T.bracket}>:</span> <span className={T.str}>"{edu.degree}"</span><span className={T.bracket}>,</span>
+                                        </div>
+                                        <div className="pl-6 md:pl-8">
+                                            <span className={T.var}>duration</span><span className={T.bracket}>:</span> <span className={T.str}>"{edu.duration}"</span><span className={T.bracket}>,</span>
+                                        </div>
+                                        <div className={T.bracket}>{"}"}{i < data.education.length - 1 ? "," : ""}</div>
+                                    </div>
                                 ))}
-                            </div>
-                            <div>];</div>
-                            <div className="mt-6" />
-                        </>
-                    )}
+                                <div className={T.bracket}>];</div>
+                                <div className="mt-6 md:mt-8" />
+                            </>
+                        )}
 
-                    {/* Socials */}
-                    <div><span className={T.comment}>{"// === CONNECT ==="}</span></div>
-                    <div>
-                        <span className={T.keyword}>const</span>{" "}
-                        <span className={T.const}>links</span>
-                        <span> = {"{"}</span>
-                    </div>
-                    {data?.socials?.github && (
-                        <div className="pl-6">
-                            <span className={T.var}>github</span>: <a href={data.socials.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-[#CE9178] hover:underline"><Github className="w-3 h-3" />&ldquo;{data.socials.github}&rdquo;</a>,
-                        </div>
-                    )}
-                    {data?.socials?.leetcode && (
-                        <div className="pl-6">
-                            <span className={T.var}>leetcode</span>: <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-yellow-400 hover:underline"><LeetCodeIcon className="w-3 h-3" />&ldquo;{data.socials.leetcode}&rdquo;</a>,
-                        </div>
-                    )}
-                    {(data?.socials?.resume || data?.resumeUrl) && (
-                        <div className="pl-6">
-                            <span className={T.var}>resume</span>: <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-[#CE9178] hover:underline"><Download className="w-3 h-3" />&ldquo;download&rdquo;</a>,
-                        </div>
-                    )}
-                    <div>{"}"}</div>
-
-                    <div className="mt-6" />
-
-                    {/* Experience */}
-                    {data?.experience?.length > 0 && (
-                        <>
-                            <div><span className={T.comment}>{"// === EXPERIENCE ==="}</span></div>
-                            <div>
-                                <span className={T.keyword}>const</span>{" "}
-                                <span className={T.const}>experience</span>
-                                <span>: </span>
-                                <span className={T.type}>Job[]</span>
-                                <span> = [</span>
-                            </div>
-                            {data.experience.map((job: any, i: number) => (
-                                <div key={i} className="pl-6 mb-4">
-                                    <div>{"{"}</div>
-                                    <div className="pl-6">
-                                        <span className={T.var}>company</span>: <span className={T.str}>&ldquo;{job.company}&rdquo;</span>,
-                                    </div>
-                                    <div className="pl-6">
-                                        <span className={T.var}>role</span>: <span className={T.str}>&ldquo;{job.role}&rdquo;</span>,
-                                    </div>
-                                    <div className="pl-6">
-                                        <span className={T.var}>duration</span>: <span className={T.str}>&ldquo;{job.duration}&rdquo;</span>,
-                                    </div>
-                                    {job.description && (
-                                        <div className="pl-6">
-                                            <span className={T.var}>description</span>: <span className="text-gray-400">&ldquo;{job.description}&rdquo;</span>,
-                                        </div>
-                                    )}
-                                    <div>{"}"}{i < data.experience.length - 1 ? "," : ""}</div>
+                        {/* Experience */}
+                        {hasExperience && (
+                            <>
+                                <div className="whitespace-nowrap"><span className={T.comment}>{"// === EXPERIENCE LOG ==="}</span></div>
+                                <div className="whitespace-nowrap">
+                                    <span className={T.keyword}>const</span> <span className={T.const}>experience</span><span className={T.bracket}>:</span> <span className={T.type}>Job[]</span> <span className={T.bracket}>= [</span>
                                 </div>
-                            ))}
-                            <div>];</div>
-                            <div className="mt-6" />
-                        </>
-                    )}
+                                {data.experience.map((job: any, i: number) => (
+                                    <div key={i} className="pl-6 md:pl-8 mb-4">
+                                        <div className={T.bracket}>{"{"}</div>
+                                        <div className="pl-6 md:pl-8 whitespace-nowrap">
+                                            <span className={T.var}>company</span><span className={T.bracket}>:</span> <span className={T.str}>"{job.company}"</span><span className={T.bracket}>,</span>
+                                        </div>
+                                        <div className="pl-6 md:pl-8 whitespace-nowrap">
+                                            <span className={T.var}>role</span><span className={T.bracket}>:</span> <span className={T.str}>"{job.role}"</span><span className={T.bracket}>,</span>
+                                        </div>
+                                        <div className="pl-6 md:pl-8 whitespace-nowrap">
+                                            <span className={T.var}>duration</span><span className={T.bracket}>:</span> <span className={T.str}>"{job.duration}"</span><span className={T.bracket}>,</span>
+                                        </div>
+                                        {job.description && (
+                                            <div className="pl-6 md:pl-8 flex">
+                                                <span className={`${T.var} mr-2`}>desc<span className={T.bracket}>:</span></span> 
+                                                <span className={`${T.str} opacity-80 whitespace-pre-wrap max-w-2xl`}>"{job.description}"</span><span className={T.bracket}>,</span>
+                                            </div>
+                                        )}
+                                        <div className={T.bracket}>{"}"}{i < data.experience.length - 1 ? "," : ""}</div>
+                                    </div>
+                                ))}
+                                <div className={T.bracket}>];</div>
+                                <div className="mt-6 md:mt-8" />
+                            </>
+                        )}
 
-                    {/* Projects */}
-                    {data?.projects?.length > 0 && (
-                        <>
-                            <div><span className={T.comment}>{"// === PROJECTS ==="}</span></div>
-                            <div>
-                                <span className={T.keyword}>const</span>{" "}
-                                <span className={T.const}>projects</span>
-                                <span>: </span>
-                                <span className={T.type}>Project[]</span>
-                                <span> = [</span>
-                            </div>
-                            {data.projects.map((project: any, i: number) => (
-                                <div key={i} className="pl-6 mb-4">
-                                    <div>{"{"}</div>
-                                    <div className="pl-6">
-                                        <span className={T.var}>title</span>: <span className={T.str}>&ldquo;{project.title}&rdquo;</span>,
-                                    </div>
-                                    <div className="pl-6">
-                                        <span className={T.var}>stack</span>: [
-                                        {project.tech?.map((t: string, j: number) => (
-                                            <span key={j} className={T.str}>&ldquo;{t}&rdquo;{j < project.tech.length - 1 ? ", " : ""}</span>
-                                        ))}],
-                                    </div>
-                                    {project.link && (
-                                        <div className="pl-6">
-                                            <span className={T.var}>demo</span>: <a href={project.link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[#CE9178] hover:underline"><ExternalLink className="w-3 h-3" />&ldquo;{project.link}&rdquo;</a>,
-                                        </div>
-                                    )}
-                                    {project.github && (
-                                        <div className="pl-6">
-                                            <span className={T.var}>github</span>: <a href={project.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-[#CE9178] hover:underline"><Github className="w-3 h-3" />&ldquo;repo&rdquo;</a>,
-                                        </div>
-                                    )}
-                                    <div>{"}"}{i < data.projects.length - 1 ? "," : ""}</div>
+                        {/* Projects */}
+                        {hasProjects && (
+                            <>
+                                <div className="whitespace-nowrap"><span className={T.comment}>{"// === PROJECTS MAP ==="}</span></div>
+                                <div className="whitespace-nowrap">
+                                    <span className={T.keyword}>const</span> <span className={T.const}>projects</span><span className={T.bracket}>:</span> <span className={T.type}>Project[]</span> <span className={T.bracket}>= [</span>
                                 </div>
-                            ))}
-                            <div>];</div>
-                        </>
-                    )}
+                                {data.projects.map((project: any, i: number) => (
+                                    <div key={i} className="pl-6 md:pl-8 mb-4">
+                                        <div className={T.bracket}>{"{"}</div>
+                                        <div className="pl-6 md:pl-8 whitespace-nowrap">
+                                            <span className={T.var}>title</span><span className={T.bracket}>:</span> <span className={T.str}>"{project.title}"</span><span className={T.bracket}>,</span>
+                                        </div>
+                                        {project.desc && (
+                                            <div className="pl-6 md:pl-8 flex">
+                                                <span className={`${T.var} mr-2`}>desc<span className={T.bracket}>:</span></span> 
+                                                <span className={`${T.str} opacity-80 whitespace-pre-wrap max-w-2xl`}>"{project.desc}"</span><span className={T.bracket}>,</span>
+                                            </div>
+                                        )}
+                                        {Array.isArray(project.tech) && project.tech.length > 0 && (
+                                            <div className="pl-6 md:pl-8 whitespace-nowrap flex flex-wrap gap-x-2">
+                                                <span className={T.var}>stack</span><span className={T.bracket}>:</span> <span className={T.bracket}>[</span>
+                                                {project.tech.map((t: string, j: number) => (
+                                                    <span key={j} className={T.str}>"{t}"{j < project.tech.length - 1 ? <span className={T.bracket}>, </span> : ""}</span>
+                                                ))}<span className={T.bracket}>],</span>
+                                            </div>
+                                        )}
+                                        {project.link && (
+                                            <div className="pl-6 md:pl-8 whitespace-nowrap flex items-center gap-2">
+                                                <span className={T.var}>demo</span><span className={T.bracket}>:</span> 
+                                                <a href={formatUrl(project.link)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-[#CE9178] hover:underline">
+                                                    <ExternalLink className="w-3 h-3 md:w-4 md:h-4 text-[#D4D4D4]" /> "{project.link}"
+                                                </a><span className={T.bracket}>,</span>
+                                            </div>
+                                        )}
+                                        {project.github && (
+                                            <div className="pl-6 md:pl-8 whitespace-nowrap flex items-center gap-2">
+                                                <span className={T.var}>repo</span><span className={T.bracket}>:</span> 
+                                                <a href={formatUrl(project.github)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-[#CE9178] hover:underline">
+                                                    <Github className="w-3 h-3 md:w-4 md:h-4 text-[#D4D4D4]" /> "source_code"
+                                                </a><span className={T.bracket}>,</span>
+                                            </div>
+                                        )}
+                                        <div className={T.bracket}>{"}"}{i < data.projects.length - 1 ? "," : ""}</div>
+                                    </div>
+                                ))}
+                                <div className={T.bracket}>];</div>
+                            </>
+                        )}
 
-                    <div className="mt-6" />
-                    <div><span className={T.keyword}>export default</span> <span className={T.fn}>Portfolio</span>;</div>
+                        <div className="mt-8 md:mt-10" />
+                        <div className="whitespace-nowrap"><span className={T.keyword}>export default</span> <span className={T.fn}>Portfolio</span>;</div>
+                        
+                        {/* Blinking Cursor */}
+                        <motion.div 
+                            animate={{ opacity: [1, 0] }} 
+                            transition={{ repeat: Infinity, duration: 0.8, ease: "linear" }}
+                            className="inline-block w-2 md:w-2.5 h-4 md:h-5 bg-[#D4D4D4] ml-1 align-middle mt-4"
+                        />
+
+                        {/* Hydration Safe Comment Footer */}
+                        <div className="mt-20 border-t border-[#333] pt-4">
+                            <span suppressHydrationWarning className={T.comment}>
+                                {"// © "}{new Date().getFullYear()}{" "}{data?.name || "Developer"}{". Compiled Successfully."}
+                            </span>
+                        </div>
+                    </motion.div>
                 </div>
             </div>
         </div>

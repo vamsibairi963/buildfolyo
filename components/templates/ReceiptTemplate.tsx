@@ -1,14 +1,33 @@
 "use client";
 
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { ExternalLink, Github } from "lucide-react";
+import { ExternalLink, Github, Linkedin, Twitter } from "lucide-react";
+import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
 export default function ReceiptTemplate({ data }: { data: any }) {
-  // Generate a random order number and date for the receipt header
-  const orderNumber = Math.floor(1000 + Math.random() * 9000);
-  const today = new Date();
-  const dateStr = today.toLocaleDateString('en-US');
-  const timeStr = today.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+  // 1. HYDRATION FIX: Manage dynamic data in state
+  const [mounted, setMounted] = useState(false);
+  const [orderInfo, setOrderInfo] = useState({ number: "", date: "", time: "" });
+
+  useEffect(() => {
+    const today = new Date();
+    setOrderInfo({
+      number: Math.floor(1000 + Math.random() * 9000).toString(),
+      date: today.toLocaleDateString('en-US'),
+      time: today.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
+    });
+    setMounted(true);
+  }, []);
+
+  if (!mounted || !data) return null;
+
+  // 2. STRICT EXISTENCE CHECKS
+  const hasSkills = data.skills && data.skills.length > 0;
+  const hasExperience = data.experience && data.experience.length > 0;
+  const hasEducation = data.education && data.education.length > 0;
+  const hasProjects = data.projects && data.projects.length > 0;
+  const hasSocials = data.socials && (data.socials.github || data.socials.linkedin || data.socials.twitter || data.socials.leetcode);
 
   return (
     // The background is a dim gray table, placing the focus entirely on the white receipt
@@ -20,7 +39,7 @@ export default function ReceiptTemplate({ data }: { data: any }) {
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         className="w-full max-w-md bg-[#F9F9F9] relative shadow-2xl pb-12 will-change-transform"
       >
-        {/* Jagged Top Edge (CSS Trick) */}
+        {/* Jagged Top Edge */}
         <div 
           className="absolute top-[-10px] left-0 w-full h-[10px] bg-repeat-x z-10" 
           style={{
@@ -41,11 +60,11 @@ export default function ReceiptTemplate({ data }: { data: any }) {
              <span>REG #04</span>
           </div>
           <div className="w-full flex justify-between text-xs text-gray-600 mb-4">
-             <span>{dateStr}</span>
-             <span>{timeStr}</span>
+             <span>{orderInfo.date}</span>
+             <span>{orderInfo.time}</span>
           </div>
           <div className="w-full flex justify-between text-xs text-gray-600 mb-4">
-             <span>ORDER #{orderNumber}</span>
+             <span>ORDER #{orderInfo.number}</span>
              <span>CASHIER: RECRUITER</span>
           </div>
 
@@ -53,18 +72,21 @@ export default function ReceiptTemplate({ data }: { data: any }) {
         </div>
 
         {/* --- RECEIPT BODY (The Data) --- */}
+        {/* The space-y-8 utility cleanly handles missing sections without leaving extra padding */}
         <div className="px-8 space-y-8">
             
             {/* ITEM 1: BIO */}
-            <div>
-               <h2 className="font-bold text-sm uppercase mb-2">** BIO SUMMARY **</h2>
-               <p className="text-xs leading-relaxed text-gray-800">
-                 {data?.bio || "Highly motivated developer seeking to build scalable infrastructure and beautiful user interfaces."}
-               </p>
-            </div>
+            {data?.bio && (
+              <div>
+                 <h2 className="font-bold text-sm uppercase mb-2">** BIO SUMMARY **</h2>
+                 <p className="text-xs leading-relaxed text-gray-800">
+                   {data.bio}
+                 </p>
+              </div>
+            )}
 
             {/* ITEM 2: SKILLS (Cart Items) */}
-            {data?.skills?.length > 0 && (
+            {hasSkills && (
               <div>
                 <h2 className="font-bold text-sm uppercase mb-2">** TECHNICAL INVENTORY **</h2>
                 <div className="flex flex-col gap-1 text-xs">
@@ -80,7 +102,7 @@ export default function ReceiptTemplate({ data }: { data: any }) {
             )}
 
             {/* ITEM 3: EXPERIENCE (Transactions) */}
-            {data?.experience?.length > 0 && (
+            {hasExperience && (
               <div>
                 <h2 className="font-bold text-sm uppercase mb-3">** TRANSACTION HISTORY **</h2>
                 <div className="flex flex-col gap-4 text-xs">
@@ -88,24 +110,43 @@ export default function ReceiptTemplate({ data }: { data: any }) {
                     <div key={i} className="flex flex-col">
                       <div className="flex justify-between font-bold">
                         <span className="uppercase">{job.role}</span>
-                        <span>[ {job.duration} ]</span>
+                        <span className="text-right ml-2 shrink-0">[ {job.duration} ]</span>
                       </div>
                       <div className="text-gray-600 uppercase mb-1">@ {job.company}</div>
-                      <div className="text-gray-800 line-clamp-2"> - {job.description}</div>
+                      <div className="text-gray-800 line-clamp-2"> - {job.description || job.desc}</div>
                     </div>
                   ))}
                 </div>
               </div>
             )}
 
-            {/* ITEM 4: PROJECTS (Coupons) */}
-            {data?.projects?.length > 0 && (
+            {/* ITEM 4: EDUCATION (Academic Credits) */}
+            {hasEducation && (
+              <div>
+                <h2 className="font-bold text-sm uppercase mb-3">** ACADEMIC CREDITS **</h2>
+                <div className="flex flex-col gap-4 text-xs">
+                  {data.education.map((edu: any, i: number) => (
+                    <div key={i} className="flex flex-col">
+                      <div className="flex justify-between font-bold">
+                        <span className="uppercase">{edu.school || edu.institution}</span>
+                        <span className="text-right ml-2 shrink-0">[ {edu.duration || edu.year} ]</span>
+                      </div>
+                      <div className="text-gray-600 uppercase mb-1">DEG: {edu.degree}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* ITEM 5: PROJECTS (Coupons) */}
+            {hasProjects && (
               <div>
                 <div className="w-full border-b-2 border-dashed border-gray-400 mb-6"></div>
                 <h2 className="font-bold text-sm uppercase mb-3 text-center">** DEPLOYED ARCHITECTURES **</h2>
                 <div className="flex flex-col gap-6 text-xs">
                   {data.projects.map((project: any, i: number) => (
-                    <div key={i} className="flex flex-col border border-gray-300 p-3">
+                    <div key={i} className="flex flex-col border border-gray-300 p-3 relative">
+                      <div className="absolute top-1 right-1 text-[8px] text-gray-400">0{i + 1}</div>
                       <div className="font-bold uppercase mb-1">{project.title}</div>
                       <div className="text-gray-700 mb-2">{project.desc}</div>
                       <div className="flex flex-wrap gap-1 mb-3">
@@ -138,6 +179,18 @@ export default function ReceiptTemplate({ data }: { data: any }) {
         <div className="pt-8 px-8 flex flex-col items-center text-center">
           <div className="w-full border-b-2 border-dashed border-gray-400 mb-6"></div>
           
+          {hasSocials && (
+            <div className="mb-6 w-full">
+              <p className="text-xs font-bold mb-3 uppercase">** CUSTOMER LOYALTY PROGRAM **</p>
+              <div className="flex justify-center items-center gap-4">
+                {data.socials.github && <a href={data.socials.github} target="_blank" rel="noreferrer" className="text-gray-800 hover:text-black transition-colors"><Github className="w-5 h-5" /></a>}
+                {data.socials.linkedin && <a href={data.socials.linkedin} target="_blank" rel="noreferrer" className="text-gray-800 hover:text-black transition-colors"><Linkedin className="w-5 h-5" /></a>}
+                {data.socials.twitter && <a href={data.socials.twitter} target="_blank" rel="noreferrer" className="text-gray-800 hover:text-black transition-colors"><Twitter className="w-5 h-5" /></a>}
+                {data.socials.leetcode && <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="text-gray-800 hover:text-black transition-colors"><LeetCodeIcon className="w-5 h-5" /></a>}
+              </div>
+            </div>
+          )}
+
           <p className="text-xs uppercase mb-1">TOTAL AMOUNT DUE:</p>
           <p className="text-2xl font-black mb-6">HIRE ME</p>
           
@@ -145,7 +198,7 @@ export default function ReceiptTemplate({ data }: { data: any }) {
           <div className="font-sans font-extralight text-5xl tracking-[-0.15em] mb-4 select-none opacity-80">
             |||| || ||| | ||| || ||| | ||
           </div>
-          <p className="text-[10px] tracking-[0.3em] mb-6">{orderNumber} 0000 1337 404</p>
+          <p className="text-[10px] tracking-[0.3em] mb-6">{orderInfo.number} 0000 1337 404</p>
           
           <p className="text-xs font-bold mb-1">THANK YOU FOR VISITING!</p>
           <p className="text-[10px] text-gray-500 uppercase">

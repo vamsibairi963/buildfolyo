@@ -1,13 +1,28 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import DocSidebar from "@/components/portfolio-blocks/Navbars/DocSidebar";
 import DocTopBar from "../portfolio-blocks/Footers/DocTopBar";
 import { Terminal, Copy, CheckCircle2, ArrowRight } from "lucide-react";
-import { useState } from "react";
+import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
 export default function DocSiteTemplate({ data }: any) {
+  // 1. HYDRATION ERROR PREVENTION
+  const [mounted, setMounted] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted || !data) return null;
+
+  // 2. STRICT EXISTENCE CHECKS
+  const hasSkills = data.skills && data.skills.length > 0;
+  const hasExperience = data.experience && data.experience.length > 0;
+  const hasEducation = data.education && data.education.length > 0;
+  const hasProjects = data.projects && data.projects.length > 0;
 
   const copyEmail = () => {
     if (data?.email) {
@@ -28,7 +43,7 @@ export default function DocSiteTemplate({ data }: any) {
       <main className="md:pl-64 pt-14 max-w-4xl mx-auto px-6 md:px-12 pb-32">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="mt-12 space-y-16">
 
-          {/* 📖 SECTION 1: INTRODUCTION */}
+          {/* ⚡ SECTION 1: INTRODUCTION (Always shown) */}
           <section id="introduction" className="space-y-6">
             <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight">Introduction</h1>
             <p className="text-lg text-gray-600 dark:text-gray-400 leading-relaxed">
@@ -63,38 +78,38 @@ export default function DocSiteTemplate({ data }: any) {
             </div>
           </section>
 
-          <hr className="border-gray-200 dark:border-white/10" />
+          {/* ⚡ SECTION 2: ARCHITECTURE (Skills) */}
+          {hasSkills && (
+            <>
+              <hr className="border-gray-200 dark:border-white/10" />
+              <section id="architecture" className="space-y-6">
+                <h2 className="text-3xl font-bold tracking-tight">Architecture & Stack</h2>
+                <p className="text-gray-600 dark:text-gray-400">
+                  The following technologies are actively supported and utilized in production environments.
+                </p>
 
-          {/* 📖 SECTION 2: ARCHITECTURE (Skills) */}
-          {data?.skills?.length > 0 && (
-            <section id="architecture" className="space-y-6">
-              <h2 className="text-3xl font-bold tracking-tight">Architecture & Stack</h2>
-              <p className="text-gray-600 dark:text-gray-400">
-                The following technologies are actively supported and utilized in production environments.
-              </p>
-
-              <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-6">
-                {data.skills.map((skill: any, i: number) => {
-                  const skillName = typeof skill === "string" ? skill : skill.name;
-                  return (
-                    <div key={i} className="flex items-center gap-2 p-3 rounded-lg border border-gray-200 dark:border-white/10 bg-white dark:bg-[#0A0A0A] shadow-sm">
-                      <CheckCircle2 className="w-4 h-4 text-green-500" />
-                      <span className="text-sm font-medium">{skillName}</span>
-                    </div>
-                  );
-                })}
-              </div>
-            </section>
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-6">
+                  {data.skills.map((skill: any, i: number) => {
+                    const skillName = typeof skill === "string" ? skill : skill.name;
+                    return (
+                      <div key={i} className="flex items-center gap-2 p-3 rounded-lg border border-gray-200 dark:border-white/10 bg-white dark:bg-[#0A0A0A] shadow-sm">
+                        <CheckCircle2 className="w-4 h-4 text-green-500" />
+                        <span className="text-sm font-medium">{skillName}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
+            </>
           )}
 
-          <hr className="border-gray-200 dark:border-white/10" />
-
-          {/* 📖 SECTION 3: EXPERIENCE & EDUCATION */}
-          {(data?.experience?.length > 0 || data?.education?.length > 0) && (
+          {/* ⚡ SECTION 3: EXPERIENCE & EDUCATION */}
+          {(hasExperience || hasEducation) && (
             <>
+              <hr className="border-gray-200 dark:border-white/10" />
               <section id="experience" className="space-y-8">
 
-                {data?.experience?.length > 0 && (
+                {hasExperience && (
                   <div className="space-y-6">
                     <h2 className="text-3xl font-bold tracking-tight">Professional Experience</h2>
                     <div className="space-y-6 border-l-2 border-gray-200 dark:border-white/10 pl-6 ml-2">
@@ -109,7 +124,7 @@ export default function DocSiteTemplate({ data }: any) {
                             <span>{job.duration}</span>
                           </div>
                           <p className="text-gray-600 dark:text-gray-400 leading-relaxed text-sm">
-                            {job.description}
+                            {job.description || job.desc}
                           </p>
                         </div>
                       ))}
@@ -117,16 +132,16 @@ export default function DocSiteTemplate({ data }: any) {
                   </div>
                 )}
 
-                {data?.education?.length > 0 && (
+                {hasEducation && (
                   <div className="space-y-6 pt-6">
                     <h2 className="text-3xl font-bold tracking-tight">Academic Background</h2>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
                       {data.education.map((edu: any, i: number) => (
                         <div key={i} className="p-4 rounded-lg border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#111]">
-                          <h4 className="font-bold text-gray-900 dark:text-white">{edu.school}</h4>
+                          <h4 className="font-bold text-gray-900 dark:text-white">{edu.school || edu.institution}</h4>
                           <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{edu.degree}</p>
                           <div className="text-xs font-mono text-gray-500 mt-3 bg-white dark:bg-[#0A0A0A] inline-block px-2 py-1 rounded border border-gray-200 dark:border-white/5">
-                            {edu.duration}
+                            {edu.duration || edu.year}
                           </div>
                         </div>
                       ))}
@@ -134,51 +149,52 @@ export default function DocSiteTemplate({ data }: any) {
                   </div>
                 )}
               </section>
-
-              <hr className="border-gray-200 dark:border-white/10" />
             </>
           )}
 
-          {/* 📖 SECTION 4: DEPLOYMENTS (Projects) */}
-          {data?.projects?.length > 0 && (
-            <section id="projects" className="space-y-6">
-              <h2 className="text-3xl font-bold tracking-tight">Production Deployments</h2>
-              <p className="text-gray-600 dark:text-gray-400">
-                A curated list of functional applications and system architectures.
-              </p>
+          {/* ⚡ SECTION 4: DEPLOYMENTS (Projects) */}
+          {hasProjects && (
+            <>
+              <hr className="border-gray-200 dark:border-white/10" />
+              <section id="projects" className="space-y-6">
+                <h2 className="text-3xl font-bold tracking-tight">Production Deployments</h2>
+                <p className="text-gray-600 dark:text-gray-400">
+                  A curated list of functional applications and system architectures.
+                </p>
 
-              <div className="space-y-8 mt-8">
-                {data.projects.map((project: any, i: number) => (
-                  <div key={i} className="group flex flex-col gap-3">
-                    <h3 className="text-xl font-semibold flex items-center gap-2">
-                      {project.title}
-                      {project.link && (
-                        <a href={project.link} target="_blank" rel="noreferrer" className="opacity-0 group-hover:opacity-100 transition-opacity text-blue-500 text-sm flex items-center gap-1 font-normal">
-                          View Live <ArrowRight className="w-3 h-3" />
-                        </a>
-                      )}
-                    </h3>
+                <div className="space-y-8 mt-8">
+                  {data.projects.map((project: any, i: number) => (
+                    <div key={i} className="group flex flex-col gap-3">
+                      <h3 className="text-xl font-semibold flex items-center gap-2">
+                        {project.title}
+                        {project.link && (
+                          <a href={project.link} target="_blank" rel="noreferrer" className="opacity-0 group-hover:opacity-100 transition-opacity text-blue-500 text-sm flex items-center gap-1 font-normal">
+                            View Live <ArrowRight className="w-3 h-3" />
+                          </a>
+                        )}
+                      </h3>
 
-                    <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
-                      {project.desc}
-                    </p>
+                      <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed">
+                        {project.desc}
+                      </p>
 
-                    <div className="flex gap-2 items-center">
-                      <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">Dependencies:</span>
-                      {project.tech?.map((t: string, j: number) => (
-                        <span key={j} className="text-xs font-mono bg-gray-100 dark:bg-white/10 px-2 py-0.5 rounded">
-                          {t}
-                        </span>
-                      ))}
+                      <div className="flex gap-2 items-center">
+                        <span className="text-xs font-semibold uppercase tracking-wider text-gray-500">Dependencies:</span>
+                        {project.tech?.map((t: string, j: number) => (
+                          <span key={j} className="text-xs font-mono bg-gray-100 dark:bg-white/10 px-2 py-0.5 rounded">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                ))}
-              </div>
-            </section>
+                  ))}
+                </div>
+              </section>
+            </>
           )}
 
-          {/* 📖 FOOTER / NEXT STEPS */}
-          <section className="pt-12 pb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+          {/* ⚡ FOOTER / NEXT STEPS */}
+          <section className="pt-12 pb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-t border-gray-200 dark:border-white/10">
             <div>
               <p className="text-sm text-gray-500">Was this documentation helpful?</p>
             </div>
@@ -195,7 +211,7 @@ export default function DocSiteTemplate({ data }: any) {
               )}
               {data?.socials?.leetcode && (
                 <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-3 py-1.5 rounded-md border border-yellow-200 dark:border-yellow-500/30 bg-yellow-50 dark:bg-yellow-500/10 text-yellow-700 dark:text-yellow-400 hover:bg-yellow-100 dark:hover:bg-yellow-500/20 transition-colors text-sm font-mono">
-                  <ArrowRight className="w-4 h-4" /> LeetCode Profile
+                  <LeetCodeIcon className="w-4 h-4" /> LeetCode Profile
                 </a>
               )}
             </div>
