@@ -4,6 +4,8 @@
 import TemplatesGallery from "@/components/TemplatesGallery";
 import { getUserAccount } from "@/lib/actions/user.actions"; // Import your DB action
 
+
+export const dynamic = "force-dynamic";
 export default async function TemplatesPage() {
   // 1. Fetch the user from your database securely on the server
   const dbUser = await getUserAccount();
