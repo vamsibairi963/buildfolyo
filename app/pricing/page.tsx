@@ -2,7 +2,10 @@
 
 import { useState, useEffect, Suspense, useEffectEvent } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { Check, Zap, ArrowRight, Code2, Shield, Infinity, Sparkles, Crown } from "lucide-react";
+import { 
+  Check, Zap, ArrowRight, Code2, Shield, Infinity, Sparkles, Crown, 
+  Unlock, Globe, BarChart3, LayoutDashboard, DownloadCloud, Server, Briefcase, Terminal 
+} from "lucide-react";
 import Navbar from "@/components/Navbar";
 import { motion, Variants, AnimatePresence } from "framer-motion";
 import { load } from "@cashfreepayments/cashfree-js";
@@ -29,6 +32,10 @@ function PricingContent() {
   const [loading, setLoading] = useState<PlanTier | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
+  
+  // NEW: Track which plan they just purchased to show the correct popup UI
+  const [purchasedPlan, setPurchasedPlan] = useState<PlanTier | null>(null);
+  
   const searchParams = useSearchParams();
 
   const runCelebration = useEffectEvent(() => {
@@ -38,9 +45,14 @@ function PricingContent() {
     const duration = 3 * 1000;
     const end = Date.now() + duration;
 
+    // Dynamically change confetti colors based on the plan!
+    const colors = purchasedPlan === "developer" 
+      ? ["#d946ef", "#f0abfc", "#ffffff"] // Fuchsia for Developer
+      : ["#818cf8", "#c084fc", "#ffffff"]; // Indigo for Pro
+
     const frame = () => {
-      confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ["#818cf8", "#c084fc", "#ffffff"] });
-      confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ["#818cf8", "#c084fc", "#ffffff"] });
+      confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors });
+      confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors });
       if (Date.now() < end) requestAnimationFrame(frame);
     };
 
@@ -110,6 +122,7 @@ function PricingContent() {
   const cashfreeMode: CashfreeMode = process.env.NEXT_PUBLIC_CASHFREE_ENVIRONMENT?.toLowerCase() === "production" ? "production" : "sandbox";
 
   const handlePayment = async (plan: PlanTier) => {
+    setPurchasedPlan(plan); // Save the plan they selected before checkout
     setLoading(plan);
     setError(null);
     try {
@@ -151,6 +164,26 @@ function PricingContent() {
     visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } },
   };
 
+  // Setup Dynamic Content for the Success Modals
+  const activePlan = purchasedPlan || "developer"; // Fallback just in case
+  const isDev = activePlan === "developer";
+
+  const proBenefits = [
+    { text: "Premium Modules Unlocked", icon: Unlock },
+    { text: "Custom Subdomain Routing", icon: Globe },
+    { text: "Advanced Visitor Analytics", icon: BarChart3 },
+    { text: "Professional Dashboard", icon: LayoutDashboard },
+  ];
+
+  const devBenefits = [
+    { text: "Download Full Source Code", icon: DownloadCloud },
+    { text: "Self-Host on Vercel/Netlify", icon: Server },
+    { text: "Commercial Usage Rights", icon: Briefcase },
+    { text: "Core Developer Functionality", icon: Terminal },
+  ];
+
+  const currentBenefits = isDev ? devBenefits : proBenefits;
+
   return (
     <div className="max-w-[1200px] mx-auto relative z-10 pt-24 pb-16 px-6 w-full flex flex-col items-center">
       
@@ -167,39 +200,55 @@ function PricingContent() {
               initial={{ scale: 0.9, y: 20, opacity: 0 }}
               animate={{ scale: 1, y: 0, opacity: 1 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className="bg-[#0A0A0B] border border-indigo-500/30 rounded-[2rem] p-8 md:p-12 max-w-lg w-full shadow-[0_0_80px_rgba(99,102,241,0.2)] relative overflow-hidden"
+              className={`bg-[#0A0A0B] border rounded-[2rem] p-8 md:p-12 max-w-lg w-full relative overflow-hidden ${
+                isDev 
+                  ? "border-fuchsia-500/30 shadow-[0_0_80px_rgba(217,70,239,0.2)]" 
+                  : "border-indigo-500/30 shadow-[0_0_80px_rgba(99,102,241,0.2)]"
+              }`}
             >
-              {/* Background Glow */}
-              <div className="absolute -top-20 -right-20 w-64 h-64 bg-indigo-500/20 blur-[80px] rounded-full pointer-events-none" />
+              {/* Dynamic Background Glow */}
+              <div className={`absolute -top-20 -right-20 w-64 h-64 blur-[80px] rounded-full pointer-events-none ${
+                isDev ? "bg-fuchsia-500/20" : "bg-indigo-500/20"
+              }`} />
               
               <div className="relative z-10 flex flex-col items-center text-center">
-                <div className="w-20 h-20 bg-indigo-500/10 border border-indigo-500/20 rounded-full flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(99,102,241,0.3)]">
-                  <Crown className="w-10 h-10 text-indigo-400" />
+                
+                {/* Dynamic Header Icon */}
+                <div className={`w-20 h-20 rounded-full flex items-center justify-center mb-6 border ${
+                  isDev 
+                    ? "bg-fuchsia-500/10 border-fuchsia-500/20 shadow-[0_0_30px_rgba(217,70,239,0.3)] text-fuchsia-400" 
+                    : "bg-indigo-500/10 border-indigo-500/20 shadow-[0_0_30px_rgba(99,102,241,0.3)] text-indigo-400"
+                }`}>
+                  {isDev ? <Code2 className="w-10 h-10" /> : <Crown className="w-10 h-10" />}
                 </div>
                 
-                <h2 className="text-3xl font-black text-white mb-3 tracking-tight">Payment Successful!</h2>
+                <h2 className="text-3xl font-black text-white mb-3 tracking-tight">
+                  {isDev ? "Developer Unlocked!" : "Pro Tier Unlocked!"}
+                </h2>
                 <p className="text-zinc-400 font-medium mb-8">
-                  Welcome to the elite club. Your account has been instantly upgraded. Here is what you just unlocked:
+                  {isDev 
+                    ? "Welcome to the elite club. You now own the code. Here is what you just unlocked:"
+                    : "Your account has been upgraded. You now have access to premium features:"}
                 </p>
 
+                {/* Dynamic Benefits List */}
                 <div className="w-full space-y-4 mb-10 text-left bg-white/[0.02] border border-white/5 p-6 rounded-2xl">
-                  {[
-                    "All Premium Architectures Unlocked",
-                    "Custom Subdomain Capabilities",
-                    "Folyo Branding Removed",
-                    "Priority Developer Support"
-                  ].map((benefit, i) => (
+                  {currentBenefits.map((benefit, i) => (
                     <motion.div 
                       key={i}
                       initial={{ opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.3 + (i * 0.1) }}
-                      className="flex items-center gap-3 text-zinc-300 font-medium"
+                      className="flex items-center gap-4 text-zinc-300 font-medium"
                     >
-                      <div className="bg-indigo-500/20 p-1 rounded-full">
-                        <Check size={14} className="text-indigo-400 stroke-[3]" />
+                      <div className={`p-2.5 rounded-xl border ${
+                        isDev
+                          ? "bg-fuchsia-500/10 border-fuchsia-500/20 text-fuchsia-400"
+                          : "bg-indigo-500/10 border-indigo-500/20 text-indigo-400"
+                      }`}>
+                        <benefit.icon size={20} className="stroke-[2.5]" />
                       </div>
-                      {benefit}
+                      {benefit.text}
                     </motion.div>
                   ))}
                 </div>
@@ -266,7 +315,7 @@ function PricingContent() {
           
           <button 
             onClick={() => router.push("/sign-up")}
-            className="w-full py-3 rounded-xl text-sm font-medium text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 transition-all mb-10 flex items-center justify-center gap-2"
+            className="w-full py-3 rounded-xl cursor-pointer text-sm font-medium text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 transition-all mb-10 flex items-center justify-center gap-2"
           >
             Deploy for Free
           </button>
@@ -275,8 +324,8 @@ function PricingContent() {
             {[
               "Access to Free Modules",
               "buildfolyo.com/username routing",
-              "Standard Analytics",
-              "Community Discord",
+              "Standard Dashboard",
+              "Access to Standard Functionality"
             ].map((feature, idx) => (
               <div key={idx} className="flex items-center gap-3 text-sm text-zinc-400">
                 <Check size={14} className="text-zinc-600" />
@@ -294,7 +343,7 @@ function PricingContent() {
           <div className="absolute top-0 inset-x-8 h-px bg-gradient-to-r from-transparent via-indigo-400 to-transparent" />
           
           <div className="flex justify-between items-center mb-2">
-            <h3 className="text-xl font-medium text-white tracking-tight">Pro Architect</h3>
+            <h3 className="text-xl font-medium text-white tracking-tight">Pro User</h3>
             <span className="px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-400 text-[10px] font-bold uppercase tracking-widest border border-indigo-500/20">
               Launch Deal
             </span>
@@ -312,17 +361,19 @@ function PricingContent() {
           <button 
             onClick={() => handlePayment("pro")}
             disabled={loading !== null}
-            className="w-full py-3 rounded-xl text-sm font-semibold text-black bg-white hover:bg-zinc-200 transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] mb-10 flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full py-3 rounded-xl cursor-pointer text-sm font-semibold text-black bg-white hover:bg-zinc-200 transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] mb-10 flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {loading === "pro" ? "Initializing..." : <>Upgrade to Pro <ArrowRight size={16} /></>}
           </button>
 
           <div className="space-y-4 flex-1">
             {[
+              "Everything in Standard",
               "All Premium Modules Unlocked",
-              "Custom Domain Name Support",
-              "Remove Folyo Branding",
+              "Custom Sub Domain Name Support",
               "Advanced Visitor Analytics",
+              "Professional Dashboard",
+              "Access Pro Functionality",
               "Priority Email Support",
             ].map((feature, idx) => (
               <div key={idx} className="flex items-center gap-3 text-sm text-zinc-300">
@@ -335,28 +386,33 @@ function PricingContent() {
           </div>
         </motion.div>
 
-        {/* 3. DEVELOPER TIER */}
+        {/* 3. DEVELOPER TIER (FUCHSIA GLOW) */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }}
-          className="h-[520px] bg-black border border-white/5 rounded-3xl p-8 flex flex-col relative overflow-hidden group"
+          className="h-[520px] bg-[#0A0A0B] border border-fuchsia-500/30 rounded-[2rem] p-8 flex flex-col relative shadow-[0_0_80px_-20px_rgba(217,70,239,0.15)] z-10"
         >
-          <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-zinc-500/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+          <div className="absolute top-0 inset-x-8 h-px bg-gradient-to-r from-transparent via-fuchsia-400 to-transparent" />
 
-          <h3 className="text-xl font-medium text-white tracking-tight mb-2">Developer</h3>
-          <p className="text-sm text-zinc-500 mb-8">Own the code. Host it anywhere.</p>
+          <div className="flex justify-between items-center mb-2">
+            <h3 className="text-xl font-medium text-white tracking-tight cursor-pointer hover:text-fuchsia-400 transition-all">Developer</h3>
+            <span className="px-2.5 py-1 rounded-full bg-fuchsia-500/10 text-fuchsia-400 text-[10px] font-bold uppercase tracking-widest border border-fuchsia-500/20">
+              Source Code
+            </span>
+          </div>
+          <p className="text-sm text-zinc-400 mb-8">Own the code. Host it anywhere.</p>
           
           <div className="mb-8 flex flex-col">
-            <span className="text-zinc-700 line-through text-xs font-medium decoration-zinc-700 mb-1">₹999 / year</span>
+            <span className="text-zinc-600 line-through text-xs font-medium decoration-zinc-600 mb-1">₹999 / year</span>
             <div className="flex items-baseline gap-1">
               <span className="text-4xl font-bold text-white tracking-tighter">₹79</span>
-              <span className="text-zinc-500 font-medium">/ year</span>
+              <span className="text-fuchsia-400 font-medium">/ year</span>
             </div>
           </div>
           
           <button 
             onClick={() => handlePayment("developer")}
             disabled={loading !== null}
-            className="w-full py-3 rounded-xl text-sm font-medium text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 transition-all mb-10 flex items-center justify-center gap-2 disabled:opacity-50"
+            className="w-full py-3 rounded-xl cursor-pointer text-sm font-semibold text-white bg-fuchsia-600 hover:bg-fuchsia-500 transition-all shadow-[0_0_20px_rgba(217,70,239,0.3)] hover:shadow-[0_0_30px_rgba(217,70,239,0.5)] mb-10 flex items-center justify-center gap-2 disabled:opacity-50"
           >
             {loading === "developer" ? "Initializing..." : <>Get Source Code <Code2 size={16} /></>}
           </button>
@@ -367,9 +423,13 @@ function PricingContent() {
               "Download Next.js Source Code",
               "Self-host (Vercel, Netlify)",
               "Commercial Usage Rights",
+              "Priority Developer Support",
+              "Access to Core buildfolyo Developer Functionality"
             ].map((feature, idx) => (
-              <div key={idx} className="flex items-center gap-3 text-sm text-zinc-400">
-                <Check size={14} className="text-zinc-600" />
+              <div key={idx} className="flex items-center gap-3 text-sm text-zinc-300">
+                <div className="rounded-full bg-fuchsia-500/20 p-0.5">
+                  <Check size={12} className="text-fuchsia-400 stroke-[3]" />
+                </div>
                 {feature}
               </div>
             ))}

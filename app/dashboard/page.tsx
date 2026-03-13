@@ -2,17 +2,15 @@
 
 import { useState, useEffect } from "react";
 import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import Link from "next/link";
 import { useUser } from "@clerk/nextjs";
 import { motion, AnimatePresence } from "framer-motion";
 import {
-  Globe, ArrowRight, Check, X, Loader2,
-  Activity, ExternalLink, Copy,
-  LayoutTemplate, Lock, Cpu, CreditCard, Code2, Zap, HardDrive, ShieldCheck, CalendarDays, Crown
+  Globe, ArrowRight, Check, X, Loader2, ExternalLink, Copy,
+  LayoutTemplate, Lock, Zap, HardDrive, ShieldCheck, CalendarDays, Crown, Code2
 } from "lucide-react";
 
-import { getUserAccount, updateUserAccount, checkUsernameAvailability, getUserPortfolio } from "@/lib/actions/user.actions";
+import { getUserAccount, updateUserAccount, checkUsernameAvailability } from "@/lib/actions/user.actions";
 import { PORTFOLIO_TEMPLATES, normalizeTemplateId } from "@/lib/config/templates";
 
 interface DashboardState {
@@ -24,6 +22,58 @@ interface DashboardState {
   activatedAt: string | null;
   expiresAt: string | null;
 }
+
+// ============================================================================
+// CUSTOM HANDCRAFTED ANIMATED SVGS (Replacing Basic Icons)
+// ============================================================================
+
+const AnimatedNetworkSVG = () => (
+  <svg viewBox="0 0 100 100" className="w-9 h-9 drop-shadow-[0_0_12px_rgba(139,92,246,0.8)]">
+    {/* Orbiting rings creating a 3D globe effect */}
+    <motion.ellipse cx="50" cy="50" rx="40" ry="15" fill="none" stroke="#8b5cf6" strokeWidth="3" transform="rotate(30 50 50)" />
+    <motion.ellipse cx="50" cy="50" rx="40" ry="15" fill="none" stroke="#c084fc" strokeWidth="2" transform="rotate(-30 50 50)" />
+    <motion.ellipse cx="50" cy="50" rx="40" ry="15" fill="none" stroke="#a78bfa" strokeWidth="1" transform="rotate(90 50 50)" />
+    {/* Orbiting data packet */}
+    <motion.circle cx="50" cy="10" r="4" fill="#ffffff" animate={{ rotate: 360 }} transition={{ duration: 4, repeat: Infinity, ease: "linear" }} style={{ transformOrigin: "50px 50px" }} className="drop-shadow-[0_0_8px_rgba(255,255,255,1)]" />
+    <circle cx="50" cy="50" r="8" fill="#d946ef" className="animate-pulse" />
+  </svg>
+);
+
+const AnimatedArchSVG = () => (
+  <svg viewBox="0 0 100 100" className="w-9 h-9 drop-shadow-[0_0_12px_rgba(139,92,246,0.8)]">
+    {/* Microchip Base */}
+    <rect x="25" y="25" width="50" height="50" rx="8" fill="#000" stroke="#8b5cf6" strokeWidth="4" />
+    {/* Pulsing Core */}
+    <motion.rect x="38" y="38" width="24" height="24" rx="4" fill="#c084fc" animate={{ scale: [1, 1.15, 1], opacity: [0.6, 1, 0.6] }} transition={{ duration: 2, repeat: Infinity }} />
+    {/* Data Traces Drawing In and Out */}
+    <motion.path d="M 25 35 L 5 35 M 25 50 L 5 50 M 25 65 L 5 65 M 75 35 L 95 35 M 75 50 L 95 50 M 75 65 L 95 65 M 35 25 L 35 5 M 50 25 L 50 5 M 65 25 L 65 5 M 35 75 L 35 95 M 50 75 L 50 95 M 65 75 L 65 95" fill="none" stroke="#a78bfa" strokeWidth="3" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: [0, 1, 0] }} transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }} />
+  </svg>
+);
+
+const AnimatedTelemetrySVG = () => (
+  <svg viewBox="0 0 100 100" className="w-9 h-9 drop-shadow-[0_0_12px_rgba(139,92,246,0.8)]">
+    {/* Grid Lines */}
+    <line x1="10" y1="90" x2="90" y2="90" stroke="#6b7280" strokeWidth="3" strokeLinecap="round" />
+    <line x1="10" y1="10" x2="10" y2="90" stroke="#6b7280" strokeWidth="3" strokeLinecap="round" />
+    {/* Animated Bars */}
+    <motion.rect x="25" y="50" width="10" height="40" rx="3" fill="#8b5cf6" initial={{ height: 10, y: 80 }} animate={{ height: 40, y: 50 }} transition={{ duration: 1.5, repeat: Infinity, repeatType: "reverse" }} />
+    <motion.rect x="50" y="30" width="10" height="60" rx="3" fill="#c084fc" initial={{ height: 20, y: 70 }} animate={{ height: 60, y: 30 }} transition={{ duration: 2, repeat: Infinity, repeatType: "reverse", delay: 0.2 }} />
+    <motion.rect x="75" y="15" width="10" height="75" rx="3" fill="#fbcfe8" initial={{ height: 30, y: 60 }} animate={{ height: 75, y: 15 }} transition={{ duration: 1.8, repeat: Infinity, repeatType: "reverse", delay: 0.4 }} />
+  </svg>
+);
+
+const AnimatedBillingSVG = () => (
+  <svg viewBox="0 0 100 100" className="w-9 h-9 drop-shadow-[0_0_12px_rgba(167,139,250,0.8)]">
+    <rect x="10" y="25" width="80" height="50" rx="8" fill="none" stroke="#a78bfa" strokeWidth="4" />
+    <path d="M 10 40 L 90 40" stroke="#8b5cf6" strokeWidth="4" />
+    <rect x="22" y="55" width="16" height="10" rx="3" fill="#c084fc" />
+    <motion.circle cx="75" cy="60" r="5" fill="#fbcfe8" animate={{ opacity: [0.2, 1, 0.2] }} transition={{ duration: 1.5, repeat: Infinity }} />
+    <motion.circle cx="60" cy="60" r="5" fill="#fbcfe8" animate={{ opacity: [0.2, 1, 0.2] }} transition={{ duration: 1.5, repeat: Infinity, delay: 0.3 }} />
+    {/* Holographic Sheen Sweep */}
+    <motion.path d="M 15 70 L 40 30" stroke="#ffffff" strokeWidth="2" strokeOpacity="0.5" animate={{ x: [-20, 80], opacity: [0, 1, 0] }} transition={{ duration: 2.5, repeat: Infinity, ease: "linear" }} style={{ clipPath: "polygon(10px 25px, 90px 25px, 90px 75px, 10px 75px)" }} />
+  </svg>
+);
+
 
 export default function DashboardPage() {
   const { user, isLoaded } = useUser();
@@ -160,7 +210,7 @@ export default function DashboardPage() {
   const activeTemplate = PORTFOLIO_TEMPLATES.find(t => t.id === normalizeTemplateId(formData.theme)) || PORTFOLIO_TEMPLATES[0];
   const isProActive = formData.plan === "PRO" || formData.plan === "DEVELOPER";
 
-  // Completely Unified Theme Generator
+  // Unified Theme Generator
   const getPlanTheme = () => {
     if (formData.plan === "DEVELOPER") return {
       accent: "text-violet-400",
@@ -254,8 +304,9 @@ export default function DashboardPage() {
                 <h2 className="text-2xl font-black text-white tracking-tight">Edge Routing</h2>
                 <p className="text-lg text-zinc-400 mt-2 font-medium">Manage domains and network access.</p>
               </div>
-              <div className="p-4 bg-violet-500/10 rounded-xl border-2 border-violet-500/20 shadow-[0_0_15px_rgba(139,92,246,0.1)]">
-                <Globe className="w-8 h-8 text-violet-400" />
+              {/* REPLACED WITH HANDCRAFTED ANIMATED SVG */}
+              <div className="w-16 h-16 bg-violet-500/10 rounded-xl border-2 border-violet-500/20 shadow-[0_0_15px_rgba(139,92,246,0.1)] flex items-center justify-center">
+                <AnimatedNetworkSVG />
               </div>
             </div>
 
@@ -427,8 +478,9 @@ export default function DashboardPage() {
                 <h2 className="text-2xl font-black text-white tracking-tight">System Architecture</h2>
                 <p className="text-lg text-zinc-400 mt-2 font-medium">Live deployment topology.</p>
               </div>
-              <div className="p-4 bg-violet-500/10 rounded-xl border-2 border-violet-500/20 shadow-[0_0_15px_rgba(139,92,246,0.1)]">
-                <Cpu className="w-8 h-8 text-violet-400" />
+              {/* REPLACED WITH HANDCRAFTED ANIMATED SVG */}
+              <div className="w-16 h-16 bg-violet-500/10 rounded-xl border-2 border-violet-500/20 shadow-[0_0_15px_rgba(139,92,246,0.1)] flex items-center justify-center">
+                <AnimatedArchSVG />
               </div>
             </div>
             
@@ -460,7 +512,6 @@ export default function DashboardPage() {
                   </div>
 
                   <div className="flex flex-col items-center relative">
-                    {/* ZERO BUGS: Fully using planTheme */}
                     <div className={`w-24 h-24 rounded-3xl border-2 bg-[#050505] flex items-center justify-center z-10 relative shadow-[0_0_40px_rgba(139,92,246,0.2)] ${planTheme.border}`}>
                        <motion.div animate={{ rotate: 360 }} transition={{ duration: 10, repeat: Infinity, ease: "linear" }} className="absolute inset-0 rounded-3xl border-2 border-dashed border-violet-500/30" />
                        <LayoutTemplate className={`w-10 h-10 ${planTheme.accent}`} />
@@ -509,7 +560,7 @@ export default function DashboardPage() {
             </div>
           </motion.div>
 
-          {/* 3. ALIVE TELEMETRY GRAPH - PERFECTLY FIXED SVG MATH */}
+          {/* 3. ALIVE TELEMETRY GRAPH - NEW DOUBLE POLYNOMIAL OVERLAY */}
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.2 }}
             className="lg:col-span-7 bg-[#09090B] border-2 border-white/[0.08] hover:border-violet-500/20 transition-colors duration-500 rounded-2xl flex flex-col relative overflow-hidden shadow-2xl"
           >
@@ -518,8 +569,9 @@ export default function DashboardPage() {
                 <h2 className="text-2xl font-black text-white tracking-tight">Live Telemetry</h2>
                 <p className="text-lg text-zinc-400 mt-2 font-medium">Real-time traffic metrics.</p>
               </div>
-              <div className="p-4 bg-violet-500/10 rounded-xl border-2 border-violet-500/20 shadow-[0_0_15px_rgba(139,92,246,0.1)]">
-                <Activity className="w-8 h-8 text-violet-400" />
+              {/* REPLACED WITH HANDCRAFTED ANIMATED SVG */}
+              <div className="w-16 h-16 bg-violet-500/10 rounded-xl border-2 border-violet-500/20 shadow-[0_0_15px_rgba(139,92,246,0.1)] flex items-center justify-center">
+                <AnimatedTelemetrySVG />
               </div>
             </div>
 
@@ -543,60 +595,62 @@ export default function DashboardPage() {
                 </div>
               </div>
 
-              {/* UNCLIPPED, 3-PEAK, NEON GRADIENT GRAPH */}
+              {/* NEW DOUBLE POLYNOMIAL GRAPH (ADAPTED TO VIOLET THEME) */}
               <div className="w-full h-72 relative mt-auto border-t-2 border-white/[0.04] pt-4">
                  
-                 {/* Sweeping Scanner Motion over the graph */}
-                 <motion.div 
-                    animate={{ left: ["0%", "100%"] }}
-                    transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-                    className="absolute top-0 bottom-0 w-[2px] bg-gradient-to-b from-transparent via-white to-transparent z-20 shadow-[0_0_15px_rgba(255,255,255,1)] opacity-40"
-                 />
-
                  <svg viewBox="0 0 600 200" className="w-full h-full relative z-10 overflow-visible" preserveAspectRatio="none">
-                  
-                  {/* Flawless SVG Math: M=Start, C=Cubic Bezier. Safely bounded between Y=20 and Y=180 so it NEVER clips! */}
-                  <motion.path 
-                    initial={{ opacity: 0 }} 
-                    whileInView={{ opacity: 1 }} 
-                    viewport={{ once: true }}
-                    transition={{ duration: 1.5 }}
-                    d="M 0,150 C 50,150 80,40 150,60 C 200,80 220,160 280,140 C 330,120 350,20 420,50 C 480,80 500,180 550,130 C 580,100 590,60 600,60 L 600,200 L 0,200 Z" 
-                    fill="url(#alive-fill)" 
-                  />
-
-                  {/* Thick glowing stroke */}
-                  <motion.path 
-                    initial={{ pathLength: 0 }} 
-                    whileInView={{ pathLength: 1 }} 
-                    viewport={{ once: true }}
-                    transition={{ duration: 2, ease: "easeInOut" }}
-                    d="M 0,150 C 50,150 80,40 150,60 C 200,80 220,160 280,140 C 330,120 350,20 420,50 C 480,80 500,180 550,130 C 580,100 590,60 600,60" 
-                    fill="none" stroke="url(#alive-line)" strokeWidth="4" strokeLinecap="round"
-                    className="drop-shadow-[0_0_15px_rgba(139,92,246,0.6)]"
-                  />
-                  
-                  {/* Pulsing Terminal Dot at exact end coordinate (600, 60) */}
-                  <motion.circle
-                     initial={{ opacity: 0, scale: 0 }} 
-                     whileInView={{ opacity: 1, scale: 1 }} 
-                     viewport={{ once: true }}
-                     transition={{ delay: 2, duration: 0.5, type: "spring" }}
-                     cx="600" cy="60" r="8" fill="#000" stroke="#ec4899" strokeWidth="4"
-                     className="drop-shadow-[0_0_15px_rgba(236,72,153,1)]"
-                  />
-
                   <defs>
-                    <linearGradient id="alive-line" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stopColor="#22d3ee" /> {/* Cyan */}
-                      <stop offset="50%" stopColor="#8b5cf6" /> {/* Violet */}
-                      <stop offset="100%" stopColor="#ec4899" /> {/* Pink */}
+                    <linearGradient id="primaryCurve" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stopColor="#22d3ee" /> {/* Cyan Start */}
+                      <stop offset="50%" stopColor="#8b5cf6" /> {/* Violet Middle */}
+                      <stop offset="100%" stopColor="#fbcfe8" /> {/* Pink End */}
                     </linearGradient>
-                    <linearGradient id="alive-fill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#8b5cf6" stopOpacity="0.3" />
+                    <linearGradient id="secondaryCurve" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stopColor="#4c1d95" stopOpacity="0.5" />
+                      <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0.8" />
+                    </linearGradient>
+                    <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#8b5cf6" stopOpacity="0.25" />
                       <stop offset="100%" stopColor="#000000" stopOpacity="0" />
                     </linearGradient>
                   </defs>
+
+                  {/* Secondary/Background Curve */}
+                  <motion.path 
+                    initial={{ pathLength: 0, opacity: 0 }} 
+                    animate={{ pathLength: 1, opacity: 1 }} 
+                    transition={{ duration: 2, ease: "easeInOut" }}
+                    d="M 0,160 C 150,160 200,100 300,120 C 400,140 450,50 600,70" 
+                    fill="none" stroke="url(#secondaryCurve)" strokeWidth="2" strokeLinecap="round"
+                    strokeDasharray="6 6"
+                  />
+
+                  {/* Primary/Foreground Double Polynomial */}
+                  <motion.path 
+                    initial={{ opacity: 0 }} 
+                    animate={{ opacity: 1 }} 
+                    transition={{ duration: 1.5 }}
+                    d="M 0,180 C 100,180 160,50 300,80 C 440,110 500,20 600,30 L 600,200 L 0,200 Z" 
+                    fill="url(#curveFill)" 
+                  />
+
+                  <motion.path 
+                    initial={{ pathLength: 0 }} 
+                    animate={{ pathLength: 1 }} 
+                    transition={{ duration: 2.5, ease: "easeInOut", delay: 0.2 }}
+                    d="M 0,180 C 100,180 160,50 300,80 C 440,110 500,20 600,30" 
+                    fill="none" stroke="url(#primaryCurve)" strokeWidth="4" strokeLinecap="round"
+                    className="drop-shadow-[0_0_12px_rgba(139,92,246,0.8)]"
+                  />
+                  
+                  {/* Glowing end node (Pink to match the gradient end) */}
+                  <motion.circle
+                     initial={{ opacity: 0, scale: 0 }} 
+                     animate={{ opacity: 1, scale: 1 }} 
+                     transition={{ delay: 2.5, duration: 0.5, type: "spring" }}
+                     cx="600" cy="30" r="6" fill="#000" stroke="#fbcfe8" strokeWidth="4"
+                     className="drop-shadow-[0_0_15px_rgba(251,207,232,1)]"
+                  />
                 </svg>
               </div>
             </div>
@@ -615,8 +669,9 @@ export default function DashboardPage() {
                 <h2 className="text-2xl font-black text-white tracking-tight">Billing & Plan</h2>
                 <p className="text-lg text-zinc-400 mt-2 font-medium">Your current subscription tier.</p>
               </div>
-              <div className="p-4 bg-white/[0.05] rounded-xl border-2 border-white/[0.1]">
-                <CreditCard className="w-8 h-8 text-zinc-400" />
+              {/* REPLACED WITH HANDCRAFTED ANIMATED SVG */}
+              <div className="w-16 h-16 bg-white/[0.05] rounded-xl border-2 border-white/[0.1] flex items-center justify-center">
+                <AnimatedBillingSVG />
               </div>
             </div>
 
