@@ -274,7 +274,7 @@ function PricingContent() {
           <div className="space-y-4 flex-1">
             {[
               "Access to Free Modules",
-              "folyo.dev/username routing",
+              "buildfolyo.com/username routing",
               "Standard Analytics",
               "Community Discord",
             ].map((feature, idx) => (

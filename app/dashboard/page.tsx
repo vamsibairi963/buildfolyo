@@ -233,12 +233,12 @@ export default function DashboardPage() {
               <span className="text-sm font-mono font-bold text-zinc-400 uppercase tracking-[0.2em]">Environment / Overview</span>
             </div>
             <h1 className="text-6xl md:text-7xl font-black text-white tracking-tighter mb-3 drop-shadow-lg">
-              Command Center
+              Dashboard Overview
             </h1>
           </div>
           <div className="flex items-center gap-3">
              <Link href="/builder" className="group px-8 py-4 bg-white text-black text-lg font-black rounded-xl transition-all hover:bg-zinc-200 flex items-center gap-3 cursor-pointer shadow-[0_0_20px_rgba(255,255,255,0.1)]">
-                Launch Studio <ArrowRight className="w-6 h-6 transition-transform group-hover:translate-x-1" />
+                Launch Builder <ArrowRight className="w-6 h-6 transition-transform group-hover:translate-x-1" />
              </Link>
           </div>
         </div>
@@ -288,7 +288,7 @@ export default function DashboardPage() {
                     
                     <div className={`flex items-stretch border-2 rounded-xl overflow-hidden transition-all duration-300 bg-[#000000] ${usernameError ? 'border-red-500/50 focus-within:ring-2 focus-within:ring-red-500/50' : 'border-white/[0.08] hover:border-white/[0.15] focus-within:border-violet-500/50 focus-within:ring-4 focus-within:ring-violet-500/10'}`}>
                       <div className="px-6 py-5 border-r-2 border-white/[0.05] bg-[#040405] flex items-center text-zinc-500 text-xl font-mono font-bold tracking-wide">
-                        folyo.dev/
+                        buildfolyo.com/
                       </div>
                       <input
                         type="text" disabled={!isEditingUsername} value={formData.username}
@@ -331,7 +331,7 @@ export default function DashboardPage() {
 
                       {formData.username && !isEditingUsername && (
                         <div className="flex gap-6">
-                          <button onClick={() => copyToClipboard(`folyo.dev/${formData.username}`)} className="text-lg font-bold text-zinc-400 hover:text-white flex items-center gap-2 transition-colors cursor-pointer">
+                          <button onClick={() => copyToClipboard(`buildfolyo.com/${formData.username}`)} className="text-lg font-bold text-zinc-400 hover:text-white flex items-center gap-2 transition-colors cursor-pointer">
                             {copied ? "Copied" : "Copy"} <Copy className="w-5 h-5" />
                           </button>
                           <a href={`/${formData.username}`} target="_blank" rel="noopener noreferrer" className="text-lg font-bold text-violet-400 hover:text-violet-300 flex items-center gap-2 transition-colors cursor-pointer">
@@ -493,7 +493,7 @@ export default function DashboardPage() {
 
               <div className="flex gap-6">
                 <Link href="/templates" className="flex-1 py-4 bg-white/[0.03] hover:bg-white/[0.08] border-2 border-white/[0.1] text-zinc-200 text-lg font-bold rounded-xl transition-colors flex items-center justify-center cursor-pointer">
-                  Change Architecture
+                  Change Template
                 </Link>
                 {formData.username && (
                   <a 
@@ -680,7 +680,7 @@ export default function DashboardPage() {
                     </>
                  ) : (
                     <>
-                      {["Free Modules", "folyo.dev Subdomain", "Basic Analytics"].map((f, i) => (
+                      {["Free Modules", "buildfolyo.com Subdomain", "Basic Analytics"].map((f, i) => (
                         <div key={i} className="flex items-center gap-4 text-lg font-bold text-zinc-400">
                           <Check className="w-6 h-6 text-zinc-600 stroke-[3]" /> {f}
                         </div>
@@ -707,7 +707,7 @@ export default function DashboardPage() {
 
         </div>
       </main>
-      <Footer />
+      
     </div>
   );
 }

@@ -27,8 +27,8 @@ export default clerkMiddleware(async (auth, req) => {
     "www.buildfolyo.com",
     "buildfolyo.in",
     "www.buildfolyo.in",
-    "folyo-dev.vercel.app",
-    "buildfolyo-dev.vercel.app"
+    "buildfolyo.com.vercel.app",
+    "buildbuildfolyo.com.vercel.app"
   ];
 
   // Check if the current visit is a SUBDOMAIN

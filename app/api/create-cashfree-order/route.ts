@@ -26,7 +26,7 @@ export async function POST(req: Request) {
 
     const customerName = user.firstName 
       ? `${user.firstName} ${user.lastName || ""}`.trim() 
-      : "Folyo Developer";
+      : "buildfolyo.comeloper";
 
     const request = {
       order_amount: planConfig.amount, 

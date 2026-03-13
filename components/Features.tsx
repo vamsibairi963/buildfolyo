@@ -105,12 +105,12 @@ const Features = () => {
             <div className="relative z-10">
                 <Link2 className="w-6 h-6 text-fuchsia-400 mb-4" />
                 <h3 className="text-xl font-bold text-white mb-2">Free Subdomain</h3>
-                <p className="text-sm text-gray-400 font-medium">Claim your professional folyo.dev URL instantly.</p>
+                <p className="text-sm text-gray-400 font-medium">Claim your professional buildfolyo.com URL instantly.</p>
             </div>
             <div className="mt-6 flex items-center bg-[#0A0A0A] border border-white/10 rounded-xl p-3 shadow-inner transform group-hover:-translate-y-1 transition-transform duration-500 will-change-transform">
                 <span className="w-2 h-2 rounded-full bg-green-500 mr-2 shadow-[0_0_8px_rgba(34,197,94,0.6)] animate-pulse will-change-opacity"></span>
                 <span className="text-xs font-mono text-white font-bold">{typedName}<span className="animate-pulse text-fuchsia-400 will-change-opacity">|</span></span>
-                <span className="text-xs font-mono text-gray-500">.folyo.dev</span>
+                <span className="text-xs font-mono text-gray-500">.buildfolyo.com</span>
                 
             </div>
           </motion.div>
@@ -129,7 +129,7 @@ const Features = () => {
                 <p className="text-sm text-gray-400 font-medium mb-8">We automatically generate OpenGraph tags and metadata to rank you higher.</p>
             </div>
             <div className="bg-[#0A0A0A] border border-white/10 rounded-2xl p-4 shadow-inner transform group-hover:-translate-y-2 transition-transform duration-500 relative z-10 mt-auto will-change-transform">
-                <div className="text-[10px] text-gray-500 font-mono mb-1">folyo.dev/{fullName}</div>
+                <div className="text-[10px] text-gray-500 font-mono mb-1">buildfolyo.com/{fullName}</div>
                 <div className="text-sm text-blue-400 font-bold mb-2">Top Software Engineer Portfolio</div>
                 <div className="space-y-1.5">
                     <motion.div initial={{ width: "0%" }} whileInView={{ width: "100%" }} transition={{ duration: 1, delay: 0.5 }} className="h-2 bg-gray-600 rounded will-change-transform"></motion.div>

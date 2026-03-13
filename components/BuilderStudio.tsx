@@ -742,7 +742,7 @@ export default function BuilderStudio() {
               <div className="w-3.5 h-3.5 rounded-full bg-green-500/80 border border-green-500" />
             </div>
             <div className="ml-4 flex-1 max-w-sm px-4 py-2 bg-black/60 border border-white/10 rounded-lg text-xs font-mono text-gray-400 flex items-center justify-center gap-2">
-              <Lock size={12} className="text-green-400" /> Folyo.dev/{usernameSlug || "your-username"}
+              <Lock size={12} className="text-green-400" /> buildfolyo.com/{usernameSlug || "your-username"}
             </div>
             <a
               href={livePreviewHref || "#"}
