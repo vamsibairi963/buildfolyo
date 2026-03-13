@@ -13,6 +13,7 @@
     "@clerk/nextjs": "^6.37.5",
     "@clerk/themes": "^2.4.57",
     "@hello-pangea/dnd": "^18.0.1",
+    "@supabase/supabase-js": "^2.99.1",
     "canvas-confetti": "^1.9.4",
     "cashfree-pg": "^5.1.0",
     "clsx": "^2.1.1",

@@ -3,7 +3,8 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, ExternalLink,CheckCircle2, Github, Lock, ArrowRight, Menu, ChevronLeft, Zap, Unlock, Layers, ArrowUpRight } from "lucide-react";
+import DownloadModal from "@/components/DownloadModal";
+import { X, ExternalLink, CheckCircle2, Github, Lock, ArrowRight, Menu, ChevronLeft, Zap, Unlock, Layers, ArrowUpRight, Terminal } from "lucide-react";
 import {
   GlowingGridIcon,
   GlassLayersIcon,
@@ -44,7 +45,13 @@ const getCategoryIcon = (category: string) => {
   }
 };
 
-export default function TemplatesGallery() {
+// 1. Define the prop we are receiving from the server
+interface TemplatesGalleryProps {
+  initialUserPlan: string;
+}
+
+// 2. Pass the prop into the function
+export default function TemplatesGallery({ initialUserPlan }: TemplatesGalleryProps) {
   const router = useRouter();
   
   const [activeCategory, setActiveCategory] = useState("All");
@@ -55,6 +62,12 @@ export default function TemplatesGallery() {
   const [selectedTemplate, setSelectedTemplate] = useState<TemplateConfig | null>(null);
   const [isApplying, setIsApplying] = useState<string | null>(null);
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+
+  // --- NEW: Download Modal State ---
+  const [downloadTemplate, setDownloadTemplate] = useState<TemplateConfig | null>(null);
+  
+  // 3. Use the prop passed from the server!
+  const currentUserPlan = initialUserPlan;
 
   const filteredTemplates = PORTFOLIO_TEMPLATES.filter(t => {
     const matchesCategory = activeCategory === "All" || t.category === activeCategory;
@@ -267,9 +280,7 @@ export default function TemplatesGallery() {
                       {template.shortDescription}
                     </p>
 
-                    {/* 👇 Updated "Live Preview" Hover Overlay */}
                     <div className="absolute bottom-0 left-0 w-full h-[35%] bg-zinc-950/60 backdrop-blur-md opacity-0 group-hover/bottom:opacity-100 transition-all duration-300 flex items-center justify-center z-20 border-t border-white/10 shadow-[0_-10px_40px_rgba(0,0,0,0.15)]">
-                      {/* White text, no padding, 1:30 o'clock arrow after text */}
                       <span className="text-white text-base font-extrabold flex items-center gap-2.5 transform translate-y-4 group-hover/bottom:translate-y-0 transition-transform duration-300 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">
                         Live Preview <ArrowUpRight className="w-5 h-5 stroke-[2.5]" />
                       </span>
@@ -281,6 +292,7 @@ export default function TemplatesGallery() {
           </motion.div>
         </main>
 
+        {/* --- STATIC PREVIEW MODAL --- */}
         {selectedTemplate && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 backdrop-blur-md bg-black/60 transition-opacity">
             <div className="absolute inset-0" onClick={() => setSelectedTemplate(null)}></div>
@@ -345,17 +357,29 @@ export default function TemplatesGallery() {
                       Live Demo
                     </a>
 
-                    {!selectedTemplate.isPremium ? (
-                      <a href="https://github.com/alexfypp/folyo" target="_blank" className="flex flex-col items-center justify-center gap-1.5 py-4 bg-gray-900 dark:bg-zinc-800 border border-gray-800 text-white rounded-xl font-semibold hover:bg-black dark:hover:bg-zinc-700 transition-colors text-sm cursor-pointer">
-                        <Github className="w-5 h-5 text-gray-400" />
-                        Source
-                      </a>
+                    {/* 👇 DYNAMIC SOURCE CODE BUTTON (LOCKED VS UNLOCKED) 👇 */}
+                    {currentUserPlan === "DEVELOPER" ? (
+                      /* UNLOCKED VIEW (For Developers) */
+                      <button 
+                        onClick={() => setDownloadTemplate(selectedTemplate)}
+                        className="flex flex-col items-center justify-center gap-1.5 py-4 bg-gray-900 dark:bg-zinc-800 border border-gray-800 text-white rounded-xl font-semibold hover:bg-black dark:hover:bg-zinc-700 transition-colors text-sm cursor-pointer shadow-[0_0_15px_rgba(255,255,255,0.05)]"
+                      >
+                        <Terminal className="w-5 h-5 text-fuchsia-400" />
+                        Download Source
+                      </button>
                     ) : (
-                      <div className="flex flex-col items-center justify-center gap-1.5 py-4 bg-yellow-50 dark:bg-yellow-500/10 border border-yellow-200 dark:border-yellow-500/20 text-yellow-700 dark:text-yellow-500 rounded-xl font-semibold text-sm cursor-not-allowed">
-                        <Lock className="w-5 h-5 opacity-70" />
-                        Pro Only
-                      </div>
+                      /* LOCKED UPSELL VIEW (For Free / Pro Users) */
+                      <button 
+                        onClick={() => setDownloadTemplate(selectedTemplate)}
+                        className="group flex flex-col items-center justify-center gap-1.5 py-4 bg-fuchsia-500/10 border border-fuchsia-500/20 text-fuchsia-400 rounded-xl font-semibold hover:bg-fuchsia-500/20 transition-all text-sm cursor-pointer relative overflow-hidden"
+                      >
+                        {/* Subtle background glow effect on hover */}
+                        <div className="absolute inset-0 bg-gradient-to-r from-fuchsia-500/0 via-fuchsia-500/10 to-fuchsia-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                        <Lock className="w-5 h-5 text-fuchsia-500 group-hover:scale-110 transition-transform duration-300" />
+                        Unlock Source Code
+                      </button>
                     )}
+                    
                   </div>
                 </div>
               </div>
@@ -364,6 +388,15 @@ export default function TemplatesGallery() {
         )}
 
       </div>
+
+      {/* --- NEW: DYNAMIC DOWNLOAD MODAL --- */}
+      <DownloadModal 
+        isOpen={!!downloadTemplate}
+        onClose={() => setDownloadTemplate(null)}
+        templateName={downloadTemplate?.name || ""}
+        fileName={downloadTemplate?.sourceCodeFile || ""} 
+        userPlan={currentUserPlan} 
+      />
     </>
   );
 }

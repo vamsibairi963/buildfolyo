@@ -1,6 +1,8 @@
 export interface TemplateConfig {
   id: string;
   name: string;
+  templatefilename: string;
+  sourceCodeFile: string;
   category: string;
   shortDescription: string;
   detailedDescription: string;
@@ -14,6 +16,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "default",
     name: "Minimalist Developer",
+    templatefilename: "ModernTemplate.tsx",
+    sourceCodeFile: "ModernTemplate.zip",
     category: "Minimal",
     shortDescription: "A clean, text-focused layout. Let your code speak.",
     detailedDescription: "The Minimalist is designed to remove all distractions. It features a stunning, crisp typography scale and a massive amount of whitespace. It is strictly optimized for performance and readability, making it the absolute best choice for MERN stack and Next.js engineers who want a lightning-fast, highly professional online presence.",
@@ -25,6 +29,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "dark",
     name: "Cyberpunk Hacker",
+    templatefilename: "CyberpunkTemplate.tsx",
+    sourceCodeFile: "CyberpunkTemplate.zip",
     category: "Cyber Pookie",
     shortDescription: "Neon accents, glassmorphism, and terminal vibes.",
     detailedDescription: "Step into the grid. This template uses a dark, high-contrast aesthetic with cyan and purple neon glows. It features a sticky glassmorphic navbar and monospace typography. It is an absolute favorite for developers building robust systems or aspiring DevOps engineers who want to showcase their infrastructure skills with a hacker aesthetic.",
@@ -36,6 +42,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "bento",
     name: "Bento Grid",
+    templatefilename: "BentoTemplate.tsx",
+    sourceCodeFile: "BentoTemplate.zip",
     category: "Professional",
     shortDescription: "Trendy, glassmorphic grid layout inspired by Apple.",
     detailedDescription: "The Bento Box layout organizes your professional life into neat, beautifully rounded glassmorphic containers. It is highly visual, fully responsive, and immediately establishes you as a developer who understands modern UI/UX trends.",
@@ -47,6 +55,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "terminal",
     name: "True Terminal",
+    templatefilename: "TerminalTemplate.tsx",
+    sourceCodeFile: "TerminalTemplate.zip",
     category: "Cyber Pookie",
     shortDescription: "Pure command-line aesthetic for hardcore backend devs.",
     detailedDescription: "No visual noise. Just pure, unadulterated code. The True Terminal mimics a secure Linux environment with glowing green monospace text on a pitch-black background. Perfect for DevOps, Python, and Java engineers who live in the CLI.",
@@ -59,6 +69,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "saas",
     name: "SaaS Founder",
+    templatefilename: "SaaSTemplate.tsx",
+    sourceCodeFile: "SaaSTemplate.zip",
     category: "UI/UX",
     shortDescription: "Premium startup landing page aesthetic.",
     detailedDescription: "Look like a million-dollar company. This template features massive glowing gradient text, sleek dark mode aesthetics, and polished product cards. Ideal for developers launching their own products or doing high-end freelance work.",
@@ -70,6 +82,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "developer-premium",
     name: "Developer Premium",
+    templatefilename: "StudentPremiumTemplate.tsx",
+    sourceCodeFile: "StudentPremiumTemplate.zip",
     category: "Developer",
     shortDescription: "A vibrant, modern theme for developers.",
     detailedDescription:
@@ -79,21 +93,25 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     isPremium: true,
     thumbnail: "/templates/developer-preview.webp", // 👈 Here is your developer template image!
   },
-  {
-    id: "student",
-    name: "Student Portfolio",
-    category: "Professional",
-    shortDescription: "A clean and professional theme for students.",
-    detailedDescription: "A clean and professional theme designed to help students showcase their projects and skills for internships and first jobs.",
-    themeColor: "bg-gray-100 dark:bg-gray-900 border-gray-200 text-gray-800",
-    tags: ["Student", "Professional", "Clean", "Projects"],
-    isPremium: false,
-    thumbnail: "/templates/student-preview.webp",
-  },
+  // {
+  //   id: "student",
+  //   name: "Student Portfolio",
+  //   templatefilename: "StudentPremiumTemplate.tsx",
+  //   sourceCodeFile: "StudentPremiumTemplate-student.zip",
+  //   category: "Professional",
+  //   shortDescription: "A clean and professional theme for students.",
+  //   detailedDescription: "A clean and professional theme designed to help students showcase their projects and skills for internships and first jobs.",
+  //   themeColor: "bg-gray-100 dark:bg-gray-900 border-gray-200 text-gray-800",
+  //   tags: ["Student", "Professional", "Clean", "Projects"],
+  //   isPremium: false,
+  //   thumbnail: "/templates/student-preview.webp",
+  // },
 
   {
     id: "aeroglass",
     name: "Aero Glass Pro",
+    templatefilename: "AeroGlassTemplate.tsx",
+    sourceCodeFile: "AeroGlassTemplate.zip",
     category: "UI/UX", // Matches a category I see in your screenshot
     shortDescription: "High-end glassmorphism and ambient glows.",
     detailedDescription: "A premium architecture inspired by top-tier tech startups like Vercel and Stripe. Features deep space backgrounds, floating ambient orbs, and ultra-heavy frosted glass effects.",
@@ -105,6 +123,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "monochrome",
     name: "Studio Supreme",
+    templatefilename: "MonochromeSupremeTemplate.tsx",
+    sourceCodeFile: "MonochromeSupremeTemplate.zip",
     category: "Creative", // Matches a category I see in your screenshot
     shortDescription: "Pure brutalism and massive typography.",
     detailedDescription: "Heavily inspired by high-end design agencies and editorial magazines. No blur, no gradients. Just massive typography, sharp 1px borders, and pure high contrast.",
@@ -116,6 +136,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "canvas",
     name: "Designer Canvas",
+    templatefilename: "DesignerCanvasTemplate.tsx",
+    sourceCodeFile: "DesignerCanvasTemplate.zip",
     category: "Creative", // Matches a category I see in your screenshot
     shortDescription: "A digital canvas for designers.",
     detailedDescription: "A digital canvas for designers to showcase their work. This template emphasizes a clean, visual layout with a focus on high-quality images and a minimalist design. It's perfect for graphic designers, illustrators, and artists.",
@@ -127,6 +149,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "cyberpunk",
     name: "Terminal Cyberpunk",
+    templatefilename: "Cyberpunk.tsx",
+    sourceCodeFile: "Cyberpunk.zip",
     category: "Developer",
     shortDescription: "A hardcore terminal aesthetic for engineers.",
     detailedDescription: "Designed for Web3 developers and system admins. Features a 3D perspective grid, strict monospace typography, and neon command-line interfaces.",
@@ -139,6 +163,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "avantgarde",
     name: "Avant-Garde Portfolio",
+    templatefilename: "AvantGardeTemplate.tsx",
+    sourceCodeFile: "AvantGardeTemplate.zip",
     category: "Creative",
     shortDescription: "A physical, gallery-style architecture.",
     detailedDescription: "Features scroll-linked kinetic typography, sticky stacking project cards, and a warm editorial color palette. Perfect for designers and creative developers.",
@@ -150,6 +176,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "neobrutalism",
     name: "Neo-Brutalist",
+    templatefilename: "NeoBrutalistTemplate.tsx",
+    sourceCodeFile: "NeoBrutalistTemplate.zip",
     category: "Creative",
     shortDescription: "Loud, chunky, and mechanically satisfying.",
     detailedDescription: "The absolute trendiest design style right now. Inspired by Gumroad and Figma, featuring harsh colors, thick black borders, and mechanical press hover states. Perfect for Indie Hackers.",
@@ -161,6 +189,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "desktop",
     name: "OS Workspace",
+    templatefilename: "DesktopOSTemplate.tsx",
+    sourceCodeFile: "DesktopOSTemplate.zip",
     category: "UI/UX",
     shortDescription: "A fully simulated desktop operating system.",
     detailedDescription: "Turn your portfolio into a computer desktop. Complete with a top menu bar, bouncy application dock, dynamic wallpaper, and Finder-style project windows. Insanely popular for front-end engineers.",
@@ -172,6 +202,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "retro-os",
     name: "Win95 Emulator",
+    templatefilename: "RetroOSTemplate.tsx",
+    sourceCodeFile: "RetroOSTemplate.zip",
     category: "Developer",
     shortDescription: "Nostalgic Web3 hacker desktop.",
     detailedDescription: "Combines a modern dock with classic Windows 95 beveled windows, teal backgrounds, and MS-DOS terminal styling. Perfect for indie hackers.",
@@ -183,6 +215,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "vision-os",
     name: "Spatial Glass",
+    templatefilename: "VisionOSTemplate.tsx",
+    sourceCodeFile: "VisionOSTemplate.zip",
     category: "UI/UX",
     shortDescription: "Ultra-minimalist Apple Vision Pro aesthetic.",
     detailedDescription: "Immersive spatial computing design featuring massive frosted glass panels floating on a dark, glowing void.",
@@ -194,6 +228,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "docsite",
     name: "GitBook Docs",
+    templatefilename: "DocSiteTemplate.tsx",
+    sourceCodeFile: "DocSiteTemplate.zip",
     category: "Developer",
     shortDescription: "Your portfolio, structured like official documentation.",
     detailedDescription: "The ultimate flex for serious engineers. Mimics the clean, readable aesthetic of official developer documentation (like Next.js or Stripe). Features a file-tree sidebar, code blocks, and markdown styling.",
@@ -205,6 +241,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "tiling-os",
     name: "Tiling WM (Linux)",
+    templatefilename: "TilingOSTemplate.tsx",
+    sourceCodeFile: "TilingOSTemplate.zip",
     category: "Developer",
     shortDescription: "A hardcore tiling window manager aesthetic.",
     detailedDescription: "Designed for systems engineers and Arch Linux enthusiasts. No dragging, just a mathematically perfect CSS grid with neon 2px borders, Neofetch styling, and Vim-inspired project trees.",
@@ -216,6 +254,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "bento-os",
     name: "Bento Widget OS",
+    templatefilename: "BentoOSTemplate.tsx",
+    sourceCodeFile: "BentoOSTemplate.zip",
     category: "UI/UX",
     shortDescription: "Tablet-style glassmorphic widgets.",
     detailedDescription: "A massive departure from traditional windows. This template displays your portfolio as a grid of beautiful, soft, glassmorphic widgets (like an iPad home screen). Features a live weather block, 'Now Playing' UI, and heavily rounded corners.",
@@ -227,6 +267,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "minimalist-pro",
     name: "Minimalist Pro",
+    templatefilename: "MinimalistProTemplate.tsx",
+    sourceCodeFile: "MinimalistProTemplate.zip",
     category: "Minimal",
     shortDescription: "A clean, text-focused layout for professionals.",
     detailedDescription: "A professional and clean template that puts your content first. It is designed for readability and a great user experience. It is perfect for developers, writers, and other professionals who want to showcase their work in a simple and elegant way.",
@@ -239,6 +281,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "vscode-theme",
     name: "The IDE",
+    templatefilename: "VSCodeTemplate.tsx",
+    sourceCodeFile: "VSCodeTemplate.zip",
     category: "Developer",
     shortDescription: "A 1:1 replica of a modern code editor.",
     detailedDescription: "Why build a website when you can invite recruiters into your code editor? Features a working file tree sidebar, syntax-highlighted data files, and interactive tabs. Pure developer flex.",
@@ -250,6 +294,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "ai-assistant",
     name: "Prompt Engineer",
+    templatefilename: "AIAssistantTemplate.tsx",
+    sourceCodeFile: "AIAssistantTemplate.zip",
     category: "UI/UX",
     shortDescription: "Your portfolio, presented as an AI Chatbot.",
     detailedDescription: "Instead of scrolling, visitors 'prompt' your portfolio. Features streaming text responses, preset questions, and a sleek AI interface inspired by ChatGPT and Claude.",
@@ -261,6 +307,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "notion",
     name: "The Second Brain",
+    templatefilename: "NotionTemplate.tsx",
+    sourceCodeFile: "NotionTemplate.zip",
     category: "Professional",
     shortDescription: "Inspired by the ultimate productivity tool.",
     detailedDescription: "Clean, block-based layout with cover images, emoji icons, and database-style project galleries. Perfect for organized professionals and product managers.",
@@ -272,6 +320,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "receipt",
     name: "Thermal Receipt",
+    templatefilename: "ReceiptTemplate.tsx",
+    sourceCodeFile: "ReceiptTemplate.zip",
     category: "Creative",
     shortDescription: "Your career, printed from a cash register.",
     detailedDescription: "A highly experimental, narrow-column layout that mimics a CVS receipt. Monospace fonts, dotted lines, barcode headers, and skills listed as 'purchased items'.",
@@ -283,6 +333,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "blueprint",
     name: "Architect's Draft",
+    templatefilename: "BlueprintTemplate.tsx",
+    sourceCodeFile: "BlueprintTemplate.zip",
     category: "Creative",
     shortDescription: "Technical drafting blueprints for software.",
     detailedDescription: "Deep blue cyanotype background, white grid lines, and technical drafting typography. Treats your software career like a physical engineering marvel.",
@@ -297,6 +349,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "music-player",
     name: "The Playback",
+    templatefilename: "MusicPlayerTemplate.tsx",
+    sourceCodeFile: "MusicPlayerTemplate.zip",
     category: "Creative",
     shortDescription: "A portfolio styled like a premium music player.",
     detailedDescription: "Turn your professional life into a hit record. Your projects are featured tracks, your skills are curated playlists, and your bio is the artist bio. High engagement and very trendy.",
@@ -308,6 +362,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "dev-console",
     name: "System Monitor",
+    templatefilename: "DevConsoleTemplate.tsx",
+    sourceCodeFile: "DevConsoleTemplate.zip",
     category: "Cyber Pookie",
     shortDescription: "A server-side dashboard for your career.",
     detailedDescription: "Designed for backend engineers. Features real-time status monitors, experience logs that 'tail' like a server, and a high-performance system aesthetic.",
@@ -319,6 +375,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "daily-developer",
     name: "The Daily Developer",
+    templatefilename: "DailyDeveloperTemplate.tsx",
+    sourceCodeFile: "DailyDeveloperTemplate.zip",
     category: "Creative",
     shortDescription: "Retro newspaper aesthetic for storytelling.",
     detailedDescription: "Treat your career like front-page news. Features a high-contrast black and white editorial layout, serif fonts, and unique multi-column project reporting.",
@@ -330,6 +388,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "hero-select",
     name: "Character Select",
+    templatefilename: "HeroSelectTemplate.tsx",
+    sourceCodeFile: "HeroSelectTemplate.zip",
     category: "Professional",
     shortDescription: "Your career as a gaming character sheet.",
     detailedDescription: "Game-inspired UI where skills are stats (STR/INT/DEX) and projects are unlocked achievements. Perfect for game devs and front-end wizards.",
@@ -341,6 +401,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "executive-sheet",
     name: "Executive Sheet",
+    templatefilename: "ExecutiveSheetTemplate.tsx",
+    sourceCodeFile: "ExecutiveSheetTemplate.zip",
     category: "Minimal",
     shortDescription: "The ultimate clean-slate physical paper UI.",
     detailedDescription: "No noise, just signal. A white-paper aesthetic with perfect margins and crisp black borders. Built for maximum readability and extreme performance.",
@@ -353,6 +415,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "bento-3d",
     name: "Bento Dimension",
+    templatefilename: "Bento3DTemplate.tsx",
+    sourceCodeFile: "Bento3DTemplate.zip",
     category: "UI/UX",
     shortDescription: "A bento grid with perspective-based motion.",
     detailedDescription: "The trendy bento layout, evolved. Features tiles that react to mouse movement or mobile tilt with hardware-accelerated 3D lift effects.",
@@ -364,6 +428,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "glitch-canvas",
     name: "Glitch System",
+    templatefilename: "GlitchTemplate.tsx",
+    sourceCodeFile: "GlitchTemplate.zip",
     category: "Cyber Pookie",
     shortDescription: "High-energy cyber-brutalist glitch aesthetic.",
     detailedDescription: "A disruptive architecture featuring CSS-only glitch effects, high-contrast neons, and rapid UI transitions. Designed for the bold.",
@@ -375,6 +441,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "editorial-vogue",
     name: "The Editorial",
+    templatefilename: "EditorialTemplate.tsx",
+    sourceCodeFile: "EditorialTemplate.zip",
     category: "Creative",
     shortDescription: "High-end magazine architecture for storytellers.",
     detailedDescription: "Treat your career like a feature story in a premium magazine. Minimalist, massive typography, and smooth horizontal project galleries.",
@@ -386,6 +454,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "analog-memory",
     name: "Polaroid Stack",
+    templatefilename: "PolaroidTemplate.tsx",
+    sourceCodeFile: "PolaroidTemplate.zip",
     category: "Creative",
     shortDescription: "A nostalgic, gesture-based photo stack layout.",
     detailedDescription: "Your projects are presented as physical Polaroid photos. Users can swipe through them like a real stack of memories. Highly tactile.",
@@ -397,6 +467,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "matrix-scroll",
     name: "Terminal Flux",
+    templatefilename: "TerminalFluxTemplate.tsx",
+    sourceCodeFile: "TerminalFluxTemplate.zip",
     category: "Developer",
     shortDescription: "Data that decodes as you interact.",
     detailedDescription: "A sophisticated blend of the terminal aesthetic with high-motion decoding effects. As you scroll, your data 'compiles' onto the page.",
@@ -411,6 +483,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "hive-grid",
     name: "The Hive",
+    templatefilename: "HexagonHiveTemplate.tsx",
+    sourceCodeFile: "HexagonHiveTemplate.zip",
     category: "Creative",
     shortDescription: "An interlocking hexagonal grid layout.",
     detailedDescription: "A geometric masterpiece inspired by nature. Features hardware-accelerated hexagonal tiles that provide a unique, organic flow to your project gallery.",
@@ -422,6 +496,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "solar-system",
     name: "Orbit",
+    templatefilename: "OrbitTemplate.tsx",
+    sourceCodeFile: "OrbitTemplate.zip",
     category: "UI/UX",
     shortDescription: "A circular, motion-based project layout.",
     detailedDescription: "You are the center of your professional universe. Projects orbit around your profile in a stunning, interactive spatial arrangement.",
@@ -433,6 +509,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "skew-divide",
     name: "The Diagonal",
+    templatefilename: "SkewDivideTemplate.tsx",
+    sourceCodeFile: "SkewDivideTemplate.zip",
     category: "Creative",
     shortDescription: "Sharp 45-degree geometric splits.",
     detailedDescription: "A high-contrast, aggressive layout that slices the screen into dynamic diagonal sections. Perfect for bold, high-energy portfolios.",
@@ -444,6 +522,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "bauhaus-shape",
     name: "Modern Bauhaus",
+    templatefilename: "BauhausTemplate.tsx",
+    sourceCodeFile: "BauhausTemplate.zip",
     category: "Creative",
     shortDescription: "Classic geometric art movements in UI.",
     detailedDescription: "Inspired by the Bauhaus school. Uses primary colors and fundamental shapes to create a portfolio that looks like a piece of modern art.",
@@ -455,6 +535,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "vertical-trace",
     name: "The Trace",
+    templatefilename: "VerticalTraceTemplate.tsx",
+    sourceCodeFile: "VerticalTraceTemplate.zip",
     category: "Minimal",
     shortDescription: "A single-line continuous vertical flow.",
     detailedDescription: "Maximum minimalism. A single vertical line guides the recruiter through your bio, skills, and projects in one unbroken narrative thread.",
@@ -467,6 +549,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "student-hackathon",
     name: "Hackathon Winner",
+    templatefilename: "StudentHackathonTemplate.tsx",
+    sourceCodeFile: "StudentHackathonTemplate.zip",
     category: "Developer",
     shortDescription: "Optimized for Hackathon winners and fast shippers.",
     detailedDescription: "Designed for ambitious students who ship fast and win hackathons. Features prominent award badges, bold typography, and a hardware-accelerated project gallery that highlights technical depth.",
@@ -478,6 +562,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "student-bootcamp",
     name: "Bootcamp Grad",
+    templatefilename: "StudentBootcampTemplate.tsx",
+    sourceCodeFile: "StudentBootcampTemplate.zip",
     category: "Professional",
     shortDescription: "Clean, intensive layout for recent tech grads.",
     detailedDescription: "The perfect template for coding bootcamp graduates entering the job market. Highlights core competencies, intensive learning experiences, and capstone full-stack projects.",
@@ -489,6 +575,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "student-research",
     name: "Academic Researcher",
+    templatefilename: "StudentResearchTemplate.tsx",
+    sourceCodeFile: "StudentResearchTemplate.zip",
     category: "Professional",
     shortDescription: "Academic layout for publications and ML/AI projects.",
     detailedDescription: "A highly rigorous, academic-style portfolio. Ideal for CS students specializing in Machine Learning, AI, or Data Science who need to showcase research papers and complex methodologies.",
@@ -500,6 +588,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "student-creative",
     name: "Creative Front-End",
+    templatefilename: "StudentCreativeTemplate.tsx",
+    sourceCodeFile: "StudentCreativeTemplate.zip",
     category: "Creative",
     shortDescription: "Aesthetic, masonry-based layout for UI/UX devs.",
     detailedDescription: "Where design meets code. A beautifully warm, slightly editorial template designed specifically for front-end developers, creative technologists, and UI/UX students.",
@@ -511,6 +601,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "student-developer",
     name: "Software Eng Intern",
+    templatefilename: "StudentDeveloperTemplate.tsx",
+    sourceCodeFile: "StudentDeveloperTemplate.zip",
     category: "Developer",
     shortDescription: "The standardized, high-signal SWE intern layout.",
     detailedDescription: "No distractions. Just pure signal for technical recruiters. This template categorizes your tech stack, highlights engineering projects, and provides a clear path to your resume.",
@@ -526,6 +618,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "scholar-base",
     name: "Scholar Base",
+    templatefilename: "ScholarBaseTemplate.tsx",
+    sourceCodeFile: "ScholarBaseTemplate.zip",
     category: "Professional",
     shortDescription: "Classic academic layout, heavy focus on education timeline, rigid structure.",
     detailedDescription: "A traditional, rigid academic layout designed for students who want to heavily emphasize their education, coursework, and chronological academic progression.",
@@ -537,6 +631,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "campus-clean",
     name: "Campus Clean",
+    templatefilename: "CampusCleanTemplate.tsx",
+    sourceCodeFile: "CampusCleanTemplate.zip",
     category: "Developer",
     shortDescription: "White background, sharp black text, minimalistic grid-structured layout.",
     detailedDescription: "An ultra-minimalist, high-contrast layout emphasizing typography and whitespace. Ideal for clean, distraction-free presentations of academic and professional work.",
@@ -548,6 +644,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "grad-flow",
     name: "Grad Flow",
+    templatefilename: "GradFlowTemplate.tsx",
+    sourceCodeFile: "GradFlowTemplate.zip",
     category: "Developer",
     shortDescription: "Vertical timeline spanning the center, connecting education, experience, and projects.",
     detailedDescription: "A dynamic, motion-heavy template featuring a central scroll-linked timeline that elegantly connects a graduate's education, experience, and project history.",
@@ -559,6 +657,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "thesis-theme",
     name: "Thesis Theme",
+    templatefilename: "ThesisThemeTemplate.tsx",
+    sourceCodeFile: "ThesisThemeTemplate.zip",
     category: "Developer",
     shortDescription: "Editorial style, resembling a research paper or a printed thesis.",
     detailedDescription: "A sophisticated, two-column layout styled to resemble a printed academic thesis. Perfect for students with extensive writing, research papers, or deep case studies.",
@@ -570,6 +670,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "alumni-simple",
     name: "Alumni Simple",
+    templatefilename: "AlumniSimpleTemplate.tsx",
+    sourceCodeFile: "AlumniSimpleTemplate.zip",
     category: "Minimal",
     shortDescription: "Large typography for name, simple grid for projects. Classic high-end portfolio.",
     detailedDescription: "A bold, confident statement portfolio featuring massive hero typography and a beautifully simple project grid. Designed to look like a high-end creative agency portfolio.",
@@ -585,6 +687,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "uni-standard",
     name: "University Standard",
+    templatefilename: "UniStandardTemplate.tsx",
+    sourceCodeFile: "UniStandardTemplate.zip",
     category: "Professional",
     shortDescription: "Classic, robust, high-information density standard university format.",
     detailedDescription: "A safe, highly legible, classic CV format optimized for the web. Perfect for traditional academic contexts or standard corporate applications where clarity is paramount.",
@@ -596,6 +700,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "college-grid",
     name: "College Grid",
+    templatefilename: "CollegeGridTemplate.tsx",
+    sourceCodeFile: "CollegeGridTemplate.zip",
     category: "Professional",
     shortDescription: "Bento-box inspired grid but with clean, academic/corporate styling. Blue and gray hues.",
     detailedDescription: "Combines modern grid-based layouts with safe, professional color schemes. Ideal for presenting a structured overview of education, skills, and projects in a highly scannable format.",
@@ -607,6 +713,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "freshman-base",
     name: "Freshman Base",
+    templatefilename: "FreshmanBaseTemplate.tsx",
+    sourceCodeFile: "FreshmanBaseTemplate.zip",
     category: "Professional",
     shortDescription: "Extremely simple, friendly, approachable layout. Perfect for those with less content.",
     detailedDescription: "Designed specifically for earlier-stage students who might not have extensive experience yet. Focuses on potential, core skills, and a friendly, approachable presentation.",
@@ -618,6 +726,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "senior-capstone",
     name: "Senior Capstone",
+    templatefilename: "SeniorCapstoneTemplate.tsx",
+    sourceCodeFile: "SeniorCapstoneTemplate.zip",
     category: "Developer",
     shortDescription: "Focused, sharp, research-oriented. Very prominent Capstone or featured project focus.",
     detailedDescription: "For graduating students or researchers. Immediately highlights a major thesis, capstone project, or published research paper before diving into chronological history.",
@@ -629,6 +739,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "degree-canvas",
     name: "degree canvas",
+    templatefilename: "DegreeCanvasTemplate.tsx",
+    sourceCodeFile: "DegreeCanvasTemplate.zip",
     category: "Professional",
     shortDescription: "Tab-based interface to switch between Bio, Education, Experience, Projects.",
     detailedDescription: "Mimics a native application with a highly interactive, tabbed interface. Keeps the initial view extremely clean while allowing recruiters to dig into specific sections easily.",
@@ -644,6 +756,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "terminal-student",
     name: "Terminal Student",
+    templatefilename: "TerminalStudentTemplate.tsx",
+    sourceCodeFile: "TerminalStudentTemplate.zip",
     category: "Developer",
     shortDescription: "Green/black hacker terminal — data rendered as CLI output.",
     detailedDescription: "Full green-on-black terminal aesthetic with typewriter effect. Renders bio, skills, experience, and projects as interactive CLI commands. Perfect for CS students who love the hacker aesthetic.",
@@ -655,6 +769,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "ide-dark-mode",
     name: "IDE Dark Mode",
+    templatefilename: "IDEDarkModeTemplate.tsx",
+    sourceCodeFile: "IDEDarkModeTemplate.zip",
     category: "Developer",
     shortDescription: "Looks like VS Code — file tree on left, code editor on right.",
     detailedDescription: "A fully simulated VS Code experience. Left panel is a file tree (skills), right panel renders each section as a syntax-highlighted code file you can switch between via tabs.",
@@ -666,6 +782,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "code-block",
     name: "Code Block",
+    templatefilename: "CodeBlockTemplate.tsx",
+    sourceCodeFile: "CodeBlockTemplate.zip",
     category: "Developer",
     shortDescription: "Brutalist layout using monospace fonts and thick borders.",
     detailedDescription: "Bold neo-brutalist design with 4px black borders, hard drop shadows, and yellow accent. Every section is a styled code block. Clean, aggressive, and impossible to ignore.",
@@ -677,6 +795,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "syntax-highlighter",
     name: "Syntax Highlighter",
+    templatefilename: "SyntaxHighlighterTemplate.tsx",
+    sourceCodeFile: "SyntaxHighlighterTemplate.zip",
     category: "Developer",
     shortDescription: "Your entire portfolio written as a syntax-highlighted TypeScript file.",
     detailedDescription: "The entire portfolio is rendered as VS Code Dark+ syntax-highlighted TypeScript code. Skills are arrays, experience is an object, and projects are function calls. Unique and unforgettable.",
@@ -688,6 +808,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "commit-log",
     name: "Commit Log",
+    templatefilename: "CommitLogTemplate.tsx",
+    sourceCodeFile: "CommitLogTemplate.zip",
     category: "Developer",
     shortDescription: "Experience and projects look like a GitHub commit history.",
     detailedDescription: "Styled as a real GitHub repository. Experience entries are feature commits, education entries are background branches, skills are package.json dependencies, and projects are PRs.",
@@ -699,6 +821,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "branch-flow",
     name: "Branch Flow",
+    templatefilename: "BranchFlowTemplate.tsx",
+    sourceCodeFile: "BranchFlowTemplate.zip",
     category: "Developer",
     shortDescription: "Nodes connecting education and experience like a Git branch tree.",
     detailedDescription: "A git branch graph visualization of your career. Education, experience, and projects are color-coded nodes connected by a vertical branch line, with GitHub dark aesthetics throughout.",
@@ -710,6 +834,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "pull-request",
     name: "Pull Request",
+    templatefilename: "PullRequestTemplate.tsx",
+    sourceCodeFile: "PullRequestTemplate.zip",
     category: "Developer",
     shortDescription: "Bio formatted like a GitHub Pull Request description.",
     detailedDescription: "Your whole portfolio is a GitHub Pull Request. Bio is the PR description, experience is the commit list, projects are 'Files Changed', skills are PR labels, and the sidebar has merge/contact CTAs.",
@@ -721,6 +847,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "localhost-port",
     name: "Localhost Port",
+    templatefilename: "LocalhostPortTemplate.tsx",
+    sourceCodeFile: "LocalhostPortTemplate.zip",
     category: "Developer",
     shortDescription: "Mac browser window wrapper with dark portfolio inside.",
     detailedDescription: "A browser chrome wrapper styled like macOS Safari showing 'localhost:3000'. Inside: a clean dark-mode portfolio with a console-style info banner and smooth project cards.",
@@ -732,6 +860,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "bug-hunter",
     name: "Bug Hunter",
+    templatefilename: "BugHunterTemplate.tsx",
+    sourceCodeFile: "BugHunterTemplate.zip",
     category: "Cyber Pookie",
     shortDescription: "Cyber-security themed, red and black high contrast.",
     detailedDescription: "Red/black cyber-security aesthetic with scanline overlay. Skills are a 'threat matrix', experience is an 'operation log', and projects are 'exploits & tools'. Perfect for security engineers.",
@@ -743,6 +873,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "ubuntu-desktop",
     name: "Ubuntu Desktop",
+    templatefilename: "UbuntuDesktopTemplate.tsx",
+    sourceCodeFile: "UbuntuDesktopTemplate.zip",
     category: "Developer",
     shortDescription: "Linux desktop simulation with clickable app windows.",
     detailedDescription: "A simulated Ubuntu desktop with taskbar, desktop icons, and windowed app panels. Click icons to open different portfolio sections: about.txt in a text editor, skills in Nautilus, and more.",
@@ -758,6 +890,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "bento-student",
     name: "Bento Student",
+    templatefilename: "BentoStudentTemplate.tsx",
+    sourceCodeFile: "BentoStudentTemplate.zip",
     category: "Developer",
     shortDescription: "Apple-style Bento Box grid with varied cell sizes.",
     detailedDescription: "A trendy bento grid layout with a large black hero cell, a purple CTA card, yellow LeetCode badge, dark experience row, and dynamic project tiles. Screen-filling and modern.",
@@ -769,6 +903,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "glass-campus",
     name: "Glass Campus",
+    templatefilename: "GlassCampusTemplate.tsx",
+    sourceCodeFile: "GlassCampusTemplate.zip",
     category: "Professional",
     shortDescription: "Soft glassmorphism cards over a fluid gradient background.",
     detailedDescription: "Frosted glass panels floating over a rich purple/indigo/pink gradient background with ambient blur orbs. Smooth, premium feel for modern campus portfolios.",
@@ -780,6 +916,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "neobrutalist-grad",
     name: "Neobrutalist Grad",
+    templatefilename: "NeobrutalistGradTemplate.tsx",
+    sourceCodeFile: "NeobrutalistGradTemplate.zip",
     category: "Developer",
     shortDescription: "Harsh shadows, thick borders, yellow accent — Figma style.",
     detailedDescription: "Bold neo-brutalist portfolio with 4px black borders, hard 8px drop shadows, and yellow (#FFD600) as the primary accent. Feels like a Figma file or a Beehiiv landing page.",
@@ -791,6 +929,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "pastel-code",
     name: "Pastel Code",
+    templatefilename: "PastelCodeTemplate.tsx",
+    sourceCodeFile: "PastelCodeTemplate.zip",
     category: "Professional",
     shortDescription: "Soft rounded cards in pastel purple, pink, and blue.",
     detailedDescription: "Warm, approachable design with large rounded-3xl cards, rotating pastel color tag system, and friendly avatar initials. Perfect for students who want to look approachable and modern.",
@@ -802,6 +942,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "bold-resume",
     name: "Bold Resume",
+    templatefilename: "BoldResumeTemplate.tsx",
+    sourceCodeFile: "BoldResumeTemplate.zip",
     category: "Minimal",
     shortDescription: "Massive display typography — your name fills the screen.",
     detailedDescription: "Maximum typographic impact. Your first name is rendered at 14vw, making an immediate impression. The rest follows in a structured editorial layout. Pure signal, zero decoration.",
@@ -813,6 +955,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "grid-iron",
     name: "Grid Iron",
+    templatefilename: "GridIronTemplate.tsx",
+    sourceCodeFile: "GridIronTemplate.zip",
     category: "Minimal",
     shortDescription: "Strict 12-column grid, no rounded corners, Swiss design.",
     detailedDescription: "A mathematically strict 12-column grid layout with hairline borders everywhere and zero rounded corners. Swiss International Style-inspired typography and information architecture.",
@@ -824,6 +968,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "apple-esque",
     name: "Apple Esque",
+    templatefilename: "AppleEsqueTemplate.tsx",
+    sourceCodeFile: "AppleEsqueTemplate.zip",
     category: "Minimal",
     shortDescription: "Massive whitespace, gray text, smooth spring animations.",
     detailedDescription: "Clean Apple.com-inspired aesthetic with SF-style minimal sans-serif, generous whitespace, rounded pill tags, and physics-based hover animations. Supports dark mode.",
@@ -835,6 +981,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "linear-clone",
     name: "Linear Clone",
+    templatefilename: "LinearCloneTemplate.tsx",
+    sourceCodeFile: "LinearCloneTemplate.zip",
     category: "Developer",
     shortDescription: "Dark mode, glowing purple/blue borders, Linear.app aesthetic.",
     detailedDescription: "Inspired by Linear.app's SaaS aesthetic: deep black background, gradient 'Available for hire' badge, glowing purple/blue borders on hover, pill-shaped skill tags, and smooth animations.",
@@ -846,6 +994,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "notion-student",
     name: "Notion Student",
+    templatefilename: "NotionStudentTemplate.tsx",
+    sourceCodeFile: "NotionStudentTemplate.zip",
     category: "Professional",
     shortDescription: "Looks exactly like a shared Notion page with tabs.",
     detailedDescription: "Pixel-perfect Notion clone: emoji cover block, breadcrumb nav, properties sidebar with LeetCode/GitHub/Resume links, callout box for bio, and animated tabs for each section.",
@@ -861,6 +1011,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "data-grid",
     name: "Data Grid",
+    templatefilename: "DataGridTemplate.tsx",
+    sourceCodeFile: "DataGridTemplate.zip",
     category: "Developer",
     shortDescription: "Jupyter notebook aesthetic for Data Scientists.",
     detailedDescription: "Portfolio rendered inside a Jupyter notebook. Skills are import statements, experience is a DataFrame output, and projects are code cells with output blocks. Perfect for ML/Data Science students.",
@@ -872,6 +1024,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "backend-slate",
     name: "Backend Slate",
+    templatefilename: "BackendSlateTemplate.tsx",
+    sourceCodeFile: "BackendSlateTemplate.zip",
     category: "Developer",
     shortDescription: "Monochromatic, highly technical — pure information density.",
     detailedDescription: "Slate-black monochromatic layout with a terminal prompt header. Skills in a uniform grid, experience as structured rows, and projects in minimal cards. Maximum signal, zero decoration.",
@@ -883,6 +1037,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "cloud-native",
     name: "Cloud Native",
+    templatefilename: "CloudNativeTemplate.tsx",
+    sourceCodeFile: "CloudNativeTemplate.zip",
     category: "Developer",
     shortDescription: "AWS/Azure cloud console dashboard aesthetic.",
     detailedDescription: "Looks like the AWS Management Console. Identity panel with status badge, metric tiles for experience/skills/projects count, skills as cloud resource tags, and experience as deployment history.",
@@ -894,6 +1050,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "game-dev",
     name: "Game Dev",
+    templatefilename: "GameDevTemplate.tsx",
+    sourceCodeFile: "GameDevTemplate.zip",
     category: "Creative",
     shortDescription: "Pixel font accents, green scanlines, game UI metaphors.",
     detailedDescription: "Retro-terminal gaming aesthetic. Pixel-style borders, green CRT scanlines, and vocabulary from games: Skill Tree, Quest Log, Character Select, and STATS block. For game developers who live the aesthetic.",
@@ -905,6 +1063,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "ai-researcher",
     name: "AI Researcher",
+    templatefilename: "AIResearcherTemplate.tsx",
+    sourceCodeFile: "AIResearcherTemplate.zip",
     category: "Developer",
     shortDescription: "HuggingFace model card aesthetic. Structured research layout.",
     detailedDescription: "Inspired by HuggingFace Model Cards. Portfolio is structured as 'Model Details', 'Training Data', 'Deployment History', and 'Research & Projects' sections. Perfect for ML researchers and AI engineers.",
@@ -916,6 +1076,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "web3-scholar",
     name: "Web3 Scholar",
+    templatefilename: "Web3ScholarTemplate.tsx",
+    sourceCodeFile: "Web3ScholarTemplate.zip",
     category: "Developer",
     shortDescription: "Cyan/purple neon accents, crypto/blockchain dark aesthetic.",
     detailedDescription: "Deep dark background with cyan and purple neon text glow effects, a subtle grid overlay, pill-shaped skills, and a gradient name header. Ideal for Web3 developers, smart contract engineers, and blockchain researchers.",
@@ -927,6 +1089,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "mobile-first",
     name: "Mobile First",
+    templatefilename: "MobileFirstTemplate.tsx",
+    sourceCodeFile: "MobileFirstTemplate.zip",
     category: "Creative",
     shortDescription: "Renders your portfolio inside a realistic iPhone shell.",
     detailedDescription: "The entire portfolio lives inside a pixel-accurate iPhone 15 shell complete with Dynamic Island, status bar, home indicator, and a native iOS tab bar. Skills, experience, projects, and home sections in separate tabs.",
@@ -938,6 +1102,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "devops-pipeline",
     name: "DevOps Pipeline",
+    templatefilename: "DevOpsPipelineTemplate.tsx",
+    sourceCodeFile: "DevOpsPipelineTemplate.zip",
     category: "Developer",
     shortDescription: "CI/CD pipeline visualizer. Career as a build pipeline.",
     detailedDescription: "GitHub Actions-inspired aesthetic. Career history is a visual pipeline with status icons (done/running/pending), skills are environment variables, and projects are workflow jobs. Dark mode.",
@@ -949,6 +1115,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "system-admin",
     name: "System Admin",
+    templatefilename: "SystemAdminTemplate.tsx",
+    sourceCodeFile: "SystemAdminTemplate.zip",
     category: "Developer",
     shortDescription: "Linux sysadmin dashboard with animated gauge bars for skills.",
     detailedDescription: "Terminal monitor aesthetic. Skills shown as animated resource gauge bars, experience as a process list, education as boot log entries, and projects as running daemons. Dark mono theme.",
@@ -960,6 +1128,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "frontend-play",
     name: "Frontend Play",
+    templatefilename: "FrontendPlayTemplate.tsx",
+    sourceCodeFile: "FrontendPlayTemplate.zip",
     category: "Creative",
     shortDescription: "Rainbow hover skills, 3D tilt cards, spring animations everywhere.",
     detailedDescription: "Maximum interactivity. Skills bubble to life with rainbow hover colors, project cards have 3D perspective tilt on mouse move, and every element has physics-based spring animations. Light, colorful, and joyful.",
@@ -975,6 +1145,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "corporate-starter",
     name: "Corporate Starter",
+    templatefilename: "CorporateStarterTemplate.tsx",
+    sourceCodeFile: "CorporateStarterTemplate.zip",
     category: "Professional",
     shortDescription: "Traditional corporate resume formatted as a premium web page.",
     detailedDescription: "Serif typography, horizontal rules, right-aligned labels, and a standard resume hierarchy. ATS-friendly structure that professionals trust. Clean, formal, and universally respected.",
@@ -986,6 +1158,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "agency-starter",
     name: "Agency Prep",
+    templatefilename: "AgencyPrepTemplate.tsx",
+    sourceCodeFile: "AgencyPrepTemplate.zip",
     category: "Creative",
     shortDescription: "Dark creative agency style — 10vw display title, full-bleed.",
     detailedDescription: "Bold, stark creative agency aesthetic. Full-bleed black background, 10vw display-size name, no decorative elements whatsoever, hover-to-expand project rows, and a horizontal skills marquee. Pure creative confidence.",
@@ -997,6 +1171,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "freelance-junior",
     name: "Freelance Junior",
+    templatefilename: "FreelanceJuniorTemplate.tsx",
+    sourceCodeFile: "FreelanceJuniorTemplate.zip",
     category: "Professional",
     shortDescription: "Dominant 'Hire Me' CTA with green availability banner.",
     detailedDescription: "Built around conversion. Green 'Available' banner at top, massive orange Hire Me button, and resume download as the primary action. Project-focused layout that sells skills before anything else.",
@@ -1008,6 +1184,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "the-intern",
     name: "The Intern",
+    templatefilename: "TheInternTemplate.tsx",
+    sourceCodeFile: "TheInternTemplate.zip",
     category: "Professional",
     shortDescription: "Sky blue, eager, education-first layout for internship seekers.",
     detailedDescription: "Optimized for students seeking internships. Education section is promoted to position one, skills are large and bright, and the hero is a full-gradient sky blue card. Clean, fresh, and trustworthy.",
@@ -1019,6 +1197,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "first-job",
     name: "First Job",
+    templatefilename: "FirstJobTemplate.tsx",
+    sourceCodeFile: "FirstJobTemplate.zip",
     category: "Professional",
     shortDescription: "Professional 3-column card layout for junior developers.",
     detailedDescription: "Clean, professional sidebar layout. Skills and education on the left, experience and projects dominate the right. Blue accent color, rounded cards, and a prominently placed contact/LeetCode CTA.",
@@ -1030,6 +1210,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "resume-plus",
     name: "Resume Plus",
+    templatefilename: "ResumePlusTemplate.tsx",
+    sourceCodeFile: "ResumePlusTemplate.zip",
     category: "Professional",
     shortDescription: "Pixel-perfect 1-to-1 digital translation of a standard PDF resume.",
     detailedDescription: "Mimics the exact layout of a professional PDF resume on the web. Serif type, right-justified section labels, left-border dividers, and double-rule top header. Download PDF link prominently placed.",
@@ -1041,6 +1223,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "cv-builder",
     name: "CV Builder",
+    templatefilename: "CVBuilderTemplate.tsx",
+    sourceCodeFile: "CVBuilderTemplate.zip",
     category: "Professional",
     shortDescription: "European CV format, rigid two-column structure.",
     detailedDescription: "Rigid European CV format with a fixed left sidebar for contact info and a main content area for experience, education, and skills. Formal, dense, well-organized. Ideal for academic and research positions.",
@@ -1052,6 +1236,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "timeline-flow",
     name: "Timeline Flow",
+    templatefilename: "TimelineFlowTemplate.tsx",
+    sourceCodeFile: "TimelineFlowTemplate.zip",
     category: "Creative",
     shortDescription: "Continuous color-coded timeline connecting all career data points.",
     detailedDescription: "All data — education, experience, and projects — is merged into a single flowing vertical timeline. Color-coded nodes (sky=education, violet=experience, rose=projects) connected by a gradient line. Clean and narrative.",
@@ -1063,6 +1249,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "the-portfolio",
     name: "The Portfolio",
+    templatefilename: "ThePortfolioTemplate.tsx",
+    sourceCodeFile: "ThePortfolioTemplate.zip",
     category: "Professional",
     shortDescription: "Battle-tested standard modern web portfolio with all sections.",
     detailedDescription: "The classic, proven modern portfolio layout. Sticky nav with anchor links (About, Experience, Projects), hero with CTA, skills pill grid, experience with company avatars, and a footer contact section.",
@@ -1074,6 +1262,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "the-pitch",
     name: "The Pitch",
+    templatefilename: "ThePitchTemplate.tsx",
+    sourceCodeFile: "ThePitchTemplate.zip",
     category: "Creative",
     shortDescription: "Slide deck layout — portfolio as a full-screen presentation.",
     detailedDescription: "Your portfolio rendered as an interactive slide presentation. Dot navigation bar at top, arrow navigation at bottom, and each section is its own full-screen slide (one per project). Unique, memorable, and presentation-ready.",
@@ -1089,6 +1279,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "awwwards-scroll",
     name: "Awwwards Scroll",
+    templatefilename: "AwwwardsScrollTemplate.tsx",
+    sourceCodeFile: "AwwwardsScrollTemplate.zip",
     category: "Creative",
     shortDescription: "Cinematic sticky-parallax. Sections wipe over each other as you scroll.",
     detailedDescription: "Multi-sticky section architecture where each chapter (Bio, Skills, Experience, Projects) slides over the previous one. Hero text has word-level parallax. Project cards float up from below at different Y-axis speeds. Created for Awwwards-level impact.",
@@ -1100,6 +1292,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "glass-void",
     name: "Glass Void",
+    templatefilename: "GlassVoidTemplate.tsx",
+    sourceCodeFile: "GlassVoidTemplate.zip",
     category: "Creative",
     shortDescription: "3D glassmorphism cards that tilt to real mouse position.",
     detailedDescription: "Deep OLED black background with animated purple/blue glow orbs. Every experience, education, and project card is a frosted glass pane with real 3D tilt driven by live mouse tracking via Framer Motion springs. Radial gradient hero typography.",
@@ -1113,6 +1307,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "apple-keynote",
     name: "Apple Keynote",
+    templatefilename: "AppleKeynoteTemplate.tsx",
+    sourceCodeFile: "AppleKeynoteTemplate.zip",
     category: "Professional",
     shortDescription: "Pristine white Apple-style portfolio. Flawless corporate elegance.",
     detailedDescription: "White space mastery inspired by Apple's design language. Massive black typography, frosted-glass fixed nav, scale-on-enter animations for every section, and Apple-blue CTA buttons. The ideal template for product designers and tech professionals.",
@@ -1124,6 +1320,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "brutal-elegance",
     name: "Brutal Elegance",
+    templatefilename: "BrutalEleganceTemplate.tsx",
+    sourceCodeFile: "BrutalEleganceTemplate.zip",
     category: "Creative",
     shortDescription: "High-fashion editorial with drag-to-scroll horizontal project gallery.",
     detailedDescription: "A luxury editorial portfolio rooted in Georgia/Times serif typography. The projects section is a physical-feeling drag-to-scroll horizontal magazine spread. Skills invert black-on-white on hover. Experience items italic on hover. Offwhite linen background.",
@@ -1135,6 +1333,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "liquid-metal",
     name: "Liquid Metal",
+    templatefilename: "LiquidMetalTemplate.tsx",
+    sourceCodeFile: "LiquidMetalTemplate.zip",
     category: "Creative",
     shortDescription: "SVG morphing blobs, chrome metallic text and button gradients.",
     detailedDescription: "Deep navy background with SVG animating blob shapes that morph and scroll. Every heading and button uses a CSS chrome gradient via WebkitBackgroundClip. LeetCode button glows gold. Glass MetalCard component with light sheen for all content cards.",
@@ -1146,6 +1346,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "cyber-spatial",
     name: "Cyber Spatial",
+    templatefilename: "CyberSpatialTemplate.tsx",
+    sourceCodeFile: "CyberSpatialTemplate.zip",
     category: "Developer",
     shortDescription: "As you scroll, project cards zoom out of the screen like a 3D tunnel.",
     detailedDescription: "A dark OLED masterpiece with a perspective grid of scan lines creating a virtual tunnel. Project cards use scale: 0.4 → 1 and z: -300 → 0 entrance animation, simulating warp-speed travel. Scroll drives a heroic scale + vignette effect.",
@@ -1157,6 +1359,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "swiss-architect",
     name: "Swiss Architect",
+    templatefilename: "SwissArchitectTemplate.tsx",
+    sourceCodeFile: "SwissArchitectTemplate.zip",
     category: "Professional",
     shortDescription: "Mathematical grid. Custom cursor expands on Resume & LeetCode hover.",
     detailedDescription: "Strict 12-column Swiss grid system. Each grid cell breaks its position elegantly on hover (shifts x/y via Framer Motion spring). A custom cursor dot expands from 16px to 48px when hovering over resume or LeetCode links. Right sidebar shows skill list.",
@@ -1168,6 +1372,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "dynamic-gradient",
     name: "Dynamic Gradient",
+    templatefilename: "DynamicGradientTemplate.tsx",
+    sourceCodeFile: "DynamicGradientTemplate.zip",
     category: "Creative",
     shortDescription: "Background color morphs through a vibrant mesh gradient as you scroll.",
     detailedDescription: "Each section (Skills, Experience, Education, Projects, Footer) has its own background color palette that smoothly transitions via scroll-linked useTransform animations. Starts deep purple/black, moves through navy, burgundy, teal, and slate.",
@@ -1179,6 +1385,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "scrolly-teller",
     name: "Scrolly Teller",
+    templatefilename: "ScrollyTellerTemplate.tsx",
+    sourceCodeFile: "ScrollyTellerTemplate.zip",
     category: "Minimal",
     shortDescription: "Fixed profile card left, scrollable chapters right. Text unscrambles on entry.",
     detailedDescription: "Two-panel narrative layout: a sticky frosted profile card (with avatar initials, nav, CTAs) stays fixed on the left while Bio, Experience, Education, and Projects scroll as rich chapters on the right. Every text heading has a hacker-style unscramble animation as it enters the viewport.",
@@ -1190,6 +1398,8 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
   {
     id: "magnetic-flow",
     name: "Magnetic Flow",
+    templatefilename: "MagneticFlowTemplate.tsx",
+    sourceCodeFile: "MagneticFlowTemplate.zip",
     category: "Creative",
     shortDescription: "Every button, pill, and card magnetically pulls toward your cursor.",
     detailedDescription: "Physics-based UI where every interactive element — hero buttons, skill pills, tech tags, social links, and project cards — uses useMotionValue + useSpring to pull toward the user's cursor and snap back on mouse leave. Tactile and satisfying.",
@@ -1215,6 +1425,7 @@ export const TEMPLATE_ID_ALIASES: Record<string, string> = {
   polaroid: "analog-memory",
   "terminal-flux": "matrix-scroll",
   orbit: "solar-system",
+  "studio-supreme": "monochrome",
   "hexagon-hive": "hive-grid",
   bauhaus: "bauhaus-shape",
   "hackathon": "student-hackathon",
@@ -1238,8 +1449,20 @@ export const TEMPLATE_ID_ALIASES: Record<string, string> = {
   "agency-prep": "agency-starter",
 };
 
+function canonicalizeTemplateId(id: string): string {
+  return id
+    .trim()
+    .replace(/([a-z0-9])([A-Z])/g, "$1-$2")
+    .replace(/[_\s]+/g, "-")
+    .replace(/-+/g, "-")
+    .toLowerCase();
+}
+
 export function normalizeTemplateId(id: string): string {
-  return TEMPLATE_ID_ALIASES[id] || id;
+  if (!id) return "default";
+
+  const canonicalId = canonicalizeTemplateId(id);
+  return TEMPLATE_ID_ALIASES[canonicalId] || canonicalId;
 }
 
 export function getTemplateById(id: string): TemplateConfig | undefined {
