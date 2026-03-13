@@ -2,20 +2,20 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Menu, X, ChevronRight, Layout, Sparkles, Zap } from "lucide-react";
-// Removed ClerkLoading and ClerkLoaded as they are no longer needed
+import { Menu, X, ChevronRight, Layout, Sparkles, Zap, Code2 } from "lucide-react";
 import { UserButton, SignedIn, SignedOut, useAuth } from "@clerk/nextjs"; 
 import { motion, AnimatePresence } from "framer-motion";
 import { getUserPortfolio } from "@/lib/actions/user.actions";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [isPro, setIsPro] = useState(false);
-  // 1. Add a mounted state to track client hydration
+  
+  // 👇 1. Set initial state to `null` to completely eliminate the "flash" bug!
+  const [userPlan, setUserPlan] = useState<string | null>(null);
+  
   const [mounted, setMounted] = useState(false);
   const { isLoaded, isSignedIn } = useAuth();
 
-  // 2. Set mounted to true once the component has successfully hydrated
   useEffect(() => {
     setMounted(true);
   }, []);
@@ -23,7 +23,7 @@ const Navbar = () => {
   useEffect(() => {
     if (!isLoaded) return;
     if (!isSignedIn) {
-      setIsPro(false);
+      setUserPlan("FREE");
       return;
     }
 
@@ -32,7 +32,7 @@ const Navbar = () => {
     const loadProStatus = async () => {
       const dbUser = await getUserPortfolio();
       if (isMounted) {
-        setIsPro(Boolean(dbUser?.isPro));
+        setUserPlan(dbUser?.plan || "FREE");
       }
     };
 
@@ -48,9 +48,8 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           
-          {/* --- LEFT: RESTORED ORIGINAL SUPER EXCITING MOTION LOGO --- */}
+          {/* --- LEFT: LOGO --- */}
           <Link href="/" className="flex items-center gap-2.5 group outline-none">
-            {/* Animated Geometric Icon */}
             <motion.svg
               width="32"
               height="32"
@@ -91,7 +90,6 @@ const Navbar = () => {
               />
             </motion.svg>
 
-            {/* Excellent White Typography */}
             <div className="flex items-baseline overflow-hidden">
               <motion.span 
                 initial={{ y: 20, opacity: 0 }}
@@ -120,7 +118,7 @@ const Navbar = () => {
             </div>
           </Link>
 
-          {/* --- CENTER: LINKS (Desktop Only - INCREASED TEXT SIZE) --- */}
+          {/* --- CENTER: LINKS --- */}
           <div className="hidden md:flex items-center space-x-8">
             <NavLink href="/">Home</NavLink>
             <NavLink href="/templates">Templates</NavLink>
@@ -128,10 +126,8 @@ const Navbar = () => {
             <NavLink href="/pricing">Pricing</NavLink>
           </div>
 
-          {/* --- RIGHT: AUTH BUTTONS & NEW BADGES (Desktop Only) --- */}
+          {/* --- RIGHT: AUTH BUTTONS & NEW BADGES --- */}
           <div className="hidden md:flex items-center gap-5">
-            
-            {/* 3. Conditional rendering based on hydration and auth state */}
             {!mounted || !isLoaded ? (
               <div className="w-32 h-10 bg-white/10 rounded-full animate-pulse"></div>
             ) : (
@@ -139,8 +135,22 @@ const Navbar = () => {
                 <SignedIn>
                    <div className="flex items-center gap-5">
                       
-                      {/* --- THE HYPER-PREMIUM PRO BADGE vs UPGRADE --- */}
-                      {isPro ? (
+                      {/* 👇 2. PERFECTED RENDER LOGIC */}
+                      {userPlan === null ? (
+                        /* Loading Skeleton: Prevents the flash! */
+                        <div className="w-[90px] h-[32px] bg-white/5 border border-white/10 rounded-full animate-pulse"></div>
+                      ) : userPlan === "DEVELOPER" ? (
+                        /* TIER 1: PRO DEVELOPER BADGE (High Contrast Spinner) */
+                        <div className="relative inline-flex h-[32px] overflow-hidden rounded-full p-[1.5px] cursor-default shadow-[0_0_20px_rgba(217,70,239,0.3)] hover:shadow-[0_0_30px_rgba(217,70,239,0.5)] transition-shadow duration-500 group">
+                          {/* We injected #86198f (deep fuchsia) so the spin is highly visible now! */}
+                          <span className="absolute inset-[-1000%] animate-[spin_2.5s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#fbcfe8_0%,#86198f_50%,#fbcfe8_100%)] group-hover:bg-[conic-gradient(from_90deg_at_50%_50%,#fbcfe8_0%,#c084fc_50%,#fbcfe8_100%)] transition-colors duration-500" />
+                          <span className="inline-flex h-full w-full items-center justify-center rounded-full bg-[#050505] px-3 py-1 text-sm font-medium backdrop-blur-3xl gap-1.5 border border-white/5">
+                            <Code2 size={12} className="text-[#fbcfe8]" />
+                            <span className="text-[10px] font-black uppercase tracking-[0.25em] text-white pt-px">DEV PRO</span>
+                          </span>
+                        </div>
+                      ) : userPlan === "PRO" ? (
+                        /* TIER 2: PRO ARCHITECT BADGE */
                         <div className="relative inline-flex h-[32px] overflow-hidden rounded-full p-[1.5px] cursor-default shadow-[0_0_20px_rgba(139,92,246,0.3)] hover:shadow-[0_0_30px_rgba(139,92,246,0.5)] transition-shadow duration-500 group">
                           <span className="absolute inset-[-1000%] animate-[spin_2.5s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)] group-hover:bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#d946ef_50%,#E2CBFF_100%)] transition-colors duration-500" />
                           <span className="inline-flex h-full w-full items-center justify-center rounded-full bg-[#050505] px-3 py-1 text-sm font-medium backdrop-blur-3xl gap-1.5 border border-white/5">
@@ -149,12 +159,13 @@ const Navbar = () => {
                           </span>
                         </div>
                       ) : (
+                        /* TIER 3: UPGRADE BUTTON (Now highly attractive and glowing) */
                         <Link 
                           href="/pricing" 
-                          className="group relative flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 hover:border-yellow-500/50 hover:bg-yellow-500/10 transition-all duration-300"
+                          className="group relative flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-500/10 to-yellow-500/10 border border-amber-500/20 hover:border-amber-400/50 hover:shadow-[0_0_20px_rgba(245,158,11,0.25)] transition-all duration-300"
                         >
-                          <Zap size={14} className="text-zinc-500 group-hover:text-yellow-400 transition-colors" />
-                          <span className="text-xs font-bold text-zinc-400 group-hover:text-yellow-400 transition-colors tracking-wide pt-px">Upgrade</span>
+                          <Zap size={14} className="text-amber-400 group-hover:text-amber-300 transition-colors drop-shadow-[0_0_5px_rgba(245,158,11,0.6)]" />
+                          <span className="text-xs font-bold text-amber-400/90 group-hover:text-amber-300 transition-colors tracking-wide pt-px">Upgrade</span>
                         </Link>
                       )}
 
@@ -238,8 +249,9 @@ const Navbar = () => {
                 ) : (
                   <>
                     <SignedIn>
-                      {!isPro && (
-                        <Link href="/pricing" className="w-full text-center py-3.5 rounded-xl border border-yellow-500/30 text-yellow-500 font-bold bg-yellow-500/5 hover:bg-yellow-500/10 flex items-center justify-center gap-2 transition-colors">
+                      {/* Show mobile upgrade button if free (or while loading to prevent jump) */}
+                      {(userPlan === "FREE" || userPlan === null) && (
+                        <Link href="/pricing" className="w-full text-center py-3.5 rounded-xl border border-amber-500/30 text-amber-500 font-bold bg-amber-500/5 hover:bg-amber-500/10 flex items-center justify-center gap-2 transition-colors">
                           <Zap className="w-4 h-4" /> Upgrade to Pro
                         </Link>
                       )}
@@ -277,7 +289,6 @@ const Navbar = () => {
   );
 };
 
-// --- HELPER COMPONENTS ---
 const NavLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
   <Link 
     href={href} 

@@ -9,17 +9,24 @@ const UserSchema = new Schema({
   username: { type: String, unique: true, sparse: true }, 
   portfolioDesign: { type: String, default: "default-template" },
 
-  // --- 💰 PRO & PAYMENT SYSTEM ---
-  isPro: { type: Boolean, default: false },
+  // --- 💰 3-TIER SUBSCRIPTION SYSTEM ---
+  isPro: { type: Boolean, default: false }, // Quick helper flag (true if PRO or DEVELOPER)
+  
   plan: { 
     type: String, 
-    enum: ["FREE", "PRO_3_MONTHS"], 
+    enum: ["FREE", "PRO", "DEVELOPER"], 
     default: "FREE" 
   },
+
+  processedCashfreeOrderIds: {
+    type: [String],
+    default: [],
+  },
+  
   subscriptionDetails: {
     orderId: { type: String },
     activatedAt: { type: Date },
-    expiresAt: { type: Date }
+    expiresAt: { type: Date } // This is what we will use to stack the years!
   }
 
 }, { timestamps: true });

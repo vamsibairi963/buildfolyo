@@ -1,19 +1,6 @@
 import { NextResponse } from "next/server";
-import { Cashfree, CFEnvironment } from "cashfree-pg";
 import { currentUser } from "@clerk/nextjs/server"; 
-
-// 1. DYNAMIC ENVIRONMENT: Reads from .env.local automatically
-const cashfreeEnvironment = 
-  process.env.NEXT_PUBLIC_CASHFREE_ENVIRONMENT === "PRODUCTION" 
-    ? CFEnvironment.PRODUCTION 
-    : CFEnvironment.SANDBOX;
-
-// Initialize Cashfree
-const cashfree = new Cashfree(
-  cashfreeEnvironment, 
-  process.env.CASHFREE_APP_ID!,
-  process.env.CASHFREE_SECRET_KEY!
-);
+import { cashfree, getCashfreePlanConfig } from "@/lib/payments/cashfree";
 
 export async function POST(req: Request) {
   try {
@@ -25,15 +12,12 @@ export async function POST(req: Request) {
     const body = await req.json();
     const { plan } = body; 
 
-    // 👇 UPDATED: Pricing Logic perfectly matches the new 3-Tier system
-    let amount = 0;
-    if (plan === "pro") {
-      amount = 39;
-    } else if (plan === "developer") {
-      amount = 79;
-    } else {
+    const planConfig = getCashfreePlanConfig(plan);
+    if (!planConfig) {
       return NextResponse.json({ error: "Invalid plan selected" }, { status: 400 });
     }
+
+    const requestOrigin = new URL(req.url).origin;
 
     const orderId = `order_${Date.now()}_${user.id.slice(-6)}`;
     const primaryEmail = user.emailAddresses.find(
@@ -45,7 +29,7 @@ export async function POST(req: Request) {
       : "Folyo Developer";
 
     const request = {
-      order_amount: amount, 
+      order_amount: planConfig.amount, 
       order_currency: "INR",
       order_id: orderId,
       customer_details: {
@@ -55,13 +39,19 @@ export async function POST(req: Request) {
         customer_phone: "9999999999", 
       },
       order_meta: {
-        // Change this to http://localhost:3000/pricing?status={order_status} if testing locally!
-        return_url: "https://buildfolyo.in/pricing?status={order_status}",
+        return_url: `${requestOrigin}/pricing?order_id={order_id}`,
+        notify_url: `${requestOrigin}/api/webhook/cashfree`,
+      },
+      order_tags: {
+        plan: plan.toLowerCase(),
       },
     };
 
     const response = await cashfree.PGCreateOrder(request); 
-    return NextResponse.json(response.data);
+    return NextResponse.json({
+      order_id: orderId,
+      payment_session_id: response.data.payment_session_id,
+    });
     
   } catch (error: any) {
     console.error("Cashfree API Error:", error.response?.data || error.message);

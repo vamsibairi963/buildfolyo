@@ -1,59 +1,111 @@
 "use client";
 
-import { useState, useEffect, Suspense } from "react";
+import { useState, useEffect, Suspense, useEffectEvent } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import { Check, Zap, ArrowRight, Code2, Shield, Infinity } from "lucide-react";
+import { Check, Zap, ArrowRight, Code2, Shield, Infinity, Sparkles, Crown } from "lucide-react";
 import Navbar from "@/components/Navbar";
-import { motion } from "framer-motion";
+import { motion, Variants, AnimatePresence } from "framer-motion";
 import { load } from "@cashfreepayments/cashfree-js";
 import confetti from "canvas-confetti";
-import { toast } from "sonner";
 
 type CashfreeMode = "sandbox" | "production";
 
 type CreateOrderResponse = {
+  order_id?: string;
   payment_session_id?: string;
   error?: string;
 };
 
 type PlanTier = "pro" | "developer";
 
+type VerifyOrderResponse = {
+  paid?: boolean;
+  orderStatus?: string;
+  error?: string;
+};
+
 function PricingContent() {
   const router = useRouter();
   const [loading, setLoading] = useState<PlanTier | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
   const searchParams = useSearchParams();
 
-  useEffect(() => {
-    const status = searchParams.get("status");
-    
-    if (status === "SUCCESS") {
-      const duration = 3 * 1000;
-      const end = Date.now() + duration;
+  const runCelebration = useEffectEvent(() => {
+    setShowSuccessModal(true);
+    setError(null);
 
-      const frame = () => {
-        confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ["#ffffff", "#a1a1aa", "#52525b"] });
-        confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ["#ffffff", "#a1a1aa", "#52525b"] });
-        if (Date.now() < end) requestAnimationFrame(frame);
-      };
-      frame();
+    const duration = 3 * 1000;
+    const end = Date.now() + duration;
 
-      toast.success("Welcome to BuildFolyo Premium.", {
-        description: "Your architecture is now unrestricted.",
-        style: { background: '#000', border: '1px solid #27272a', color: '#fff' }
+    const frame = () => {
+      confetti({ particleCount: 5, angle: 60, spread: 55, origin: { x: 0 }, colors: ["#818cf8", "#c084fc", "#ffffff"] });
+      confetti({ particleCount: 5, angle: 120, spread: 55, origin: { x: 1 }, colors: ["#818cf8", "#c084fc", "#ffffff"] });
+      if (Date.now() < end) requestAnimationFrame(frame);
+    };
+
+    frame();
+  });
+
+  const verifyOrder = useEffectEvent(async (orderId: string) => {
+    let lastStatus = "";
+
+    for (let attempt = 0; attempt < 6; attempt += 1) {
+      const res = await fetch("/api/cashfree/verify-order", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ orderId }),
       });
 
-      window.history.replaceState({}, "", "/dashboard");
+      const data = ((await res.json().catch(() => ({}))) || {}) as VerifyOrderResponse;
+      lastStatus = data.orderStatus || "";
+
+      if (res.ok && data.paid) {
+        runCelebration();
+        router.refresh();
+        return true;
+      }
+
+      if (lastStatus !== "ACTIVE") {
+        break;
+      }
+
+      await new Promise((resolve) => setTimeout(resolve, 1200));
+    }
+
+    if (lastStatus === "ACTIVE") {
+      setError("Payment is still being confirmed. Your account will update automatically once Cashfree marks it as paid.");
+      return false;
+    }
+
+    setError("Your payment was not completed. Please try again.");
+    return false;
+  });
+
+  // --- THE CELEBRATION & POPUP LOGIC ---
+  useEffect(() => {
+    const status = searchParams.get("status");
+    const orderId = searchParams.get("order_id");
+
+    if (orderId) {
+      void verifyOrder(orderId).finally(() => {
+        window.history.replaceState({}, "", "/pricing");
+      });
+      return;
+    }
+
+    if (status === "SUCCESS") {
+      runCelebration();
+      router.refresh();
+      window.history.replaceState({}, "", "/pricing");
+      return;
     }
 
     if (status === "FAILED") {
-      toast.error("Transaction Failed", {
-        description: "Your payment could not be processed. Please try again.",
-        style: { background: '#000', border: '1px solid #7f1d1d', color: '#fff' }
-      });
+      setError("Your payment could not be processed. Please try again.");
       window.history.replaceState({}, "", "/pricing");
     }
-  }, [searchParams]);
+  }, [searchParams, router, runCelebration, verifyOrder]);
 
   const cashfreeMode: CashfreeMode = process.env.NEXT_PUBLIC_CASHFREE_ENVIRONMENT?.toLowerCase() === "production" ? "production" : "sandbox";
 
@@ -68,7 +120,7 @@ function PricingContent() {
       });
       const data = ((await res.json().catch(() => ({}))) || {}) as CreateOrderResponse;
 
-      if (!res.ok || !data.payment_session_id) {
+      if (!res.ok || !data.payment_session_id || !data.order_id) {
         throw new Error(data.error || "Could not initialize payment. Please try again.");
       }
 
@@ -79,6 +131,8 @@ function PricingContent() {
         paymentSessionId: data.payment_session_id,
         redirectTarget: "_modal",
       });
+
+      await verifyOrder(data.order_id);
     } catch (error) {
       const message = error instanceof Error ? error.message : "Could not initialize payment.";
       setError(message);
@@ -87,16 +141,86 @@ function PricingContent() {
     }
   };
 
+  const containerVariants: Variants = {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
+  };
+
+  const itemVariants: Variants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } },
+  };
+
   return (
-    // 👇 FIX 1: Changed pt-32 to pt-24 to move the entire block higher up the page
     <div className="max-w-[1200px] mx-auto relative z-10 pt-24 pb-16 px-6 w-full flex flex-col items-center">
       
+      {/* --- SUCCESS MODAL OVERLAY --- */}
+      <AnimatePresence>
+        {showSuccessModal && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+          >
+            <motion.div 
+              initial={{ scale: 0.9, y: 20, opacity: 0 }}
+              animate={{ scale: 1, y: 0, opacity: 1 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              className="bg-[#0A0A0B] border border-indigo-500/30 rounded-[2rem] p-8 md:p-12 max-w-lg w-full shadow-[0_0_80px_rgba(99,102,241,0.2)] relative overflow-hidden"
+            >
+              {/* Background Glow */}
+              <div className="absolute -top-20 -right-20 w-64 h-64 bg-indigo-500/20 blur-[80px] rounded-full pointer-events-none" />
+              
+              <div className="relative z-10 flex flex-col items-center text-center">
+                <div className="w-20 h-20 bg-indigo-500/10 border border-indigo-500/20 rounded-full flex items-center justify-center mb-6 shadow-[0_0_30px_rgba(99,102,241,0.3)]">
+                  <Crown className="w-10 h-10 text-indigo-400" />
+                </div>
+                
+                <h2 className="text-3xl font-black text-white mb-3 tracking-tight">Payment Successful!</h2>
+                <p className="text-zinc-400 font-medium mb-8">
+                  Welcome to the elite club. Your account has been instantly upgraded. Here is what you just unlocked:
+                </p>
+
+                <div className="w-full space-y-4 mb-10 text-left bg-white/[0.02] border border-white/5 p-6 rounded-2xl">
+                  {[
+                    "All Premium Architectures Unlocked",
+                    "Custom Subdomain Capabilities",
+                    "Folyo Branding Removed",
+                    "Priority Developer Support"
+                  ].map((benefit, i) => (
+                    <motion.div 
+                      key={i}
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.3 + (i * 0.1) }}
+                      className="flex items-center gap-3 text-zinc-300 font-medium"
+                    >
+                      <div className="bg-indigo-500/20 p-1 rounded-full">
+                        <Check size={14} className="text-indigo-400 stroke-[3]" />
+                      </div>
+                      {benefit}
+                    </motion.div>
+                  ))}
+                </div>
+
+                <button 
+                  onClick={() => router.push("/dashboard")}
+                  className="w-full py-4 rounded-xl text-black bg-white font-bold text-lg hover:bg-zinc-200 transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] flex items-center justify-center gap-2 hover:-translate-y-0.5"
+                >
+                  Explore Dashboard <Sparkles size={18} />
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* --- HERO SECTION --- */}
       <motion.div 
         initial={{ opacity: 0, y: 20 }} 
         animate={{ opacity: 1, y: 0 }} 
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        // 👇 FIX 2: Changed mb-24 to mb-12 to tighten the gap between text and cards
         className="text-center max-w-3xl mb-12"
       >
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.03] border border-white/[0.08] text-zinc-400 text-xs font-medium mb-6">
@@ -123,7 +247,6 @@ function PricingContent() {
       {/* --- PRICING GRID --- */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 w-full items-center max-w-5xl mx-auto relative">
         
-        {/* Ambient Glow behind the Pro card */}
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-indigo-500/10 blur-[120px] pointer-events-none rounded-full -z-10" />
 
         {/* 1. COMMUNITY TIER */}
@@ -163,7 +286,7 @@ function PricingContent() {
           </div>
         </motion.div>
 
-        {/* 2. PRO TIER (THE FOCAL POINT) */}
+        {/* 2. PRO TIER */}
         <motion.div 
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
           className="h-[560px] bg-[#0A0A0B] border border-indigo-500/30 rounded-[2rem] p-8 flex flex-col relative shadow-[0_0_80px_-20px_rgba(99,102,241,0.2)] z-10"
@@ -256,7 +379,6 @@ function PricingContent() {
       </div>
 
       {/* --- TRUST FOOTER --- */}
-      {/* 👇 FIX 3: Changed mt-20 to mt-12 to bring the footer slightly closer to the cards */}
       <motion.div 
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8, duration: 1 }}
         className="mt-12 flex items-center justify-center gap-6 text-zinc-600 text-xs font-medium"

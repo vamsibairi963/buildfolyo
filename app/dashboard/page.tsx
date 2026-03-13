@@ -8,8 +8,8 @@ import { useUser } from "@clerk/nextjs";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Globe, ArrowRight, Check, X, Loader2,
-  Activity, ExternalLink, Copy, TerminalSquare, 
-  ShieldCheck, LayoutTemplate, Lock, Sparkles, Cpu
+  Activity, ExternalLink, Copy,
+  LayoutTemplate, Lock, Sparkles, Cpu, CreditCard, CalendarDays, Code2, Zap
 } from "lucide-react";
 
 import { getUserAccount, updateUserAccount, checkUsernameAvailability, getUserPortfolio } from "@/lib/actions/user.actions";
@@ -20,17 +20,19 @@ interface DashboardState {
   email: string;
   username: string;
   theme: string;
+  plan: string;
+  activatedAt: string | null;
+  expiresAt: string | null;
 }
 
 export default function DashboardPage() {
   const { user, isLoaded } = useUser();
   
   const [formData, setFormData] = useState<DashboardState>({
-    name: "", email: "Loading...", username: "", theme: "default"
+    name: "", email: "Loading...", username: "", theme: "default", plan: "FREE", activatedAt: null, expiresAt: null
   });
-  const [isPro, setIsPro] = useState(false);
+  
   const [isLoading, setIsLoading] = useState(true);
-  const [isSaving, setIsSaving] = useState(false);
 
   const [isEditingUsername, setIsEditingUsername] = useState(false);
   const [isSavingUsername, setIsSavingUsername] = useState(false);
@@ -78,18 +80,13 @@ export default function DashboardPage() {
           name: dbUser.name || "", 
           email: dbUser.email || "",
           username: dbUser.username || "", 
-          theme: dbUser.theme || "default"
+          theme: dbUser.theme || "default",
+          plan: dbUser.plan || "FREE",
+          activatedAt: dbUser.subscriptionDetails?.activatedAt || null,
+          expiresAt: dbUser.subscriptionDetails?.expiresAt || null,
         });
         setOriginalUsername(dbUser.username || "");
       }
-      
-      const dbPortfolio = await getUserPortfolio();
-      if (dbPortfolio) {
-        setIsPro(Boolean(dbPortfolio.isPro));
-      } else if (dbUser && (dbUser as any).isPro !== undefined) {
-        setIsPro(Boolean((dbUser as any).isPro));
-      }
-      
       setIsLoading(false);
     };
     loadAccount();
@@ -109,15 +106,6 @@ export default function DashboardPage() {
     }, 500);
     return () => clearTimeout(delayDebounceFn);
   }, [formData.username, isEditingUsername, originalUsername]);
-
-  // Handlers
-  const handleSaveIdentity = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setIsSaving(true);
-    await updateUserAccount({ name: formData.name, username: formData.username });
-    setIsSaving(false);
-    triggerSuccessToast();
-  };
 
   const handleUsernameSave = async () => {
     if (formData.username === originalUsername) { 
@@ -149,7 +137,13 @@ export default function DashboardPage() {
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const formatDate = (dateString: string | null) => {
+    if (!dateString) return "---";
+    return new Date(dateString).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+  };
+
   const activeTemplate = PORTFOLIO_TEMPLATES.find(t => t.id === normalizeTemplateId(formData.theme)) || PORTFOLIO_TEMPLATES[0];
+  const isProActive = formData.plan === "PRO" || formData.plan === "DEVELOPER";
 
   if (isLoading) {
     return (
@@ -230,7 +224,6 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            {/* Sub-Tabs */}
             <div className="flex border-b border-white/[0.04] px-8 gap-8 bg-[#040405] relative z-10">
               <button 
                 onClick={() => setRoutingTab("standard")}
@@ -301,10 +294,9 @@ export default function DashboardPage() {
                   </motion.div>
                 ) : (
                   
-                  /* --- PRO TAB (NOW FULLY EDITABLE) --- */
+                  /* --- PRO TAB --- */
                   <motion.div key="pro" initial={{ opacity: 0, x: 10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -10 }}>
-                    
-                    {!isPro ? (
+                    {!isProActive ? (
                       <div className="flex flex-col items-center justify-center p-8 bg-[#000000] border-2 border-white/[0.05] rounded-xl shadow-inner h-full text-center">
                         <div className="bg-[#18181B] border border-white/10 p-3 rounded-full mb-3 shadow-xl">
                           <Lock className="w-5 h-5 text-zinc-400" />
@@ -317,23 +309,22 @@ export default function DashboardPage() {
                       </div>
                     ) : (
                       <div>
-                        <label className="text-sm font-medium text-zinc-300 mb-3 block flex items-center gap-2">
+                        <label className="text-sm font-medium text-zinc-300 mb-3 flex items-center gap-2">
                           Dedicated Subdomain
-                          <span className="bg-violet-500/15 text-violet-300 border border-violet-500/30 px-2 py-0.5 rounded-md text-[10px] uppercase tracking-wider font-bold">Active</span>
+                          <span className={`border px-2 py-0.5 rounded-md text-[10px] uppercase tracking-wider font-bold ${formData.plan === 'DEVELOPER' ? 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/30' : 'bg-violet-500/15 text-violet-300 border-violet-500/30'}`}>Active</span>
                         </label>
                         
-                        <div className={`flex items-stretch border-2 rounded-xl overflow-hidden transition-all duration-300 bg-[#000000] focus-within:border-violet-500/50 shadow-inner ${usernameError ? 'border-red-500/50' : 'border-white/[0.1] hover:border-white/[0.2]'}`}>
+                        <div className={`flex items-stretch border-2 rounded-xl overflow-hidden transition-all duration-300 bg-[#000000] shadow-inner ${usernameError ? 'border-red-500/50' : formData.plan === 'DEVELOPER' ? 'border-white/[0.1] focus-within:border-fuchsia-500/50 hover:border-white/[0.2]' : 'border-white/[0.1] focus-within:border-violet-500/50 hover:border-white/[0.2]'}`}>
                           <input
                             type="text" disabled={!isEditingUsername} value={formData.username}
                             onChange={(e) => { setFormData({ ...formData, username: e.target.value }); setUsernameError(""); }}
                             className="w-full px-5 py-3.5 outline-none text-base font-bold text-white bg-transparent disabled:text-zinc-500 text-right"
                             placeholder="username"
                           />
-                          <div className="px-4 py-3.5 border-l border-r border-white/[0.05] bg-zinc-950 flex items-center text-violet-400 text-base font-medium shrink-0">
+                          <div className={`px-4 py-3.5 border-l border-r border-white/[0.05] bg-zinc-950 flex items-center text-base font-medium shrink-0 ${formData.plan === 'DEVELOPER' ? 'text-fuchsia-400' : 'text-violet-400'}`}>
                             .buildfolyo.com
                           </div>
 
-                          {/* ACTION BUTTONS IN PRO TAB */}
                           <div className="px-3 flex items-center bg-zinc-950/50">
                             {!isEditingUsername ? (
                               <button onClick={() => setIsEditingUsername(true)} className="px-5 py-2 text-sm font-bold text-zinc-200 bg-white/10 hover:bg-white/20 hover:scale-105 active:scale-95 rounded-lg transition-all border border-white/5">
@@ -364,7 +355,7 @@ export default function DashboardPage() {
                               <button onClick={() => copyToClipboard(`${formData.username}.buildfolyo.com`)} className="text-sm font-medium text-zinc-400 hover:text-white flex items-center gap-1.5 transition-colors">
                                 {copied ? "Copied!" : "Copy Domain"} <Copy className="w-4 h-4" />
                               </button>
-                              <Link href={`https://${formData.username}.buildfolyo.com`} target="_blank" className="text-sm font-bold text-violet-400 hover:text-violet-300 flex items-center gap-1.5 transition-colors">
+                              <Link href={`https://${formData.username}.buildfolyo.com`} target="_blank" className={`text-sm font-bold hover:text-white flex items-center gap-1.5 transition-colors ${formData.plan === 'DEVELOPER' ? 'text-fuchsia-400' : 'text-violet-400'}`}>
                                 Visit Live <ExternalLink className="w-4 h-4" />
                               </Link>
                             </div>
@@ -417,7 +408,7 @@ export default function DashboardPage() {
                     Swap Template
                   </Link>
                   {formData.username && (
-                    <Link href={`/${formData.username}`} target="_blank" className="flex-1 py-3.5 bg-violet-600 hover:bg-violet-500 text-white text-sm font-bold rounded-xl transition-all hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(139,92,246,0.2)]">
+                    <Link href={`/${formData.username}`} target="_blank" className="flex-1 py-3.5 bg-zinc-100 hover:bg-white text-black text-sm font-bold rounded-xl transition-all hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(255,255,255,0.1)]">
                       Live Preview <ExternalLink className="w-4 h-4" />
                     </Link>
                   )}
@@ -452,7 +443,7 @@ export default function DashboardPage() {
                 </div>
                 <div>
                   <p className="text-xs font-bold text-zinc-400 uppercase tracking-widest mb-2 flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-violet-500"></span> Unique
+                    <span className={`w-1.5 h-1.5 rounded-full ${formData.plan === 'DEVELOPER' ? 'bg-fuchsia-500' : 'bg-violet-500'}`}></span> Unique
                   </p>
                   <p className="text-4xl font-bold text-white tracking-tight">
                     {isLoadingAnalytics ? <span className="animate-pulse opacity-50">--</span> : uniqueVisitors}
@@ -485,7 +476,7 @@ export default function DashboardPage() {
                   <defs>
                     <linearGradient id="premium-glow-gradient" x1="0" y1="0" x2="0" y2="1">
                       <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.15" />
-                      <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0" />
+                      <stop offset="100%" stopColor={formData.plan === 'DEVELOPER' ? "#d946ef" : "#8b5cf6"} stopOpacity="0" />
                     </linearGradient>
                     <linearGradient id="line-gradient" x1="0" y1="0" x2="1" y2="0">
                       <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.5" />
@@ -497,40 +488,131 @@ export default function DashboardPage() {
             </div>
           </motion.div>
 
-          {/* 4. IDENTITY CONTEXT (Spans 5 cols) */}
+          {/* 4. ACTIVE SUBSCRIPTION & ARCHITECTURE (Spans 5 cols) -> Replaces Identity Context */}
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.3 }}
-            className="lg:col-span-5 bg-[#09090B] border border-white/[0.08] hover:border-white/[0.15] transition-colors duration-300 rounded-2xl overflow-hidden flex flex-col shadow-2xl"
+            className="lg:col-span-5 bg-[#09090B] border border-white/[0.08] hover:border-white/[0.15] transition-colors duration-300 rounded-2xl overflow-hidden flex flex-col shadow-2xl relative"
           >
-            <div className="p-8 border-b border-white/[0.04] flex items-center justify-between bg-black/20">
+            {/* Dynamic Plan Glow */}
+            {formData.plan === "DEVELOPER" && (
+              <div className="absolute top-0 right-0 w-64 h-64 bg-fuchsia-500/10 blur-[80px] rounded-full pointer-events-none" />
+            )}
+            {formData.plan === "PRO" && (
+              <div className="absolute top-0 right-0 w-64 h-64 bg-violet-500/10 blur-[80px] rounded-full pointer-events-none" />
+            )}
+
+            <div className="p-8 border-b border-white/[0.04] flex items-center justify-between bg-black/20 relative z-10">
               <div>
-                <h2 className="text-xl font-semibold text-white mb-1.5">Identity Context</h2>
-                <p className="text-sm text-zinc-400">Workspace credentials.</p>
+                <h2 className="text-xl font-semibold text-white mb-1.5">Subscription Tier</h2>
+                <p className="text-sm text-zinc-400">Manage your active architecture.</p>
               </div>
               <div className="p-3 bg-white/5 rounded-xl border border-white/10">
-                <ShieldCheck className="w-6 h-6 text-zinc-300" />
+                <CreditCard className="w-6 h-6 text-zinc-300" />
               </div>
             </div>
 
-            <div className="p-8 flex-1 flex flex-col justify-between">
-              <div className="space-y-6 mb-8">
-                <div>
-                  <label className="text-sm font-medium text-zinc-300 mb-2 block">Developer Name</label>
-                  <input type="text" value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} 
-                    className="w-full px-5 py-3.5 bg-[#000000] border-2 border-white/[0.08] focus:border-white/40 rounded-xl text-white text-base font-bold outline-none transition-all shadow-inner" 
-                  />
+            <div className="p-8 flex-1 flex flex-col justify-between relative z-10">
+              
+              <div className="mb-6">
+                <div className="flex items-center justify-between mb-4">
+                   <div className="flex items-center gap-3">
+                      {formData.plan === "DEVELOPER" ? (
+                        <div className="bg-fuchsia-500/20 p-2 rounded-lg border border-fuchsia-500/30">
+                           <Code2 className="w-6 h-6 text-fuchsia-400" />
+                        </div>
+                      ) : formData.plan === "PRO" ? (
+                        <div className="bg-violet-500/20 p-2 rounded-lg border border-violet-500/30">
+                           <Sparkles className="w-6 h-6 text-violet-400" />
+                        </div>
+                      ) : (
+                        <div className="bg-white/10 p-2 rounded-lg border border-white/20">
+                           <LayoutTemplate className="w-6 h-6 text-zinc-400" />
+                        </div>
+                      )}
+                      
+                      <div>
+                         <h3 className="text-2xl font-black text-white tracking-tight">
+                            {formData.plan === "DEVELOPER" ? "Dev Pro" : formData.plan === "PRO" ? "Pro" : "Community"}
+                         </h3>
+                         <p className="text-sm text-zinc-400 font-medium">
+                            {formData.plan === "DEVELOPER" ? "Ultimate Access" : formData.plan === "PRO" ? "Architect Level" : "Standard Engine"}
+                         </p>
+                      </div>
+                   </div>
+
+                   {/* Status Badge */}
+                   <span className={`px-3 py-1 text-xs font-bold uppercase tracking-widest rounded-full border ${
+                      formData.plan === "DEVELOPER" ? "bg-fuchsia-500/10 text-fuchsia-400 border-fuchsia-500/30" : 
+                      formData.plan === "PRO" ? "bg-violet-500/10 text-violet-400 border-violet-500/30" : 
+                      "bg-zinc-800 text-zinc-300 border-zinc-700"
+                   }`}>
+                      Active
+                   </span>
                 </div>
-                <div>
-                  <label className="text-sm font-medium text-zinc-500 mb-2 block">Auth Provider Email</label>
-                  <input type="email" disabled value={formData.email} 
-                    className="w-full px-5 py-3.5 bg-[#000000] border-2 border-transparent rounded-xl text-zinc-600 text-base font-medium cursor-not-allowed" 
-                  />
-                </div>
+
+                {/* Date Breakdown for Premium Users */}
+                {isProActive && (
+                  <div className="grid grid-cols-2 gap-4 mt-6 p-4 rounded-xl bg-[#000000] border border-white/[0.05] shadow-inner">
+                    <div>
+                      <p className="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                        <CalendarDays className="w-3.5 h-3.5" /> Activated
+                      </p>
+                      <p className="text-sm font-semibold text-zinc-200">{formatDate(formData.activatedAt)}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-zinc-500 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+                        <Zap className="w-3.5 h-3.5" /> Expires On
+                      </p>
+                      <p className="text-sm font-semibold text-zinc-200">{formatDate(formData.expiresAt)}</p>
+                    </div>
+                  </div>
+                )}
               </div>
-              <button onClick={handleSaveIdentity} disabled={isSaving} 
-                className="w-full py-3.5 bg-white hover:bg-zinc-200 text-black text-sm font-bold rounded-xl transition-all hover:scale-[1.02] active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(255,255,255,0.1)]"
-              >
-                {isSaving ? <Loader2 className="w-5 h-5 animate-spin" /> : "Save Identity"}
-              </button>
+
+              {/* Feature Checklist */}
+              <div className="space-y-3 mb-8 bg-white/[0.02] border border-white/5 rounded-xl p-5">
+                 <p className="text-[11px] font-bold text-zinc-500 uppercase tracking-widest mb-3">Current Benefits</p>
+                 
+                 {formData.plan === "DEVELOPER" ? (
+                    <>
+                      {["Full Next.js Source Code", "Commercial Hosting Rights", "All Pro Modules & Routing", "Priority Discord Access"].map((f, i) => (
+                        <div key={i} className="flex items-center gap-3 text-sm text-zinc-300 font-medium">
+                          <Check className="w-4 h-4 text-fuchsia-400 shrink-0 stroke-[3]" /> {f}
+                        </div>
+                      ))}
+                    </>
+                 ) : formData.plan === "PRO" ? (
+                    <>
+                      {["Unlock 60+ Premium Modules", "Custom .buildfolyo.com Domain", "Remove all Folyo Branding", "Advanced Analytics Dashboard"].map((f, i) => (
+                        <div key={i} className="flex items-center gap-3 text-sm text-zinc-300 font-medium">
+                          <Check className="w-4 h-4 text-violet-400 shrink-0 stroke-[3]" /> {f}
+                        </div>
+                      ))}
+                    </>
+                 ) : (
+                    <>
+                      {["Access to 20+ Free Modules", "Standard folyo.dev Routing", "Basic Analytics Engine"].map((f, i) => (
+                        <div key={i} className="flex items-center gap-3 text-sm text-zinc-400 font-medium">
+                          <Check className="w-4 h-4 text-zinc-500 shrink-0 stroke-[3]" /> {f}
+                        </div>
+                      ))}
+                    </>
+                 )}
+              </div>
+
+              {/* Dynamic CTA */}
+              {!isProActive ? (
+                <Link href="/pricing" className="w-full py-3.5 bg-gradient-to-r from-amber-500/10 to-yellow-500/10 hover:from-amber-500/20 hover:to-yellow-500/20 border border-amber-500/30 text-amber-400 text-sm font-bold rounded-xl transition-all hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(245,158,11,0.15)]">
+                  <Zap className="w-4 h-4" /> Upgrade Architecture
+                </Link>
+              ) : formData.plan === "PRO" ? (
+                <Link href="/pricing" className="w-full py-3.5 bg-white/5 hover:bg-white/10 border border-white/10 text-white text-sm font-bold rounded-xl transition-all hover:scale-[1.02] active:scale-95 flex items-center justify-center gap-2">
+                  View Developer Upgrade
+                </Link>
+              ) : (
+                <button className="w-full py-3.5 bg-fuchsia-500/10 border border-fuchsia-500/30 text-fuchsia-400 text-sm font-bold rounded-xl flex items-center justify-center gap-2 cursor-default">
+                  <Code2 className="w-4 h-4" /> Maximum Tier Unlocked
+                </button>
+              )}
             </div>
           </motion.div>
 

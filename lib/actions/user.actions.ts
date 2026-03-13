@@ -7,7 +7,7 @@ import { revalidatePath } from "next/cache";
 import Portfolio from "@/lib/models/Portfolios";
 import { getMockUserBySeed } from "@/lib/dummy-data";
 import { currentUser } from "@clerk/nextjs/server"; // Make sure this is imported at the top!
-import { normalizeTemplateId } from "@/lib/config/templates";
+import { PORTFOLIO_TEMPLATES, normalizeTemplateId } from "@/lib/config/templates";
 
 const hasValue = (value: any) =>
   typeof value === "string" && value.trim().length > 0;
@@ -88,8 +88,21 @@ export async function getUserPortfolio() {
     // Use .lean() to convert the MongoDB document into a plain JSON object
     const user = await User.findOne({ clerkId: userId }).lean();
 
+    if (!user) return null;
+
+    const now = new Date();
+    const hasActiveSubscription =
+      (user.plan === "PRO" || user.plan === "DEVELOPER") &&
+      !!user.subscriptionDetails?.expiresAt &&
+      new Date(user.subscriptionDetails.expiresAt) > now;
+
+    const payload = {
+      ...user,
+      isPro: hasActiveSubscription,
+    };
+
     // We must stringify and parse the data to pass it safely from Server to Client
-    return user ? JSON.parse(JSON.stringify(user)) : null;
+    return JSON.parse(JSON.stringify(payload));
 
   } catch (error) {
     console.error("Error fetching user portfolio:", error);
@@ -135,9 +148,16 @@ export async function getUserAccount() {
     // 4. Reach into the Portfolio database to see what theme they actually deployed!
     const userPortfolio = await Portfolio.findOne({ user: dbUser._id }).lean();
 
+    const now = new Date();
+    const hasActiveSubscription =
+      (dbUser.plan === "PRO" || dbUser.plan === "DEVELOPER") &&
+      !!dbUser.subscriptionDetails?.expiresAt &&
+      new Date(dbUser.subscriptionDetails.expiresAt) > now;
+
     // 5. Stitch the Account Data and the Portfolio Data together
     const dashboardPayload = {
       ...dbUser,
+      isPro: hasActiveSubscription,
       // If they have a portfolio, use its theme. Otherwise, fallback to default.
       theme: userPortfolio?.theme || "default"
     };
@@ -379,6 +399,10 @@ export async function getPortfolioByUsername(username: string) {
 
 
 // NEW: Safely update ONLY the portfolio theme in the PORTFOLIO collection
+// Add this import at the top of your user.actions.ts file if it isn't there:
+// import { PORTFOLIO_TEMPLATES, normalizeTemplateId } from "@/lib/config/templates";
+
+// Replace your existing updateUserTheme with this highly secure version:
 export async function updateUserTheme(themeId: string) {
   try {
     await connectToDatabase();
@@ -388,7 +412,31 @@ export async function updateUserTheme(themeId: string) {
 
     const dbUser = await User.findOne({ clerkId: clerkUser.id });
     if (!dbUser) return { success: false, error: "User not found" };
+
     const normalizedThemeId = normalizeTemplateId(themeId);
+    
+    // 👇 1. Find the template the user is trying to apply
+    const requestedTemplate = PORTFOLIO_TEMPLATES.find(t => t.id === normalizedThemeId);
+    
+    if (!requestedTemplate) {
+      return { success: false, error: "Template not found" };
+    }
+
+    // 👇 2. SECURITY CHECK: If it's a premium template, verify their subscription!
+    if (requestedTemplate.isPremium) {
+      const now = new Date();
+      const hasActiveSubscription = 
+        (dbUser.plan === "PRO" || dbUser.plan === "DEVELOPER") && 
+        dbUser.subscriptionDetails?.expiresAt && 
+        dbUser.subscriptionDetails.expiresAt > now;
+
+      if (!hasActiveSubscription) {
+        return { 
+          success: false, 
+          error: "You need an active PRO or DEVELOPER plan to use this premium architecture." 
+        };
+      }
+    }
 
     // Update the 'theme' field directly on their Portfolio document
     await Portfolio.findOneAndUpdate(
@@ -403,7 +451,6 @@ export async function updateUserTheme(themeId: string) {
       { new: true, upsert: true }
     );
 
-    // 👇 ADD THESE TWO LINES TO BUST THE CACHE 👇
     // This forces Next.js to instantly refresh these pages with the new theme
     revalidatePath("/dashboard");
     revalidatePath("/builder");

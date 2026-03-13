@@ -1,56 +1,36 @@
 import { NextResponse } from "next/server";
-import { connectToDatabase } from "@/lib/db"; // Adjust to your DB connection path
-import User from "@/lib/models/User";
+import { cashfree, syncCashfreePayment } from "@/lib/payments/cashfree";
 
 export async function POST(req: Request) {
   try {
     const rawBody = await req.text();
-    const event = JSON.parse(rawBody);
+    const signature = req.headers.get("x-webhook-signature");
+    const timestamp = req.headers.get("x-webhook-timestamp");
 
-    // Verify this is a successful payment event
+    if (!signature || !timestamp) {
+      console.error("Cashfree webhook rejected: missing signature headers");
+      return NextResponse.json({ error: "Missing webhook signature" }, { status: 400 });
+    }
+
+    const verifiedEvent = cashfree.PGVerifyWebhookSignature(signature, rawBody, timestamp);
+    const event = verifiedEvent.object as any;
+
     if (event.type === "PAYMENT_SUCCESS_WEBHOOK") {
-      const customerEmail = event.data.customer_details.customer_email;
-      const orderId = event.data.order.order_id;
-      const amountPaid = event.data.order.order_amount;
+      const result = await syncCashfreePayment({
+        orderId: event.data.order.order_id,
+        orderStatus: "PAID",
+        orderAmount: Number(event.data.order.order_amount),
+        planTag: event.data.order.order_tags?.plan,
+        customerId: event.data.customer_details?.customer_id,
+        customerEmail: event.data.customer_details?.customer_email,
+        paidAt: event.data.payment?.payment_completion_time || new Date(),
+      });
 
-      await connectToDatabase();
-
-      // Logic to determine plan duration based on amount paid
-      let planName = "FREE";
-      let expiryDate = null;
-
-      if (amountPaid === 999) { // Yearly Plan
-        planName = "PRO_YEARLY";
-        expiryDate = new Date();
-        expiryDate.setFullYear(expiryDate.getFullYear() + 1);
-      } else if (amountPaid === 2499) { // Lifetime Plan
-        planName = "PRO_LIFETIME";
-        expiryDate = new Date("2099-12-31"); 
-      }
-
-      // Find the user by email and upgrade them!
-      const updatedUser = await User.findOneAndUpdate(
-        { email: customerEmail },
-        { 
-          $set: { 
-            isPro: true, 
-            plan: planName,
-            "subscriptionDetails.orderId": orderId,
-            "subscriptionDetails.activatedAt": new Date(),
-            "subscriptionDetails.expiresAt": expiryDate
-          } 
-        },
-        { new: true }
-      );
-
-      if (updatedUser) {
-        console.log(`🎉 SUCCESS: Upgraded ${customerEmail} to ${planName}`);
-      } else {
-        console.error(`🚨 ALERT: Paid user ${customerEmail} not found in database!`);
+      if (!result.ok) {
+        console.error("Cashfree webhook sync failed:", result);
       }
     }
 
-    // Always return 200 OK so Cashfree knows you received the message
     return NextResponse.json({ status: "Webhook Processed" });
     
   } catch (error) {
