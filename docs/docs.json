@@ -1,0 +1,83 @@
+{
+  "$schema": "https://mintlify.com/schema.json",
+  "name": "BuildFolyo",
+  "theme": "mint",
+  "logo": {
+    "dark": "/logo/dark.svg",
+    "light": "/logo/light.svg",
+    "href": "/"
+  },
+  "favicon": "/favicon.svg",
+  "colors": {
+    "primary": "#8b5cf6",
+    "light": "#c084fc",
+    "dark": "#4c1d95"
+  },
+  "topbarLinks": [
+    {
+      "name": "Home",
+      "url": "https://buildfolyo.in"
+    },
+    {
+      "name": "Templates",
+      "url": "https://buildfolyo.in/templates"
+    },
+    {
+      "name": "Pricing",
+      "url": "https://buildfolyo.in/pricing"
+    },
+    {
+      "name": "Support",
+      "url": "mailto:support@buildfolyo.in"
+    }
+  ],
+  "topbarCtaButton": {
+    "type": "link",
+    "name": "Open BuildFolyo",
+    "url": "https://buildfolyo.in"
+  },
+  "anchors": [
+    {
+      "name": "Main Site",
+      "url": "https://buildfolyo.in"
+    },
+    {
+      "name": "Templates Gallery",
+      "url": "https://buildfolyo.in/templates"
+    }
+  ],
+  "navigation": {
+    "groups": [
+      {
+        "group": "Getting Started",
+        "pages": [
+          "introduction",
+          "quickstart"
+        ]
+      },
+      {
+        "group": "Platform Guides",
+        "pages": [
+          "custom-domains",
+          "changing-templates"
+        ]
+      },
+      {
+        "group": "Developer Tier",
+        "pages": [
+          "source-code",
+          "self-hosting",
+          "commercial-license"
+        ]
+      }
+    ]
+  },
+  "footerSocials": {
+    "x": "https://x.com/buildfolyo",
+    "github": "https://github.com/vamsibairi963/Folyo"
+  },
+  "modeToggle": {
+    "default": "dark",
+    "isHidden": true
+  }
+}

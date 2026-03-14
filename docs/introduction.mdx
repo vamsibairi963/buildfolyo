@@ -1,0 +1,77 @@
+---
+title: "Introduction"
+description: "BuildFolyo is a hosted portfolio platform for developers who want premium presentation, clean routing, and an optional Next.js export."
+---
+
+BuildFolyo is a hosted portfolio platform for developers. You choose a template architecture, edit a shared portfolio dataset in the Builder, and publish it to a live public URL without maintaining your own auth, database, analytics, or billing stack.
+
+The platform is built around a single idea: your content should outlive your layout. Templates change. Your portfolio data does not.
+
+<CardGroup cols={2}>
+  <Card title="Hosted workflow" icon="rocket" href="/docs/quickstart">
+    Sign up, pick a template, edit your profile, and publish on BuildFolyo-managed routing.
+  </Card>
+  <Card title="Routing model" icon="globe" href="/docs/custom-domains">
+    Community uses `buildfolyo.com/username`. Pro and Developer add `username.buildfolyo.com`.
+  </Card>
+  <Card title="Template switching" icon="layer-group" href="/docs/changing-templates">
+    Change architectures without rebuilding your portfolio from scratch.
+  </Card>
+  <Card title="Developer exports" icon="code" href="/docs/source-code">
+    Download a standalone Next.js app for the selected template on the Developer tier.
+  </Card>
+</CardGroup>
+
+## How BuildFolyo works
+
+<Steps>
+  <Step title="Choose an architecture">
+    Browse the template gallery, filter by category or tier, and apply a theme from the card grid or the live preview route.
+  </Step>
+  <Step title="Edit one portfolio dataset">
+    The Builder edits a shared schema: profile, skills, projects, links, education, and experience. The live preview renders that same data into the currently selected template.
+  </Step>
+  <Step title="Publish through BuildFolyo routing">
+    Public portfolios resolve through the dynamic `/[username]` route. Path-based aliases and Pro subdomains both reach that same public page.
+  </Step>
+  <Step title="Upgrade only when you need more control">
+    Pro unlocks premium templates, BuildFolyo subdomains, analytics, and the advanced dashboard. Developer adds source-code downloads and self-hosting.
+  </Step>
+</Steps>
+
+<Note>
+  On first load, the Builder auto-seeds starter portfolio content if your portfolio is empty. Choosing a theme before entering the Builder sets the template first, then the Builder fills in editable sample data.
+</Note>
+
+## Plan model
+
+<CardGroup cols={3}>
+  <Card title="Community" icon="user">
+    Free templates, `buildfolyo.com/username` routing, the standard dashboard, and the core Builder workflow.
+  </Card>
+  <Card title="Pro" icon="sparkles">
+    Everything in Community, plus premium templates, BuildFolyo subdomain routing, advanced analytics, and the professional dashboard experience.
+  </Card>
+  <Card title="Developer" icon="terminal">
+    Everything in Pro, plus downloadable Next.js source code, self-hosting, and commercial usage rights.
+  </Card>
+</CardGroup>
+
+## What BuildFolyo is good at
+
+<CardGroup cols={2}>
+  <Card title="Fast hosted delivery" icon="bolt">
+    The hosted product gives you auth, routing, analytics, template selection, and deployment without creating your own SaaS stack.
+  </Card>
+  <Card title="Portable front ends" icon="code">
+    Developer exports are generated as standalone Next.js apps, so the template can leave the platform when you are ready.
+  </Card>
+</CardGroup>
+
+<Tip>
+  If you want the fastest path to a public portfolio, stay on the hosted workflow. If you need full code ownership, move to the Developer tier after the design is locked.
+</Tip>
+
+<Warning>
+  BuildFolyo currently exposes BuildFolyo-managed public URLs. The Pro routing feature is a `username.buildfolyo.com` subdomain, not arbitrary DNS mapping for a third-party domain you already own.
+</Warning>

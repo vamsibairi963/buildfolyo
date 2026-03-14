@@ -121,7 +121,15 @@ export async function getUserAccount() {
     await connectToDatabase();
 
     // 1. Get the live, guaranteed user data directly from Clerk's active session
-    const clerkUser = await currentUser();
+    // We wrap this in an inner try-catch because Clerk throws Network Errors when offline
+    let clerkUser = null;
+    try {
+      clerkUser = await currentUser();
+    } catch (clerkError) {
+      console.warn("Clerk network error in getUserAccount (user is likely offline):", clerkError);
+      return null;
+    }
+
     if (!clerkUser) return null;
 
     // 2. Look for the user in our MongoDB (Use .lean() for faster JSON parsing)

@@ -5,13 +5,15 @@ import "./globals.css";
 import { CSPostHogProvider } from "@/components/PostHogProvider";
 
 export const metadata: Metadata = {
-  title: "BuildFolyo | Premium Developer Portfolios in Seconds",
+  metadataBase: new URL("https://buildfolyo.in"),
+  title: {
+    default: "BuildFolyo | Premium Developer Portfolios in Seconds",
+    template: "%s | BuildFolyo",
+  },
   description: "Turn your GitHub into a high-end, professional developer portfolio in seconds. Get hired faster with BuildFolyo.",
-  keywords: ["developer portfolio", "github resume", "software engineer portfolio builder", "nextjs portfolio", "BuildFolyo"],
-  authors: [{ name: "Vamsi Bairi" }],
+  keywords: ["developer portfolio", "github resume", "software engineer portfolio builder", "nextjs portfolio", "BuildFolyo", "developer portfolio template"],
   creator: "Bairi Labs",
   
-  // Open Graph (For WhatsApp, LinkedIn, Discord, etc.)
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -21,20 +23,29 @@ export const metadata: Metadata = {
     siteName: "BuildFolyo",
     images: [
       {
-        url: "https://buildfolyo.in/og-image.png", // This is the banner image!
+        url: "/api/og",
         width: 1200,
         height: 630,
         alt: "BuildFolyo Dashboard Preview",
       },
     ],
   },
-
-  // Twitter / X Cards
   twitter: {
     card: "summary_large_image",
     title: "BuildFolyo | Premium Developer Portfolios",
     description: "Turn your GitHub into a high-end developer portfolio in seconds.",
-    images: ["https://buildfolyo.in/og-image.png"], 
+    images: ["/api/og"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
   },
 };
 

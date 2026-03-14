@@ -40,10 +40,10 @@ const Footer = () => {
               <span className="text-3xl font-black text-white tracking-tighter">
                 Build<span className="text-violet-500">Folyo.</span>
               </span>
-              <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500">
-                <Sparkles size={10} className="text-violet-500" />
-                <span>By Vamsi Bairi</span>
-              </div>
+              {/* <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500"> */}
+                {/* <Sparkles size={10} className="text-violet-500" /> */}
+                {/* <span></span> */}
+              {/* </div> */}
             </Link>
             <p className="text-zinc-400 text-sm leading-relaxed mb-8 font-medium">
               The premium portfolio builder designed for developers. Turn your GitHub into a high-end resume in seconds.
@@ -60,6 +60,7 @@ const Footer = () => {
               <FooterLink href="/templates">Portfolio Templates</FooterLink>
               <FooterLink href="/pricing">Pro Pricing</FooterLink>
               <FooterLink href="/builder">Design Studio</FooterLink>
+              <FooterLink href="/docs">Documentation</FooterLink>
             </ul>
           </div>
 
@@ -68,7 +69,7 @@ const Footer = () => {
             <ul className="space-y-4 text-sm font-medium text-zinc-400">
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-violet-500 shrink-0 mt-0.5" />
-                <span>Kakinada, Andhra Pradesh 533005<br />India</span>
+                <span>533005, Andhra Pradesh <br />India</span>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-4 h-4 text-violet-500 shrink-0" />
@@ -85,6 +86,7 @@ const Footer = () => {
               <FooterLink href="/terms">Terms & Conditions</FooterLink>
               <FooterLink href="/privacy">Privacy Policy</FooterLink>
               <FooterLink href="/refund-policy">Refund & Cancellation Policy</FooterLink>
+              <FooterLink href="/license">Commercial Developer License</FooterLink>
             </ul>
           </div>
 
@@ -94,7 +96,7 @@ const Footer = () => {
         <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8">
             <p className="text-sm font-medium text-zinc-500">
-              © {new Date().getFullYear()} Vamsi Bairi.
+              © {new Date().getFullYear()} Buildfolyo. All rights reserved.
             </p>
             
             {/* The "Product of Bairi Labs" tag */}

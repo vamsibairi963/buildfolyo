@@ -1,0 +1,89 @@
+---
+title: "Changing templates"
+description: "Switch template architectures without rewriting your portfolio data, and avoid losing unsaved Builder state."
+---
+
+Changing templates in BuildFolyo is low risk because the platform stores your portfolio content separately from the selected theme. In practice, a template switch changes the `theme` on your portfolio record while keeping your profile, links, skills, projects, education, and experience intact.
+
+<CardGroup cols={2}>
+  <Card title="What stays the same" icon="database">
+    Your portfolio content, username, public route, and account plan remain in place.
+  </Card>
+  <Card title="What changes" icon="sparkles">
+    Layout, animation, section emphasis, and interaction model change to match the new architecture.
+  </Card>
+</CardGroup>
+
+## Use the safe switching flow
+
+<Steps>
+  <Step title="Save first">
+    In the Builder, click **Save & Deploy** before leaving the page. Unsaved edits live in client state until you save them.
+  </Step>
+  <Step title="Open the Templates gallery">
+    Use **Change Template** from the Builder or **Change Template** from the Dashboard.
+  </Step>
+  <Step title="Preview and apply">
+    Review the template, then use **Quick Build**, **Build This Template**, or **Deploy this Theme**.
+  </Step>
+  <Step title="Return to the Builder">
+    Open the Builder again and review how the new architecture renders your existing content.
+  </Step>
+</Steps>
+
+<Warning>
+  If you leave the Builder without saving, your in-memory edits can be lost even though the template switch itself is safe.
+</Warning>
+
+## Why the switch is usually clean
+
+Every template reads from the same core content model:
+
+```json
+{
+  "name": "",
+  "role": "",
+  "location": "",
+  "bio": "",
+  "email": "",
+  "theme": "default",
+  "socials": {
+    "github": "",
+    "linkedin": "",
+    "twitter": "",
+    "leetcode": "",
+    "resume": ""
+  },
+  "skills": [],
+  "projects": [],
+  "experience": [],
+  "education": []
+}
+```
+
+That shared shape is why you can move between a minimal layout, a desktop simulator, a docs-style template, or a cinematic Pro template without re-entering your portfolio.
+
+<Note>
+  Education and experience entries are normalized before save, and empty entries are filtered out. That keeps template switches cleaner, especially when you add placeholders and then remove them later.
+</Note>
+
+## What to verify after a switch
+
+<CardGroup cols={2}>
+  <Card title="Content emphasis" icon="eye">
+    Some architectures lead with projects, others spotlight education, experience, or interactive panels.
+  </Card>
+  <Card title="Plan access" icon="shield">
+    Premium templates require an active Pro or Developer plan. The platform blocks premium theme changes for expired or free accounts.
+  </Card>
+  <Card title="Interaction density" icon="bolt">
+    Highly interactive templates can feel very different from editorial or minimal ones even when the content is identical.
+  </Card>
+  <Card title="Section fit" icon="layer-group">
+    Check long biographies, project descriptions, and dense skill lists in the live preview before you republish.
+  </Card>
+</CardGroup>
+
+<Tip>
+  First-time users can safely start with any template. If no portfolio exists yet, the Builder will seed starter content after the theme is applied.
+</Tip>

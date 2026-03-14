@@ -6,6 +6,7 @@ import { Menu, X, ChevronRight, Layout, Sparkles, Zap, Code2 } from "lucide-reac
 import { UserButton, SignedIn, SignedOut, useAuth } from "@clerk/nextjs"; 
 import { motion, AnimatePresence } from "framer-motion";
 import { getUserPortfolio } from "@/lib/actions/user.actions";
+import { DOCS_PATH } from "@/lib/config/site";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -123,6 +124,7 @@ const Navbar = () => {
             <NavLink href="/">Home</NavLink>
             <NavLink href="/templates">Templates</NavLink>
             <NavLink href="/#features">Features</NavLink>
+            <NavLink href={DOCS_PATH}>Docs</NavLink>
             <NavLink href="/pricing">Pricing</NavLink>
           </div>
 
@@ -240,6 +242,7 @@ const Navbar = () => {
               <MobileLink href="/">Home</MobileLink>
               <MobileLink href="/templates">Templates</MobileLink>
               <MobileLink href="#features">Features</MobileLink>
+              <MobileLink href={DOCS_PATH}>Docs</MobileLink>
               <MobileLink href="/pricing">Pricing</MobileLink>
               
               <div className="pt-6 mt-4 border-t border-white/10 flex flex-col gap-4">
@@ -289,22 +292,52 @@ const Navbar = () => {
   );
 };
 
-const NavLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
-  <Link 
-    href={href} 
-    className="text-base font-semibold text-zinc-400 hover:text-white transition-colors"
-  >
-    {children}
-  </Link>
-);
+const NavLink = ({ href, children }: { href: string; children: React.ReactNode }) => {
+  const isExternal = href.startsWith("http");
 
-const MobileLink = ({ href, children }: { href: string; children: React.ReactNode }) => (
-  <Link
-    href={href}
-    className="block px-4 py-3 rounded-xl text-lg font-semibold text-zinc-400 hover:bg-white/5 hover:text-white transition-colors"
-  >
-    {children}
-  </Link>
-);
+  if (isExternal) {
+    return (
+      <a
+        href={href}
+        className="text-base font-semibold text-zinc-400 hover:text-white transition-colors"
+      >
+        {children}
+      </a>
+    );
+  }
+
+  return (
+    <Link 
+      href={href} 
+      className="text-base font-semibold text-zinc-400 hover:text-white transition-colors"
+    >
+      {children}
+    </Link>
+  );
+};
+
+const MobileLink = ({ href, children }: { href: string; children: React.ReactNode }) => {
+  const isExternal = href.startsWith("http");
+
+  if (isExternal) {
+    return (
+      <a
+        href={href}
+        className="block px-4 py-3 rounded-xl text-lg font-semibold text-zinc-400 hover:bg-white/5 hover:text-white transition-colors"
+      >
+        {children}
+      </a>
+    );
+  }
+
+  return (
+    <Link
+      href={href}
+      className="block px-4 py-3 rounded-xl text-lg font-semibold text-zinc-400 hover:bg-white/5 hover:text-white transition-colors"
+    >
+      {children}
+    </Link>
+  );
+};
 
 export default Navbar;

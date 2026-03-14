@@ -1,0 +1,69 @@
+---
+title: "Custom subdomains"
+description: "BuildFolyo uses one public portfolio route with two URL styles: a standard path alias and a Pro subdomain."
+---
+
+BuildFolyo does not maintain separate public apps for standard and Pro routing. Both URL styles resolve to the same public portfolio page. The difference is the hostname.
+
+<CardGroup cols={2}>
+  <Card title="Community route" icon="link">
+    `buildfolyo.com/username`
+  </Card>
+  <Card title="Pro and Developer route" icon="globe">
+    `username.buildfolyo.com`
+  </Card>
+</CardGroup>
+
+## How routing works
+
+```txt
+buildfolyo.com/ada
+  -> direct request to /ada
+  -> app/[username]/page.tsx
+
+ada.buildfolyo.com
+  -> middleware rewrite to /ada
+  -> app/[username]/page.tsx
+```
+
+The public renderer reads your username, fetches the portfolio attached to that user, normalizes the selected theme, and renders the matching template component. Analytics tracking is attached to the same public page in both cases.
+
+<Note>
+  Your username is the source of truth for both routing modes. Changing it changes the path alias and the subdomain target together.
+</Note>
+
+## Claim your subdomain
+
+<Steps>
+  <Step title="Upgrade to Pro or Developer">
+    The **Custom Subdomain** tab is locked on the free plan. You need an active Pro or Developer subscription to use it.
+  </Step>
+  <Step title="Open Edge Routing in the Dashboard">
+    Go to **Dashboard** and switch from **Standard Alias** to **Custom Subdomain**.
+  </Step>
+  <Step title="Choose your username">
+    Enter the username you want to publish. BuildFolyo checks availability before saving.
+  </Step>
+  <Step title="Deploy the route">
+    Click **Deploy** and then open `https://username.buildfolyo.com`.
+  </Step>
+</Steps>
+
+<Tip>
+  The standard path URL continues to work after you enable the subdomain. Pro adds a cleaner hostname, not a second publishing workflow.
+</Tip>
+
+## Standard alias vs custom subdomain
+
+<CardGroup cols={2}>
+  <Card title="Standard alias" icon="user">
+    Best when you want the fastest path to a public portfolio on the free plan. Setup is only a username.
+  </Card>
+  <Card title="Custom subdomain" icon="sparkles">
+    Best when you want a cleaner BuildFolyo-branded hostname and access to Pro-only routing in the dashboard.
+  </Card>
+</CardGroup>
+
+<Warning>
+  This feature is a BuildFolyo-managed subdomain, not a full bring-your-own-domain workflow. You do not configure external DNS records inside the current product flow.
+</Warning>

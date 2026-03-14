@@ -1,0 +1,105 @@
+---
+title: "Self-hosting"
+description: "Run the exported BuildFolyo template locally, replace the sample data, and deploy the standalone Next.js app."
+---
+
+Developer exports are standard Next.js apps. You can unzip the project, install dependencies, edit the local portfolio data, and deploy it like any other App Router site.
+
+<CardGroup cols={2}>
+  <Card title="No platform lock-in" icon="code">
+    The exported app does not depend on BuildFolyo auth, billing, or database services.
+  </Card>
+  <Card title="No required env vars" icon="terminal">
+    The generated export runs as-is unless you choose to add your own services later.
+  </Card>
+</CardGroup>
+
+## Run the export locally
+
+<Steps>
+  <Step title="Install dependencies">
+
+```bash
+npm install
+```
+
+  </Step>
+  <Step title="Start the development server">
+
+```bash
+npm run dev
+```
+
+Open `http://localhost:3000`.
+  </Step>
+  <Step title="Replace the placeholder data">
+    Edit `data/portfolio.json` with your own profile, links, projects, education, and experience.
+  </Step>
+  <Step title="Create a production build">
+
+```bash
+npm run build
+```
+
+  </Step>
+</Steps>
+
+<Note>
+  The export already includes a README, base Tailwind setup, and the selected template's local dependencies. You do not need to reconstruct the project manually.
+</Note>
+
+## Deploy to Vercel
+
+<CardGroup cols={2}>
+  <Card title="Git-based deploy" icon="github">
+    Push the exported project to GitHub, GitLab, or Bitbucket, import it in Vercel, and let Vercel detect Next.js automatically.
+  </Card>
+  <Card title="CLI deploy" icon="terminal">
+    Use the Vercel CLI if you want to deploy directly from your machine.
+  </Card>
+</CardGroup>
+
+```bash
+npm i -g vercel
+vercel
+vercel --prod
+```
+
+## Deploy to Netlify
+
+<CardGroup cols={2}>
+  <Card title="Recommended path" icon="globe">
+    Push the exported project to a Git provider and import it into Netlify as an existing Next.js project.
+  </Card>
+  <Card title="CLI option" icon="terminal">
+    If you prefer the CLI, install `netlify-cli` and deploy from the project root after linking or creating the site.
+  </Card>
+</CardGroup>
+
+```bash
+npm install -g netlify-cli
+netlify deploy
+netlify deploy --prod
+```
+
+<Tip>
+  For Netlify, the Git-connected flow is usually the cleanest first deployment for an exported BuildFolyo app.
+</Tip>
+
+## After deployment
+
+<Steps>
+  <Step title="Check your live content">
+    Make sure your production site reflects the values in `data/portfolio.json` and that project links, resume links, and social URLs are valid.
+  </Step>
+  <Step title="Add your own services if needed">
+    If you want auth, a CMS, analytics, or a custom contact flow, add them on top of the exported app as your own application concerns.
+  </Step>
+  <Step title="Keep the export private">
+    The Developer license allows commercial use, but it does not allow public redistribution of the raw source code.
+  </Step>
+</Steps>
+
+<Warning>
+  The exported app is intentionally stripped of BuildFolyo platform code. If you need the hosted dashboard, BuildFolyo analytics, or platform billing, stay on the hosted product instead of treating the export as a full account clone.
+</Warning>

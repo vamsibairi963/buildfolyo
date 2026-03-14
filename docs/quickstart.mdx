@@ -1,0 +1,94 @@
+---
+title: "Quickstart"
+description: "Sign up, choose a template, edit your portfolio in the Builder, and publish your first BuildFolyo URL."
+---
+
+This guide covers the hosted BuildFolyo workflow: account creation, template selection, Builder editing, and live deployment.
+
+<CardGroup cols={2}>
+  <Card title="Hosted first" icon="rocket">
+    Start on the hosted platform even if you plan to export later. It is the fastest way to lock content and layout.
+  </Card>
+  <Card title="Developer later" icon="code" href="/docs/source-code">
+    Upgrade to Developer only when you need downloadable source code and self-hosting.
+  </Card>
+</CardGroup>
+
+## Ship your first portfolio
+
+<Steps>
+  <Step title="Create your account">
+    Use **Sign up** to create an authenticated session. BuildFolyo only exposes the **Dashboard** and **Builder** to signed-in users.
+  </Step>
+  <Step title="Open the template gallery">
+    Go to **Templates** and filter by category or tier. Free templates are available on Community. Premium templates require an active Pro or Developer plan.
+  </Step>
+  <Step title="Apply a template">
+    Use **Quick Build** from the gallery card, **Build This Template** from the modal, or **Deploy this Theme** from the full live preview route.
+  </Step>
+  <Step title="Customize in the Builder">
+    The Builder gives you tabs for **Profile**, **Stack**, **Work**, **Links**, and **More**. You can add projects, reorder them with drag and drop, and edit education and experience inline with a live preview on the right.
+  </Step>
+  <Step title="Save and deploy">
+    Click **Save & Deploy** in the Builder. This persists your portfolio data and selected theme.
+  </Step>
+  <Step title="Claim your public URL">
+    Open **Dashboard** and set your username in **Edge Routing**. Community uses the standard alias. Pro and Developer can also use the BuildFolyo subdomain route.
+  </Step>
+</Steps>
+
+<Note>
+  If your portfolio is empty, the Builder auto-seeds starter data the first time it loads. That gives you a complete preview immediately, and every field stays editable.
+</Note>
+
+## What you edit in the Builder
+
+<CardGroup cols={2}>
+  <Card title="Profile" icon="user">
+    Full name, job title, location, biography, and contact email.
+  </Card>
+  <Card title="Stack" icon="code">
+    Skills entered as tags. Press `Enter` to add technologies quickly.
+  </Card>
+  <Card title="Work" icon="folder-open">
+    Projects with title, description, tech stack, live URL, GitHub URL, and drag-and-drop ordering.
+  </Card>
+  <Card title="Links and history" icon="globe">
+    GitHub, LinkedIn, X, LeetCode, resume URL, education, and experience entries.
+  </Card>
+</CardGroup>
+
+## Public URL formats
+
+```txt
+Community
+https://buildfolyo.com/your-username
+
+Pro / Developer
+https://your-username.buildfolyo.com
+```
+
+<Tip>
+  Both URL formats point at the same public portfolio route. The subdomain is an additional entry point, not a separate portfolio.
+</Tip>
+
+<Warning>
+  Save before leaving the Builder. Template switches are safe, but unsaved Builder edits live in browser state until you click **Save & Deploy**.
+</Warning>
+
+## Where to go next
+
+<CardGroup cols={2}>
+  <Card title="Understand routing" icon="link" href="/docs/custom-domains">
+    See how standard aliases and Pro subdomains are wired.
+  </Card>
+  <Card title="Change layouts safely" icon="layer-group" href="/docs/changing-templates">
+    Switch architectures without losing your underlying portfolio data.
+  </Card>
+  <Card title="Inspect the export" icon="terminal" href="/docs/source-code">
+    See what Developer downloads contain.
+  </Card>
+  <Card title="Run the export" icon="server" href="/docs/self-hosting">
+    Take the exported app to Vercel or Netlify.
+  </Card>
+</CardGroup>

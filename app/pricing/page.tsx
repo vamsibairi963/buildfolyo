@@ -394,7 +394,7 @@ function PricingContent() {
           <div className="absolute top-0 inset-x-8 h-px bg-gradient-to-r from-transparent via-fuchsia-400 to-transparent" />
 
           <div className="flex justify-between items-center mb-2">
-            <h3 className="text-xl font-medium text-white tracking-tight cursor-pointer hover:text-fuchsia-400 transition-all">Developer</h3>
+            <h3 className="text-xl font-medium text-white tracking-tight">Developer</h3>
             <span className="px-2.5 py-1 rounded-full bg-fuchsia-500/10 text-fuchsia-400 text-[10px] font-bold uppercase tracking-widest border border-fuchsia-500/20">
               Source Code
             </span>

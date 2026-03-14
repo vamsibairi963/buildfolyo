@@ -57,7 +57,7 @@ export default function TermsPage() {
           <section>
             <h2 className="text-xl font-bold text-white mb-3">5. Governing Law</h2>
             <p className="leading-relaxed">
-              These terms are governed by the laws of India. Any disputes arising from the use of this platform shall be subject to the exclusive jurisdiction of the courts in <strong> Kakinada, Andhra Pradesh, India </strong>.
+              These terms are governed by the laws of India. Any disputes arising from the use of this platform shall be subject to the exclusive jurisdiction of the courts in <strong> Andhra Pradesh, India </strong>.
             </p>
           </section>
 

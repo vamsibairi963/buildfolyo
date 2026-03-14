@@ -70,7 +70,7 @@ const Comparison = () => {
             <div className="mt-12 pt-8 border-t border-white/5">
                 <div className="flex items-center justify-between">
                     <span className="text-[11px] font-black text-gray-500 uppercase tracking-widest">Time to Production</span>
-                    <span className="text-lg font-mono text-gray-400">2-3 Weeks</span>
+                    <span className="text-lg font-mono text-gray-400">1-3 Weeks</span>
                 </div>
             </div>
           </motion.div>
@@ -120,7 +120,7 @@ const Comparison = () => {
                     <span className="text-[11px] font-black text-violet-400 uppercase tracking-widest">Time to Production</span>
                     <div className="flex items-center gap-2 bg-white/10 px-4 py-1.5 rounded-full border border-white/10">
                         <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse will-change-opacity"></span>
-                        <span className="text-sm font-bold text-white tracking-wide">45 Seconds</span>
+                        <span className="text-sm font-bold text-white tracking-wide">2 Minutes</span>
                     </div>
                 </div>
             </div>

@@ -140,7 +140,7 @@ export default function SignUpPage() {
         >
           <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.2em] text-zinc-500 px-4 py-2 bg-white/5 border border-white/10 rounded-full backdrop-blur-md">
             <Sparkles size={12} className="text-violet-500" />
-            Designed by Vamsi Bairi
+            {/* Designed by Vamsi Bairi */}
           </div>
         </motion.div>
       </motion.div>
