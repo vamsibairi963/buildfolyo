@@ -35,10 +35,10 @@ export async function generateMetadata(): Promise<Metadata> {
       siteName: "BuildFolyo",
       images: [
         {
-          url: `${baseUrl}/api/og`, // Dynamically uses .com or .in
+          url: `${baseUrl}/og-image.png`, // Static hero screenshot from /public
           width: 1200,
           height: 630,
-          alt: "BuildFolyo Dashboard Preview",
+          alt: "BuildFolyo - Ship your identity. Zero code required.",
           type: "image/png",
         },
       ],
@@ -47,7 +47,7 @@ export async function generateMetadata(): Promise<Metadata> {
       card: "summary_large_image",
       title: "BuildFolyo | Premium Developer Portfolios",
       description: "Turn your GitHub into a high-end developer portfolio in seconds.",
-      images: [`${baseUrl}/api/og`],
+      images: [`${baseUrl}/og-image.png`],
     },
     robots: {
       index: true,

@@ -127,7 +127,7 @@ export default function Hero() {
               >
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-violet-500/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                 <span className="relative z-10 flex items-center gap-2">
-                    {isLoaded && isSignedIn ? "Enter Command Center" : "Deploy for Free"} 
+                    {isLoaded && isSignedIn ? "Enter Dashboard" : "Deploy for Free"} 
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </span>
               </Link>
@@ -136,7 +136,7 @@ export default function Hero() {
                 href="/templates"
                 className="w-full sm:w-auto px-8 py-4 bg-[#050505] text-gray-300 text-sm font-bold uppercase tracking-widest rounded-xl hover:bg-white/5 hover:text-white transition-colors border border-white/10 flex items-center justify-center gap-2 shadow-inner"
               >
-                <LayoutTemplate className="w-4 h-4" /> View Frameworks
+                <LayoutTemplate className="w-4 h-4" /> Go to Documentation
               </Link>
 
             </motion.div>
