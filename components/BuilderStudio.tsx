@@ -558,9 +558,9 @@ export default function BuilderStudio() {
                 >
                   <Briefcase size={14} className={activeMoreTab === "experience" ? "text-violet-400" : ""} /> Experience
                 </button>
-                <button disabled className="px-4 py-2 bg-black/30 border border-white/5 text-gray-600 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-not-allowed">
+                {/* <button disabled className="px-4 py-2 bg-black/30 border border-white/5 text-gray-600 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-not-allowed">
                   <Plus size={14} /> Custom Module
-                </button>
+                </button> */}
               </motion.div>
             )}
           </AnimatePresence>
