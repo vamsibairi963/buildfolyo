@@ -1,6 +1,7 @@
 import { getPortfolioByUsername } from "@/lib/actions/user.actions";
 import Link from "next/link";
 import dynamic from "next/dynamic";
+import { headers } from "next/headers";
 // You already correctly imported this!
 import PortfolioTracker from "@/components/PortfolioTracker";
 import { normalizeTemplateId } from "@/lib/config/templates";
@@ -347,6 +348,8 @@ const TEMPLATE_REGISTRY: Record<string, any> = {
   "scrolly-teller": ScrollyTellerTemplate,
 };
 
+
+
 export default async function LivePortfolioPage({ params }: { params: Promise<{ username: string }> }) {
   // Grab the username from the URL
   const resolvedParams = await params;
@@ -354,7 +357,6 @@ export default async function LivePortfolioPage({ params }: { params: Promise<{ 
 
   // Ask MongoDB for the user's data
   const portfolioData = await getPortfolioByUsername(username);
-  // console.log("🕵️‍♂️ MONGODB DATA:", portfolioData);
 
   // If no user exists, show the 404 page
   if (!portfolioData) {
@@ -371,6 +373,40 @@ export default async function LivePortfolioPage({ params }: { params: Promise<{ 
       </div>
     );
   }
+
+  // 👇 THE PAYWALL: Subdomain Lockdown 👇
+  const headersList = await headers();
+  const hostname = headersList.get("host") || "";
+  
+  const rootDomains = [
+    "localhost:3000",
+    "buildfolyo.com",
+    "www.buildfolyo.com",
+    "buildfolyo.in",
+    "www.buildfolyo.in",
+    "buildfolyo.com.vercel.app",
+    "buildbuildfolyo.com.vercel.app"
+  ];
+
+  const isSubdomain = !rootDomains.includes(hostname);
+
+  if (isSubdomain && !portfolioData.isPro) {
+    return (
+      <div className="min-h-screen flex flex-col items-center justify-center bg-gray-50 dark:bg-zinc-950 text-center p-6">
+        <div className="w-16 h-16 bg-red-500/10 rounded-full flex items-center justify-center mb-6">
+          <span className="text-red-500 text-2xl font-black">!</span>
+        </div>
+        <h1 className="text-4xl font-extrabold text-gray-900 dark:text-white mb-3 tracking-tight">Domain Inactive</h1>
+        <p className="text-gray-500 dark:text-gray-400 mb-8 max-w-md text-lg">
+          This custom domain is parked. The developer <strong>"{username}"</strong> needs to upgrade to a Pro or Developer plan to activate custom subdomain hosting.
+        </p>
+        <Link href="/" className="px-6 py-3 bg-zinc-900 dark:bg-white text-white dark:text-black font-bold rounded-xl transition-all hover:scale-105">
+          Learn about BuildFolyo Plans
+        </Link>
+      </div>
+    );
+  }
+  // 👆 End Paywall 👆
 
   // 👇 THE MAGIC: Now correctly reads the 'theme' field from your database! 👇
   const themeId = normalizeTemplateId(portfolioData.theme || "default");

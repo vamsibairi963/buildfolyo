@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X, ChevronRight, Layout, Sparkles, Zap, Code2 } from "lucide-react";
 import { UserButton, SignedIn, SignedOut, useAuth } from "@clerk/nextjs"; 
 import { motion, AnimatePresence } from "framer-motion";
@@ -294,6 +295,15 @@ const Navbar = () => {
 
 const NavLink = ({ href, children }: { href: string; children: React.ReactNode }) => {
   const isExternal = href.startsWith("http");
+  const pathname = usePathname();
+
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    // If clicking "Home" and already on the homepage, just scroll to top smoothly
+    if (href === "/" && pathname === "/") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   if (isExternal) {
     return (
@@ -309,6 +319,7 @@ const NavLink = ({ href, children }: { href: string; children: React.ReactNode }
   return (
     <Link 
       href={href} 
+      onClick={handleClick}
       className="text-base font-semibold text-zinc-400 hover:text-white transition-colors"
     >
       {children}
@@ -316,13 +327,23 @@ const NavLink = ({ href, children }: { href: string; children: React.ReactNode }
   );
 };
 
-const MobileLink = ({ href, children }: { href: string; children: React.ReactNode }) => {
+const MobileLink = ({ href, children, onClick }: { href: string; children: React.ReactNode; onClick?: () => void }) => {
   const isExternal = href.startsWith("http");
+  const pathname = usePathname();
+
+  const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (href === "/" && pathname === "/") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    if (onClick) onClick(); // Close mobile menu if clicked
+  };
 
   if (isExternal) {
     return (
       <a
         href={href}
+        onClick={onClick}
         className="block px-4 py-3 rounded-xl text-lg font-semibold text-zinc-400 hover:bg-white/5 hover:text-white transition-colors"
       >
         {children}
@@ -333,6 +354,7 @@ const MobileLink = ({ href, children }: { href: string; children: React.ReactNod
   return (
     <Link
       href={href}
+      onClick={handleClick}
       className="block px-4 py-3 rounded-xl text-lg font-semibold text-zinc-400 hover:bg-white/5 hover:text-white transition-colors"
     >
       {children}

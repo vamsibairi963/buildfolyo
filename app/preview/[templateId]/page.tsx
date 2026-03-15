@@ -4,11 +4,10 @@ import { use, useState, useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import { notFound, useRouter } from "next/navigation";
 import Link from "next/link";
-import { useUser } from "@clerk/nextjs";
-import { ArrowLeft, CheckCircle2 } from "lucide-react";
+import { ArrowLeft, CheckCircle2, Lock, Lightbulb } from "lucide-react";
 import { getMockUserByIndex, mockUser, mockUsers } from "@/lib/dummy-data";
-import { updateUserTheme } from "@/lib/actions/user.actions";
-import { normalizeTemplateId } from "@/lib/config/templates";
+import { updateUserTheme, getUserAccount } from "@/lib/actions/user.actions";
+import { normalizeTemplateId, PORTFOLIO_TEMPLATES } from "@/lib/config/templates";
 import TemplateLoading from "@/components/TemplateLoading";
 // ==========================================
 // 1. THE LAZY LOAD REGISTRY
@@ -27,7 +26,7 @@ const TEMPLATE_REGISTRY = {
   "canvas": dynamic(() => import("@/components/templates/DesignerCanvasTemplate"), { loading }),
   "designer": dynamic(() => import("@/components/templates/DesignerCanvasTemplate"), { loading }),
   "designer-canvas": dynamic(() => import("@/components/templates/DesignerCanvasTemplate"), { loading }),
-  "cyberpunk": dynamic(() => import("@/components/templates/Cyberpunk"), { loading }), // Added alias for easier URL access
+  "cyberpunk": dynamic(() => import("@/components/templates/Cyberpunk"), { loading }),
   "avantgarde": dynamic(() => import("@/components/templates/AvantGardeTemplate"), { loading }),
   "neobrutalism": dynamic(() => import("@/components/templates/NeoBrutalistTemplate"), { loading }),
   "neo": dynamic(() => import("@/components/templates/NeoBrutalistTemplate"), { loading }),
@@ -162,16 +161,32 @@ export default function PreviewPage({ params }: PreviewPageProps) {
   const templateId = resolvedParams.templateId;
   const normalizedTemplateId = normalizeTemplateId(templateId);
   const router = useRouter();
-  const { isLoaded, isSignedIn } = useUser();
 
   const [isVisible, setIsVisible] = useState(true);
   const [isHovering, setIsHovering] = useState(false);
   const [isDeploying, setIsDeploying] = useState(false);
   const [previewUser, setPreviewUser] = useState(mockUser);
+  // Fetch user plan from the DB via server action
+  const [userPlan, setUserPlan] = useState<string>("LOADING");
   const timerRef = useRef<NodeJS.Timeout | null>(null);
 
+  // ── PAYWALL CHECKS ──────────────────────────────────────────────
+  // Look up whether this specific template is premium
+  const templateConfig = PORTFOLIO_TEMPLATES.find((t) => t.id === normalizedTemplateId);
+  const isPremiumTemplate = templateConfig?.isPremium ?? false;
+  const isPro = userPlan === "PRO" || userPlan === "DEVELOPER";
+  const isLocked = isPremiumTemplate && !isPro && userPlan !== "LOADING";
+  // ────────────────────────────────────────────────────────────────
+
+  // Fetch the user's plan from DB on mount
+  useEffect(() => {
+    getUserAccount().then((user) => {
+      setUserPlan(user?.plan || "FREE");
+    });
+  }, []);
+
   const handleDeployTheme = async () => {
-    if (!isLoaded || !isSignedIn) {
+    if (!userPlan || userPlan === "FREE") {
       router.push("/sign-up");
       return;
     }
@@ -182,7 +197,7 @@ export default function PreviewPage({ params }: PreviewPageProps) {
     if (result.success) {
       router.push("/builder");
     } else {
-      router.push("/sign-up");
+      router.push("/pricing?error=unauthorized");
     }
 
     setIsDeploying(false);
@@ -232,43 +247,76 @@ export default function PreviewPage({ params }: PreviewPageProps) {
   return (
     <div className="relative min-h-screen bg-white dark:bg-[#0A0A0A]">
 
-      {/* THE SMART DYNAMIC ISLAND (+X, +Y Quadrant, Larger Size) */}
+      {/* FLOATING ISLAND — top-right */}
       <div
         onMouseEnter={() => setIsHovering(true)}
         onMouseLeave={() => {
           setIsHovering(false);
           setIsVisible(true);
         }}
-        // 👇 FIX: Positioned at top-[15vh] right-[10vw], increased gap and padding (p-3)
-        className={`fixed top-[15vh] right-[10vw] z-[100] flex items-center gap-2 p-1.5 bg-white/40 dark:bg-zinc-900/40 backdrop-blur-md border border-gray-200/60 dark:border-zinc-800/60 rounded-full shadow-md transition-all duration-700 ease-in-out ${isVisible
+        className={`fixed top-[12vh] right-[5vw] z-[100] flex items-center gap-3 p-2 bg-white/50 dark:bg-zinc-900/50 backdrop-blur-xl border border-gray-200/70 dark:border-zinc-700/70 rounded-full shadow-xl transition-all duration-700 ease-in-out ${isVisible
           ? "opacity-100 translate-y-0 scale-100"
-          // 👇 FIX: Floats UPWARDS (-translate-y-8) when hiding
           : "opacity-0 -translate-y-8 scale-95 pointer-events-none"
           }`}
       >
-
+        {/* Back to Gallery */}
         <Link
           href="/templates"
-          // 👇 FIX: Increased text-base, larger px-6 py-3 padding
-          className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-gray-700/80 dark:text-gray-300/80 bg-white/20 dark:bg-zinc-900/20 rounded-full opacity-55 hover:opacity-100 hover:bg-white/85 dark:hover:bg-zinc-800/85 hover:scale-105 transition-all duration-200 cursor-pointer"
+          className="flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-gray-700/80 dark:text-gray-300/80 bg-white/30 dark:bg-zinc-800/30 rounded-full hover:opacity-100 hover:bg-white dark:hover:bg-zinc-800 hover:scale-105 hover:shadow-md transition-all duration-200 cursor-pointer"
         >
-          {/* 👇 FIX: Larger w-5 h-5 Icon */}
-          <ArrowLeft className="w-3 h-3" /> Back to Gallery
+          <ArrowLeft className="w-4 h-4" /> Back to Gallery
         </Link>
 
-        {/* 👇 FIX: Taller divider line (h-8) */}
-        <div className="w-px h-4 bg-gray-300/60 dark:bg-zinc-700/60"></div>
+        {/* ── HINT BULB — reassuring tooltip for new users ── */}
+        <div className="relative group/hint flex items-center">
+          <button
+            type="button"
+            aria-label="Preview tip"
+            className="flex items-center justify-center w-9 h-9 rounded-full bg-amber-400/20 dark:bg-amber-400/10 border border-amber-400/30 text-amber-500 hover:bg-amber-400/30 hover:scale-110 hover:shadow-md hover:shadow-amber-400/20 transition-all duration-200 cursor-default"
+          >
+            <Lightbulb className="w-4 h-4 fill-amber-400/40" />
+          </button>
 
-        <button
-          type="button"
-          onClick={handleDeployTheme}
-          disabled={isDeploying}
-          // 👇 FIX: Increased text-base, larger px-8 py-3 padding
-          className="flex items-center gap-1.5 px-3.5 py-1.5 bg-violet-600/50 text-white/85 text-xs font-semibold rounded-full opacity-55 hover:opacity-100 hover:bg-violet-600/90 hover:scale-105 transition-all duration-200 shadow-sm shadow-violet-600/20 cursor-pointer disabled:cursor-not-allowed"
-        >
-          {/* 👇 FIX: Larger w-5 h-5 Icon */}
-          <CheckCircle2 className="w-3 h-3" /> {isDeploying ? "Deploying..." : "Deploy this Theme"}
-        </button>
+          {/* Tooltip — appears below the bulb on hover */}
+          <div className="pointer-events-none absolute top-[calc(100%+12px)] right-0 w-72 opacity-0 translate-y-1 group-hover/hint:opacity-100 group-hover/hint:translate-y-0 transition-all duration-300 z-50">
+            {/* Arrow */}
+            <div className="absolute -top-1.5 right-3.5 w-3 h-3 bg-zinc-900 dark:bg-zinc-800 border-l border-t border-zinc-700/60 rotate-45" />
+            <div className="bg-zinc-900 dark:bg-zinc-800 border border-zinc-700/60 rounded-2xl p-4 shadow-2xl">
+              <p className="text-[11px] font-black text-amber-400 uppercase tracking-widest mb-1.5">💡 Don&apos;t stress the empty fields</p>
+              <p className="text-xs text-zinc-300 leading-relaxed">
+                Only what you&apos;ve <span className="text-white font-semibold">saved, filled in, and shared</span> will appear in your live portfolio. Unfamiliar sections? Leave them blank — they simply won&apos;t render. Your portfolio only shows what you actually have.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Hide divider + button until plan is loaded — prevents flash */}
+        {userPlan !== "LOADING" && (
+          <>
+            <div className="w-px h-6 bg-gray-300/70 dark:bg-zinc-600/70" />
+
+            {/* ── DEPLOY BUTTON — locked for free users on premium templates ── */}
+            {isLocked ? (
+              // LOCKED: Gold "Upgrade to Unlock" → /pricing
+              <Link
+                href="/pricing"
+                className="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-amber-500 to-yellow-400 text-black text-sm font-black rounded-full hover:from-amber-400 hover:to-yellow-300 hover:scale-105 hover:shadow-lg hover:shadow-amber-500/30 transition-all duration-200 cursor-pointer uppercase tracking-wide"
+              >
+                <Lock className="w-4 h-4" /> Upgrade to Unlock
+              </Link>
+            ) : (
+              // UNLOCKED: Normal violet "Deploy this Theme" button
+              <button
+                type="button"
+                onClick={handleDeployTheme}
+                disabled={isDeploying}
+                className="flex items-center gap-2 px-6 py-2.5 bg-violet-600 text-white text-sm font-bold rounded-full hover:bg-violet-500 hover:scale-105 hover:shadow-lg hover:shadow-violet-600/40 transition-all duration-200 cursor-pointer disabled:cursor-not-allowed disabled:opacity-70"
+              >
+                <CheckCircle2 className="w-4 h-4" /> {isDeploying ? "Deploying..." : "Deploy this Theme"}
+              </button>
+            )}
+          </>
+        )}
       </div>
 
       <div className="pt-0">

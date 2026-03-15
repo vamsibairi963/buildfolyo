@@ -397,8 +397,20 @@ export async function getPortfolioByUsername(username: string) {
     // If they claimed a username but never clicked "Save" in the builder yet
     if (!portfolio) return null;
 
+    // Extract subscription details to enforce Pro Subdomains!
+    const now = new Date();
+    const isPro = (user.plan === "PRO" || user.plan === "DEVELOPER") && 
+                  !!user.subscriptionDetails?.expiresAt && 
+                  new Date(user.subscriptionDetails.expiresAt) > now;
+
+    const payload = {
+      ...portfolio,
+      userPlan: user.plan || "FREE",
+      isPro
+    };
+
     // Return the clean data to the public web page
-    return JSON.parse(JSON.stringify(portfolio));
+    return JSON.parse(JSON.stringify(payload));
   } catch (error) {
     console.error("Error fetching public portfolio:", error);
     return null;
