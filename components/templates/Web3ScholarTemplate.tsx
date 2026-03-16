@@ -101,7 +101,7 @@ export default function Web3ScholarTemplate({ data }: { data: any }) {
                                         </div>
                                     </div>
                                     <p className="text-white/35 text-xs leading-relaxed mb-3">{p.desc}</p>
-                                    <div className="flex flex-wrap gap-2">{p.tech?.map((t: string, j: number) => <span key={j} className="text-[10px] border border-[#00FFFF]/20 text-[#00FFFF]/50 px-2 py-0.5 rounded-full">{t}</span>)}</div>
+                                    <div className="flex flex-wrap gap-2">{p.tech?.map((t: string, j: number) => <span key={t?.id || j} className="text-[10px] border border-[#00FFFF]/20 text-[#00FFFF]/50 px-2 py-0.5 rounded-full">{t}</span>)}</div>
                                 </motion.div>
                             ))}
                         </div>

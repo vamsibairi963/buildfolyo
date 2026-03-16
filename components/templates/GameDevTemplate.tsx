@@ -82,7 +82,7 @@ export default function GameDevTemplate({ data }: { data: any }) {
                                         </div>
                                     </div>
                                     <p className="text-white/40 text-xs leading-relaxed mb-3">{p.desc}</p>
-                                    <div className="flex flex-wrap gap-1.5">{p.tech?.map((t: string, j: number) => <span key={j} className="text-[10px] text-[#00FF41]/50 border border-[#00FF41]/20 px-1.5 py-0.5">{t}</span>)}</div>
+                                    <div className="flex flex-wrap gap-1.5">{p.tech?.map((t: string, j: number) => <span key={t?.id || j} className="text-[10px] text-[#00FF41]/50 border border-[#00FF41]/20 px-1.5 py-0.5">{t}</span>)}</div>
                                 </motion.div>
                             ))}
                         </div>

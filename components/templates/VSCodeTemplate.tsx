@@ -185,7 +185,7 @@ export default function VSCodeTemplate({ data }: { data: any }) {
             </button>
 
             {/* Run Button space */}
-            <div className="flex items-center px-4 gap-4 hidden sm:flex text-[#858585] shrink-0">
+            <div className="hidden sm:flex items-center px-4 gap-4 text-[#858585] shrink-0">
               <Play className="w-4 h-4 hover:text-white cursor-pointer" />
               <span className="text-xs border border-[#333333] px-2 py-0.5 rounded flex items-center gap-1 hover:text-white cursor-pointer">
                 <CheckCheck className="w-3 h-3" /> Prettier

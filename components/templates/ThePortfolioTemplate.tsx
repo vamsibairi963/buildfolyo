@@ -118,7 +118,7 @@ export default function ThePortfolioTemplate({ data }: { data: any }) {
                                 </div>
                                 <h3 className="font-black text-gray-900 mb-2">{p.title}</h3>
                                 <p className="text-gray-500 text-sm leading-relaxed mb-3">{p.desc}</p>
-                                <div className="flex flex-wrap gap-2">{p.tech?.map((t: string, j: number) => <span key={j} className="text-xs bg-gray-100 text-gray-600 px-2.5 py-1 rounded-lg font-semibold">{t}</span>)}</div>
+                                <div className="flex flex-wrap gap-2">{p.tech?.map((t: string, j: number) => <span key={t?.id || j} className="text-xs bg-gray-100 text-gray-600 px-2.5 py-1 rounded-lg font-semibold">{t}</span>)}</div>
                             </motion.div>
                         ))}
                     </div>

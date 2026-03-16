@@ -133,7 +133,7 @@ export default function Hero() {
               </Link>
               
               <Link
-                href="/templates"
+                href="/docs"
                 className="w-full sm:w-auto px-8 py-4 bg-[#050505] text-gray-300 text-sm font-bold uppercase tracking-widest rounded-xl hover:bg-white/5 hover:text-white transition-colors border border-white/10 flex items-center justify-center gap-2 shadow-inner"
               >
                 <LayoutTemplate className="w-4 h-4" /> Go to Documentation

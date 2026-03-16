@@ -10,7 +10,16 @@ export async function POST(req: Request) {
     }
 
     const body = await req.json();
-    const { plan } = body; 
+    const { plan, phoneNumber } = body;
+
+    // Validate phone — Cashfree requires a 10-digit Indian mobile number
+    const cleanPhone = (phoneNumber || "").toString().replace(/\s+/g, "");
+    if (!/^\d{10}$/.test(cleanPhone)) {
+      return NextResponse.json(
+        { error: "A valid 10-digit phone number is required." },
+        { status: 400 }
+      );
+    }
 
     const planConfig = getCashfreePlanConfig(plan);
     if (!planConfig) {
@@ -24,19 +33,19 @@ export async function POST(req: Request) {
       (email) => email.id === user.primaryEmailAddressId
     )?.emailAddress || "developer@buildfolyo.in";
 
-    const customerName = user.firstName 
-      ? `${user.firstName} ${user.lastName || ""}`.trim() 
-      : "buildfolyo.comeloper";
+    const customerName = user.firstName
+      ? `${user.firstName} ${user.lastName || ""}`.trim()
+      : "Buildfolyo Developer";
 
     const request = {
-      order_amount: planConfig.amount, 
+      order_amount: planConfig.amount,
       order_currency: "INR",
       order_id: orderId,
       customer_details: {
-        customer_id: user.id, 
+        customer_id: user.id,
         customer_name: customerName,
         customer_email: primaryEmail,
-        customer_phone: "9999999999", 
+        customer_phone: cleanPhone, // ✅ dynamic — from pre-checkout modal
       },
       order_meta: {
         return_url: `${requestOrigin}/pricing?order_id={order_id}`,

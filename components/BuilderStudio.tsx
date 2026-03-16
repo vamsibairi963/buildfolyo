@@ -1,12 +1,12 @@
 "use client";
 
 import { savePortfolio, getPortfolio } from "@/lib/actions/user.actions";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   User, Code, Code2, FolderGit2, Globe, Save, Plus, Trash2,
-  Github, ExternalLink, ArrowLeft, X, GripVertical,
+  Github, ExternalLink, ArrowLeft, ArrowRight, X, GripVertical,
   Wand2, LayoutTemplate, Briefcase, GraduationCap, MoreHorizontal
 } from "lucide-react";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
@@ -259,6 +259,16 @@ const TEMPLATE_REGISTRY: Record<string, any> = {
   "scrolly-teller": ScrollyTellerTemplate,
 };
 
+// ─── Wizard Tab Order ────────────────────────────────────────────────────────
+const TAB_ORDER = ["personal", "skills", "projects", "socials", "more"] as const;
+const TAB_LABELS: Record<string, string> = {
+  personal: "Profile",
+  skills:   "Stack",
+  projects: "Work",
+  socials:  "Links",
+  more:     "More",
+};
+
 const hasValue = (value: any) => typeof value === "string" && value.trim().length > 0;
 
 const normalizeExperience = (experience: any[] = []) =>
@@ -316,6 +326,7 @@ const INITIAL_DATA = {
 };
 
 export default function BuilderStudio() {
+  const sidebarScrollRef = useRef<HTMLDivElement>(null);
   const [activeTab, setActiveTab] = useState("personal");
   const [activeMoreTab, setActiveMoreTab] = useState("education"); 
   
@@ -372,87 +383,123 @@ export default function BuilderStudio() {
   const addSkill = (e: any) => {
     if (e.key === "Enter" && skillInput.trim() !== "") {
       e.preventDefault();
-      if (!userData.skills.includes(skillInput.trim())) {
-        setUserData({ ...userData, skills: [...userData.skills, skillInput.trim()] });
-      }
+      setUserData((prev) => {
+        if (prev.skills.includes(skillInput.trim())) return prev;
+        return { ...prev, skills: [...prev.skills, skillInput.trim()] };
+      });
       setSkillInput("");
     }
   };
 
   const removeSkill = (skillToRemove: string) => {
-    setUserData({ ...userData, skills: userData.skills.filter((skill) => skill !== skillToRemove) });
+    setUserData((prev) => ({ ...prev, skills: prev.skills.filter((skill) => skill !== skillToRemove) }));
   };
 
-  // 👇 FIX 1: Active Real-time updates. Adding pre-filled placeholder data so it instantly shows up in the preview!
+  // ✅ Instant Preview: Uses functional setState to always read LATEST state
   const addProject = () => {
-    setUserData({
-      ...userData,
-      projects: [...userData.projects, { id: `proj-${Date.now()}`, title: "New Project", desc: "Project description...", tech: ["React", "Next.js"], link: "", github: "" }]
-    });
+    setUserData((prev) => ({
+      ...prev,
+      projects: [
+        ...prev.projects,
+        { id: `proj-${Date.now()}-${Math.random().toString(36).substr(2, 5)}`, title: "New Project", desc: "Project description...", tech: ["React", "Next.js"], link: "", github: "" }
+      ]
+    }));
   };
 
   const updateProject = (index: number, field: string, value: any) => {
-    const newProjects: any = [...userData.projects];
-    if (field === "tech") newProjects[index][field] = value.split(",").map((t: string) => t.trim());
-    else newProjects[index][field] = value;
-    setUserData({ ...userData, projects: newProjects });
+    setUserData((prev) => {
+      const newProjects: any[] = prev.projects.map((p, i) => {
+        if (i !== index) return p;
+        if (field === "tech") return { ...p, [field]: value.split(",").map((t: string) => t.trim()) };
+        return { ...p, [field]: value };
+      });
+      return { ...prev, projects: newProjects };
+    });
   };
 
   const removeProject = (index: number) => {
-    const newProjects = userData.projects.filter((_, i) => i !== index);
-    setUserData({ ...userData, projects: newProjects });
+    setUserData((prev) => ({ ...prev, projects: prev.projects.filter((_, i) => i !== index) }));
   };
 
-  // 👇 FIX 1: Pre-filled placeholder data for active previews
+  // ✅ Instant Preview: Functional setState prevents stale closures
   const addExperience = () => {
-    setUserData({
-      ...userData,
+    setUserData((prev) => ({
+      ...prev,
       experience: [
-        ...(userData.experience || []),
-        { company: "New Company", role: "Your Role", duration: "2024 - Present", location: "City, Country", description: "Describe your responsibilities and achievements..." },
+        ...(prev.experience || []),
+        { id: `exp-${Date.now()}-${Math.random().toString(36).substr(2, 5)}`, company: "New Company", role: "Your Role", duration: "2024 - Present", location: "City, Country", description: "Describe your responsibilities and achievements..." },
       ],
-    });
+    }));
   };
 
   const updateExperience = (index: number, field: string, value: string) => {
-    const newExperience = [...(userData.experience || [])];
-    newExperience[index] = { ...(newExperience[index] || {}), [field]: value };
-    setUserData({ ...userData, experience: newExperience });
-  };
-
-  const removeExperience = (index: number) => {
-    const newExperience = (userData.experience || []).filter((_: any, i: number) => i !== index);
-    setUserData({ ...userData, experience: newExperience });
-  };
-
-  // 👇 FIX 1: Pre-filled placeholder data for active previews
-  const addEducation = () => {
-    setUserData({
-      ...userData,
-      education: [
-        ...(userData.education || []),
-        { school: "University Name", degree: "Field of Study", duration: "2020 - 2024", location: "City, Country" },
-      ],
+    setUserData((prev) => {
+      const newExperience = (prev.experience || []).map((item: any, i: number) =>
+        i === index ? { ...item, [field]: value } : item
+      );
+      return { ...prev, experience: newExperience };
     });
   };
 
+  const removeExperience = (index: number) => {
+    setUserData((prev) => ({
+      ...prev,
+      experience: (prev.experience || []).filter((_: any, i: number) => i !== index),
+    }));
+  };
+
+  // ✅ Instant Preview: Functional setState prevents stale closures
+  const addEducation = () => {
+    setUserData((prev) => ({
+      ...prev,
+      education: [
+        ...(prev.education || []),
+        { id: `edu-${Date.now()}-${Math.random().toString(36).substr(2, 5)}`, school: "University Name", degree: "Field of Study", duration: "2020 - 2024", location: "City, Country" },
+      ],
+    }));
+  };
+
   const updateEducation = (index: number, field: string, value: string) => {
-    const newEducation = [...(userData.education || [])];
-    newEducation[index] = { ...(newEducation[index] || {}), [field]: value };
-    setUserData({ ...userData, education: newEducation });
+    setUserData((prev) => {
+      const newEducation = (prev.education || []).map((item: any, i: number) =>
+        i === index ? { ...item, [field]: value } : item
+      );
+      return { ...prev, education: newEducation };
+    });
   };
 
   const removeEducation = (index: number) => {
-    const newEducation = (userData.education || []).filter((_: any, i: number) => i !== index);
-    setUserData({ ...userData, education: newEducation });
+    setUserData((prev) => ({
+      ...prev,
+      education: (prev.education || []).filter((_: any, i: number) => i !== index),
+    }));
+  };
+
+  // ─── Wizard Navigation ──────────────────────────────────────────────────
+  const handleNext = () => {
+    const idx = TAB_ORDER.indexOf(activeTab as any);
+    if (idx < TAB_ORDER.length - 1) {
+      setActiveTab(TAB_ORDER[idx + 1]);
+      sidebarScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const handlePrev = () => {
+    const idx = TAB_ORDER.indexOf(activeTab as any);
+    if (idx > 0) {
+      setActiveTab(TAB_ORDER[idx - 1]);
+      sidebarScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+    }
   };
 
   const handleDragEnd = (result: any) => {
     if (!result.destination) return;
-    const items = Array.from(userData.projects);
-    const [reorderedItem] = items.splice(result.source.index, 1);
-    items.splice(result.destination.index, 0, reorderedItem);
-    setUserData({ ...userData, projects: items });
+    setUserData((prev) => {
+      const items = Array.from(prev.projects);
+      const [reorderedItem] = items.splice(result.source.index, 1);
+      items.splice(result.destination.index, 0, reorderedItem);
+      return { ...prev, projects: items };
+    });
   };
 
   const handleSave = async () => {
@@ -567,7 +614,7 @@ export default function BuilderStudio() {
         </div>
 
         {/* --- MAIN SCROLLABLE CONTENT AREA --- */}
-        <div className="flex-1 overflow-y-auto p-6 md:p-8 space-y-8 custom-scrollbar relative">
+        <div ref={sidebarScrollRef} className="flex-1 overflow-y-auto p-6 md:p-8 space-y-8 custom-scrollbar relative">
 
           {activeTab === "personal" && (
             <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} className="space-y-6">
@@ -725,6 +772,49 @@ export default function BuilderStudio() {
           )}
 
         </div>
+
+        {/* ─── Wizard Navigation Footer ─────────────────────────────────── */}
+        {(() => {
+          const idx = TAB_ORDER.indexOf(activeTab as any);
+          const isFirst = idx === 0;
+          const isLast  = idx === TAB_ORDER.length - 1;
+          const nextLabel = !isLast ? TAB_LABELS[TAB_ORDER[idx + 1]] : "";
+          const prevLabel = !isFirst ? TAB_LABELS[TAB_ORDER[idx - 1]] : "";
+          return (
+            <div className="px-6 py-4 border-t border-white/5 flex items-center justify-between gap-3 bg-[#0A0A0A] shrink-0">
+              {/* Back */}
+              {!isFirst ? (
+                <button
+                  onClick={handlePrev}
+                  className="flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-zinc-400 hover:text-white hover:bg-white/[0.06] transition-all cursor-pointer"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  {prevLabel}
+                </button>
+              ) : (
+                <div /> /* spacer keeps Next right-aligned on step 1 */
+              )}
+
+              {/* Next */}
+              {!isLast && (
+                <button
+                  onClick={handleNext}
+                  className="relative flex items-center justify-center gap-2 px-6 py-3 text-sm font-bold transition-all duration-300 z-10 cursor-pointer rounded-xl overflow-hidden text-white bg-white/10 border border-white/10 shadow-md hover:bg-white/15"
+                >
+                  <span className="shrink-0">Next</span>
+                  <ArrowRight className="w-4 h-4 shrink-0" />
+                </button>
+              )}
+
+              {/* On the last step, show a subtle "You're all set" hint */}
+              {isLast && (
+                <span className="text-xs text-zinc-600 font-medium select-none">
+                  All sections filled ✦
+                </span>
+              )}
+            </div>
+          );
+        })()}
       </div>
 
       {/* ============================================== */}

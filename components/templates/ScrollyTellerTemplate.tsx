@@ -329,7 +329,7 @@ export default function ScrollyTellerTemplate({ data }: { data: any }) {
                                         </div>
                                         <p className="text-white/50 text-base leading-relaxed flex-1 mb-6">{p.desc}</p>
                                         <div className="flex flex-wrap gap-2">
-                                            {p.tech?.map((t: string, j: number) => <span key={j} className="text-xs font-bold bg-violet-500/10 text-violet-300 border border-violet-500/20 px-3 py-1.5 rounded-lg">{t}</span>)}
+                                            {p.tech?.map((t: string, j: number) => <span key={t?.id || j} className="text-xs font-bold bg-violet-500/10 text-violet-300 border border-violet-500/20 px-3 py-1.5 rounded-lg">{t}</span>)}
                                         </div>
                                     </motion.div>
                                 ))}

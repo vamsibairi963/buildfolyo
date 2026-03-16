@@ -125,7 +125,7 @@ export default function SystemAdminTemplate({ data }: { data: any }) {
                                         </div>
                                     </div>
                                     <p className="text-gray-500 text-xs leading-relaxed mb-2">{p.desc}</p>
-                                    <div className="flex flex-wrap gap-1.5">{p.tech?.map((t: string, j: number) => <span key={j} className="text-[10px] border border-[#2D3244] text-gray-400 px-1.5 py-0.5">{t}</span>)}</div>
+                                    <div className="flex flex-wrap gap-1.5">{p.tech?.map((t: string, j: number) => <span key={t?.id || j} className="text-[10px] border border-[#2D3244] text-gray-400 px-1.5 py-0.5">{t}</span>)}</div>
                                 </motion.div>
                             ))}
                         </div>

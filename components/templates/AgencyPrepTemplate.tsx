@@ -67,7 +67,7 @@ export default function AgencyPrepTemplate({ data }: { data: any }) {
                                             </div>
                                         </div>
                                         <p className="text-white/40 text-sm mb-3">{p.desc}</p>
-                                        <div className="flex flex-wrap gap-3">{p.tech?.map((t: string, j: number) => <span key={j} className="text-[11px] text-white/30 font-bold uppercase tracking-wider">{t}</span>)}</div>
+                                        <div className="flex flex-wrap gap-3">{p.tech?.map((t: string, j: number) => <span key={t?.id || j} className="text-[11px] text-white/30 font-bold uppercase tracking-wider">{t}</span>)}</div>
                                     </div>
                                 </motion.div>
                             ))}

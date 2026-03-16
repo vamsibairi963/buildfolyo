@@ -89,7 +89,7 @@ export default function ThePitchTemplate({ data }: { data: any }) {
                     <h2 className="text-4xl font-black mb-3">{p.title}</h2>
                     <p className="text-xl text-gray-500 leading-relaxed mb-6">{p.desc}</p>
                     <div className="flex flex-wrap gap-3 mb-6">
-                        {p.tech?.map((t: string, j: number) => <span key={j} className="text-sm bg-violet-50 text-violet-700 font-bold px-4 py-2 rounded-xl">{t}</span>)}
+                        {p.tech?.map((t: string, j: number) => <span key={t?.id || j} className="text-sm bg-violet-50 text-violet-700 font-bold px-4 py-2 rounded-xl">{t}</span>)}
                     </div>
                     <div className="flex gap-4">
                         {p.github && <a href={p.github} target="_blank" rel="noreferrer" className="flex items-center gap-2 border-2 border-gray-200 font-bold px-5 py-2.5 rounded-xl hover:border-gray-400"><Github className="w-4 h-4" /> Source Code</a>}
