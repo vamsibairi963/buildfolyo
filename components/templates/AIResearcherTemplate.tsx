@@ -46,10 +46,10 @@ export default function AIResearcherTemplate({ data }: { data: any }) {
                 <ModelCard title="Model Details">
                     <div className="grid grid-cols-2 gap-3 text-sm">
                         <div><p className="text-xs text-gray-400 uppercase tracking-wider mb-1">Specializations</p>
-                            <div className="flex flex-wrap gap-1.5">{data?.skills?.slice(0, 6).map((s: string, i: number) => <span key={s?.id || i} className="text-xs bg-blue-50 text-blue-700 border border-blue-100 px-2 py-0.5 rounded">{s}</span>)}</div>
+                            <div className="flex flex-wrap gap-1.5">{data?.skills?.slice(0, 6).map((s: string, i: number) => <span key={`${s}-${i}`} className="text-xs bg-blue-50 text-blue-700 border border-blue-100 px-2 py-0.5 rounded">{s}</span>)}</div>
                         </div>
                         <div><p className="text-xs text-gray-400 uppercase tracking-wider mb-1">Full Stack</p>
-                            <div className="flex flex-wrap gap-1.5">{data?.skills?.slice(6).map((s: string, i: number) => <span key={s?.id || i} className="text-xs bg-gray-100 text-gray-600 border border-gray-200 px-2 py-0.5 rounded">{s}</span>)}</div>
+                            <div className="flex flex-wrap gap-1.5">{data?.skills?.slice(6).map((s: string, i: number) => <span key={`${s}-${i + 6}`} className="text-xs bg-gray-100 text-gray-600 border border-gray-200 px-2 py-0.5 rounded">{s}</span>)}</div>
                         </div>
                     </div>
                 </ModelCard>
@@ -85,7 +85,7 @@ export default function AIResearcherTemplate({ data }: { data: any }) {
                                     </div>
                                 </div>
                                 <p className="text-xs text-gray-500 leading-relaxed mb-2">{p.desc}</p>
-                                <div className="flex flex-wrap gap-1.5">{p.tech?.map((t: string, j: number) => <span key={t?.id || j} className="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 rounded font-mono">{t}</span>)}</div>
+                                <div className="flex flex-wrap gap-1.5">{p.tech?.map((t: string, j: number) => <span key={`${t}-${j}`} className="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 rounded font-mono">{t}</span>)}</div>
                             </div>
                         ))}
                     </div>
