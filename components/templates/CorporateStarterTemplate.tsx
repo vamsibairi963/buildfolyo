@@ -61,7 +61,7 @@ export default function CorporateStarterTemplate({ data }: { data: any }) {
                 {data?.skills?.length > 0 && (
                     <Section title="Core Competencies">
                         <div className="font-sans grid grid-cols-2 md:grid-cols-3 gap-1">
-                            {data.skills.map((s: string, i: number) => <div key={s?.id || i} className="flex items-start gap-2 text-sm text-gray-700"><span className="text-gray-400 mt-0.5">▸</span>{s}</div>)}
+                            {data.skills.map((s: string, i: number) => <div key={`${s}-${i}`} className="flex items-start gap-2 text-sm text-gray-700"><span className="text-gray-400 mt-0.5">▸</span>{s}</div>)}
                         </div>
                     </Section>
                 )}

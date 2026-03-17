@@ -38,7 +38,7 @@ export default function FreelanceJuniorTemplate({ data }: { data: any }) {
                     <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="mb-14">
                         <h2 className="text-sm font-black uppercase tracking-widest text-gray-400 text-center mb-6">What I Do</h2>
                         <div className="flex flex-wrap justify-center gap-2">
-                            {data.skills.map((s: string, i: number) => <span key={s?.id || i} className="bg-white border-2 border-gray-200 text-gray-700 font-bold px-4 py-2 rounded-xl text-sm hover:border-orange-400 hover:text-orange-600 transition-colors cursor-default">{s}</span>)}
+                            {data.skills.map((s: string, i: number) => <span key={`${s}-${i}`} className="bg-white border-2 border-gray-200 text-gray-700 font-bold px-4 py-2 rounded-xl text-sm hover:border-orange-400 hover:text-orange-600 transition-colors cursor-default">{s}</span>)}
                         </div>
                     </motion.div>
                 )}
@@ -58,7 +58,7 @@ export default function FreelanceJuniorTemplate({ data }: { data: any }) {
                                         </div>
                                     </div>
                                     <p className="text-gray-500 text-sm leading-relaxed mb-3">{p.desc}</p>
-                                    <div className="flex flex-wrap gap-2">{p.tech?.map((t: string, j: number) => <span key={t?.id || j} className="text-xs bg-orange-50 text-orange-600 font-semibold px-2.5 py-1 rounded-lg">{t}</span>)}</div>
+                                    <div className="flex flex-wrap gap-2">{p.tech?.map((t: string, j: number) => <span key={`${t}-${j}`} className="text-xs bg-orange-50 text-orange-600 font-semibold px-2.5 py-1 rounded-lg">{t}</span>)}</div>
                                 </motion.div>
                             ))}
                         </div>

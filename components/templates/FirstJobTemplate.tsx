@@ -43,7 +43,7 @@ export default function FirstJobTemplate({ data }: { data: any }) {
                             <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
                                 <h2 className="text-xs font-black uppercase tracking-widest text-gray-400 mb-3">Skills</h2>
                                 <div className="flex flex-wrap gap-1.5">
-                                    {data.skills.map((s: string, i: number) => <span key={s?.id || i} className="text-xs bg-blue-50 text-blue-700 font-semibold px-2.5 py-1 rounded-lg">{s}</span>)}
+                                    {data.skills.map((s: string, i: number) => <span key={`${s}-${i}`} className="text-xs bg-blue-50 text-blue-700 font-semibold px-2.5 py-1 rounded-lg">{s}</span>)}
                                 </div>
                             </motion.div>
                         )}
@@ -92,7 +92,7 @@ export default function FirstJobTemplate({ data }: { data: any }) {
                                                 </div>
                                             </div>
                                             <p className="text-gray-500 text-xs leading-relaxed mb-1.5">{p.desc}</p>
-                                            <div className="flex flex-wrap gap-1.5">{p.tech?.map((t: string, j: number) => <span key={t?.id || j} className="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 rounded font-medium">{t}</span>)}</div>
+                                            <div className="flex flex-wrap gap-1.5">{p.tech?.map((t: string, j: number) => <span key={`${t}-${j}`} className="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 rounded font-medium">{t}</span>)}</div>
                                         </div>
                                     ))}
                                 </div>

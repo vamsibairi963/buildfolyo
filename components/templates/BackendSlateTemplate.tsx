@@ -112,7 +112,7 @@ export default function BackendSlateTemplate({ data }: { data: any }) {
                                         </div>
                                     </div>
                                     <p className="text-slate-500 text-xs mb-3 leading-relaxed">{p.desc}</p>
-                                    <div className="flex flex-wrap gap-1.5">{p.tech?.map((t: string, j: number) => <span key={t?.id || j} className="text-[10px] border border-slate-700 px-2 py-0.5 text-slate-400 font-mono">{t}</span>)}</div>
+                                    <div className="flex flex-wrap gap-1.5">{p.tech?.map((t: string, j: number) => <span key={`${t}-${j}`} className="text-[10px] border border-slate-700 px-2 py-0.5 text-slate-400 font-mono">{t}</span>)}</div>
                                 </motion.div>
                             ))}
                         </div>

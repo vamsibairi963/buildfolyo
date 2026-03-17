@@ -192,7 +192,7 @@ export default function DynamicGradientTemplate({ data }: { data: any }) {
                                     </div>
                                     <p className="text-white/45 text-sm leading-relaxed flex-1 mb-4">{p.desc}</p>
                                     <div className="flex flex-wrap gap-2">
-                                        {p.tech?.map((t: string, j: number) => <span key={t?.id || j} className="text-[11px] font-bold bg-cyan-500/10 text-cyan-300/70 border border-cyan-500/20 px-2.5 py-1 rounded-lg">{t}</span>)}
+                                        {p.tech?.map((t: string, j: number) => <span key={`${t}-${j}`} className="text-[11px] font-bold bg-cyan-500/10 text-cyan-300/70 border border-cyan-500/20 px-2.5 py-1 rounded-lg">{t}</span>)}
                                     </div>
                                 </motion.div>
                             </Reveal>

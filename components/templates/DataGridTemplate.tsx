@@ -65,7 +65,7 @@ export default function DataGridTemplate({ data }: { data: any }) {
                         <div className="overflow-x-auto">
                             <table className="w-full text-xs border-collapse">
                                 <thead><tr className="border-b border-gray-200">{["role", "company", "duration"].map(h => <th key={h} className="text-left py-1 pr-6 text-gray-500 font-normal">{h}</th>)}</tr></thead>
-                                <tbody>{data.experience.map((j: any, i: number) => <tr key={j?.id || i} className="border-b border-gray-100"><td className="py-1 pr-6 text-blue-600">{j.role}</td><td className="py-1 pr-6">{j.company}</td><td className="py-1 text-gray-500">{j.duration}</td></tr>)}</tbody>
+                                <tbody>{data.experience.map((j: any, i: number) => <tr key={`${j.role}-${i}`} className="border-b border-gray-100"><td className="py-1 pr-6 text-blue-600">{j.role}</td><td className="py-1 pr-6">{j.company}</td><td className="py-1 text-gray-500">{j.duration}</td></tr>)}</tbody>
                             </table>
                         </div>
                     }>

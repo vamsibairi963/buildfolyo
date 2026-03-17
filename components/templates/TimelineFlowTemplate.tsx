@@ -58,7 +58,7 @@ export default function TimelineFlowTemplate({ data }: { data: any }) {
                 {/* Skills */}
                 {data?.skills?.length > 0 && (
                     <div className="flex flex-wrap gap-2 justify-center mb-12">
-                        {data.skills.map((s: string, i: number) => <span key={s?.id || i} className="text-sm bg-white border border-gray-200 text-gray-600 px-4 py-1.5 rounded-full hover:border-gray-400 hover:text-gray-900 transition-colors cursor-default">{s}</span>)}
+                        {data.skills.map((s: string, i: number) => <span key={`${s}-${i}`} className="text-sm bg-white border border-gray-200 text-gray-600 px-4 py-1.5 rounded-full hover:border-gray-400 hover:text-gray-900 transition-colors cursor-default">{s}</span>)}
                     </div>
                 )}
 
@@ -86,7 +86,7 @@ export default function TimelineFlowTemplate({ data }: { data: any }) {
                                         <p className="text-sm font-medium text-gray-500 mb-0.5">{entry.sub}</p>
                                         <p className="text-xs text-gray-400 mb-2">{entry.date}</p>
                                         {entry.desc && <p className="text-sm text-gray-500 leading-relaxed">{entry.desc}</p>}
-                                        {entry.tech?.length && <div className="flex flex-wrap gap-1.5 mt-2">{entry.tech.map((t, j) => <span key={t?.id || j} className="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full">{t}</span>)}</div>}
+                                        {entry.tech?.length && <div className="flex flex-wrap gap-1.5 mt-2">{entry.tech.map((t, j) => <span key={`${t}-${j}`} className="text-[10px] bg-gray-100 text-gray-500 px-2 py-0.5 rounded-full">{t}</span>)}</div>}
                                     </div>
                                 </div>
                             </motion.div>

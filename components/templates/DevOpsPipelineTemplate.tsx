@@ -114,7 +114,7 @@ export default function DevOpsPipelineTemplate({ data }: { data: any }) {
                                         </div>
                                     </div>
                                     <p className="text-[#8B949E] text-xs leading-relaxed mb-2">{p.desc}</p>
-                                    <div className="flex flex-wrap gap-1.5">{p.tech?.map((t: string, j: number) => <span key={t?.id || j} className="text-[10px] border border-[#30363D] px-2 py-0.5 text-[#8B949E]">{t}</span>)}</div>
+                                    <div className="flex flex-wrap gap-1.5">{p.tech?.map((t: string, j: number) => <span key={`${t}-${j}`} className="text-[10px] border border-[#30363D] px-2 py-0.5 text-[#8B949E]">{t}</span>)}</div>
                                 </motion.div>
                             ))}
                         </div>

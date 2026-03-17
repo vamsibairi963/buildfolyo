@@ -199,7 +199,7 @@ export default function SwissArchitectTemplate({ data }: { data: any }) {
                                     </div>
                                     <p className="text-black/45 text-sm leading-relaxed mb-4">{p.desc}</p>
                                     <div className="flex flex-wrap gap-2">
-                                        {p.tech?.map((t: string, j: number) => <span key={t?.id || j} className="text-[10px] font-black uppercase tracking-wider border border-black/15 px-2.5 py-1 text-black/50">{t}</span>)}
+                                        {p.tech?.map((t: string, j: number) => <span key={`${t}-${j}`} className="text-[10px] font-black uppercase tracking-wider border border-black/15 px-2.5 py-1 text-black/50">{t}</span>)}
                                     </div>
                                 </GridCell>
                             </Reveal>

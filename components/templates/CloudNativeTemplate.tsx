@@ -115,7 +115,7 @@ export default function CloudNativeTemplate({ data }: { data: any }) {
                                     </div>
                                 </div>
                                 <p className="text-[#8892A4] text-xs leading-relaxed mb-3">{p.desc}</p>
-                                <div className="flex flex-wrap gap-1.5">{p.tech?.map((t: string, j: number) => <span key={t?.id || j} className="text-[10px] bg-[#FF9900]/10 border border-[#FF9900]/20 text-[#FF9900] px-2 py-0.5 rounded font-mono">{t}</span>)}</div>
+                                <div className="flex flex-wrap gap-1.5">{p.tech?.map((t: string, j: number) => <span key={`${t}-${j}`} className="text-[10px] bg-[#FF9900]/10 border border-[#FF9900]/20 text-[#FF9900] px-2 py-0.5 rounded font-mono">{t}</span>)}</div>
                             </motion.div>
                         ))}
                     </div>

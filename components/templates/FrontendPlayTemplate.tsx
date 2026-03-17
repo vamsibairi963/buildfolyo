@@ -102,7 +102,7 @@ export default function FrontendPlayTemplate({ data }: { data: any }) {
                                     <h3 className="font-black text-gray-900 mb-1">{p.title}</h3>
                                     <p className="text-gray-500 text-xs leading-relaxed mb-3">{p.desc}</p>
                                     <div className="flex flex-wrap gap-1.5">
-                                        {p.tech?.map((t: string, j: number) => <span key={t?.id || j} className="text-[10px] font-bold px-2 py-0.5 rounded-full" style={{ backgroundColor: `${COLORS[(i + j) % COLORS.length]}20`, color: COLORS[(i + j) % COLORS.length] }}>{t}</span>)}
+                                        {p.tech?.map((t: string, j: number) => <span key={`${t}-${j}`} className="text-[10px] font-bold px-2 py-0.5 rounded-full" style={{ backgroundColor: `${COLORS[(i + j) % COLORS.length]}20`, color: COLORS[(i + j) % COLORS.length] }}>{t}</span>)}
                                     </div>
                                 </TiltCard>
                             ))}

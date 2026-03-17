@@ -51,7 +51,7 @@ export default function TheInternTemplate({ data }: { data: any }) {
                     <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="mb-8">
                         <div className="flex items-center gap-2 mb-4"><Star className="w-4 h-4 text-sky-500" /><h2 className="font-black uppercase tracking-widest text-xs text-gray-400">Skills & Technologies</h2></div>
                         <div className="flex flex-wrap gap-2">
-                            {data.skills.map((s: string, i: number) => <span key={s?.id || i} className="bg-sky-50 border border-sky-200 text-sky-700 font-semibold text-sm px-3 py-1.5 rounded-xl hover:bg-sky-100 transition-colors cursor-default">{s}</span>)}
+                            {data.skills.map((s: string, i: number) => <span key={`${s}-${i}`} className="bg-sky-50 border border-sky-200 text-sky-700 font-semibold text-sm px-3 py-1.5 rounded-xl hover:bg-sky-100 transition-colors cursor-default">{s}</span>)}
                         </div>
                     </motion.div>
                 )}
@@ -71,7 +71,7 @@ export default function TheInternTemplate({ data }: { data: any }) {
                                         </div>
                                     </div>
                                     <p className="text-gray-500 text-sm leading-relaxed mb-3">{p.desc}</p>
-                                    <div className="flex flex-wrap gap-1.5">{p.tech?.map((t: string, j: number) => <span key={t?.id || j} className="text-xs bg-gray-100 text-gray-500 px-2 py-0.5 rounded-lg font-medium">{t}</span>)}</div>
+                                    <div className="flex flex-wrap gap-1.5">{p.tech?.map((t: string, j: number) => <span key={`${t}-${j}`} className="text-xs bg-gray-100 text-gray-500 px-2 py-0.5 rounded-lg font-medium">{t}</span>)}</div>
                                 </div>
                             ))}
                         </div>
