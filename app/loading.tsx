@@ -60,8 +60,7 @@ export default function Loading() {
               ease: "easeInOut",
               repeat: Infinity,
               repeatType: "reverse",
-            }}
-          />
+            }}/>
         </motion.svg>
 
         {/* Right: Text Column */}

@@ -21,10 +21,7 @@ const PLAN_CONFIG: Record<CashfreeCheckoutPlan, { amount: number; plan: PaidPlan
   developer: { amount: 79, plan: "DEVELOPER" },
 };
 
-export const cashfreeEnvironment =
-  process.env.NEXT_PUBLIC_CASHFREE_ENVIRONMENT === "PRODUCTION"
-    ? CFEnvironment.PRODUCTION
-    : CFEnvironment.SANDBOX;
+export const cashfreeEnvironment = CFEnvironment.PRODUCTION;
 
 export const cashfree = new Cashfree(
   cashfreeEnvironment,

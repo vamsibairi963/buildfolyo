@@ -13,7 +13,6 @@ import { motion, Variants, AnimatePresence } from "framer-motion";
 import { load } from "@cashfreepayments/cashfree-js";
 import confetti from "canvas-confetti";
 
-type CashfreeMode = "sandbox" | "production";
 
 type CreateOrderResponse = {
   order_id?: string;
@@ -126,7 +125,7 @@ function PricingContent() {
     }
   }, [searchParams, router, runCelebration, verifyOrder]);
 
-  const cashfreeMode: CashfreeMode = process.env.NEXT_PUBLIC_CASHFREE_ENVIRONMENT?.toLowerCase() === "production" ? "production" : "sandbox";
+  const cashfreeMode = "production" as const;
 
   // Opens the pre-checkout modal for the given plan (instead of going straight to Cashfree)
   const openCheckoutModal = (plan: PlanTier) => {
@@ -450,8 +449,9 @@ function PricingContent() {
           <button 
             onClick={() => router.push(isSignedIn ? "/dashboard" : "/sign-up")}
             className="w-full py-3 rounded-xl cursor-pointer text-sm font-medium text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 transition-all mb-10 flex items-center justify-center gap-2"
+            suppressHydrationWarning
           >
-            {isSignedIn ? "Go to Dashboard" : "Deploy for Free"}
+            {isLoaded ? (isSignedIn ? "Go to Dashboard" : "Deploy for Free") : "Deploy for Free"}
           </button>
 
           <div className="space-y-4 flex-1">
