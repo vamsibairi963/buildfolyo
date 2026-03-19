@@ -3,8 +3,7 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import OSMenuBar from "@/components/portfolio-blocks/Navbars/OSMenuBar";
-import OSDock from "@/components/portfolio-blocks/Footers/OSDock";
-import { TerminalSquare, Cpu, Terminal, ArrowRight, Code, Maximize2 } from "lucide-react";
+import { TerminalSquare, Cpu, Terminal, ArrowRight, Code, Maximize2, Mail, Github, Linkedin, Twitter } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
 export default function TilingOSTemplate({ data }: any) {
@@ -101,8 +100,7 @@ export default function TilingOSTemplate({ data }: any) {
         </div>
       </main>
 
-      {/* 2. DOCK */}
-      <OSDock data={data} />
+
 
       {/* --- POPUP MODAL (Active Expanded Tile) --- */}
       <AnimatePresence>
@@ -191,13 +189,36 @@ const ProfileContent = ({ data }: { data: any }) => (
       {data?.bio || "A highly optimized engineer building scalable systems and immersive interfaces."}
     </div>
 
-    {/* Leetcode & Socials mapped in profile tile */}
-    <div className="mt-auto pt-6 flex gap-4 items-center">
-      {data.socials?.leetcode && (
-        <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-yellow-500 hover:text-white transition-colors">
-          <LeetCodeIcon className="w-5 h-5" /> LeetCode
+    {/* Contact Information & Socials */}
+    <div className="mt-auto pt-6 flex flex-col gap-3">
+      <span className="text-green-400 text-xs font-bold mb-1">/* CONTACT & LINKS */</span>
+      {data?.email && (
+        <a href={`mailto:${data.email}`} className="flex items-center gap-3 text-xs font-bold uppercase tracking-widest text-cyan-500 hover:text-white transition-colors">
+          <Mail className="w-4 h-4" /> {data.email}
         </a>
       )}
+      <div className="flex flex-wrap gap-4 mt-2">
+        {data?.socials?.github && (
+          <a href={data.socials.github} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-gray-400 hover:text-white transition-colors">
+            <Github className="w-5 h-5" />
+          </a>
+        )}
+        {data?.socials?.linkedin && (
+          <a href={data.socials.linkedin} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-500 hover:text-white transition-colors">
+            <Linkedin className="w-5 h-5" />
+          </a>
+        )}
+        {data?.socials?.twitter && (
+          <a href={data.socials.twitter} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-sky-400 hover:text-white transition-colors">
+            <Twitter className="w-5 h-5" />
+          </a>
+        )}
+        {data.socials?.leetcode && (
+          <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-yellow-500 hover:text-white transition-colors">
+            <LeetCodeIcon className="w-5 h-5" />
+          </a>
+        )}
+      </div>
     </div>
   </div>
 );

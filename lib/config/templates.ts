@@ -90,7 +90,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
       "A vibrant and modern theme designed to help developers showcase their projects and skills in a compelling way.",
     themeColor: "bg-blue-100 dark:bg-blue-900 border-blue-200 text-blue-800",
     tags: ["Developer", "Modern", "Vibrant", "Projects"],
-    isPremium: true,
+    isPremium: false,
     thumbnail: "/templates/developer-preview.webp", // 👈 Here is your developer template image!
   },
   // {
@@ -222,7 +222,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "Immersive spatial computing design featuring massive frosted glass panels floating on a dark, glowing void.",
     themeColor: "bg-black border-white/10 text-white",
     tags: ["Spatial", "Glassmorphism", "Minimal", "Future"],
-    isPremium: true,
+    isPremium: false,
     thumbnail: "/templates/vision-preview.webp",
   },
   {
@@ -235,7 +235,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "The ultimate flex for serious engineers. Mimics the clean, readable aesthetic of official developer documentation (like Next.js or Stripe). Features a file-tree sidebar, code blocks, and markdown styling.",
     themeColor: "bg-white dark:bg-[#0A0A0A] border-gray-200 text-gray-900",
     tags: ["Documentation", "Minimal", "Markdown", "Clean"],
-    isPremium: true,
+    isPremium: false,
     thumbnail: "/templates/docs-preview.webp", // Placeholder
   },
   {
@@ -248,8 +248,34 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "Designed for systems engineers and Arch Linux enthusiasts. No dragging, just a mathematically perfect CSS grid with neon 2px borders, Neofetch styling, and Vim-inspired project trees.",
     themeColor: "bg-[#282a36] border-[#bd93f9] text-[#f8f8f2]",
     tags: ["Linux", "Hacker", "Monospace", "Grid"],
-    isPremium: true,
+    isPremium: false,
     thumbnail: "/templates/tiling-preview.webp",
+  },
+  {
+    id: "notion",
+    name: "The Second Brain",
+    templatefilename: "NotionTemplate.tsx",
+    sourceCodeFile: "NotionTemplate.zip",
+    category: "Professional",
+    shortDescription: "Inspired by the ultimate productivity tool.",
+    detailedDescription: "Clean, block-based layout with cover images, emoji icons, and database-style project galleries. Perfect for organized professionals and product managers.",
+    themeColor: "bg-white dark:bg-[#191919] border-gray-200 text-gray-800",
+    tags: ["Notion", "Clean", "Productivity", "Minimal"],
+    isPremium: false,
+    thumbnail: "/templates/notion-preview.webp",
+  },
+  {
+    id: "scrolly-teller",
+    name: "Scrolly Teller",
+    templatefilename: "ScrollyTellerTemplate.tsx",
+    sourceCodeFile: "ScrollyTellerTemplate.zip",
+    category: "Minimal",
+    shortDescription: "Fixed profile card left, scrollable chapters right. Text unscrambles on entry.",
+    detailedDescription: "Two-panel narrative layout: a sticky frosted profile card (with avatar initials, nav, CTAs) stays fixed on the left while Bio, Experience, Education, and Projects scroll as rich chapters on the right. Every text heading has a hacker-style unscramble animation as it enters the viewport.",
+    themeColor: "bg-[#06060E] border-white/10 text-white",
+    tags: ["Narrative", "Sticky", "Scramble", "Dark"],
+    isPremium: true,
+    thumbnail: "/templates/scrolly-teller.webp",
   },
   {
     id: "bento-os",
@@ -304,18 +330,19 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     isPremium: true,
     thumbnail: "/templates/ai-preview.webp",
   },
+  
   {
-    id: "notion",
-    name: "The Second Brain",
-    templatefilename: "NotionTemplate.tsx",
-    sourceCodeFile: "NotionTemplate.zip",
-    category: "Professional",
-    shortDescription: "Inspired by the ultimate productivity tool.",
-    detailedDescription: "Clean, block-based layout with cover images, emoji icons, and database-style project galleries. Perfect for organized professionals and product managers.",
-    themeColor: "bg-white dark:bg-[#191919] border-gray-200 text-gray-800",
-    tags: ["Notion", "Clean", "Productivity", "Minimal"],
-    isPremium: false,
-    thumbnail: "/templates/notion-preview.webp",
+    id: "magnetic-flow",
+    name: "Magnetic Flow",
+    templatefilename: "MagneticFlowTemplate.tsx",
+    sourceCodeFile: "MagneticFlowTemplate.zip",
+    category: "Creative",
+    shortDescription: "Every button, pill, and card magnetically pulls toward your cursor.",
+    detailedDescription: "Physics-based UI where every interactive element — hero buttons, skill pills, tech tags, social links, and project cards — uses useMotionValue + useSpring to pull toward the user's cursor and snap back on mouse leave. Tactile and satisfying.",
+    themeColor: "bg-[#08080F] border-white/10 text-white",
+    tags: ["Magnetic", "Physics", "Interactive", "Dark"],
+    isPremium: true,
+    thumbnail: "/templates/magnetic-flow.webp",
   },
   {
     id: "receipt",
@@ -422,7 +449,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "The trendy bento layout, evolved. Features tiles that react to mouse movement or mobile tilt with hardware-accelerated 3D lift effects.",
     themeColor: "bg-zinc-100 dark:bg-black border-zinc-200 text-black dark:text-white",
     tags: ["3D", "Bento", "Interactive", "Premium"],
-    isPremium: true,
+    isPremium: false,
     thumbnail: "/templates/bento3d-preview.webp",
   },
   {
@@ -448,7 +475,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "Treat your career like a feature story in a premium magazine. Minimalist, massive typography, and smooth horizontal project galleries.",
     themeColor: "bg-[#FAF9F6] border-black text-[#1A1A1A]",
     tags: ["Magazine", "Typography", "Horizontal Scroll", "Clean"],
-    isPremium: true,
+    isPremium: false,
     thumbnail: "/templates/vogue-preview.webp",
   },
   {
@@ -461,7 +488,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "Your projects are presented as physical Polaroid photos. Users can swipe through them like a real stack of memories. Highly tactile.",
     themeColor: "bg-[#E5E5E5] border-white text-gray-800",
     tags: ["Tactile", "Gesture", "Nostalgic", "Minimal"],
-    isPremium: true,
+    isPremium: false,
     thumbnail: "/templates/polaroid-preview.webp",
   },
   {
@@ -474,7 +501,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "A sophisticated blend of the terminal aesthetic with high-motion decoding effects. As you scroll, your data 'compiles' onto the page.",
     themeColor: "bg-black border-green-500/20 text-green-400",
     tags: ["Motion", "Terminal", "Developer", "Interactive"],
-    isPremium: true,
+    isPremium: false,
     thumbnail: "/templates/flux-preview.webp",
   },
 
@@ -490,7 +517,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "A geometric masterpiece inspired by nature. Features hardware-accelerated hexagonal tiles that provide a unique, organic flow to your project gallery.",
     themeColor: "bg-amber-50 dark:bg-zinc-950 border-amber-200 text-amber-900 dark:text-amber-400",
     tags: ["Hexagon", "Geometric", "Unique", "Creative"],
-    isPremium: true,
+    isPremium: false,
     thumbnail: "/templates/hive-preview.webp",
   },
   {
@@ -542,7 +569,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "Maximum minimalism. A single vertical line guides the recruiter through your bio, skills, and projects in one unbroken narrative thread.",
     themeColor: "bg-white dark:bg-zinc-900 border-zinc-200 text-zinc-900",
     tags: ["Timeline", "Minimal", "Fast", "Clean"],
-    isPremium: false,
+    isPremium: true,
     thumbnail: "/templates/trace-preview.webp",
   },
   // antigravity
@@ -595,7 +622,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "Where design meets code. A beautifully warm, slightly editorial template designed specifically for front-end developers, creative technologists, and UI/UX students.",
     themeColor: "bg-[#FFF9F2] dark:bg-[#121010] border-rose-200 text-rose-600",
     tags: ["Student", "Creative", "Frontend", "UI/UX"],
-    isPremium: false,
+    isPremium: true,
     thumbnail: "/templates/creative-frontend.webp",
   },
   {
@@ -638,7 +665,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "An ultra-minimalist, high-contrast layout emphasizing typography and whitespace. Ideal for clean, distraction-free presentations of academic and professional work.",
     themeColor: "bg-white dark:bg-[#111111] border-gray-200 text-black",
     tags: ["Minimal", "Grid", "Clean"],
-    isPremium: false,
+    isPremium: true,
     thumbnail: "/templates/campus-clean.webp",
   },
   {
@@ -651,7 +678,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "A dynamic, motion-heavy template featuring a central scroll-linked timeline that elegantly connects a graduate's education, experience, and project history.",
     themeColor: "bg-neutral-50 dark:bg-neutral-950 border-indigo-200 text-indigo-500",
     tags: ["Timeline", "Creative", "Motion"],
-    isPremium: false,
+    isPremium: true,
     thumbnail: "/templates/grad-flow.webp",
   },
   {
@@ -664,7 +691,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "A sophisticated, two-column layout styled to resemble a printed academic thesis. Perfect for students with extensive writing, research papers, or deep case studies.",
     themeColor: "bg-[#fdfdfc] dark:bg-[#121212] border-amber-200 text-[#2c2c2c]",
     tags: ["Editorial", "Print", "Research"],
-    isPremium: false,
+    isPremium: true,
     thumbnail: "/templates/thesis-theme.webp",
   },
   {
@@ -677,7 +704,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "A bold, confident statement portfolio featuring massive hero typography and a beautifully simple project grid. Designed to look like a high-end creative agency portfolio.",
     themeColor: "bg-[#f3f4f6] dark:bg-[#0f1115] border-gray-300 text-gray-900",
     tags: ["Classic", "Bold", "Agency"],
-    isPremium: false,
+    isPremium: true,
     thumbnail: "/templates/alumni-simple.webp",
   },
 
@@ -694,7 +721,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "A safe, highly legible, classic CV format optimized for the web. Perfect for traditional academic contexts or standard corporate applications where clarity is paramount.",
     themeColor: "bg-white border-slate-200 text-slate-900",
     tags: ["Standard", "Classic", "CV"],
-    isPremium: false,
+    isPremium: true,
     thumbnail: "/templates/uni-standard.webp",
   },
   {
@@ -720,7 +747,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "Designed specifically for earlier-stage students who might not have extensive experience yet. Focuses on potential, core skills, and a friendly, approachable presentation.",
     themeColor: "bg-[#fafaf9] dark:bg-[#1c1917] border-orange-200 text-orange-500",
     tags: ["Simple", "Friendly", "Entry Level"],
-    isPremium: false,
+    isPremium: true,
     thumbnail: "/templates/freshman-base.webp",
   },
   {
@@ -789,7 +816,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "Bold neo-brutalist design with 4px black borders, hard drop shadows, and yellow accent. Every section is a styled code block. Clean, aggressive, and impossible to ignore.",
     themeColor: "bg-[#f5f5f0] border-black text-black",
     tags: ["Brutalist", "Monospace", "Bold", "Developer"],
-    isPremium: false,
+    isPremium: true,
     thumbnail: "/templates/code-block.webp",
   },
   {
@@ -828,7 +855,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "A git branch graph visualization of your career. Education, experience, and projects are color-coded nodes connected by a vertical branch line, with GitHub dark aesthetics throughout.",
     themeColor: "bg-[#0D1117] border-purple-500 text-white",
     tags: ["Git", "Graph", "Timeline", "Developer"],
-    isPremium: false,
+    isPremium: true,
     thumbnail: "/templates/branch-flow.webp",
   },
   {
@@ -867,7 +894,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "Red/black cyber-security aesthetic with scanline overlay. Skills are a 'threat matrix', experience is an 'operation log', and projects are 'exploits & tools'. Perfect for security engineers.",
     themeColor: "bg-black border-[#FF0040] text-[#FF0040]",
     tags: ["Security", "Hacker", "Red", "Cyber"],
-    isPremium: false,
+    isPremium: true,
     thumbnail: "/templates/bug-hunter.webp",
   },
   {
@@ -923,7 +950,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "Bold neo-brutalist portfolio with 4px black borders, hard 8px drop shadows, and yellow (#FFD600) as the primary accent. Feels like a Figma file or a Beehiiv landing page.",
     themeColor: "bg-[#F5F5F0] border-black text-black",
     tags: ["Brutalist", "Bold", "Yellow", "Figma"],
-    isPremium: false,
+    isPremium: true,
     thumbnail: "/templates/branch-flow2.webp",
   },
   {
@@ -949,7 +976,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "Maximum typographic impact. Your first name is rendered at 14vw, making an immediate impression. The rest follows in a structured editorial layout. Pure signal, zero decoration.",
     themeColor: "bg-black border-white text-white",
     tags: ["Bold", "Typography", "Black", "Minimal"],
-    isPremium: false,
+    isPremium: true,
     thumbnail: "/templates/bold-resume.webp",
   },
   {
@@ -975,7 +1002,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "Clean Apple.com-inspired aesthetic with SF-style minimal sans-serif, generous whitespace, rounded pill tags, and physics-based hover animations. Supports dark mode.",
     themeColor: "bg-white dark:bg-black border-gray-200 text-gray-900",
     tags: ["Apple", "Minimal", "Clean", "Premium"],
-    isPremium: false,
+    isPremium: true,
     thumbnail: "/templates/apple-esque.webp",
   },
   {
@@ -1044,7 +1071,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "Looks like the AWS Management Console. Identity panel with status badge, metric tiles for experience/skills/projects count, skills as cloud resource tags, and experience as deployment history.",
     themeColor: "bg-[#111827] border-[#FF9900] text-[#FF9900]",
     tags: ["Cloud", "AWS", "DevOps", "Dashboard"],
-    isPremium: false,
+    isPremium: true,
     thumbnail: "/templates/cloud-native.webp",
   },
   {
@@ -1096,7 +1123,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "The entire portfolio lives inside a pixel-accurate iPhone 15 shell complete with Dynamic Island, status bar, home indicator, and a native iOS tab bar. Skills, experience, projects, and home sections in separate tabs.",
     themeColor: "bg-gray-100 border-gray-800 text-gray-900",
     tags: ["Mobile", "iOS", "Interactive", "Creative"],
-    isPremium: false,
+    isPremium: true,
     thumbnail: "/templates/mobile-first.webp",
   },
   {
@@ -1109,7 +1136,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "GitHub Actions-inspired aesthetic. Career history is a visual pipeline with status icons (done/running/pending), skills are environment variables, and projects are workflow jobs. Dark mode.",
     themeColor: "bg-[#0D1117] border-[#238636] text-[#E6EDF3]",
     tags: ["DevOps", "CI/CD", "GitHub Actions", "Pipeline"],
-    isPremium: false,
+    isPremium: true,
     thumbnail: "/templates/devops-pipeline.webp",
   },
   {
@@ -1135,7 +1162,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "Maximum interactivity. Skills bubble to life with rainbow hover colors, project cards have 3D perspective tilt on mouse move, and every element has physics-based spring animations. Light, colorful, and joyful.",
     themeColor: "bg-[#F0F4FF] border-violet-200 text-violet-600",
     tags: ["Interactive", "Colorful", "Animations", "Frontend"],
-    isPremium: false,
+    isPremium: true,
     thumbnail: "/templates/frontend-play.webp",
   },
 
@@ -1165,7 +1192,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "Bold, stark creative agency aesthetic. Full-bleed black background, 10vw display-size name, no decorative elements whatsoever, hover-to-expand project rows, and a horizontal skills marquee. Pure creative confidence.",
     themeColor: "bg-[#0A0A0A] border-white/10 text-white",
     tags: ["Agency", "Creative", "Dark", "Bold"],
-    isPremium: false,
+    isPremium: true,
     thumbnail: "/templates/agency-starter.webp",
   },
   {
@@ -1243,7 +1270,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "All data — education, experience, and projects — is merged into a single flowing vertical timeline. Color-coded nodes (sky=education, violet=experience, rose=projects) connected by a gradient line. Clean and narrative.",
     themeColor: "bg-[#FAFAFA] border-gray-200 text-gray-900",
     tags: ["Timeline", "Flow", "Creative", "Narrative"],
-    isPremium: false,
+    isPremium: true,
     thumbnail: "/templates/timeline-flow.webp",
   },
   {
@@ -1256,7 +1283,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "The classic, proven modern portfolio layout. Sticky nav with anchor links (About, Experience, Projects), hero with CTA, skills pill grid, experience with company avatars, and a footer contact section.",
     themeColor: "bg-white border-gray-100 text-gray-900",
     tags: ["Classic", "Standard", "Complete", "Professional"],
-    isPremium: false,
+    isPremium: true,
     thumbnail: "/templates/the-portfolio.webp",
   },
   {
@@ -1269,7 +1296,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "Your portfolio rendered as an interactive slide presentation. Dot navigation bar at top, arrow navigation at bottom, and each section is its own full-screen slide (one per project). Unique, memorable, and presentation-ready.",
     themeColor: "bg-[#F8F9FA] border-gray-200 text-gray-900",
     tags: ["Presentation", "Slides", "Pitch", "Interactive"],
-    isPremium: false,
+    isPremium: true,
     thumbnail: "/templates/the-pitch.webp",
   },
 
@@ -1382,32 +1409,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     isPremium: true,
     thumbnail: "/templates/dynamic-gradient.webp",
   },
-  {
-    id: "scrolly-teller",
-    name: "Scrolly Teller",
-    templatefilename: "ScrollyTellerTemplate.tsx",
-    sourceCodeFile: "ScrollyTellerTemplate.zip",
-    category: "Minimal",
-    shortDescription: "Fixed profile card left, scrollable chapters right. Text unscrambles on entry.",
-    detailedDescription: "Two-panel narrative layout: a sticky frosted profile card (with avatar initials, nav, CTAs) stays fixed on the left while Bio, Experience, Education, and Projects scroll as rich chapters on the right. Every text heading has a hacker-style unscramble animation as it enters the viewport.",
-    themeColor: "bg-[#06060E] border-white/10 text-white",
-    tags: ["Narrative", "Sticky", "Scramble", "Dark"],
-    isPremium: true,
-    thumbnail: "/templates/scrolly-teller.webp",
-  },
-  {
-    id: "magnetic-flow",
-    name: "Magnetic Flow",
-    templatefilename: "MagneticFlowTemplate.tsx",
-    sourceCodeFile: "MagneticFlowTemplate.zip",
-    category: "Creative",
-    shortDescription: "Every button, pill, and card magnetically pulls toward your cursor.",
-    detailedDescription: "Physics-based UI where every interactive element — hero buttons, skill pills, tech tags, social links, and project cards — uses useMotionValue + useSpring to pull toward the user's cursor and snap back on mouse leave. Tactile and satisfying.",
-    themeColor: "bg-[#08080F] border-white/10 text-white",
-    tags: ["Magnetic", "Physics", "Interactive", "Dark"],
-    isPremium: true,
-    thumbnail: "/templates/magnetic-flow.webp",
-  },
+  
   
 ];
 

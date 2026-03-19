@@ -64,9 +64,9 @@ export default function FeedbackWidget() {
   return (
     <>
       {/* Floating Action Button */}
-      <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3">
+      <div className="group fixed bottom-6 right-6 z-50 flex flex-col items-center gap-3">
         {/* Tooltip that appears on hover */}
-        <div className="hidden md:flex px-3 py-1.5 bg-zinc-900 border border-zinc-700 text-zinc-300 text-xs font-bold uppercase tracking-widest rounded-lg shadow-xl opacity-0 translate-x-4 peer-hover:opacity-100 peer-hover:translate-x-0 transition-all duration-300 pointer-events-none">
+        <div className="hidden md:flex px-3 py-1.5 bg-zinc-900 border border-zinc-700 text-zinc-300 text-xs font-bold uppercase tracking-widest rounded-lg shadow-xl opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 pointer-events-none">
           Feedback
         </div>
         
@@ -74,7 +74,7 @@ export default function FeedbackWidget() {
           onClick={toggleModal}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
-          className="peer flex items-center justify-center p-4 bg-gradient-to-b from-zinc-800 to-zinc-950 border border-zinc-700 hover:border-zinc-500 text-white rounded-full shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_25px_rgba(255,255,255,0.2)] hover:scale-105 transition-all cursor-pointer ring-2 ring-white/5"
+          className="flex items-center justify-center p-4 bg-gradient-to-b from-zinc-800 to-zinc-950 border border-zinc-700 hover:border-zinc-500 text-white rounded-full shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_25px_rgba(255,255,255,0.2)] hover:scale-105 transition-all cursor-pointer ring-2 ring-white/5"
         >
           {isOpen ? <X size={24} /> : <MessageSquare size={24} />}
         </motion.button>
