@@ -22,6 +22,12 @@ const UserSchema = new Schema({
     type: [String],
     default: [],
   },
+
+  // Tracks individual template purchases (₹19 each) by template ID
+  purchasedTemplates: {
+    type: [String],
+    default: [],
+  },
   
   subscriptionDetails: {
     orderId: { type: String },

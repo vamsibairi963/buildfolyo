@@ -1,8 +1,9 @@
 import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
-// Update this path if your user action is located elsewhere
-import { getUserAccount } from "@/lib/actions/user.actions"; 
+import { getUserAccount } from "@/lib/actions/user.actions";
+import { connectToDatabase } from "@/lib/db";
+import User from "@/lib/models/User";
 
 // Initialize the Supabase Admin Client using your secret keys
 const supabase = createClient(
@@ -19,24 +20,34 @@ export async function POST(req: Request) {
     }
 
     const body = await req.json();
-    const { fileName } = body; // e.g., "folyo-developer-pro.zip"
+    const { fileName, templateId } = body; // templateId is optional (for purchased check)
 
     if (!fileName) {
       return NextResponse.json({ error: "File name is required" }, { status: 400 });
     }
 
-    // 2. Fetch User Plan from DB (The Gatekeeper)
+    // 2. Check access: DEVELOPER plan OR individually purchased
     const dbUser = await getUserAccount();
-    if (!dbUser || dbUser.plan !== "DEVELOPER") {
-      return NextResponse.json({ 
-        error: "Access Denied. Upgrade to Developer Tier to download source code." 
+
+    let hasAccess = dbUser?.plan === "DEVELOPER";
+
+    if (!hasAccess && templateId) {
+      // Check if user has individually purchased this template
+      await connectToDatabase();
+      const userDoc = await User.findOne({ clerkId: userId }).lean();
+      hasAccess = (userDoc?.purchasedTemplates || []).includes(templateId);
+    }
+
+    if (!hasAccess) {
+      return NextResponse.json({
+        error: "Access Denied. Purchase this template or upgrade to Developer.",
       }, { status: 403 });
     }
 
     // 3. Ask Supabase for a 60-second expiring URL
     const { data, error } = await supabase
       .storage
-      .from('premium-templates')
+      .from("premium-templates")
       .createSignedUrl(fileName, 60);
 
     if (error || !data) {

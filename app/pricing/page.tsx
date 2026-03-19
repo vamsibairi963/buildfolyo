@@ -459,7 +459,7 @@ function PricingContent() {
               "Access to Free Modules",
               "buildfolyo.com/username routing",
               "Standard Dashboard",
-              "Access to Standard Functionality"
+              "Access to Standard Functionality",
             ].map((feature, idx) => (
               <div key={idx} className="flex items-center gap-3 text-sm text-zinc-400">
                 <Check size={14} className="text-zinc-600" />
@@ -538,7 +538,7 @@ function PricingContent() {
           <div className="mb-8 flex flex-col">
             <span className="text-zinc-600 line-through text-xs font-medium decoration-zinc-600 mb-1">₹999 / year</span>
             <div className="flex items-baseline gap-1">
-              <span className="text-4xl font-bold text-white tracking-tighter">₹79</span>
+              <span className="text-4xl font-bold text-white tracking-tighter">₹799</span>
               <span className="text-fuchsia-400 font-medium">/ year</span>
             </div>
           </div>

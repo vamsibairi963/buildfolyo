@@ -18,8 +18,11 @@ type CashfreeOrderLike = {
 
 const PLAN_CONFIG: Record<CashfreeCheckoutPlan, { amount: number; plan: PaidPlan }> = {
   pro: { amount: 39, plan: "PRO" },
-  developer: { amount: 79, plan: "DEVELOPER" },
+  developer: { amount: 799, plan: "DEVELOPER" },
 };
+
+// Single template purchase price (₹19 one-time)
+export const TEMPLATE_UNIT_PRICE = 19;
 
 export const cashfreeEnvironment = CFEnvironment.PRODUCTION;
 

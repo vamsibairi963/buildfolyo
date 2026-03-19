@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import DownloadModal from "@/components/DownloadModal";
+import BuyTemplateModal from "@/components/BuyTemplateModal";
 import { X, ExternalLink, CheckCircle2, Github, Lock, ArrowRight, Menu, ChevronLeft, Zap, Unlock, Layers, ArrowUpRight, Terminal } from "lucide-react";
 import {
   GlowingGridIcon,
@@ -49,10 +50,12 @@ const getCategoryIcon = (category: string) => {
 // 1. Define the prop we are receiving from the server
 interface TemplatesGalleryProps {
   initialUserPlan: string;
+  /** Template IDs the current user has already individually purchased */
+  purchasedTemplates?: string[];
 }
 
 // 2. Pass the prop into the function
-export default function TemplatesGallery({ initialUserPlan }: TemplatesGalleryProps) {
+export default function TemplatesGallery({ initialUserPlan, purchasedTemplates = [] }: TemplatesGalleryProps) {
   const router = useRouter();
   
   const [activeCategory, setActiveCategory] = useState("All");
@@ -64,8 +67,10 @@ export default function TemplatesGallery({ initialUserPlan }: TemplatesGalleryPr
   const [isApplying, setIsApplying] = useState<string | null>(null);
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
 
-  // --- NEW: Download Modal State ---
+  // Download Modal State (DEVELOPER users)
   const [downloadTemplate, setDownloadTemplate] = useState<TemplateConfig | null>(null);
+  // Buy Modal State (FREE / PRO users)
+  const [buyTemplate, setBuyTemplate] = useState<TemplateConfig | null>(null);
   
   // 3. Use the prop passed from the server!
   const currentUserPlan = initialUserPlan;
@@ -380,26 +385,33 @@ export default function TemplatesGallery({ initialUserPlan }: TemplatesGalleryPr
                       Live Demo
                     </a>
 
-                    {/* 👇 DYNAMIC SOURCE CODE BUTTON (LOCKED VS UNLOCKED) 👇 */}
+                    {/* Source Code Button — varies by plan */}
                     {currentUserPlan === "DEVELOPER" ? (
-                      /* UNLOCKED VIEW (For Developers) */
-                      <button 
+                      // DEVELOPER: free unlimited download
+                      <button
                         onClick={() => setDownloadTemplate(selectedTemplate)}
                         className="flex flex-col items-center justify-center gap-1.5 py-4 bg-gray-900 dark:bg-zinc-800 border border-gray-800 text-white rounded-xl font-semibold hover:bg-black dark:hover:bg-zinc-700 transition-colors text-sm cursor-pointer shadow-[0_0_15px_rgba(255,255,255,0.05)]"
                       >
                         <Terminal className="w-5 h-5 text-fuchsia-400" />
                         Download Source
                       </button>
-                    ) : (
-                      /* LOCKED UPSELL VIEW (For Free / Pro Users) */
-                      <button 
-                        onClick={() => setDownloadTemplate(selectedTemplate)}
-                        className="group flex flex-col items-center justify-center gap-1.5 py-4 bg-fuchsia-500/10 border border-fuchsia-500/20 text-fuchsia-400 rounded-xl font-semibold hover:bg-fuchsia-500/20 transition-all text-sm cursor-pointer relative overflow-hidden"
+                    ) : purchasedTemplates.includes(selectedTemplate.id) ? (
+                      // Already purchased — re-download for free
+                      <button
+                        onClick={() => setBuyTemplate(selectedTemplate)}
+                        className="flex flex-col items-center justify-center gap-1.5 py-4 bg-green-900/30 border border-green-500/30 text-green-400 rounded-xl font-semibold hover:bg-green-900/50 transition-colors text-sm cursor-pointer"
                       >
-                        {/* Subtle background glow effect on hover */}
-                        <div className="absolute inset-0 bg-gradient-to-r from-fuchsia-500/0 via-fuchsia-500/10 to-fuchsia-500/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                        <Lock className="w-5 h-5 text-fuchsia-500 group-hover:scale-110 transition-transform duration-300" />
-                        Unlock Source Code
+                        <Terminal className="w-5 h-5 text-green-400" />
+                        Re-download
+                      </button>
+                    ) : (
+                      // FREE / PRO — buy for ₹19
+                      <button
+                        onClick={() => setBuyTemplate(selectedTemplate)}
+                        className="flex flex-col items-center justify-center gap-1.5 py-4 bg-violet-900/30 border border-violet-500/30 text-violet-400 rounded-xl font-semibold hover:bg-violet-900/50 transition-colors text-sm cursor-pointer"
+                      >
+                        <Terminal className="w-5 h-5 text-violet-400" />
+                        Buy Source ₹19
                       </button>
                     )}
                     
@@ -412,13 +424,24 @@ export default function TemplatesGallery({ initialUserPlan }: TemplatesGalleryPr
 
       </div>
 
-      {/* --- NEW: DYNAMIC DOWNLOAD MODAL --- */}
+      {/* --- DYNAMIC DOWNLOAD MODAL --- */}
+      {/* --- DEVELOPER: Full DownloadModal --- */}
       <DownloadModal 
         isOpen={!!downloadTemplate}
         onClose={() => setDownloadTemplate(null)}
         templateName={downloadTemplate?.name || ""}
-        fileName={downloadTemplate?.sourceCodeFile || ""} 
-        userPlan={currentUserPlan} 
+        fileName={downloadTemplate?.sourceCodeFile || ""}
+        userPlan={currentUserPlan}
+      />
+
+      {/* --- FREE/PRO: BuyTemplateModal --- */}
+      <BuyTemplateModal
+        isOpen={!!buyTemplate}
+        onClose={() => setBuyTemplate(null)}
+        templateId={buyTemplate?.id || ""}
+        templateName={buyTemplate?.name || ""}
+        sourceCodeFile={buyTemplate?.sourceCodeFile || ""}
+        alreadyPurchased={!!buyTemplate && purchasedTemplates.includes(buyTemplate.id)}
       />
     </>
   );

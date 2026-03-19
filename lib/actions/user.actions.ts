@@ -135,20 +135,19 @@ export async function getUserAccount() {
     // 2. Look for the user in our MongoDB (Use .lean() for faster JSON parsing)
     let dbUser = await User.findOne({ clerkId: clerkUser.id }).lean();
 
-    // 3. THE SELF-HEALING FALLBACK
+    // 3. THE SELF-HEALING FALLBACK — uses upsert to avoid E11000 duplicate key errors
     if (!dbUser) {
       const email = clerkUser.emailAddresses[0]?.emailAddress || "";
       const name = `${clerkUser.firstName || ''} ${clerkUser.lastName || ''}`.trim() || "New Developer";
 
-      // ⚠️ Notice I removed portfolioDesign: "default" here. It's ghost data now!
-      const newUser = new User({
-        clerkId: clerkUser.id,
-        email: email,
-        name: name,
-      });
+      // Use findOneAndUpdate with upsert on email so if a doc already exists
+      // with that email (e.g. from a webhook race), we just claim it instead of crashing.
+      dbUser = await User.findOneAndUpdate(
+        { email },
+        { $set: { clerkId: clerkUser.id, name } },
+        { upsert: true, new: true, setDefaultsOnInsert: true }
+      ).lean();
 
-      await newUser.save();
-      dbUser = newUser.toObject();
       console.log("⚠️ Webhook was missed, but Dashboard successfully self-healed the account!");
     }
 
@@ -480,3 +479,5 @@ export async function updateUserTheme(themeId: string) {
     return { success: false, error: error.message };
   }
 }
+
+
