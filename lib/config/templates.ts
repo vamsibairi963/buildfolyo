@@ -156,7 +156,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "Designed for Web3 developers and system admins. Features a 3D perspective grid, strict monospace typography, and neon command-line interfaces.",
     themeColor: "bg-[#020202] border-lime-500 text-lime-400",
     tags: ["Terminal", "Hacker", "Web3", "Monospace"],
-    isPremium: true,
+    isPremium: false,
     thumbnail: "/templates/cyberpunk-preview.webp",
   },
   // In lib/config/templates.ts
@@ -209,7 +209,7 @@ export const PORTFOLIO_TEMPLATES: TemplateConfig[] = [
     detailedDescription: "Combines a modern dock with classic Windows 95 beveled windows, teal backgrounds, and MS-DOS terminal styling. Perfect for indie hackers.",
     themeColor: "bg-[#008080] border-[#c0c0c0] text-black",
     tags: ["Retro", "Web3", "Windows", "Interactive"],
-    isPremium: true,
+    isPremium: false,
     thumbnail: "/templates/retro-preview.webp",
   },
   {

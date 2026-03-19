@@ -411,7 +411,7 @@ export default function TemplatesGallery({ initialUserPlan, purchasedTemplates =
                         className="flex flex-col items-center justify-center gap-1.5 py-4 bg-violet-900/30 border border-violet-500/30 text-violet-400 rounded-xl font-semibold hover:bg-violet-900/50 transition-colors text-sm cursor-pointer"
                       >
                         <Terminal className="w-5 h-5 text-violet-400" />
-                        Buy Source ₹19
+                        Get Source Code
                       </button>
                     )}
                     

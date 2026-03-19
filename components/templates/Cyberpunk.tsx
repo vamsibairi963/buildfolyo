@@ -1,179 +1,209 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { motion, Variants } from "framer-motion";
-import NeoNavbar from "@/components/portfolio-blocks/Navbars/NeoNavbar";
-import NeoFooter from "@/components/portfolio-blocks/Footers/NeoFooter";
-import { ArrowUpRight, Code, Zap, Github, Linkedin, Twitter } from "lucide-react";
-import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
+import { motion } from "framer-motion";
+import CyberNavbar from "@/components/portfolio-blocks/Navbars/CyberNavbar";
+import CyberFooter from "@/components/portfolio-blocks/Footers/CyberFooter";
+import { Terminal, Database, Cpu, ExternalLink, Code, Briefcase } from "lucide-react";
 
-export default function NeoBrutalistTemplate({ data }: any) {
-  // 1. HYDRATION ERROR PREVENTION
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!data || !mounted) return null;
-
-  // 2. STRICT EXISTENCE CHECKS
-  const hasSkills = data.skills && data.skills.length > 0;
-  const hasExperience = data.experience && data.experience.length > 0;
-  const hasEducation = data.education && data.education.length > 0;
-  const hasProjects = data.projects && data.projects.length > 0;
-
-  const fadeUp: Variants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 300, damping: 24 } }
-  };
-
+export default function Cyberpunk({ data }: any) {
   return (
-    // Harish Yellow Background!
-    <div className="min-h-screen bg-[#FFE800] text-black font-sans selection:bg-[#FF90E8] selection:text-black">
-      
-      {/* 1. IMPORTED NEO NAVBAR */}
-      <NeoNavbar data={data} />
+    <div className="min-h-screen bg-[#020202] text-lime-500 font-mono selection:bg-lime-500 selection:text-black relative overflow-hidden">
 
-      <main className="max-w-6xl mx-auto px-6 pt-40 pb-32 overflow-hidden">
-        
-        {/* 🌟 CHUNKY HERO SECTION 🌟 */}
-        <section id="home" className="min-h-[60vh] flex flex-col justify-center items-center text-center relative z-10">
-          
-          <motion.div initial="hidden" animate="visible" variants={fadeUp} className="flex flex-col items-center will-change-transform will-change-opacity">
-             
-             {/* Playful Floating Badge */}
-             <div className="px-6 py-2 bg-white border-4 border-black font-black uppercase tracking-widest text-sm rounded-full shadow-[4px_4px_0px_rgba(0,0,0,1)] mb-10 rotate-[-2deg] flex items-center gap-2">
-               <Zap className="w-4 h-4 text-[#FF90E8] fill-[#FF90E8]" /> Ready to ship
-             </div>
-             
-             <h1 className="text-6xl md:text-8xl lg:text-[8rem] font-black uppercase tracking-tighter leading-[0.9] mb-8">
-               {data?.name?.split(" ")[0] || "Hello"} <br/>
-               <span className="text-white drop-shadow-[4px_4px_0px_rgba(0,0,0,1)]" style={{ WebkitTextStroke: "4px #000" }}>
-                 {data?.name?.split(" ")[1] || "World"}
-               </span>
-             </h1>
+      {/* --- CYBER GRID BACKGROUND --- */}
+      {/* OPTIMIZED: Hardware accelerated the 3D perspective transform */}
+      <div className="fixed inset-0 opacity-20 pointer-events-none z-0 will-change-transform"
+        style={{
+          backgroundImage: "linear-gradient(#84cc16 1px, transparent 1px), linear-gradient(90deg, #84cc16 1px, transparent 1px)",
+          backgroundSize: "50px 50px",
+          transform: "perspective(500px) rotateX(60deg) translateY(-100px) translateZ(-200px)"
+        }}>
+      </div>
+      <div className="fixed inset-0 bg-gradient-to-t from-[#020202] via-[#020202]/80 to-transparent pointer-events-none z-0"></div>
 
-             <p className="text-xl md:text-3xl font-bold max-w-3xl border-4 border-black bg-white p-6 rounded-2xl shadow-[8px_8px_0px_rgba(0,0,0,1)]">
-               I am a <span className="text-[#90A8ED] underline decoration-4 underline-offset-4">{data?.role || "Builder"}</span>. <br/>
-               {data?.bio || "I design and build things on the internet that actually stand out from the boring corporate noise."}
-             </p>
+      {/* 1. IMPORTED CYBER NAVBAR */}
+      <CyberNavbar data={data} />
 
-             {/* Brutalist Social Icons */}
-             <div className="flex flex-wrap items-center justify-center gap-4 mt-8">
-                {data?.socials?.github && <a href={data.socials.github} target="_blank" rel="noreferrer" className="w-14 h-14 bg-white border-4 border-black flex items-center justify-center shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_rgba(0,0,0,1)] transition-all rounded-lg"><Github className="w-6 h-6" /></a>}
-                {data?.socials?.linkedin && <a href={data.socials.linkedin} target="_blank" rel="noreferrer" className="w-14 h-14 bg-white border-4 border-black flex items-center justify-center shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_rgba(0,0,0,1)] transition-all rounded-lg"><Linkedin className="w-6 h-6" /></a>}
-                {data?.socials?.twitter && <a href={data.socials.twitter} target="_blank" rel="noreferrer" className="w-14 h-14 bg-white border-4 border-black flex items-center justify-center shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_rgba(0,0,0,1)] transition-all rounded-lg"><Twitter className="w-6 h-6" /></a>}
-                {data?.socials?.leetcode && <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="w-14 h-14 bg-[#FF90E8] border-4 border-black flex items-center justify-center shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_rgba(0,0,0,1)] transition-all rounded-lg"><LeetCodeIcon className="w-6 h-6" /></a>}
-             </div>
+      <main className="relative z-10 max-w-[1200px] mx-auto px-6 pt-32 pb-24">
 
+        {/* 🌟 HERO: TERMINAL INTERFACE 🌟 */}
+        <section id="home" className="min-h-[70vh] flex flex-col justify-center">
+          {/* OPTIMIZED: Solid background on mobile instead of backdrop-blur, removed heavy mobile shadow */}
+          <motion.div
+            initial={{ opacity: 0, x: -50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.5 }}
+            className="border border-lime-500/30 bg-[#050505]/95 md:bg-[#050505]/80 md:backdrop-blur-md p-6 md:p-12 shadow-none md:shadow-[0_0_30px_rgba(132,204,22,0.1)] relative will-change-transform will-change-opacity"
+          >
+            {/* Fake Window Controls */}
+            <div className="absolute top-0 left-0 w-full h-8 bg-lime-500/10 border-b border-lime-500/30 flex items-center px-4 gap-2">
+              <div className="w-3 h-3 bg-red-500/80"></div>
+              <div className="w-3 h-3 bg-yellow-500/80"></div>
+              <div className="w-3 h-3 bg-lime-500/80"></div>
+              <span className="ml-4 text-[10px] text-lime-500/50 uppercase tracking-widest">root_access.exe</span>
+            </div>
+
+            <div className="mt-8">
+              <p className="text-gray-500 mb-4">&gt; Initiating user protocol...</p>
+              {/* OPTIMIZED: Drop-shadow disabled on mobile */}
+              <h1 className="text-4xl md:text-7xl font-black text-white uppercase tracking-tighter mb-4 drop-shadow-none md:drop-shadow-[0_0_15px_rgba(255,255,255,0.5)]">
+                {data?.name || "SYS_ADMIN"}
+              </h1>
+              <div className="flex flex-wrap items-center gap-4 text-xl md:text-3xl text-lime-400 font-bold mb-8">
+                <span className="animate-pulse">&gt;</span>
+                <span>{data?.role || "Full Stack Engineer"}</span>
+                <span className="w-4 h-8 bg-lime-400 animate-pulse inline-block will-change-opacity"></span>
+              </div>
+
+              <p className="text-gray-400 max-w-2xl text-sm leading-loose">
+                {data?.bio || "// Documentation missing. Engineer focuses on building scalable backend systems, Web3 protocols, and high-performance applications."}
+              </p>
+
+              <div className="mt-10 flex flex-wrap gap-4 md:gap-6">
+                {data?.email && (
+                  <a href={`mailto:${data.email}`} className="px-6 py-3 bg-lime-500 text-black font-bold uppercase tracking-widest text-xs hover:bg-white transition-colors flex items-center gap-2 will-change-transform">
+                    <Terminal className="w-4 h-4" /> Execute Connect
+                  </a>
+                )}
+                {data?.socials?.resume && (
+                  <a href={data.socials.resume} target="_blank" rel="noreferrer" className="px-6 py-3 border border-lime-500 text-lime-500 font-bold uppercase tracking-widest text-xs hover:bg-lime-500/10 transition-colors flex items-center gap-2 will-change-transform">
+                    <Database className="w-4 h-4" /> Pull Resume
+                  </a>
+                )}
+              </div>
+            </div>
           </motion.div>
         </section>
 
-        {/* 🌟 LOUD SKILLS TAGS 🌟 */}
-        {hasSkills && (
-          <motion.section id="skills" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="py-24 flex flex-col items-center text-center will-change-transform will-change-opacity">
-            <h2 className="text-4xl font-black uppercase mb-12 flex items-center gap-4">
-               <Code className="w-10 h-10" /> My Arsenal
-            </h2>
-            <div className="flex flex-wrap justify-center gap-4 max-w-4xl">
-              {data.skills.map((skill: string, i: number) => {
-                const colors = ["bg-white", "bg-[#FF90E8]", "bg-[#90A8ED]"];
-                const bgColor = colors[i % colors.length];
-                
-                return (
-                  <div key={i} className={`px-6 py-3 ${bgColor} border-4 border-black font-black uppercase text-sm md:text-base rounded-xl shadow-[4px_4px_0px_rgba(0,0,0,1)] hover:-translate-y-2 transition-transform cursor-pointer will-change-transform`}>
-                    {skill}
+        {/* 🌟 MODULES (SKILLS) 🌟 */}
+        {data?.skills?.length > 0 && (
+          <section id="modules" className="py-20">
+            <div className="flex items-center gap-4 mb-10 text-xl font-bold text-white uppercase tracking-widest">
+              <Cpu className="text-lime-500 shrink-0" /> <span className="shrink-0">Loaded Modules</span>
+              <div className="flex-1 h-px bg-lime-500/30"></div>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4">
+              {data.skills.map((skill: string, i: number) => (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} transition={{ delay: i * 0.05 }}
+                  className="border border-lime-500/20 bg-[#050505] md:bg-lime-500/5 p-4 text-center hover:bg-lime-500 hover:text-black transition-colors cursor-crosshair group relative overflow-hidden will-change-transform will-change-opacity"
+                >
+                  <div className="absolute top-0 left-0 w-2 h-2 bg-lime-500 group-hover:bg-black transition-colors"></div>
+                  <span className="text-sm font-bold">{skill}</span>
+                </motion.div>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* 🌟 NEW: SYSTEM LOGS (EXPERIENCE & EDUCATION) 🌟 */}
+        {(data?.experience?.length > 0 || data?.education?.length > 0) && (
+          <section id="logs" className="py-20">
+            <div className="flex items-center gap-4 mb-10 text-xl font-bold text-white uppercase tracking-widest">
+              <Briefcase className="text-lime-500 shrink-0" /> <span className="shrink-0">System Logs</span>
+              <div className="flex-1 h-px bg-lime-500/30"></div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
+              {/* Experience */}
+              {data?.experience?.length > 0 && (
+                <div>
+                  <p className="text-gray-500 mb-6 font-bold">&gt; grep -r "experience" /history/</p>
+                  <div className="space-y-8">
+                    {data.experience.map((job: any, i: number) => (
+                      <div key={i} className="border-l-2 border-lime-500 pl-4 relative">
+                        <div className="absolute top-0 -left-[5px] w-2 h-2 bg-lime-500"></div>
+                        <h4 className="text-lg font-bold text-white">{job.role}</h4>
+                        <div className="flex flex-wrap items-center gap-4 text-xs font-bold uppercase tracking-widest text-lime-400 mt-1 mb-3">
+                          <span>@ {job.company}</span>
+                          <span className="text-gray-500">[{job.duration}]</span>
+                        </div>
+                        <p className="text-sm text-gray-400 leading-relaxed">{job.description}</p>
+                      </div>
+                    ))}
                   </div>
-                )
+                </div>
+              )}
+
+              {/* Education */}
+              {data?.education?.length > 0 && (
+                <div>
+                  <p className="text-gray-500 mb-6 font-bold">&gt; grep -r "education" /history/</p>
+                  <div className="space-y-8">
+                    {data.education.map((edu: any, i: number) => (
+                      <div key={i} className="border-l-2 border-gray-700 pl-4 relative">
+                        <div className="absolute top-0 -left-[5px] w-2 h-2 bg-gray-700"></div>
+                        <h4 className="text-lg font-bold text-white">{edu.school}</h4>
+                        <div className="flex flex-wrap items-center gap-4 text-xs font-bold uppercase tracking-widest text-lime-400 mt-1 mb-3">
+                          <span>{edu.degree}</span>
+                          <span className="text-gray-500">[{edu.duration}]</span>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
+        {/* 🌟 EXECUTABLES (PROJECTS) 🌟 */}
+        {data?.projects?.length > 0 && (
+          <section id="executables" className="py-20">
+            <div className="flex items-center gap-4 mb-10 text-xl font-bold text-white uppercase tracking-widest">
+              <Code className="text-lime-500 shrink-0" /> <span className="shrink-0">Active Executables</span>
+              <div className="flex-1 h-px bg-lime-500/30"></div>
+            </div>
+
+            <div className="flex flex-col gap-6">
+              {data.projects.map((project: any, i: number) => {
+                const fakePID = 4000 + ((i * 123) % 5000);
+
+                return (
+                  <motion.div
+                    key={i}
+                    initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }}
+                    className="border border-lime-500/20 bg-[#050505] p-6 hover:border-lime-500 transition-colors group flex flex-col md:flex-row gap-6 justify-between items-start md:items-center relative will-change-transform will-change-opacity"
+                  >
+                    {/* OPTIMIZED: The laser scan line hidden on mobile, active on desktop */}
+                    <div className="hidden md:block absolute top-0 left-0 w-1 h-full bg-lime-500 scale-y-0 group-hover:scale-y-100 transition-transform origin-top will-change-transform"></div>
+
+                    <div className="flex-1 pl-0 md:pl-4">
+                      <div className="flex flex-wrap items-center gap-2 mb-3">
+                        <span suppressHydrationWarning className="text-[10px] text-gray-500 uppercase tracking-widest bg-white/5 border border-white/10 px-2 py-1">PID: {fakePID}</span>
+                        {project.tech?.map((t: string, j: number) => (
+                          <span key={j} className="text-[10px] uppercase tracking-widest bg-lime-500/10 text-lime-400 px-2 py-1">
+                            {t}
+                          </span>
+                        ))}
+                      </div>
+                      <h3 className="text-xl md:text-2xl font-bold text-white mb-2">{project.title}</h3>
+                      <p className="text-sm text-gray-400 leading-relaxed">{project.desc}</p>
+                    </div>
+
+                    <div className="flex flex-col sm:flex-row md:flex-col gap-3 w-full md:w-auto mt-4 md:mt-0 shrink-0">
+                      {project.link && (
+                        <a href={project.link} target="_blank" rel="noreferrer" className="w-full md:w-40 text-center py-2.5 bg-lime-500/10 border border-lime-500/30 text-lime-400 text-xs uppercase tracking-widest hover:bg-lime-500 hover:text-black transition-colors flex items-center justify-center gap-2 will-change-transform">
+                          <ExternalLink className="w-3 h-3" /> Run App
+                        </a>
+                      )}
+                      {project.github && (
+                        <a href={project.github} target="_blank" rel="noreferrer" className="w-full md:w-40 text-center py-2.5 border border-gray-700 text-gray-400 text-xs uppercase tracking-widest hover:border-white hover:text-white transition-colors flex items-center justify-center gap-2 will-change-transform">
+                          &lt;/&gt; Source
+                        </a>
+                      )}
+                    </div>
+                  </motion.div>
+                );
               })}
             </div>
-          </motion.section>
-        )}
-
-        {/* 🌟 BRUTALIST PROJECT GRID 🌟 */}
-        {hasProjects && (
-          <motion.section id="work" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="py-24 will-change-transform will-change-opacity">
-            <h2 className="text-4xl md:text-6xl font-black uppercase mb-16 text-center">Stuff I Built</h2>
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-               {data.projects.map((project: any, i: number) => (
-                 <a 
-                   href={project.link || project.github || "#"} 
-                   target="_blank" rel="noreferrer"
-                   key={i} 
-                   className="group block bg-white border-4 border-black rounded-[2rem] p-8 shadow-[12px_12px_0px_rgba(0,0,0,1)] hover:translate-x-[6px] hover:translate-y-[6px] hover:shadow-[4px_4px_0px_rgba(0,0,0,1)] transition-all will-change-transform"
-                 >
-                    <div className="flex justify-between items-start mb-6">
-                       <h3 className="text-3xl font-black uppercase tracking-tight">{project.title}</h3>
-                       <div className="w-12 h-12 bg-[#FF90E8] border-4 border-black rounded-full flex items-center justify-center group-hover:rotate-45 transition-transform will-change-transform">
-                          <ArrowUpRight className="w-6 h-6" />
-                       </div>
-                    </div>
-                    
-                    <p className="text-lg font-bold text-gray-800 mb-8 border-b-4 border-black pb-8">
-                      {project.desc}
-                    </p>
-
-                    <div className="flex flex-wrap gap-2">
-                       {project.tech?.map((t: string, j: number) => (
-                         <span key={j} className="px-3 py-1 bg-gray-200 border-2 border-black font-bold text-xs uppercase rounded-md">
-                           {t}
-                         </span>
-                       ))}
-                    </div>
-                 </a>
-               ))}
-            </div>
-          </motion.section>
-        )}
-
-        {/* 🌟 CHUNKY EXPERIENCE 🌟 */}
-        {hasExperience && (
-          <motion.section id="experience" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="py-24 will-change-transform will-change-opacity">
-            <h2 className="text-4xl md:text-6xl font-black uppercase mb-16 text-center">My Journey</h2>
-            
-            <div className="flex flex-col gap-8 max-w-4xl mx-auto">
-               {data.experience.map((exp: any, i: number) => (
-                 <div key={i} className="bg-white border-4 border-black rounded-[2rem] p-8 shadow-[8px_8px_0px_rgba(0,0,0,1)] hover:-translate-y-2 transition-transform">
-                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-b-4 border-black pb-4 mb-4 gap-4">
-                       <h3 className="text-3xl font-black uppercase tracking-tight">{exp.role}</h3>
-                       <span className="text-xl font-bold bg-[#FF90E8] border-2 border-black px-4 py-1 rounded-full whitespace-nowrap">{exp.duration}</span>
-                    </div>
-                    <h4 className="text-xl font-bold mb-4 uppercase">{exp.company}</h4>
-                    <p className="text-lg font-bold text-gray-800">
-                      {exp.description || exp.desc}
-                    </p>
-                 </div>
-               ))}
-            </div>
-          </motion.section>
-        )}
-
-        {/* 🌟 CHUNKY EDUCATION 🌟 */}
-        {hasEducation && (
-          <motion.section id="education" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="py-24 will-change-transform will-change-opacity">
-            <h2 className="text-4xl md:text-6xl font-black uppercase mb-16 text-center">Education</h2>
-            
-            <div className="flex flex-col gap-8 max-w-4xl mx-auto">
-               {data.education.map((edu: any, i: number) => (
-                 <div key={i} className="bg-[#90A8ED] border-4 border-black rounded-[2rem] p-8 shadow-[8px_8px_0px_rgba(0,0,0,1)] hover:-translate-y-2 transition-transform">
-                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-b-4 border-black pb-4 mb-4 gap-4">
-                       <h3 className="text-3xl font-black uppercase tracking-tight">{edu.school || edu.institution}</h3>
-                       <span className="text-xl font-bold bg-white border-2 border-black px-4 py-1 rounded-full whitespace-nowrap">{edu.duration}</span>
-                    </div>
-                    <h4 className="text-2xl font-black mb-2 uppercase text-white" style={{ WebkitTextStroke: "1px #000" }}>{edu.degree}</h4>
-                 </div>
-               ))}
-            </div>
-          </motion.section>
+          </section>
         )}
 
       </main>
 
-      {/* 3. IMPORTED NEO FOOTER */}
-      <NeoFooter data={data} />
-      
+      {/* 3. IMPORTED CYBER FOOTER */}
+      <CyberFooter data={data} />
+
     </div>
   );
 }

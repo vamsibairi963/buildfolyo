@@ -240,11 +240,11 @@ const Navbar = () => {
             className="md:hidden border-t border-white/[0.08] bg-[#050505]/95 backdrop-blur-3xl absolute w-full"
           >
             <div className="px-4 pt-4 pb-8 space-y-2">
-              <MobileLink href="/">Home</MobileLink>
-              <MobileLink href="/templates">Templates</MobileLink>
-              <MobileLink href="#features">Features</MobileLink>
-              <MobileLink href={DOCS_PATH}>Docs</MobileLink>
-              <MobileLink href="/pricing">Pricing</MobileLink>
+              <MobileLink href="/" onClick={() => setIsOpen(false)}>Home</MobileLink>
+              <MobileLink href="/templates" onClick={() => setIsOpen(false)}>Templates</MobileLink>
+              <MobileLink href="#features" onClick={() => setIsOpen(false)}>Features</MobileLink>
+              <MobileLink href={DOCS_PATH} onClick={() => setIsOpen(false)}>Docs</MobileLink>
+              <MobileLink href="/pricing" onClick={() => setIsOpen(false)}>Pricing</MobileLink>
               
               <div className="pt-6 mt-4 border-t border-white/10 flex flex-col gap-4">
                 
@@ -255,11 +255,12 @@ const Navbar = () => {
                     <SignedIn>
                       {/* Show mobile upgrade button if free (or while loading to prevent jump) */}
                       {(userPlan === "FREE" || userPlan === null) && (
-                        <Link href="/pricing" className="w-full text-center py-3.5 rounded-xl border border-amber-500/30 text-amber-500 font-bold bg-amber-500/5 hover:bg-amber-500/10 flex items-center justify-center gap-2 transition-colors">
+                        <Link onClick={() => setIsOpen(false)} href="/pricing" className="w-full text-center py-3.5 rounded-xl border border-amber-500/30 text-amber-500 font-bold bg-amber-500/5 hover:bg-amber-500/10 flex items-center justify-center gap-2 transition-colors">
                           <Zap className="w-4 h-4" /> Upgrade to Pro
                         </Link>
                       )}
                       <Link
+                        onClick={() => setIsOpen(false)}
                         href="/dashboard"
                         className="w-full text-center py-3.5 rounded-xl bg-white text-black font-bold shadow-lg flex items-center justify-center gap-2 hover:bg-zinc-200 transition-colors"
                       >
@@ -269,12 +270,14 @@ const Navbar = () => {
 
                     <SignedOut>
                       <Link
+                        onClick={() => setIsOpen(false)}
                         href="/sign-up"
                         className="w-full text-center py-3.5 rounded-xl bg-white text-black font-bold hover:bg-zinc-200 shadow-lg transition-colors"
                       >
                         Create Account
                       </Link>
                       <Link
+                        onClick={() => setIsOpen(false)}
                         href="/sign-in"
                         className="w-full text-center py-3.5 rounded-xl border border-white/10 text-zinc-300 font-bold hover:bg-white/5 hover:text-white transition-colors"
                       >

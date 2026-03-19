@@ -486,20 +486,28 @@ export default function DashboardPage() {
             
             <div className="p-8 flex-1 flex flex-col justify-between">
               
-              <div className="w-full aspect-[16/9] rounded-2xl bg-[#030303] border-2 border-white/[0.08] relative overflow-hidden mb-10 flex items-center justify-center shadow-inner">
+              <div className="w-full sm:aspect-[16/9] aspect-[3/4] rounded-2xl bg-[#030303] border-2 border-white/[0.08] relative overflow-hidden mb-10 flex items-center justify-center shadow-inner py-10 sm:py-0">
                 
                 <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff04_2px,transparent_2px),linear-gradient(to_bottom,#ffffff04_2px,transparent_2px)] bg-[size:24px_24px]" />
                 <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(139,92,246,0.1)_0%,transparent_70%)]" />
 
-                <div className="absolute top-[40%] left-[10%] w-[80%] h-[3px] bg-white/[0.05] overflow-hidden rounded-full">
+                <div className="hidden sm:block absolute top-[40%] left-[10%] w-[80%] h-[3px] bg-white/[0.05] overflow-hidden rounded-full">
                    <motion.div 
                      animate={{ x: ["-100%", "400%"] }} 
                      transition={{ duration: 2.5, repeat: Infinity, ease: "linear" }} 
                      className="w-1/3 h-full bg-gradient-to-r from-transparent via-violet-500 to-transparent shadow-[0_0_15px_rgba(139,92,246,1)]" 
                    />
                 </div>
+                {/* Mobile vertical beam */}
+                <div className="sm:hidden absolute top-[10%] left-[50%] h-[80%] w-[3px] bg-white/[0.05] overflow-hidden rounded-full -translate-x-1/2">
+                   <motion.div 
+                     animate={{ y: ["-100%", "400%"] }} 
+                     transition={{ duration: 2.5, repeat: Infinity, ease: "linear" }} 
+                     className="h-1/3 w-full bg-gradient-to-b from-transparent via-violet-500 to-transparent shadow-[0_0_15px_rgba(139,92,246,1)]" 
+                   />
+                </div>
                 
-                <div className="relative z-10 flex items-center justify-between w-full px-12 -translate-y-4">
+                <div className="relative z-10 flex flex-col sm:flex-row items-center justify-between w-full px-4 sm:px-12 -translate-y-4 gap-6 sm:gap-0">
                   
                   <div className="flex flex-col items-center gap-3">
                     <motion.div 
@@ -516,7 +524,7 @@ export default function DashboardPage() {
                        <motion.div animate={{ rotate: 360 }} transition={{ duration: 10, repeat: Infinity, ease: "linear" }} className="absolute inset-0 rounded-3xl border-2 border-dashed border-violet-500/30" />
                        <LayoutTemplate className={`w-10 h-10 ${planTheme.accent}`} />
                     </div>
-                    <div className="absolute top-28 text-center w-48">
+                    <div className="absolute top-28 sm:top-28 sm:static mt-2 sm:mt-0 text-center w-48">
                       <span className="text-white font-bold text-sm tracking-widest block truncate bg-violet-500/10 border border-violet-500/20 px-3 py-1.5 rounded-lg">
                          {activeTemplate.name}
                       </span>

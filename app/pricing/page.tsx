@@ -548,7 +548,7 @@ function PricingContent() {
             disabled={loading !== null}
             className="w-full py-3 rounded-xl cursor-pointer text-sm font-semibold text-white bg-fuchsia-600 hover:bg-fuchsia-500 transition-all shadow-[0_0_20px_rgba(217,70,239,0.3)] hover:shadow-[0_0_30px_rgba(217,70,239,0.5)] mb-10 flex items-center justify-center gap-2 disabled:opacity-50"
           >
-            {loading === "developer" ? "Initializing..." : <>Get Source Code <Code2 size={16} /></>}
+            {loading === "developer" ? "Initializing..." : <>Get source code of all templates  <Code2 size={16} /></>}
           </button>
 
           <div className="space-y-4 flex-1">

@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 // The provider we just created!
 import { CSPostHogProvider } from "@/components/PostHogProvider";
+import FeedbackWidget from "@/components/FeedbackWidget";
+import { Toaster } from "react-hot-toast";
 
 import { headers } from "next/headers";
 
@@ -76,6 +78,8 @@ export default function RootLayout({
           {/* 👇 FIX: CSPostHogProvider now wraps your entire app's content 👇 */}
           <CSPostHogProvider>
                 {children}
+                <FeedbackWidget />
+                <Toaster position="bottom-center" toastOptions={{ style: { background: '#333', color: '#fff', border: '1px solid #555' } }} />
           </CSPostHogProvider>
         </body>
       </html>

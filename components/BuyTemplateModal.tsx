@@ -4,7 +4,8 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { load } from "@cashfreepayments/cashfree-js";
 import {
-  X, Phone, Lock, Shield, Loader2, Download, CheckCircle2, ArrowRight, ShoppingCart
+  X, Phone, Lock, Shield, Loader2, Download, CheckCircle2, ArrowRight, ShoppingCart,
+  Terminal, ChevronRight, Info, Cpu, Globe
 } from "lucide-react";
 import Link from "next/link";
 
@@ -20,7 +21,7 @@ interface BuyTemplateModalProps {
   alreadyPurchased?: boolean;
 }
 
-type ModalStep = "phone" | "paying" | "success" | "error";
+type ModalStep = "info" | "phone" | "paying" | "success" | "error";
 
 export default function BuyTemplateModal({
   isOpen,
@@ -30,16 +31,17 @@ export default function BuyTemplateModal({
   sourceCodeFile,
   alreadyPurchased = false,
 }: BuyTemplateModalProps) {
-  const [step, setStep] = useState<ModalStep>(alreadyPurchased ? "success" : "phone");
+  const [step, setStep] = useState<ModalStep>(alreadyPurchased ? "success" : "info");
   const [phoneNumber, setPhoneNumber] = useState("");
   const [phoneError, setPhoneError] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
   const [isDownloading, setIsDownloading] = useState(false);
+  const [showPrereqTooltip, setShowPrereqTooltip] = useState(false);
 
   const cashfreeMode: CashfreeMode = "production";
 
   const resetAndClose = () => {
-    setStep(alreadyPurchased ? "success" : "phone");
+    setStep(alreadyPurchased ? "success" : "info");
     setPhoneNumber("");
     setPhoneError(null);
     setErrorMessage("");
@@ -164,7 +166,7 @@ export default function BuyTemplateModal({
             animate={{ scale: 1, y: 0, opacity: 1 }}
             exit={{ scale: 0.92, y: 24, opacity: 0 }}
             transition={{ type: "spring", damping: 28, stiffness: 320 }}
-            className="relative w-full max-w-md bg-[#0A0A0B] border border-white/10 rounded-[1.75rem] p-8 shadow-[0_0_80px_rgba(139,92,246,0.15)] overflow-hidden"
+            className="relative w-full max-w-2xl bg-[#0A0A0B] border border-white/10 rounded-[1.75rem] p-6 lg:p-8 shadow-[0_0_80px_rgba(139,92,246,0.15)] overflow-hidden"
           >
             {/* Glow + top rule */}
             <div className="absolute -top-16 -right-16 w-56 h-56 bg-violet-500/10 blur-[80px] rounded-full pointer-events-none" />
@@ -177,6 +179,156 @@ export default function BuyTemplateModal({
             >
               <X size={16} />
             </button>
+
+            {/* ── INFO / INSTRUCTIONS STEP ────────────────────────── */}
+            {step === "info" && (
+              <>
+                {/* Header */}
+                <div className="flex items-center gap-3 mb-5">
+                  <div className="w-10 h-10 rounded-xl bg-fuchsia-500/10 border border-fuchsia-500/20 flex items-center justify-center">
+                    <Terminal className="w-5 h-5 text-fuchsia-400" />
+                  </div>
+                  <div>
+                    <span className="text-xs font-black tracking-widest text-fuchsia-400 uppercase">Local Setup Guide</span>
+                    <p className="text-[11px] text-zinc-600 mt-0.5">Full Next.js source · Run anywhere</p>
+                  </div>
+                </div>
+
+                <h2 className="text-3xl md:text-4xl font-black text-white tracking-tight mb-2 leading-tight">
+                  Two power commands.{" "}
+                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-fuchsia-500">
+                    Infinite possibilities.
+                  </span>
+                </h2>
+                <p className="text-zinc-400 text-sm md:text-base mb-5 leading-relaxed max-w-xl">
+                  You are downloading the complete Next.js environment source code for{" "}
+                  <span className="text-white font-semibold">{templateName}</span>. 
+                  Just unzip it and run the two commands below to start customizing.
+                </p>
+
+                {/* What you can build chips */}
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {["Host on Vercel for free", "Customize every line", "Your domain · your brand", "Full Next.js source"].map((feat) => (
+                    <span key={feat} className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-300 text-xs sm:text-sm font-semibold">
+                      <CheckCircle2 size={13} className="text-violet-400" />{feat}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Prerequisites Row */}
+                <div className="flex items-center justify-between mb-4">
+                  <h3 className="text-xs font-black text-zinc-400 uppercase tracking-widest">Setup Steps</h3>
+                  {/* Info tooltip */}
+                  <div className="relative">
+                    <button
+                      onMouseEnter={() => setShowPrereqTooltip(true)}
+                      onMouseLeave={() => setShowPrereqTooltip(false)}
+                      className="flex items-center gap-1.5 text-xs text-zinc-500 hover:text-violet-400 transition-colors"
+                    >
+                      <Info size={13} />
+                      <span>Prerequisites</span>
+                    </button>
+
+                    {/* Tooltip */}
+                    {showPrereqTooltip && (
+                      <div className="absolute right-0 bottom-full mb-3 w-72 bg-[#111114] border border-white/10 rounded-2xl p-4 shadow-[0_0_40px_rgba(0,0,0,0.8)] z-50">
+                        <div className="absolute bottom-0 right-4 translate-y-full w-0 h-0 border-x-8 border-x-transparent border-t-8 border-t-white/10" />
+                        <p className="text-xs font-black text-white uppercase tracking-widest mb-3">Before you start, make sure you have:</p>
+                        <div className="space-y-3">
+                          <div className="flex items-start gap-3">
+                            <Cpu size={14} className="text-fuchsia-400 mt-0.5 shrink-0" />
+                            <div>
+                              <p className="text-xs font-bold text-white">Node.js LTS (v18 or newer)</p>
+                              <p className="text-[11px] text-zinc-500 mt-0.5">Download from nodejs.org — pick the LTS version.</p>
+                            </div>
+                          </div>
+                          <div className="flex items-start gap-3">
+                            <Globe size={14} className="text-green-400 mt-0.5 shrink-0" />
+                            <div>
+                              <p className="text-xs font-bold text-white">Verify your install</p>
+                              <div className="mt-1.5 space-y-1.5">
+                                <div className="bg-black/60 border border-white/8 rounded-lg px-3 py-2 font-mono text-[11px] flex items-center gap-2">
+                                  <ChevronRight size={10} className="text-violet-400 shrink-0" />
+                                  <span className="text-zinc-300"><span className="text-green-400">node</span> -v</span>
+                                  <span className="ml-auto text-zinc-600">→ v18+</span>
+                                </div>
+                                <div className="bg-black/60 border border-white/8 rounded-lg px-3 py-2 font-mono text-[11px] flex items-center gap-2">
+                                  <ChevronRight size={10} className="text-violet-400 shrink-0" />
+                                  <span className="text-zinc-300"><span className="text-fuchsia-400">npm</span> -v</span>
+                                  <span className="ml-auto text-zinc-600">→ 9+</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {/* Steps */}
+                <div className="space-y-3 mb-6">
+                  {/* Step 1 */}
+                  <div className="flex items-start gap-4 p-4 lg:p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-violet-500/20 transition-colors group">
+                    <div className="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center shrink-0 group-hover:border-violet-500/30 transition-colors">
+                      <span className="text-fuchsia-400 font-black font-mono text-base">1</span>
+                    </div>
+                    <div className="w-full min-w-0">
+                      <div className="flex flex-wrap items-center gap-3 mb-1.5">
+                        <h4 className="text-base font-bold text-white">Install Dependencies</h4>
+                        <span className="text-xs text-zinc-600 bg-zinc-900 px-2.5 py-0.5 rounded-full border border-zinc-800 font-medium whitespace-nowrap">~30 sec</span>
+                      </div>
+                      <p className="text-zinc-500 text-sm mb-2.5">Open your terminal inside the unzipped folder, then run:</p>
+                      <div className="bg-black border border-white/10 rounded-xl px-4 lg:px-5 py-3 font-mono text-sm sm:text-base flex items-center gap-3">
+                        <ChevronRight className="w-4 h-4 text-violet-500 shrink-0" />
+                        <span className="text-zinc-300"><span className="text-fuchsia-400">npm</span> install</span>
+                        <span className="ml-auto text-zinc-700 text-xs sm:text-sm">or npm i</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Step 2 */}
+                  <div className="flex items-start gap-4 p-4 lg:p-5 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-violet-500/20 transition-colors group">
+                    <div className="w-10 h-10 rounded-xl bg-zinc-900 border border-zinc-800 flex items-center justify-center shrink-0 group-hover:border-violet-500/30 transition-colors">
+                      <span className="text-fuchsia-400 font-black font-mono text-base">2</span>
+                    </div>
+                    <div className="w-full min-w-0">
+                      <div className="flex flex-wrap items-center gap-3 mb-1.5">
+                        <h4 className="text-base font-bold text-white">Start the Dev Server</h4>
+                        <span className="text-xs text-zinc-600 bg-zinc-900 px-2.5 py-0.5 rounded-full border border-zinc-800 font-medium whitespace-nowrap">instant</span>
+                      </div>
+                      <p className="text-zinc-500 text-sm mb-2.5">Launch the local server. Your portfolio goes live at <span className="text-violet-400 font-mono">localhost:3000</span></p>
+                      <div className="bg-black border border-white/10 rounded-xl px-4 lg:px-5 py-3 font-mono text-sm sm:text-base flex items-center gap-3">
+                        <ChevronRight className="w-4 h-4 text-violet-500 shrink-0" />
+                        <span className="text-zinc-300"><span className="text-fuchsia-400">npm</span> run dev</span>
+                        <span className="ml-auto text-green-500 text-xs sm:text-sm animate-pulse font-bold">● live</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Price + CTA */}
+                <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-5 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-violet-500/10 to-transparent border border-violet-500/20 mb-4 lg:mb-5">
+                  <div className="flex items-center gap-3 w-full sm:w-auto">
+                    <span className="text-3xl lg:text-4xl font-black text-white">₹19</span>
+                    <span className="text-lg lg:text-xl font-bold text-zinc-500 line-through decoration-red-500/50 decoration-2">₹49</span>
+                  </div>
+                  <div className="w-full sm:w-auto">
+                    <p className="text-[11px] lg:text-xs text-zinc-400 font-medium">one-time · no subscription · yours forever</p>
+                  </div>
+                  <button
+                    onClick={() => setStep("phone")}
+                    className="w-full sm:w-auto sm:ml-auto flex-shrink-0 px-6 lg:px-8 py-3.5 lg:py-4 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold text-sm lg:text-base transition-all flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(139,92,246,0.35)] hover:shadow-[0_0_30px_rgba(139,92,246,0.55)] hover:-translate-y-0.5"
+                  >
+                    Buy &amp; Download <ArrowRight size={17} />
+                  </button>
+                </div>
+
+                <p className="flex items-center justify-center gap-2 text-xs text-zinc-600">
+                  <Shield size={11} /> Secured by Cashfree Payments · Instant download after payment
+                </p>
+              </>
+            )}
 
             {/* ── PHONE STEP ─────────────────────────────────────────── */}
             {step === "phone" && (
