@@ -3,8 +3,8 @@
 import { useState, useEffect, Suspense, useEffectEvent } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useAuth } from "@clerk/nextjs";
-import { 
-  Check, Zap, ArrowRight, Code2, Shield, Infinity, Sparkles, Crown, 
+import {
+  Check, Zap, ArrowRight, Code2, Shield, Infinity, Sparkles, Crown,
   Unlock, Globe, BarChart3, LayoutDashboard, DownloadCloud, Server, Briefcase, Terminal,
   Phone, Lock, X
 } from "lucide-react";
@@ -41,7 +41,7 @@ function PricingContent() {
   const [pendingPlan, setPendingPlan] = useState<PlanTier | null>(null);
   const [phoneNumber, setPhoneNumber] = useState("");
   const [phoneError, setPhoneError] = useState<string | null>(null);
-  
+
   const searchParams = useSearchParams();
 
   const runCelebration = useEffectEvent(() => {
@@ -52,7 +52,7 @@ function PricingContent() {
     const end = Date.now() + duration;
 
     // Dynamically change confetti colors based on the plan!
-    const colors = purchasedPlan === "developer" 
+    const colors = purchasedPlan === "developer"
       ? ["#d946ef", "#f0abfc", "#ffffff"] // Fuchsia for Developer
       : ["#818cf8", "#c084fc", "#ffffff"]; // Indigo for Pro
 
@@ -157,7 +157,7 @@ function PricingContent() {
     setLoading(plan);
     setError(null);
     try {
-      const res = await fetch("/api/create-cashfree-order", { 
+      const res = await fetch("/api/create-cashfree-order", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ plan, phoneNumber: phone })
@@ -217,47 +217,44 @@ function PricingContent() {
 
   return (
     <div className="max-w-[1200px] mx-auto relative z-10 pt-24 pb-16 px-6 w-full flex flex-col items-center">
-      
+
       {/* --- SUCCESS MODAL OVERLAY --- */}
       <AnimatePresence>
         {showSuccessModal && (
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[200] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
           >
-            <motion.div 
+            <motion.div
               initial={{ scale: 0.9, y: 20, opacity: 0 }}
               animate={{ scale: 1, y: 0, opacity: 1 }}
               transition={{ type: "spring", damping: 25, stiffness: 300 }}
-              className={`bg-[#0A0A0B] border rounded-[2rem] p-8 md:p-12 max-w-lg w-full relative overflow-hidden ${
-                isDev 
-                  ? "border-fuchsia-500/30 shadow-[0_0_80px_rgba(217,70,239,0.2)]" 
+              className={`bg-[#0A0A0B] border rounded-[2rem] p-8 md:p-12 max-w-lg w-full relative overflow-hidden ${isDev
+                  ? "border-fuchsia-500/30 shadow-[0_0_80px_rgba(217,70,239,0.2)]"
                   : "border-indigo-500/30 shadow-[0_0_80px_rgba(99,102,241,0.2)]"
-              }`}
+                }`}
             >
               {/* Dynamic Background Glow */}
-              <div className={`absolute -top-20 -right-20 w-64 h-64 blur-[80px] rounded-full pointer-events-none ${
-                isDev ? "bg-fuchsia-500/20" : "bg-indigo-500/20"
-              }`} />
-              
+              <div className={`absolute -top-20 -right-20 w-64 h-64 blur-[80px] rounded-full pointer-events-none ${isDev ? "bg-fuchsia-500/20" : "bg-indigo-500/20"
+                }`} />
+
               <div className="relative z-10 flex flex-col items-center text-center">
-                
+
                 {/* Dynamic Header Icon */}
-                <div className={`w-20 h-20 rounded-full flex items-center justify-center mb-6 border ${
-                  isDev 
-                    ? "bg-fuchsia-500/10 border-fuchsia-500/20 shadow-[0_0_30px_rgba(217,70,239,0.3)] text-fuchsia-400" 
+                <div className={`w-20 h-20 rounded-full flex items-center justify-center mb-6 border ${isDev
+                    ? "bg-fuchsia-500/10 border-fuchsia-500/20 shadow-[0_0_30px_rgba(217,70,239,0.3)] text-fuchsia-400"
                     : "bg-indigo-500/10 border-indigo-500/20 shadow-[0_0_30px_rgba(99,102,241,0.3)] text-indigo-400"
-                }`}>
+                  }`}>
                   {isDev ? <Code2 className="w-10 h-10" /> : <Crown className="w-10 h-10" />}
                 </div>
-                
+
                 <h2 className="text-3xl font-black text-white mb-3 tracking-tight">
                   {isDev ? "Developer Unlocked!" : "Pro Tier Unlocked!"}
                 </h2>
                 <p className="text-zinc-400 font-medium mb-8">
-                  {isDev 
+                  {isDev
                     ? "Welcome to the elite club. You now own the code. Here is what you just unlocked:"
                     : "Your account has been upgraded. You now have access to premium features:"}
                 </p>
@@ -265,18 +262,17 @@ function PricingContent() {
                 {/* Dynamic Benefits List */}
                 <div className="w-full space-y-4 mb-10 text-left bg-white/[0.02] border border-white/5 p-6 rounded-2xl">
                   {currentBenefits.map((benefit, i) => (
-                    <motion.div 
+                    <motion.div
                       key={i}
                       initial={{ opacity: 0, x: -10 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: 0.3 + (i * 0.1) }}
                       className="flex items-center gap-4 text-zinc-300 font-medium"
                     >
-                      <div className={`p-2.5 rounded-xl border ${
-                        isDev
+                      <div className={`p-2.5 rounded-xl border ${isDev
                           ? "bg-fuchsia-500/10 border-fuchsia-500/20 text-fuchsia-400"
                           : "bg-indigo-500/10 border-indigo-500/20 text-indigo-400"
-                      }`}>
+                        }`}>
                         <benefit.icon size={20} className="stroke-[2.5]" />
                       </div>
                       {benefit.text}
@@ -284,7 +280,7 @@ function PricingContent() {
                   ))}
                 </div>
 
-                <button 
+                <button
                   onClick={() => router.push("/dashboard")}
                   className="w-full py-4 rounded-xl text-black bg-white font-bold text-lg hover:bg-zinc-200 transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] flex items-center justify-center gap-2 hover:-translate-y-0.5"
                 >
@@ -308,8 +304,8 @@ function PricingContent() {
           >
             <motion.div
               initial={{ scale: 0.92, y: 24, opacity: 0 }}
-              animate={{ scale: 1,    y: 0,  opacity: 1 }}
-              exit={{    scale: 0.92, y: 24, opacity: 0 }}
+              animate={{ scale: 1, y: 0, opacity: 1 }}
+              exit={{ scale: 0.92, y: 24, opacity: 0 }}
               transition={{ type: "spring", damping: 28, stiffness: 320 }}
               className="relative w-full max-w-md bg-[#0A0A0B] border border-white/10 rounded-[1.75rem] p-8 shadow-[0_0_80px_rgba(99,102,241,0.15)] overflow-hidden"
             >
@@ -361,9 +357,9 @@ function PricingContent() {
                     }}
                     onKeyDown={(e) => { if (e.key === "Enter") handleModalSubmit(); }}
                     className={`w-full pl-28 pr-5 py-4 rounded-xl border bg-white/[0.04] text-white text-base font-semibold outline-none transition-all placeholder-zinc-700
-                      ${ phoneError
-                          ? "border-red-500/60 focus:border-red-400 focus:ring-1 focus:ring-red-400/40"
-                          : "border-white/10 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/40"
+                      ${phoneError
+                        ? "border-red-500/60 focus:border-red-400 focus:ring-1 focus:ring-red-400/40"
+                        : "border-white/10 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/40"
                       }`}
                     autoFocus
                   />
@@ -399,9 +395,9 @@ function PricingContent() {
       </AnimatePresence>
 
       {/* --- HERO SECTION --- */}
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }} 
-        animate={{ opacity: 1, y: 0 }} 
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         className="text-center max-w-3xl mb-12"
       >
@@ -409,12 +405,12 @@ function PricingContent() {
           <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse" />
           Production-Ready Pricing
         </div>
-        
+
         <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tighter mb-4 leading-[1.05] text-transparent bg-clip-text bg-gradient-to-b from-white to-white/50">
           Invest in your career. <br />
           Ship your portfolio.
         </h1>
-        
+
         <p className="text-lg text-zinc-500 font-light max-w-2xl mx-auto leading-relaxed">
           Simple, transparent pricing. Upgrade your architecture and unlock custom domains, premium templates, and zero branding.
         </p>
@@ -428,25 +424,25 @@ function PricingContent() {
 
       {/* --- PRICING GRID --- */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 w-full items-center max-w-5xl mx-auto relative">
-        
+
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-indigo-500/10 blur-[120px] pointer-events-none rounded-full -z-10" />
 
         {/* 1. COMMUNITY TIER */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.1 }}
           className="h-[520px] bg-black border border-white/5 rounded-3xl p-8 flex flex-col relative overflow-hidden group"
         >
           <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-          
+
           <h3 className="text-xl font-medium text-white tracking-tight mb-2">Community</h3>
           <p className="text-sm text-zinc-500 mb-8">For students and beginners.</p>
-          
+
           <div className="mb-8 flex items-baseline gap-1">
             <span className="text-4xl font-bold text-white tracking-tighter">₹0</span>
             <span className="text-zinc-500 font-medium">/ year</span>
           </div>
-          
-          <button 
+
+          <button
             onClick={() => router.push(isSignedIn ? "/dashboard" : "/sign-up")}
             className="w-full py-3 rounded-xl cursor-pointer text-sm font-medium text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 transition-all mb-10 flex items-center justify-center gap-2"
             suppressHydrationWarning
@@ -470,12 +466,12 @@ function PricingContent() {
         </motion.div>
 
         {/* 2. PRO TIER */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }}
           className="h-[560px] bg-[#0A0A0B] border border-indigo-500/30 rounded-[2rem] p-8 flex flex-col relative shadow-[0_0_80px_-20px_rgba(99,102,241,0.2)] z-10"
         >
           <div className="absolute top-0 inset-x-8 h-px bg-gradient-to-r from-transparent via-indigo-400 to-transparent" />
-          
+
           <div className="flex justify-between items-center mb-2">
             <h3 className="text-xl font-medium text-white tracking-tight">Pro User</h3>
             <span className="px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-400 text-[10px] font-bold uppercase tracking-widest border border-indigo-500/20">
@@ -483,7 +479,7 @@ function PricingContent() {
             </span>
           </div>
           <p className="text-sm text-zinc-400 mb-8">For professionals scaling their career.</p>
-          
+
           <div className="mb-8 flex flex-col">
             <span className="text-zinc-600 line-through text-xs font-medium decoration-zinc-600 mb-1">₹499 / year</span>
             <div className="flex items-baseline gap-1">
@@ -491,8 +487,8 @@ function PricingContent() {
               <span className="text-indigo-400 font-medium">/ year</span>
             </div>
           </div>
-          
-          <button 
+
+          <button
             onClick={() => openCheckoutModal("pro")}
             disabled={loading !== null}
             className="w-full py-3 rounded-xl cursor-pointer text-sm font-semibold text-black bg-white hover:bg-zinc-200 transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] mb-10 flex items-center justify-center gap-2 disabled:opacity-50"
@@ -521,9 +517,9 @@ function PricingContent() {
         </motion.div>
 
         {/* 3. DEVELOPER TIER (FUCHSIA GLOW) */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.3 }}
-          className="h-[520px] bg-[#0A0A0B] border border-fuchsia-500/30 rounded-[2rem] p-8 flex flex-col relative shadow-[0_0_80px_-20px_rgba(217,70,239,0.15)] z-10"
+          className="h-[580px] bg-[#0A0A0B] border border-fuchsia-500/30 rounded-[2rem] p-8 flex flex-col relative shadow-[0_0_80px_-20px_rgba(217,70,239,0.15)] z-10"
         >
           <div className="absolute top-0 inset-x-8 h-px bg-gradient-to-r from-transparent via-fuchsia-400 to-transparent" />
 
@@ -534,16 +530,16 @@ function PricingContent() {
             </span>
           </div>
           <p className="text-sm text-zinc-400 mb-8">Own the code. Host it anywhere.</p>
-          
+
           <div className="mb-8 flex flex-col">
             <span className="text-zinc-600 line-through text-xs font-medium decoration-zinc-600 mb-1">₹999 / year</span>
             <div className="flex items-baseline gap-1">
-              <span className="text-4xl font-bold text-white tracking-tighter">₹799</span>
+              <span className="text-4xl font-bold text-white tracking-tighter">₹499</span>
               <span className="text-fuchsia-400 font-medium">/ year</span>
             </div>
           </div>
-          
-          <button 
+
+          <button
             onClick={() => openCheckoutModal("developer")}
             disabled={loading !== null}
             className="w-full py-3 rounded-xl cursor-pointer text-sm font-semibold text-white bg-fuchsia-600 hover:bg-fuchsia-500 transition-all shadow-[0_0_20px_rgba(217,70,239,0.3)] hover:shadow-[0_0_30px_rgba(217,70,239,0.5)] mb-10 flex items-center justify-center gap-2 disabled:opacity-50"
@@ -554,7 +550,7 @@ function PricingContent() {
           <div className="space-y-4 flex-1">
             {[
               "Everything in Pro",
-              "Download Next.js Source Code",
+              "Can Download All Next.js source code Templates ",
               "Self-host (Vercel, Netlify)",
               "Commercial Usage Rights",
               "Priority Developer Support",
@@ -573,13 +569,13 @@ function PricingContent() {
       </div>
 
       {/* --- TRUST FOOTER --- */}
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8, duration: 1 }}
         className="mt-12 flex items-center justify-center gap-6 text-zinc-600 text-xs font-medium"
       >
-         <div className="flex items-center gap-2"><Shield size={14} className="text-zinc-500" /> Bank-grade Security via Cashfree</div>
-         <div className="w-1 h-1 rounded-full bg-zinc-800" />
-         <div className="flex items-center gap-2"><Infinity size={14} className="text-zinc-500" /> Cancel subscription at any time</div>
+        <div className="flex items-center gap-2"><Shield size={14} className="text-zinc-500" /> Bank-grade Security via Cashfree</div>
+        <div className="w-1 h-1 rounded-full bg-zinc-800" />
+        <div className="flex items-center gap-2"><Infinity size={14} className="text-zinc-500" /> Cancel subscription at any time</div>
       </motion.div>
 
     </div>
@@ -590,10 +586,10 @@ export default function PricingPage() {
   return (
     <div className="min-h-screen bg-black text-white relative flex flex-col font-sans selection:bg-indigo-500/30">
       <Navbar />
-      
+
       {/* EXTREMELY SUBTLE BACKGROUND TEXTURE */}
       <div className="absolute inset-0 bg-[linear-gradient(to_right,#18181b_1px,transparent_1px),linear-gradient(to_bottom,#18181b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] pointer-events-none opacity-50" />
-      
+
       <Suspense fallback={
         <div className="flex-1 flex items-center justify-center h-screen">
           <div className="w-6 h-6 border-2 border-indigo-500 border-t-transparent rounded-full animate-spin" />

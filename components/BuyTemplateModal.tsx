@@ -19,6 +19,8 @@ interface BuyTemplateModalProps {
   sourceCodeFile: string;
   /** true if this user has already purchased this template */
   alreadyPurchased?: boolean;
+  /** true if user is PRO or DEVELOPER and gets free access */
+  isProUser?: boolean;
 }
 
 type ModalStep = "info" | "phone" | "paying" | "success" | "error";
@@ -30,18 +32,20 @@ export default function BuyTemplateModal({
   templateName,
   sourceCodeFile,
   alreadyPurchased = false,
+  isProUser = false,
 }: BuyTemplateModalProps) {
-  const [step, setStep] = useState<ModalStep>(alreadyPurchased ? "success" : "info");
+  const [step, setStep] = useState<ModalStep>("info");
   const [phoneNumber, setPhoneNumber] = useState("");
   const [phoneError, setPhoneError] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
   const [isDownloading, setIsDownloading] = useState(false);
   const [showPrereqTooltip, setShowPrereqTooltip] = useState(false);
-
+  
   const cashfreeMode: CashfreeMode = "production";
+  const canDownloadFree = isProUser || alreadyPurchased;
 
   const resetAndClose = () => {
-    setStep(alreadyPurchased ? "success" : "info");
+    setStep("info");
     setPhoneNumber("");
     setPhoneError(null);
     setErrorMessage("");
@@ -309,24 +313,44 @@ export default function BuyTemplateModal({
 
                 {/* Price + CTA */}
                 <div className="flex flex-col sm:flex-row items-center gap-4 sm:gap-5 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-violet-500/10 to-transparent border border-violet-500/20 mb-4 lg:mb-5">
-                  <div className="flex items-center gap-3 w-full sm:w-auto">
-                    <span className="text-3xl lg:text-4xl font-black text-white">₹19</span>
-                    <span className="text-lg lg:text-xl font-bold text-zinc-500 line-through decoration-red-500/50 decoration-2">₹49</span>
-                  </div>
-                  <div className="w-full sm:w-auto">
-                    <p className="text-[11px] lg:text-xs text-zinc-400 font-medium">one-time · no subscription · yours forever</p>
-                  </div>
+                  {!canDownloadFree && (
+                    <>
+                      <div className="flex items-center gap-3 w-full sm:w-auto">
+                        <span className="text-3xl lg:text-4xl font-black text-white">₹19</span>
+                        <span className="text-lg lg:text-xl font-bold text-zinc-500 line-through decoration-red-500/50 decoration-2">₹49</span>
+                      </div>
+                      <div className="w-full sm:w-auto">
+                        <p className="text-[11px] lg:text-xs text-zinc-400 font-medium">one-time · no subscription · yours forever</p>
+                      </div>
+                    </>
+                  )}
+                  {canDownloadFree && (
+                    <div className="w-full sm:w-auto">
+                      <p className="text-[11px] lg:text-xs text-violet-400 font-bold uppercase tracking-widest">
+                        {isProUser ? "Included in your Premium Plan" : "Already Purchased"}
+                      </p>
+                    </div>
+                  )}
                   <button
-                    onClick={() => setStep("phone")}
+                    onClick={canDownloadFree ? triggerDownload : () => setStep("phone")}
+                    disabled={isDownloading}
                     className="w-full sm:w-auto sm:ml-auto flex-shrink-0 px-6 lg:px-8 py-3.5 lg:py-4 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-bold text-sm lg:text-base transition-all flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(139,92,246,0.35)] hover:shadow-[0_0_30px_rgba(139,92,246,0.55)] hover:-translate-y-0.5"
                   >
-                    Buy &amp; Download <ArrowRight size={17} />
+                    {isDownloading ? (
+                      <><Loader2 size={17} className="animate-spin" /> Generating Link…</>
+                    ) : canDownloadFree ? (
+                      <><Download size={17} /> Download Source</>
+                    ) : (
+                      <>Buy &amp; Download <ArrowRight size={17} /></>
+                    )}
                   </button>
                 </div>
 
-                <p className="flex items-center justify-center gap-2 text-xs text-zinc-600">
-                  <Shield size={11} /> Secured by Cashfree Payments · Instant download after payment
-                </p>
+                {!canDownloadFree && (
+                  <p className="flex items-center justify-center gap-2 text-xs text-zinc-600">
+                    <Shield size={11} /> Secured by Cashfree Payments · Instant download after payment
+                  </p>
+                )}
               </>
             )}
 

@@ -4,6 +4,7 @@ import { savePortfolio, getPortfolio } from "@/lib/actions/user.actions";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
+import toast from "react-hot-toast";
 import {
   User, Code, Code2, FolderGit2, Globe, Save, Plus, Trash2,
   Github, ExternalLink, ArrowLeft, ArrowRight, X, GripVertical,
@@ -509,10 +510,48 @@ export default function BuilderStudio() {
       const result = await savePortfolio(normalizedPayload);
       if (result.success) {
         setSavedSnapshot(JSON.stringify(normalizedPayload));
-        alert("Architecture Deployed! 🎉");
-      } else alert("Deployment Failed: " + result.error);
+        toast.custom(
+          (t) => (
+            <div
+              className={`${
+                t.visible ? "opacity-100 translate-y-0 scale-100" : "opacity-0 -translate-y-8 scale-95"
+              } transition-all duration-400 ease-[cubic-bezier(0.4,0,0.2,1)] flex flex-col bg-[#0A0A0A] border border-white/10 rounded-2xl shadow-2xl overflow-hidden w-[360px] pointer-events-auto mt-4 ring-1 ring-white/5`}
+            >
+              <div className="flex items-start gap-4 p-5 pb-4">
+                <div className="bg-green-500/10 text-green-400 rounded-full p-2 flex-shrink-0 mt-0.5 border border-green-500/20">
+                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <div className="flex-1 space-y-1">
+                  <h3 className="font-semibold text-white tracking-tight text-[15px]">Saved Successfully</h3>
+                  <p className="text-[#888888] text-sm leading-relaxed">Your architecture is now live and updated.</p>
+                </div>
+              </div>
+              
+              <div className="flex border-t border-white/5 bg-[#050505]">
+                <button 
+                  onClick={() => toast.dismiss(t.id)}
+                  className="flex-1 py-3 text-sm font-medium text-gray-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
+                >
+                  OK
+                </button>
+                <div className="w-[1px] bg-white/5" />
+                <Link 
+                  href="/dashboard"
+                  onClick={() => toast.dismiss(t.id)}
+                  className="flex-1 py-3 text-sm font-semibold text-violet-400 hover:text-violet-300 hover:bg-white/5 transition-colors text-center cursor-pointer"
+                >
+                  Dashboard
+                </Link>
+              </div>
+            </div>
+          ),
+          { duration: Infinity, position: "top-center" }
+        );
+      } else toast.error("Deployment Failed: " + result.error, { position: "top-center" });
     } catch (error) {
-      alert("System Error!");
+      toast.error("System Error!", { position: "top-center" });
     } finally {
       setIsSaving(false);
     }

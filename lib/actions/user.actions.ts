@@ -145,7 +145,7 @@ export async function getUserAccount() {
       dbUser = await User.findOneAndUpdate(
         { email },
         { $set: { clerkId: clerkUser.id, name } },
-        { upsert: true, new: true, setDefaultsOnInsert: true }
+        { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
       ).lean();
 
       console.log("⚠️ Webhook was missed, but Dashboard successfully self-healed the account!");
@@ -286,7 +286,7 @@ export async function getPortfolio() {
             clerkId: userId
           }
         },
-        { new: true, upsert: true }
+        { returnDocument: "after", upsert: true }
       ).lean();
 
       portfolio = seededPortfolio;
@@ -467,7 +467,7 @@ export async function updateUserTheme(themeId: string) {
           clerkId: clerkUser.id,
         },
       },
-      { new: true, upsert: true }
+      { returnDocument: "after", upsert: true }
     );
 
     // This forces Next.js to instantly refresh these pages with the new theme

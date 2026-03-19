@@ -387,9 +387,9 @@ export default function TemplatesGallery({ initialUserPlan, purchasedTemplates =
 
                     {/* Source Code Button — varies by plan */}
                     {currentUserPlan === "DEVELOPER" ? (
-                      // DEVELOPER: free unlimited download
+                      // DEVELOPER: free unlimited download (uses setup guide modal)
                       <button
-                        onClick={() => setDownloadTemplate(selectedTemplate)}
+                        onClick={() => setBuyTemplate(selectedTemplate)}
                         className="flex flex-col items-center justify-center gap-1.5 py-4 bg-gray-900 dark:bg-zinc-800 border border-gray-800 text-white rounded-xl font-semibold hover:bg-black dark:hover:bg-zinc-700 transition-colors text-sm cursor-pointer shadow-[0_0_15px_rgba(255,255,255,0.05)]"
                       >
                         <Terminal className="w-5 h-5 text-fuchsia-400" />
@@ -434,7 +434,7 @@ export default function TemplatesGallery({ initialUserPlan, purchasedTemplates =
         userPlan={currentUserPlan}
       />
 
-      {/* --- FREE/PRO: BuyTemplateModal --- */}
+      {/* --- BOTH PRO & FREE: BuyTemplateModal (Pro bypasses payment) --- */}
       <BuyTemplateModal
         isOpen={!!buyTemplate}
         onClose={() => setBuyTemplate(null)}
@@ -442,6 +442,7 @@ export default function TemplatesGallery({ initialUserPlan, purchasedTemplates =
         templateName={buyTemplate?.name || ""}
         sourceCodeFile={buyTemplate?.sourceCodeFile || ""}
         alreadyPurchased={!!buyTemplate && purchasedTemplates.includes(buyTemplate.id)}
+        isProUser={currentUserPlan === "PRO" || currentUserPlan === "DEVELOPER"}
       />
     </>
   );
