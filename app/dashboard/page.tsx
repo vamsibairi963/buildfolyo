@@ -584,83 +584,96 @@ export default function DashboardPage() {
             </div>
 
             <div className="p-8 flex-1 flex flex-col relative overflow-hidden">
-              <div className="flex gap-16 z-20 mb-8">
-                <div>
-                  <p className="text-base font-bold text-zinc-400 uppercase tracking-widest mb-2 flex items-center gap-2">
-                    Total Views
-                  </p>
-                  <p className="text-6xl font-black text-white tracking-tighter drop-shadow-md">
-                    {isLoadingAnalytics ? <Loader2 className="w-8 h-8 animate-spin text-zinc-600 mt-2" /> : totalViews}
-                  </p>
+              {!isProActive ? (
+                <div className="flex flex-col items-center justify-center p-10 h-full min-h-[300px] border-2 border-white/[0.05] border-dashed rounded-xl text-center bg-[#040405]">
+                  <Lock className="w-8 h-8 text-zinc-600 mb-4" />
+                  <h3 className="text-xl font-black text-zinc-300 mb-2">Telemetry Locked</h3>
+                  <p className="text-lg font-medium text-zinc-600 mb-6">Advanced analytics require Pro or Developer tier.</p>
+                  <Link href="/pricing" className="px-8 py-3 bg-violet-600/10 border-2 border-violet-500/20 text-violet-400 text-lg font-bold rounded-xl hover:bg-violet-600/20 transition-colors cursor-pointer">
+                    Upgrade Tier
+                  </Link>
                 </div>
-                <div>
-                  <p className="text-base font-bold text-zinc-400 uppercase tracking-widest mb-2 flex items-center gap-2">
-                    Unique Visitors
-                  </p>
-                  <p className="text-6xl font-black text-white tracking-tighter drop-shadow-md">
-                    {isLoadingAnalytics ? <Loader2 className="w-8 h-8 animate-spin text-zinc-600 mt-2" /> : uniqueVisitors}
-                  </p>
-                </div>
-              </div>
+              ) : (
+                <>
+                  <div className="flex gap-16 z-20 mb-8">
+                    <div>
+                      <p className="text-base font-bold text-zinc-400 uppercase tracking-widest mb-2 flex items-center gap-2">
+                        Total Views
+                      </p>
+                      <p className="text-6xl font-black text-white tracking-tighter drop-shadow-md">
+                        {isLoadingAnalytics ? <Loader2 className="w-8 h-8 animate-spin text-zinc-600 mt-2" /> : totalViews}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-base font-bold text-zinc-400 uppercase tracking-widest mb-2 flex items-center gap-2">
+                        Unique Visitors
+                      </p>
+                      <p className="text-6xl font-black text-white tracking-tighter drop-shadow-md">
+                        {isLoadingAnalytics ? <Loader2 className="w-8 h-8 animate-spin text-zinc-600 mt-2" /> : uniqueVisitors}
+                      </p>
+                    </div>
+                  </div>
 
-              {/* NEW DOUBLE POLYNOMIAL GRAPH (ADAPTED TO VIOLET THEME) */}
-              <div className="w-full h-72 relative mt-auto border-t-2 border-white/[0.04] pt-4">
-                 
-                 <svg viewBox="0 0 600 200" className="w-full h-full relative z-10 overflow-visible" preserveAspectRatio="none">
-                  <defs>
-                    <linearGradient id="primaryCurve" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stopColor="#22d3ee" /> {/* Cyan Start */}
-                      <stop offset="50%" stopColor="#8b5cf6" /> {/* Violet Middle */}
-                      <stop offset="100%" stopColor="#fbcfe8" /> {/* Pink End */}
-                    </linearGradient>
-                    <linearGradient id="secondaryCurve" x1="0" y1="0" x2="1" y2="0">
-                      <stop offset="0%" stopColor="#4c1d95" stopOpacity="0.5" />
-                      <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0.8" />
-                    </linearGradient>
-                    <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#8b5cf6" stopOpacity="0.25" />
-                      <stop offset="100%" stopColor="#000000" stopOpacity="0" />
-                    </linearGradient>
-                  </defs>
+                  {/* NEW DOUBLE POLYNOMIAL GRAPH (ADAPTED TO VIOLET THEME) */}
+                  <div className="w-full h-72 relative mt-auto border-t-2 border-white/[0.04] pt-4">
+                     
+                     <svg viewBox="0 0 600 200" className="w-full h-full relative z-10 overflow-visible" preserveAspectRatio="none">
+                      <defs>
+                        <linearGradient id="primaryCurve" x1="0" y1="0" x2="1" y2="0">
+                          <stop offset="0%" stopColor="#22d3ee" /> {/* Cyan Start */}
+                          <stop offset="50%" stopColor="#8b5cf6" /> {/* Violet Middle */}
+                          <stop offset="100%" stopColor="#fbcfe8" /> {/* Pink End */}
+                        </linearGradient>
+                        <linearGradient id="secondaryCurve" x1="0" y1="0" x2="1" y2="0">
+                          <stop offset="0%" stopColor="#4c1d95" stopOpacity="0.5" />
+                          <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0.8" />
+                        </linearGradient>
+                        <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stopColor="#8b5cf6" stopOpacity="0.25" />
+                          <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+                        </linearGradient>
+                      </defs>
 
-                  {/* Secondary/Background Curve */}
-                  <motion.path 
-                    initial={{ pathLength: 0, opacity: 0 }} 
-                    animate={{ pathLength: 1, opacity: 1 }} 
-                    transition={{ duration: 2, ease: "easeInOut" }}
-                    d="M 0,160 C 150,160 200,100 300,120 C 400,140 450,50 600,70" 
-                    fill="none" stroke="url(#secondaryCurve)" strokeWidth="2" strokeLinecap="round"
-                    strokeDasharray="6 6"
-                  />
+                      {/* Secondary/Background Curve */}
+                      <motion.path 
+                        initial={{ pathLength: 0, opacity: 0 }} 
+                        animate={{ pathLength: 1, opacity: 1 }} 
+                        transition={{ duration: 2, ease: "easeInOut" }}
+                        d="M 0,160 C 150,160 200,100 300,120 C 400,140 450,50 600,70" 
+                        fill="none" stroke="url(#secondaryCurve)" strokeWidth="2" strokeLinecap="round"
+                        strokeDasharray="6 6"
+                      />
 
-                  {/* Primary/Foreground Double Polynomial */}
-                  <motion.path 
-                    initial={{ opacity: 0 }} 
-                    animate={{ opacity: 1 }} 
-                    transition={{ duration: 1.5 }}
-                    d="M 0,180 C 100,180 160,50 300,80 C 440,110 500,20 600,30 L 600,200 L 0,200 Z" 
-                    fill="url(#curveFill)" 
-                  />
+                      {/* Primary/Foreground Double Polynomial */}
+                      <motion.path 
+                        initial={{ opacity: 0 }} 
+                        animate={{ opacity: 1 }} 
+                        transition={{ duration: 1.5 }}
+                        d="M 0,180 C 100,180 160,50 300,80 C 440,110 500,20 600,30 L 600,200 L 0,200 Z" 
+                        fill="url(#curveFill)" 
+                      />
 
-                  <motion.path 
-                    initial={{ pathLength: 0 }} 
-                    animate={{ pathLength: 1 }} 
-                    transition={{ duration: 2.5, ease: "easeInOut", delay: 0.2 }}
-                    d="M 0,180 C 100,180 160,50 300,80 C 440,110 500,20 600,30" 
-                    fill="none" stroke="url(#primaryCurve)" strokeWidth="4" strokeLinecap="round"
-                    className="drop-shadow-[0_0_12px_rgba(139,92,246,0.8)]"
-                  />
-                  
-                  {/* Glowing end node (Pink to match the gradient end) */}
-                  <motion.circle
-                     initial={{ opacity: 0, scale: 0 }} 
-                     animate={{ opacity: 1, scale: 1 }} 
-                     transition={{ delay: 2.5, duration: 0.5, type: "spring" }}
-                     cx="600" cy="30" r="6" fill="#000" stroke="#fbcfe8" strokeWidth="4"
-                     className="drop-shadow-[0_0_15px_rgba(251,207,232,1)]"
-                  />
-                </svg>
-              </div>
+                      <motion.path 
+                        initial={{ pathLength: 0 }} 
+                        animate={{ pathLength: 1 }} 
+                        transition={{ duration: 2.5, ease: "easeInOut", delay: 0.2 }}
+                        d="M 0,180 C 100,180 160,50 300,80 C 440,110 500,20 600,30" 
+                        fill="none" stroke="url(#primaryCurve)" strokeWidth="4" strokeLinecap="round"
+                        className="drop-shadow-[0_0_12px_rgba(139,92,246,0.8)]"
+                      />
+                      
+                      {/* Glowing end node (Pink to match the gradient end) */}
+                      <motion.circle
+                         initial={{ opacity: 0, scale: 0 }} 
+                         animate={{ opacity: 1, scale: 1 }} 
+                         transition={{ delay: 2.5, duration: 0.5, type: "spring" }}
+                         cx="600" cy="30" r="6" fill="#000" stroke="#fbcfe8" strokeWidth="4"
+                         className="drop-shadow-[0_0_15px_rgba(251,207,232,1)]"
+                      />
+                    </svg>
+                  </div>
+                </>
+              )}
             </div>
           </motion.div>
 

@@ -434,7 +434,7 @@ export default function TemplatesGallery({ initialUserPlan, purchasedTemplates =
         userPlan={currentUserPlan}
       />
 
-      {/* --- BOTH PRO & FREE: BuyTemplateModal (Pro bypasses payment) --- */}
+      {/* --- ALL USERS: BuyTemplateModal --- */}
       <BuyTemplateModal
         isOpen={!!buyTemplate}
         onClose={() => setBuyTemplate(null)}
@@ -442,7 +442,7 @@ export default function TemplatesGallery({ initialUserPlan, purchasedTemplates =
         templateName={buyTemplate?.name || ""}
         sourceCodeFile={buyTemplate?.sourceCodeFile || ""}
         alreadyPurchased={!!buyTemplate && purchasedTemplates.includes(buyTemplate.id)}
-        isProUser={currentUserPlan === "PRO" || currentUserPlan === "DEVELOPER"}
+        isDeveloper={currentUserPlan === "DEVELOPER"}
       />
     </>
   );

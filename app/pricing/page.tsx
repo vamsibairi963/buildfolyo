@@ -12,6 +12,7 @@ import Navbar from "@/components/Navbar";
 import { motion, Variants, AnimatePresence } from "framer-motion";
 import { load } from "@cashfreepayments/cashfree-js";
 import confetti from "canvas-confetti";
+import { getUserAccount } from "@/lib/actions/user.actions";
 
 
 type CreateOrderResponse = {
@@ -42,7 +43,26 @@ function PricingContent() {
   const [phoneNumber, setPhoneNumber] = useState("");
   const [phoneError, setPhoneError] = useState<string | null>(null);
 
+  const [currentPlan, setCurrentPlan] = useState<string>("FREE");
+
   const searchParams = useSearchParams();
+
+  // Fetch the current plan on load
+  useEffect(() => {
+    async function fetchPlan() {
+      if (isSignedIn) {
+        try {
+          const user = await getUserAccount();
+          if (user && user.plan) {
+            setCurrentPlan(user.plan);
+          }
+        } catch (e) {
+          console.error("Failed to fetch user plan", e);
+        }
+      }
+    }
+    fetchPlan();
+  }, [isSignedIn]);
 
   const runCelebration = useEffectEvent(() => {
     setShowSuccessModal(true);
@@ -443,11 +463,19 @@ function PricingContent() {
           </div>
 
           <button
-            onClick={() => router.push(isSignedIn ? "/dashboard" : "/sign-up")}
-            className="w-full py-3 rounded-xl cursor-pointer text-sm font-medium text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 transition-all mb-10 flex items-center justify-center gap-2"
+            onClick={() => {
+              if (currentPlan !== "FREE") router.push("/dashboard");
+              else if (!isSignedIn) router.push("/sign-up");
+            }}
+            disabled={currentPlan === "FREE" && isSignedIn}
+            className={`w-full py-3 rounded-xl cursor-pointer text-sm font-medium transition-all mb-10 flex items-center justify-center gap-2 ${
+              currentPlan === "FREE" && isSignedIn
+                ? "bg-zinc-900/50 text-zinc-500 border border-zinc-800/50 cursor-not-allowed"
+                : "text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-800"
+            }`}
             suppressHydrationWarning
           >
-            {isLoaded ? (isSignedIn ? "Go to Dashboard" : "Deploy for Free") : "Deploy for Free"}
+            {isLoaded ? (isSignedIn ? (currentPlan === "FREE" ? "Current Plan" : "Included in your plan") : "Deploy for Free") : "Deploy for Free"}
           </button>
 
           <div className="space-y-4 flex-1">
@@ -481,7 +509,7 @@ function PricingContent() {
           <p className="text-sm text-zinc-400 mb-8">For professionals scaling their career.</p>
 
           <div className="mb-8 flex flex-col">
-            <span className="text-zinc-600 line-through text-xs font-medium decoration-zinc-600 mb-1">₹499 / year</span>
+            <span className="text-zinc-600 line-through text-xs font-medium decoration-zinc-600 mb-1">₹399 / year</span>
             <div className="flex items-baseline gap-1">
               <span className="text-5xl font-bold text-white tracking-tighter">₹39</span>
               <span className="text-indigo-400 font-medium">/ year</span>
@@ -490,10 +518,17 @@ function PricingContent() {
 
           <button
             onClick={() => openCheckoutModal("pro")}
-            disabled={loading !== null}
-            className="w-full py-3 rounded-xl cursor-pointer text-sm font-semibold text-black bg-white hover:bg-zinc-200 transition-all shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] mb-10 flex items-center justify-center gap-2 disabled:opacity-50"
+            disabled={loading !== null || currentPlan === "PRO" || currentPlan === "DEVELOPER"}
+            className={`w-full py-3 rounded-xl cursor-pointer text-sm font-semibold transition-all mb-10 flex items-center justify-center gap-2 disabled:opacity-50 ${
+              currentPlan === "PRO" || currentPlan === "DEVELOPER"
+                ? "bg-zinc-900/40 text-zinc-500 border border-zinc-800/50 cursor-not-allowed"
+                : "text-black bg-white hover:bg-zinc-200 shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)]"
+            }`}
           >
-            {loading === "pro" ? "Initializing..." : <>Upgrade to Pro <ArrowRight size={16} /></>}
+            {loading === "pro" ? "Initializing..." : 
+             currentPlan === "PRO" ? "Current Plan" : 
+             currentPlan === "DEVELOPER" ? "Included in Developer Plan" : 
+             <>Upgrade to Pro <ArrowRight size={16} /></>}
           </button>
 
           <div className="space-y-4 flex-1">
@@ -534,18 +569,23 @@ function PricingContent() {
           <div className="mb-8 flex flex-col">
             <span className="text-zinc-600 line-through text-xs font-medium decoration-zinc-600 mb-1">₹999 / year</span>
             <div className="flex items-baseline gap-1">
-              <span className="text-4xl font-bold text-white tracking-tighter">₹499</span>
+              <span className="text-4xl font-bold text-white tracking-tighter">₹399</span>
               <span className="text-fuchsia-400 font-medium">/ year</span>
             </div>
           </div>
 
           <button
             onClick={() => openCheckoutModal("developer")}
-            disabled={loading !== null}
-            className="w-full py-3 rounded-xl cursor-pointer text-sm font-semibold text-white bg-fuchsia-600 hover:bg-fuchsia-500 transition-all shadow-[0_0_20px_rgba(217,70,239,0.3)] hover:shadow-[0_0_30px_rgba(217,70,239,0.5)] mb-10 flex items-center justify-center gap-2 disabled:opacity-50"
+            disabled={loading !== null || currentPlan === "DEVELOPER"}
+            className={`w-full py-3 rounded-xl cursor-pointer text-sm font-semibold transition-all mb-10 flex items-center justify-center gap-2 disabled:opacity-50 ${
+              currentPlan === "DEVELOPER"
+                ? "bg-zinc-900/40 text-fuchsia-500/50 border border-fuchsia-500/20 cursor-not-allowed"
+                : "text-white bg-fuchsia-600 hover:bg-fuchsia-500 shadow-[0_0_20px_rgba(217,70,239,0.3)] hover:shadow-[0_0_30px_rgba(217,70,239,0.5)]"
+            }`}
           >
-            {loading === "developer" ? "Initializing..." : <>Get source code of all templates  <Code2 size={16} /></>}
-          </button>
+            {loading === "developer" ? "Initializing..." : 
+             currentPlan === "DEVELOPER" ? "Current Plan" :
+             <>Get source code <Code2 size={16} /></>}3          </button>
 
           <div className="space-y-4 flex-1">
             {[

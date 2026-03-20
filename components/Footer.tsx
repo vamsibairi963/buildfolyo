@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Github, Linkedin, MapPin, Mail, Sparkles, Hexagon } from "lucide-react";
+import { Twitter, Linkedin, MapPin, Mail, Sparkles, Hexagon } from "lucide-react";
 import { useAuth } from "@clerk/nextjs"; 
 
 const Footer = () => {
@@ -49,7 +49,7 @@ const Footer = () => {
               The premium portfolio builder designed for developers. Turn your GitHub into a high-end resume in seconds.
             </p>
             <div className="flex gap-3">
-              <SocialLink href="https://github.com/vamsibairi963" icon={<Github className="w-5 h-5" />} />
+              <SocialLink href="https://twitter.com/buildfolyo" icon={<Twitter className="w-5 h-5" />} />
               <SocialLink href="https://linkedin.com/in/vamsibairi" icon={<Linkedin className="w-5 h-5" />} />
             </div>
           </div>

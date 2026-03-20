@@ -19,8 +19,8 @@ interface BuyTemplateModalProps {
   sourceCodeFile: string;
   /** true if this user has already purchased this template */
   alreadyPurchased?: boolean;
-  /** true if user is PRO or DEVELOPER and gets free access */
-  isProUser?: boolean;
+  /** true if user is DEVELOPER and gets free access */
+  isDeveloper?: boolean;
 }
 
 type ModalStep = "info" | "phone" | "paying" | "success" | "error";
@@ -32,7 +32,7 @@ export default function BuyTemplateModal({
   templateName,
   sourceCodeFile,
   alreadyPurchased = false,
-  isProUser = false,
+  isDeveloper = false,
 }: BuyTemplateModalProps) {
   const [step, setStep] = useState<ModalStep>("info");
   const [phoneNumber, setPhoneNumber] = useState("");
@@ -42,7 +42,7 @@ export default function BuyTemplateModal({
   const [showPrereqTooltip, setShowPrereqTooltip] = useState(false);
   
   const cashfreeMode: CashfreeMode = "production";
-  const canDownloadFree = isProUser || alreadyPurchased;
+  const canDownloadFree = isDeveloper || alreadyPurchased;
 
   const resetAndClose = () => {
     setStep("info");
@@ -327,7 +327,7 @@ export default function BuyTemplateModal({
                   {canDownloadFree && (
                     <div className="w-full sm:w-auto">
                       <p className="text-[11px] lg:text-xs text-violet-400 font-bold uppercase tracking-widest">
-                        {isProUser ? "Included in your Premium Plan" : "Already Purchased"}
+                        {isDeveloper ? "Included in your Developer Plan" : "Already Purchased"}
                       </p>
                     </div>
                   )}
