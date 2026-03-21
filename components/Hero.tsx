@@ -39,7 +39,7 @@ export default function Hero() {
     "> Initializing Folyo Engine v1.0.4...",
     "> Establishing secure handshake",
     "> Fetching repository data & analyzing commits...",
-    "> Compiling React architectures (104 modules)...",
+    "> Compiling React architectures (103 modules)...",
     "> Optimizing static assets & injecting SEO context...",
     "> Deploying to global edge network...",
     "> SUCCESS: Production architecture live in 412ms."

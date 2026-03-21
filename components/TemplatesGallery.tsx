@@ -116,106 +116,112 @@ export default function TemplatesGallery({ initialUserPlan, purchasedTemplates =
       <div className="min-h-screen bg-gray-50 dark:bg-[#0A0A0A] pt-28 pb-32 px-6 lg:px-12 flex flex-col lg:flex-row items-start gap-8 max-w-[120rem] mx-auto relative">
 
         <aside
-          className={`sticky top-28 flex flex-col gap-2 p-3 bg-white dark:bg-zinc-950 border border-gray-200 dark:border-zinc-800/80 rounded-[2rem] shadow-2xl z-20 transition-[width] duration-500 ease-in-out shrink-0 h-fit max-h-[calc(100vh-8rem)] ${isSidebarOpen ? "w-full lg:w-64" : "w-full lg:w-[4.5rem]"}`}
+          className={`sticky top-20 lg:top-28 z-40 flex flex-col shrink-0 transition-all duration-500 ease-in-out lg:max-h-[calc(100vh-8rem)] ${isSidebarOpen ? "w-full lg:w-64" : "w-full lg:w-[4.5rem]"}`}
         >
-          <button
-            onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-            className="hidden lg:flex items-center justify-center w-12 h-12 self-end bg-white text-black hover:scale-110 hover:shadow-[0_0_20px_rgba(255,255,255,0.4)] rounded-full transition-all duration-300 shrink-0 cursor-pointer z-10 mb-6"
-            title={isSidebarOpen ? "Minimize to Icons" : "Expand Menu"}
-          >
-            {isSidebarOpen ? <ChevronLeft size={24} strokeWidth={2.5} /> : <Menu size={24} strokeWidth={2.5} />}
-          </button>
+          {/* The container block */}
+          <div className="flex flex-col gap-2 p-2 lg:p-3 bg-white/70 dark:bg-zinc-950/70 backdrop-blur-2xl border border-gray-200/50 dark:border-zinc-800/50 rounded-2xl lg:rounded-[2rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.2)]">
+            <button
+              onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+              className="hidden lg:flex items-center justify-center w-12 h-12 self-end bg-white dark:bg-zinc-900 text-black dark:text-white hover:scale-110 shadow-sm border border-gray-200 dark:border-zinc-800 rounded-full transition-all duration-300 shrink-0 cursor-pointer z-10 mb-4"
+              title={isSidebarOpen ? "Minimize to Icons" : "Expand Menu"}
+            >
+              {isSidebarOpen ? <ChevronLeft size={24} strokeWidth={2.5} /> : <Menu size={24} strokeWidth={2.5} />}
+            </button>
 
-          <nav className="flex flex-row lg:flex-col gap-2 overflow-x-auto lg:overflow-y-auto pb-2 lg:pb-0 h-full [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']">
-            
-            {CATEGORIES.map((cat) => {
-              const isActive = activeCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  onClick={() => handleCategoryChange(cat)}
-                  className={`group flex items-center cursor-pointer font-bold transition-all duration-300 shrink-0 rounded-2xl border ${isSidebarOpen
-                      ? "justify-start gap-4 px-4 py-3.5 w-full"
-                      : "justify-center w-12 h-12"
-                    } ${isActive
-                      ? "bg-violet-600 border-violet-600 text-white shadow-lg shadow-violet-600/20"
-                      : "border-transparent text-gray-500 dark:text-zinc-400 hover:bg-gray-100 dark:hover:bg-zinc-900 hover:text-gray-900 dark:hover:text-white"
-                    }`}
-                  title={!isSidebarOpen ? cat : undefined}
-                >
-                  <div className={`shrink-0 flex items-center justify-center ${isActive ? "text-white" : "text-gray-400 group-hover:text-violet-500 transition-colors"}`}>
-                    {getCategoryIcon(cat)}
-                  </div>
-
-                  <span
-                    className={`whitespace-nowrap overflow-hidden transition-all duration-300 ${isSidebarOpen ? "opacity-100 max-w-[200px] delay-100" : "opacity-0 max-w-0 m-0 duration-200"}`}
+            <nav className="flex flex-row lg:flex-col gap-2 overflow-x-auto lg:overflow-y-auto w-full items-center lg:items-stretch [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']">
+              
+              {CATEGORIES.map((cat) => {
+                const isActive = activeCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    onClick={() => handleCategoryChange(cat)}
+                    className={`group flex items-center cursor-pointer transition-all duration-300 shrink-0 rounded-xl lg:rounded-2xl border 
+                      px-4 py-2.5 lg:py-3.5 
+                      ${isSidebarOpen ? "lg:justify-start lg:w-full gap-2.5 lg:gap-4" : "lg:justify-center lg:w-12 lg:h-12 lg:px-0 lg:py-0"}
+                      ${isActive
+                        ? "bg-violet-600 border-violet-600 text-white shadow-md lg:shadow-lg shadow-violet-600/20"
+                        : "border-gray-200/50 dark:border-zinc-800/50 lg:border-transparent bg-white/50 dark:bg-zinc-900/40 lg:bg-transparent lg:dark:bg-transparent text-gray-600 dark:text-zinc-400 hover:bg-gray-100 dark:hover:bg-zinc-900 hover:text-gray-900 dark:hover:text-white hover:border-gray-300 dark:hover:border-zinc-700"
+                      }`}
+                    title={!isSidebarOpen ? cat : undefined}
                   >
-                    {cat}
-                  </span>
-                </button>
-              );
-            })}
+                    <div className={`shrink-0 flex items-center justify-center ${isActive ? "text-white" : "text-gray-400 group-hover:text-violet-500 transition-colors"}`}>
+                      {getCategoryIcon(cat)}
+                    </div>
 
-            <div className="w-full h-px bg-gray-200 dark:bg-zinc-800/80 my-2 shrink-0 hidden lg:block" />
+                    <span
+                      className={`whitespace-nowrap font-bold text-sm lg:text-base transition-all duration-300 
+                        block
+                        ${isSidebarOpen ? "lg:opacity-100 lg:max-w-[200px]" : "lg:opacity-0 lg:max-w-0 lg:m-0 lg:hidden"}
+                      `}
+                    >
+                      {cat}
+                    </span>
+                  </button>
+                );
+              })}
 
-            <button
-              onClick={() => handlePlanChange("All")}
-              className={`group flex items-center cursor-pointer font-bold transition-all duration-300 shrink-0 rounded-2xl border ${isSidebarOpen
-                  ? "justify-start gap-4 px-4 py-3.5 w-full"
-                  : "justify-center w-12 h-12"
-                } ${activePlan === "All"
-                  ? "bg-zinc-800 border-zinc-800 text-white shadow-lg"
-                  : "border-transparent text-gray-500 dark:text-zinc-400 hover:bg-gray-100 dark:hover:bg-zinc-900 hover:text-gray-900 dark:hover:text-white"
-                }`}
-              title={!isSidebarOpen ? "All Plans" : undefined}
-            >
-              <div className={`shrink-0 flex items-center justify-center ${activePlan === "All" ? "text-white" : "text-gray-400"}`}>
-                <Layers className="w-5 h-5" />
-              </div>
-              <span className={`whitespace-nowrap overflow-hidden transition-all duration-300 ${isSidebarOpen ? "opacity-100 max-w-[200px] delay-100" : "opacity-0 max-w-0 m-0 duration-200"}`}>
-                All Tiers
-              </span>
-            </button>
+              <div className="w-px h-8 lg:w-full lg:h-px bg-gray-300 dark:bg-zinc-800/80 mx-2 lg:my-2 lg:mx-0 shrink-0" />
 
-            <button
-              onClick={() => handlePlanChange("Free")}
-              className={`group flex items-center cursor-pointer font-bold transition-all duration-300 shrink-0 rounded-2xl border ${isSidebarOpen
-                  ? "justify-start gap-4 px-4 py-3.5 w-full"
-                  : "justify-center w-12 h-12"
-                } ${activePlan === "Free"
-                  ? "bg-zinc-800 border-zinc-800 text-white shadow-lg"
-                  : "border-transparent text-gray-500 dark:text-zinc-400 hover:bg-gray-100 dark:hover:bg-zinc-900 hover:text-gray-900 dark:hover:text-white"
-                }`}
-              title={!isSidebarOpen ? "Free Templates" : undefined}
-            >
-              <div className={`shrink-0 flex items-center justify-center ${activePlan === "Free" ? "text-white" : "text-gray-400"}`}>
-                <Unlock className="w-5 h-5" />
-              </div>
-              <span className={`whitespace-nowrap overflow-hidden transition-all duration-300 ${isSidebarOpen ? "opacity-100 max-w-[200px] delay-100" : "opacity-0 max-w-0 m-0 duration-200"}`}>
-                Free Modules
-              </span>
-            </button>
+              <button
+                onClick={() => handlePlanChange("All")}
+                className={`group flex items-center cursor-pointer transition-all duration-300 shrink-0 rounded-xl lg:rounded-2xl border 
+                  px-4 py-2.5 lg:py-3.5 
+                  ${isSidebarOpen ? "lg:justify-start lg:w-full gap-2.5 lg:gap-4" : "lg:justify-center lg:w-12 lg:h-12 lg:px-0 lg:py-0"}
+                  ${activePlan === "All"
+                    ? "bg-zinc-900 dark:bg-white text-white dark:text-black border-zinc-900 dark:border-white shadow-md"
+                    : "border-gray-200/50 dark:border-zinc-800/50 lg:border-transparent bg-white/50 dark:bg-zinc-900/40 lg:bg-transparent lg:dark:bg-transparent text-gray-600 dark:text-zinc-400 hover:bg-gray-100 dark:hover:bg-zinc-900 hover:text-gray-900 dark:hover:text-white hover:border-gray-300 dark:hover:border-zinc-700"
+                  }`}
+                title={!isSidebarOpen ? "All Plans" : undefined}
+              >
+                <div className={`shrink-0 flex items-center justify-center ${activePlan === "All" ? "text-white dark:text-black" : "text-gray-400"}`}>
+                  <Layers className="w-4 h-4 lg:w-5 lg:h-5" />
+                </div>
+                <span className={`whitespace-nowrap font-bold text-sm lg:text-base transition-all duration-300 block ${isSidebarOpen ? "lg:opacity-100 lg:max-w-[200px]" : "lg:opacity-0 lg:max-w-0 lg:m-0 lg:hidden"}`}>
+                  All Tiers
+                </span>
+              </button>
 
-            <button
-              onClick={() => handlePlanChange("Pro")}
-              className={`group flex items-center cursor-pointer font-bold transition-all duration-300 shrink-0 rounded-2xl border ${isSidebarOpen
-                  ? "justify-start gap-4 px-4 py-3.5 w-full"
-                  : "justify-center w-12 h-12"
-                } ${activePlan === "Pro"
-                  ? "bg-yellow-500/10 border-yellow-500/30 text-yellow-500 shadow-lg"
-                  : "border-transparent text-gray-500 dark:text-zinc-400 hover:bg-gray-100 dark:hover:bg-zinc-900 hover:text-yellow-500"
-                }`}
-              title={!isSidebarOpen ? "Pro Templates" : undefined}
-            >
-              <div className={`shrink-0 flex items-center justify-center ${activePlan === "Pro" ? "text-yellow-500" : "text-gray-400 group-hover:text-yellow-500"}`}>
-                <Zap className="w-5 h-5" />
-              </div>
-              <span className={`whitespace-nowrap overflow-hidden transition-all duration-300 ${isSidebarOpen ? "opacity-100 max-w-[200px] delay-100" : "opacity-0 max-w-0 m-0 duration-200"}`}>
-                Pro Modules
-              </span>
-            </button>
+              <button
+                onClick={() => handlePlanChange("Free")}
+                className={`group flex items-center cursor-pointer transition-all duration-300 shrink-0 rounded-xl lg:rounded-2xl border 
+                  px-4 py-2.5 lg:py-3.5 
+                  ${isSidebarOpen ? "lg:justify-start lg:w-full gap-2.5 lg:gap-4" : "lg:justify-center lg:w-12 lg:h-12 lg:px-0 lg:py-0"}
+                  ${activePlan === "Free"
+                    ? "bg-zinc-900 dark:bg-white text-white dark:text-black border-zinc-900 dark:border-white shadow-md"
+                    : "border-gray-200/50 dark:border-zinc-800/50 lg:border-transparent bg-white/50 dark:bg-zinc-900/40 lg:bg-transparent lg:dark:bg-transparent text-gray-600 dark:text-zinc-400 hover:bg-gray-100 dark:hover:bg-zinc-900 hover:text-gray-900 dark:hover:text-white hover:border-gray-300 dark:hover:border-zinc-700"
+                  }`}
+                title={!isSidebarOpen ? "Free Templates" : undefined}
+              >
+                <div className={`shrink-0 flex items-center justify-center ${activePlan === "Free" ? "text-white dark:text-black" : "text-gray-400"}`}>
+                  <Unlock className="w-4 h-4 lg:w-5 lg:h-5" />
+                </div>
+                <span className={`whitespace-nowrap font-bold text-sm lg:text-base transition-all duration-300 block ${isSidebarOpen ? "lg:opacity-100 lg:max-w-[200px]" : "lg:opacity-0 lg:max-w-0 lg:m-0 lg:hidden"}`}>
+                  Free Modules
+                </span>
+              </button>
 
-          </nav>
+              <button
+                onClick={() => handlePlanChange("Pro")}
+                className={`group flex items-center cursor-pointer transition-all duration-300 shrink-0 rounded-xl lg:rounded-2xl border 
+                  px-4 py-2.5 lg:py-3.5 
+                  ${isSidebarOpen ? "lg:justify-start lg:w-full gap-2.5 lg:gap-4" : "lg:justify-center lg:w-12 lg:h-12 lg:px-0 lg:py-0"}
+                  ${activePlan === "Pro"
+                    ? "bg-amber-500 border-amber-500 text-black shadow-md shadow-amber-500/20"
+                    : "border-gray-200/50 dark:border-zinc-800/50 lg:border-transparent bg-white/50 dark:bg-zinc-900/40 lg:bg-transparent lg:dark:bg-transparent text-gray-600 dark:text-zinc-400 hover:bg-amber-50 dark:hover:bg-amber-500/10 hover:text-amber-600 dark:hover:text-amber-500 hover:border-amber-200 dark:hover:border-amber-500/30"
+                  }`}
+                title={!isSidebarOpen ? "Pro Templates" : undefined}
+              >
+                <div className={`shrink-0 flex items-center justify-center ${activePlan === "Pro" ? "text-black" : "text-gray-400 group-hover:text-amber-500"}`}>
+                  <Zap className="w-4 h-4 lg:w-5 lg:h-5" />
+                </div>
+                <span className={`whitespace-nowrap font-bold text-sm lg:text-base transition-all duration-300 block ${isSidebarOpen ? "lg:opacity-100 lg:max-w-[200px]" : "lg:opacity-0 lg:max-w-0 lg:m-0 lg:hidden"}`}>
+                  Pro Modules
+                </span>
+              </button>
+
+            </nav>
+          </div>
         </aside>
 
         <main className={`flex-1 w-full transition-opacity duration-300 min-h-screen ${isPending ? 'opacity-60' : 'opacity-100'}`}>
