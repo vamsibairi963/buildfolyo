@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { currentUser } from "@clerk/nextjs/server";
+import { auth } from "@clerk/nextjs/server";
 import { createClient } from "@supabase/supabase-js";
 import { cashfree } from "@/lib/payments/cashfree";
 import { connectToDatabase } from "@/lib/db";
@@ -13,8 +13,8 @@ const supabase = createClient(
 
 export async function POST(req: Request) {
   try {
-    const clerkUser = await currentUser();
-    if (!clerkUser) {
+    const { userId } = await auth();
+    if (!userId) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
@@ -38,16 +38,7 @@ export async function POST(req: Request) {
 
     // Security: ensure this order belongs to the current user
     const orderCustomerId = order.customer_details?.customer_id || "";
-    const signedInEmail =
-      clerkUser.emailAddresses.find((e) => e.id === clerkUser.primaryEmailAddressId)
-        ?.emailAddress ||
-      clerkUser.emailAddresses[0]?.emailAddress ||
-      "";
-    const orderCustomerEmail = order.customer_details?.customer_email || "";
-
-    const belongsToCurrentUser =
-      orderCustomerId === clerkUser.id ||
-      (!!signedInEmail && orderCustomerEmail === signedInEmail);
+    const belongsToCurrentUser = orderCustomerId === userId;
 
     if (!belongsToCurrentUser) {
       return NextResponse.json({ error: "Forbidden" }, { status: 403 });
@@ -63,7 +54,7 @@ export async function POST(req: Request) {
     // Record purchase in MongoDB (idempotent via $addToSet)
     await connectToDatabase();
     await User.findOneAndUpdate(
-      { clerkId: clerkUser.id },
+      { clerkId: userId },
       { $addToSet: { purchasedTemplates: templateId } }
     );
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { load } from "@cashfreepayments/cashfree-js";
 import {
@@ -34,6 +35,7 @@ export default function BuyTemplateModal({
   alreadyPurchased = false,
   isDeveloper = false,
 }: BuyTemplateModalProps) {
+  const router = useRouter();
   const [step, setStep] = useState<ModalStep>("info");
   const [phoneNumber, setPhoneNumber] = useState("");
   const [phoneError, setPhoneError] = useState<string | null>(null);
@@ -62,6 +64,10 @@ export default function BuyTemplateModal({
         body: JSON.stringify({ fileName: sourceCodeFile, templateId }),
       });
       const data = await res.json();
+      if (res.status === 401) {
+        router.push("/sign-in?redirect_url=/templates");
+        return;
+      }
       if (!res.ok) throw new Error(data.error || "Download failed.");
 
       const link = document.createElement("a");
@@ -120,6 +126,11 @@ export default function BuyTemplateModal({
         body: JSON.stringify({ templateId, templateName, phoneNumber: clean }),
       });
       const data = await res.json();
+
+      if (res.status === 401) {
+        router.push("/sign-in?redirect_url=/templates");
+        return;
+      }
 
       if (!res.ok) throw new Error(data.error || "Could not create order.");
 

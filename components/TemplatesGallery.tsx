@@ -395,7 +395,7 @@ export default function TemplatesGallery({ initialUserPlan, purchasedTemplates =
                     {currentUserPlan === "DEVELOPER" ? (
                       // DEVELOPER: free unlimited download (uses setup guide modal)
                       <button
-                        onClick={() => setBuyTemplate(selectedTemplate)}
+                        onClick={() => setDownloadTemplate(selectedTemplate)}
                         className="flex flex-col items-center justify-center gap-1.5 py-4 bg-gray-900 dark:bg-zinc-800 border border-gray-800 text-white rounded-xl font-semibold hover:bg-black dark:hover:bg-zinc-700 transition-colors text-sm cursor-pointer shadow-[0_0_15px_rgba(255,255,255,0.05)]"
                       >
                         <Terminal className="w-5 h-5 text-fuchsia-400" />
@@ -435,6 +435,7 @@ export default function TemplatesGallery({ initialUserPlan, purchasedTemplates =
       <DownloadModal 
         isOpen={!!downloadTemplate}
         onClose={() => setDownloadTemplate(null)}
+        templateId={downloadTemplate?.id || ""}
         templateName={downloadTemplate?.name || ""}
         fileName={downloadTemplate?.sourceCodeFile || ""}
         userPlan={currentUserPlan}

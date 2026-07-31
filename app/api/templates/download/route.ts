@@ -1,9 +1,9 @@
 import { auth } from "@clerk/nextjs/server";
 import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
-import { getUserAccount } from "@/lib/actions/user.actions";
 import { connectToDatabase } from "@/lib/db";
 import User from "@/lib/models/User";
+import { PORTFOLIO_TEMPLATES } from "@/lib/config/templates";
 
 // Initialize the Supabase Admin Client using your secret keys
 const supabase = createClient(
@@ -19,24 +19,24 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const body = await req.json();
-    const { fileName, templateId } = body; // templateId is optional (for purchased check)
+    const body = await req.json().catch(() => ({}));
+    const fileName = typeof body?.fileName === "string" ? body.fileName.trim() : "";
+    const templateId = typeof body?.templateId === "string" ? body.templateId.trim() : "";
 
-    if (!fileName) {
-      return NextResponse.json({ error: "File name is required" }, { status: 400 });
+    const template = PORTFOLIO_TEMPLATES.find(
+      (item) => item.id === templateId && item.sourceCodeFile === fileName
+    );
+
+    if (!template) {
+      return NextResponse.json({ error: "Template download not found." }, { status: 404 });
     }
 
     // 2. Check access: DEVELOPER plan OR individually purchased
-    const dbUser = await getUserAccount();
-
-    let hasAccess = dbUser?.plan === "DEVELOPER";
-
-    if (!hasAccess && templateId) {
-      // Check if user has individually purchased this template
-      await connectToDatabase();
-      const userDoc = await User.findOne({ clerkId: userId }).lean();
-      hasAccess = (userDoc?.purchasedTemplates || []).includes(templateId);
-    }
+    await connectToDatabase();
+    const dbUser = await User.findOne({ clerkId: userId }).lean();
+    const hasAccess =
+      dbUser?.plan === "DEVELOPER" ||
+      (dbUser?.purchasedTemplates || []).includes(templateId);
 
     if (!hasAccess) {
       return NextResponse.json({
@@ -48,7 +48,7 @@ export async function POST(req: Request) {
     const { data, error } = await supabase
       .storage
       .from("premium-templates")
-      .createSignedUrl(fileName, 60);
+      .createSignedUrl(template.sourceCodeFile, 60);
 
     if (error || !data) {
       console.error("Supabase Error:", error);

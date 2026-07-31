@@ -1,20 +1,26 @@
 import { NextResponse } from "next/server";
-import { currentUser } from "@clerk/nextjs/server";
+import { auth } from "@clerk/nextjs/server";
 import { cashfree, TEMPLATE_UNIT_PRICE } from "@/lib/payments/cashfree";
 import { connectToDatabase } from "@/lib/db";
 import User from "@/lib/models/User";
+import { PORTFOLIO_TEMPLATES } from "@/lib/config/templates";
 
 export async function POST(req: Request) {
   try {
-    const user = await currentUser();
-    if (!user) {
+    // `auth()` validates the current request's session locally. Unlike
+    // `currentUser()`, it does not require a separate Clerk Backend API lookup
+    // just to identify the signed-in customer.
+    const { userId } = await auth();
+    if (!userId) {
       return NextResponse.json({ error: "Unauthorized. Please log in." }, { status: 401 });
     }
 
-    const body = await req.json();
-    const { templateId, templateName, phoneNumber } = body;
+    const body = await req.json().catch(() => ({}));
+    const templateId = typeof body?.templateId === "string" ? body.templateId.trim() : "";
+    const phoneNumber = body?.phoneNumber;
 
-    if (!templateId || !templateName) {
+    const template = PORTFOLIO_TEMPLATES.find((item) => item.id === templateId);
+    if (!template) {
       return NextResponse.json({ error: "Template info is required." }, { status: 400 });
     }
 
@@ -29,7 +35,14 @@ export async function POST(req: Request) {
 
     // Check if user already purchased this template
     await connectToDatabase();
-    const dbUser = await User.findOne({ clerkId: user.id }).lean();
+    const dbUser = await User.findOne({ clerkId: userId }).lean();
+
+    if (!dbUser) {
+      return NextResponse.json(
+        { error: "Your account is still being set up. Refresh the page and try again." },
+        { status: 409 }
+      );
+    }
 
     if (dbUser?.plan === "DEVELOPER") {
       return NextResponse.json(
@@ -45,22 +58,16 @@ export async function POST(req: Request) {
     }
 
     const requestOrigin = new URL(req.url).origin;
-    const orderId = `tpl_${Date.now()}_${user.id.slice(-6)}`;
-
-    const primaryEmail =
-      user.emailAddresses.find((e) => e.id === user.primaryEmailAddressId)?.emailAddress ||
-      "developer@buildfolyo.in";
-
-    const customerName = user.firstName
-      ? `${user.firstName} ${user.lastName || ""}`.trim()
-      : "Buildfolyo User";
+    const orderId = `tpl_${Date.now()}_${userId.slice(-6)}`;
+    const primaryEmail = dbUser.email;
+    const customerName = dbUser.name || "Buildfolyo User";
 
     const request = {
       order_amount: TEMPLATE_UNIT_PRICE,
       order_currency: "INR",
       order_id: orderId,
       customer_details: {
-        customer_id: user.id,
+        customer_id: userId,
         customer_name: customerName,
         customer_email: primaryEmail,
         customer_phone: cleanPhone,
@@ -72,7 +79,7 @@ export async function POST(req: Request) {
       order_tags: {
         type: "template",
         templateId,
-        templateName,
+        templateName: template.name,
       },
     };
 

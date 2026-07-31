@@ -8,6 +8,7 @@ import Link from "next/link";
 interface DownloadModalProps {
   isOpen: boolean;
   onClose: () => void;
+  templateId: string;
   templateName: string;
   fileName: string;
   userPlan: string;
@@ -16,6 +17,7 @@ interface DownloadModalProps {
 export default function DownloadModal({
   isOpen,
   onClose,
+  templateId,
   templateName,
   fileName,
   userPlan,
@@ -33,7 +35,7 @@ export default function DownloadModal({
       const res = await fetch("/api/templates/download", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ fileName }),
+        body: JSON.stringify({ fileName, templateId }),
       });
 
       const data = await res.json();
