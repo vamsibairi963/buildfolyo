@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
-import { cashfree, TEMPLATE_UNIT_PRICE } from "@/lib/payments/cashfree";
+import { createCheckout, TEMPLATE_UNIT_PRICE } from "@/lib/payments/cashfree";
 import { connectToDatabase } from "@/lib/db";
 import { canDownload } from "@/lib/access";
 import { downloadUrl } from "@/lib/template-files";
@@ -55,39 +55,15 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "ZIP temporarily unavailable. Please try later." }, { status: 503 });
     }
 
-    const requestOrigin = new URL(req.url).origin;
-    const orderId = `tpl_${Date.now()}_${userId.slice(-6)}`;
-    const primaryEmail = dbUser.email;
-    const customerName = dbUser.name || "Buildfolyo User";
-
-    const request = {
-      order_amount: TEMPLATE_UNIT_PRICE,
-      order_currency: "INR",
-      order_id: orderId,
-      customer_details: {
-        customer_id: userId,
-        customer_name: customerName,
-        customer_email: primaryEmail,
-        customer_phone: cleanPhone,
-      },
-      order_meta: {
-        return_url: `${requestOrigin}/templates?tpl_order_id={order_id}&templateId=${templateId}`,
-        notify_url: `${requestOrigin}/api/webhook/cashfree`,
-      },
-      order_tags: {
-        type: "template",
-        templateId,
-        templateName: template.name,
-      },
-    };
-
-    const response = await cashfree.PGCreateOrder(request);
-    return NextResponse.json({
-      order_id: orderId,
-      payment_session_id: response.data.payment_session_id,
+    return await createCheckout({
+      clerkId: userId,
+      phone: cleanPhone,
+      amount: TEMPLATE_UNIT_PRICE,
+      tags: { type: "template", templateId },
+      origin: new URL(req.url).origin,
     });
   } catch (error) {
     console.error("Template Order API Error:", error instanceof Error ? error.message : "Unknown error");
-    return NextResponse.json({ error: "Order creation failed" }, { status: 500 });
+    return NextResponse.json({ error: "Could not prepare checkout. Please refresh and try again. (SETUP)" }, { status: 500 });
   }
 }

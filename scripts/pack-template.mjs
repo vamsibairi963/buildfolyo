@@ -320,10 +320,9 @@ function exportTemplateProject(templateRecord, options) {
 
   if (options.force) {
     fs.rmSync(projectDir, { recursive: true, force: true });
-    fs.rmSync(zipPath, { force: true });
   }
 
-  if (fs.existsSync(projectDir) || fs.existsSync(zipPath)) {
+  if (fs.existsSync(projectDir) || (!options.force && fs.existsSync(zipPath))) {
     throw new Error(
       `Output already exists for ${templateRecord.templateId}. Re-run with --force to replace it.`
     );
@@ -529,7 +528,14 @@ function createZipArchive(projectDir, zipPath) {
     const relative = path.relative(path.dirname(projectDir), file).split(path.sep).join("/");
     entries[relative] = fs.readFileSync(file);
   }
-  fs.writeFileSync(zipPath, zipSync(entries));
+  // Keep the last complete ZIP available while a rebuild is running.
+  const temporary = `${zipPath}.${process.pid}.tmp`;
+  try {
+    fs.writeFileSync(temporary, zipSync(entries));
+    fs.renameSync(temporary, zipPath);
+  } finally {
+    fs.rmSync(temporary, { force: true });
+  }
 }
 
 function walkFiles(directoryPath) {

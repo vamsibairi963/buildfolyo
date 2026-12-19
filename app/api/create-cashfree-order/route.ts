@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getUserAccount } from "@/lib/actions/user.actions";
-import { cashfree, getCashfreePlanConfig } from "@/lib/payments/cashfree";
+import { createCheckout, getCashfreePlanConfig } from "@/lib/payments/cashfree";
 
 export async function POST(req: Request) {
   try {
@@ -26,42 +26,18 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Invalid plan selected" }, { status: 400 });
     }
 
-    const requestOrigin = new URL(req.url).origin;
-
-    const orderId = `order_${Date.now()}_${user.clerkId.slice(-6)}`;
     if (user.plan === "DEVELOPER" && planConfig.plan === "PRO") {
       return NextResponse.json({ error: "Developer already includes Pro." }, { status: 409 });
     }
-    const primaryEmail = user.email;
-    const customerName = user.name || "Buildfolyo Developer";
-
-    const request = {
-      order_amount: planConfig.amount,
-      order_currency: "INR",
-      order_id: orderId,
-      customer_details: {
-        customer_id: user.clerkId,
-        customer_name: customerName,
-        customer_email: primaryEmail,
-        customer_phone: cleanPhone, // ✅ dynamic — from pre-checkout modal
-      },
-      order_meta: {
-        return_url: `${requestOrigin}/pricing?order_id={order_id}`,
-        notify_url: `${requestOrigin}/api/webhook/cashfree`,
-      },
-      order_tags: {
-        plan: plan.toLowerCase(),
-      },
-    };
-
-    const response = await cashfree.PGCreateOrder(request); 
-    return NextResponse.json({
-      order_id: orderId,
-      payment_session_id: response.data.payment_session_id,
+    return await createCheckout({
+      clerkId: user.clerkId,
+      phone: cleanPhone,
+      amount: planConfig.amount,
+      tags: { plan: planConfig.plan.toLowerCase() },
+      origin: new URL(req.url).origin,
     });
-    
   } catch (error) {
     console.error("Cashfree API Error:", error instanceof Error ? error.message : "Unknown error");
-    return NextResponse.json({ error: "Order creation failed" }, { status: 500 });
+    return NextResponse.json({ error: "Could not prepare checkout. Please refresh and try again. (SETUP)" }, { status: 500 });
   }
 }
