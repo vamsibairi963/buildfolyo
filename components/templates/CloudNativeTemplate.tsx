@@ -1,9 +1,10 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 import { motion } from "framer-motion";
 import { Github, ExternalLink, Download, Mail, Cloud, Cpu, Activity, CheckCircle } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-const Metric = ({ label, value, sub, color = "text-blue-400" }: any) => (
+const Metric = ({ label, value, sub, color = "text-blue-400" }: { label: string; value: string | number; sub: string; color?: string }) => (
     <div className="bg-[#1B2230] border border-[#2D3748] rounded-lg p-4 hover:border-blue-500/30 transition-colors">
         <p className="text-[#8892A4] text-xs uppercase tracking-wider mb-1">{label}</p>
         <p className={`text-2xl font-black ${color}`}>{value}</p>
@@ -11,7 +12,7 @@ const Metric = ({ label, value, sub, color = "text-blue-400" }: any) => (
     </div>
 );
 
-export default function CloudNativeTemplate({ data }: { data: any }) {
+export default function CloudNativeTemplate({ data }: { data: PortfolioData }) {
     return (
         <div className="min-h-screen bg-[#111827] text-white font-sans">
             {/* AWS-style top nav */}
@@ -24,7 +25,7 @@ export default function CloudNativeTemplate({ data }: { data: any }) {
                 <div className="flex items-center gap-3">
                     {data?.socials?.github && <a href={data.socials.github} target="_blank" rel="noreferrer" className="text-[#8892A4] hover:text-white"><Github className="w-4 h-4" /></a>}
                     {data?.socials?.leetcode && <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="text-yellow-500/60 hover:text-yellow-400"><LeetCodeIcon className="w-4 h-4" /></a>}
-                    {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="text-xs bg-[#FF9900] text-black px-3 py-1.5 rounded font-bold hover:bg-[#FF9900]/80 flex items-center gap-1"><Download className="w-3 h-3" />Resume</a>}
+                    {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="text-xs bg-[#FF9900] text-black px-3 py-1.5 rounded font-bold hover:bg-[#FF9900]/80 flex items-center gap-1"><Download className="w-3 h-3" />Resume</a>}
                 </div>
             </div>
 
@@ -73,7 +74,7 @@ export default function CloudNativeTemplate({ data }: { data: any }) {
                     {data?.education?.length > 0 && (
                         <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="bg-[#1B2230] border border-[#2D3748] rounded-xl p-5">
                             <div className="flex items-center gap-2 mb-4"><Activity className="w-4 h-4 text-[#FF9900]" /><span className="text-sm font-bold text-[#8892A4] uppercase tracking-wider">Education</span></div>
-                            {data.education.map((e: any, i: number) => (
+                            {data.education.map((e, i: number) => (
                                 <div key={i} className="flex justify-between items-start py-2 border-b border-[#2D3748] last:border-0">
                                     <div><p className="font-bold text-sm">{e.school}</p><p className="text-[#8892A4] text-xs">{e.degree}</p></div>
                                     <span className="text-[#8892A4] text-xs font-mono">{e.duration}</span>
@@ -88,7 +89,7 @@ export default function CloudNativeTemplate({ data }: { data: any }) {
                     <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="bg-[#1B2230] border border-[#2D3748] rounded-xl p-6 mb-6">
                         <h2 className="text-sm font-bold text-[#8892A4] uppercase tracking-wider mb-5">Deployment History</h2>
                         <div className="space-y-4">
-                            {data.experience.map((j: any, i: number) => (
+                            {data.experience.map((j, i: number) => (
                                 <div key={i} className="flex gap-4 items-start border-b border-[#2D3748] pb-4 last:border-0">
                                     <div className="w-2 h-2 rounded-full bg-green-400 mt-1.5 flex-shrink-0 ring-4 ring-green-400/10" />
                                     <div className="flex-1">
@@ -105,7 +106,7 @@ export default function CloudNativeTemplate({ data }: { data: any }) {
                 {/* Projects */}
                 {data?.projects?.length > 0 && (
                     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-                        {data.projects.map((p: any, i: number) => (
+                        {data.projects.map((p, i: number) => (
                             <motion.div key={i} whileHover={{ y: -2 }} className="will-change-transform bg-[#1B2230] border border-[#2D3748] rounded-xl p-5 hover:border-[#FF9900]/30 transition-all group">
                                 <div className="flex justify-between items-start gap-2 mb-2">
                                     <h3 className="font-bold text-sm">{p.title}</h3>

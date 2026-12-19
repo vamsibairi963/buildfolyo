@@ -1,6 +1,7 @@
 "use client";
-import { motion, useInView, useMotionValue, useSpring, useTransform } from "framer-motion";
-import { useRef, useCallback } from "react";
+import type { PortfolioData } from "@/types/portfolio";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
 import {
     Github, ExternalLink, Download, Mail, MapPin, Linkedin, Twitter, ArrowRight,
 } from "lucide-react";
@@ -91,7 +92,7 @@ function Reveal({ children, delay = 0, dir = "up" }: {
 // ──────────────────────────────────────────────────────────────────────────────
 // Zigzag Project Card (alternating left/right)
 // ──────────────────────────────────────────────────────────────────────────────
-function ProjectCard({ p, i }: { p: any; i: number }) {
+function ProjectCard({ p, i }: { p: PortfolioData["projects"][number]; i: number }) {
     const isLeft = i % 2 === 0;
     const ref = useRef<HTMLDivElement>(null);
     const inView = useInView(ref, { once: true, margin: "-80px" });
@@ -163,7 +164,7 @@ function ProjectCard({ p, i }: { p: any; i: number }) {
 // ──────────────────────────────────────────────────────────────────────────────
 // MAIN COMPONENT
 // ──────────────────────────────────────────────────────────────────────────────
-export default function GlassVoidTemplate({ data }: { data: any }) {
+export default function GlassVoidTemplate({ data }: { data: PortfolioData }) {
     return (
         <div className="relative min-h-screen bg-[#040E0B] text-white font-sans overflow-x-hidden">
 
@@ -214,7 +215,7 @@ export default function GlassVoidTemplate({ data }: { data: any }) {
                 <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1 }}
                     className="flex flex-wrap gap-3">
                     {(data?.socials?.resume || data?.resumeUrl) && (
-                        <motion.a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer"
+                        <motion.a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer"
                             whileHover={{ scale: 1.06, boxShadow: "0 0 30px rgba(124,58,237,0.5)" }} whileTap={{ scale: 0.97 }}
                             className="will-change-transform flex items-center gap-2 bg-violet-600 hover:bg-violet-500 text-white font-black text-sm px-6 py-3.5 rounded-2xl transition-colors shadow-xl shadow-violet-600/30">
                             <Download className="w-4 h-4" /> Resume
@@ -279,7 +280,7 @@ export default function GlassVoidTemplate({ data }: { data: any }) {
                 <section className="relative z-10 py-20 px-6 md:px-16 max-w-6xl mx-auto border-t border-white/5">
                     <SectionTag label="Experience" />
                     <div className="space-y-4">
-                        {data.experience.map((j: any, i: number) => (
+                        {data.experience.map((j, i: number) => (
                             <Reveal key={i} delay={i * 0.1} dir="left">
                                 <div className="flex gap-5 items-start group border border-white/8 bg-white/[0.03] backdrop-blur-xl rounded-3xl p-6 hover:border-violet-500/30 hover:bg-violet-500/5 transition-all">
                                     {/* Number */}
@@ -313,7 +314,7 @@ export default function GlassVoidTemplate({ data }: { data: any }) {
                 <section className="relative z-10 py-20 px-6 md:px-16 max-w-6xl mx-auto border-t border-white/5">
                     <SectionTag label="Education" />
                     <div className="grid md:grid-cols-2 gap-4">
-                        {data.education.map((e: any, i: number) => (
+                        {data.education.map((e, i: number) => (
                             <Reveal key={i} delay={i * 0.1} dir={i % 2 === 0 ? "left" : "right"}>
                                 <div className="border border-white/8 bg-white/[0.04] backdrop-blur-xl rounded-3xl p-6 hover:border-blue-500/30 hover:bg-blue-500/5 transition-all group">
                                     <div className="flex items-start justify-between gap-3">
@@ -342,7 +343,7 @@ export default function GlassVoidTemplate({ data }: { data: any }) {
                     <div className="hidden md:block absolute left-1/2 top-36 bottom-24 w-[2px] -translate-x-1/2 bg-gradient-to-b from-violet-500/40 via-violet-500/20 to-transparent pointer-events-none" />
 
                     <div className="space-y-12">
-                        {data.projects.map((p: any, i: number) => (
+                        {data.projects.map((p, i: number) => (
                             <ProjectCard key={i} p={p} i={i} />
                         ))}
                     </div>
@@ -360,7 +361,7 @@ export default function GlassVoidTemplate({ data }: { data: any }) {
                             <div>
                                 <motion.h2 className="font-black text-4xl md:text-5xl text-white mb-2 tracking-tight"
                                     style={{ background: "linear-gradient(135deg,#fff 40%,rgba(255,255,255,0.3))", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
-                                    Let's build
+                                    Let&apos;s build
                                 </motion.h2>
                                 <h2 className="font-black text-4xl md:text-5xl text-white/15 mb-6 tracking-tight">something great.</h2>
                                 {data?.email && (
@@ -380,7 +381,7 @@ export default function GlassVoidTemplate({ data }: { data: any }) {
                                     data?.socials?.twitter && { href: data.socials.twitter, label: "Twitter", icon: <Twitter className="w-4 h-4" /> },
                                     data?.socials?.leetcode && { href: data.socials.leetcode, label: "LeetCode", icon: <LeetCodeIcon className="w-4 h-4" /> },
                                     (data?.socials?.resume || data?.resumeUrl) && { href: data.socials?.resume || data.resumeUrl, label: "Resume", icon: <Download className="w-4 h-4" /> },
-                                ].filter(Boolean).map((link: any, i: number) => (
+                                ].filter(link => !!link).map((link, i: number) => (
                                     <motion.a key={i} href={link.href} target="_blank" rel="noreferrer"
                                         whileHover={{ scale: 1.08, y: -2 }} whileTap={{ scale: 0.95 }}
                                         className="will-change-transform flex items-center gap-2 border border-white/12 bg-white/[0.04] backdrop-blur-sm text-white/55 hover:text-white hover:border-white/25 font-bold text-xs px-4 py-2.5 rounded-xl transition-all">

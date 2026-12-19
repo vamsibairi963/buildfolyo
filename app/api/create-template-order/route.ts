@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
 import { cashfree, TEMPLATE_UNIT_PRICE } from "@/lib/payments/cashfree";
 import { connectToDatabase } from "@/lib/db";
+import { canDownload } from "@/lib/access";
+import { downloadUrl } from "@/lib/template-files";
 import User from "@/lib/models/User";
 import { PORTFOLIO_TEMPLATES } from "@/lib/config/templates";
 
@@ -24,6 +26,8 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Template info is required." }, { status: 400 });
     }
 
+    if (template.isPremium === false) return NextResponse.json({ alreadyPurchased: true });
+
     // Validate phone — Cashfree requires a 10-digit Indian mobile number
     const cleanPhone = (phoneNumber || "").toString().replace(/\s+/g, "");
     if (!/^\d{10}$/.test(cleanPhone)) {
@@ -44,17 +48,11 @@ export async function POST(req: Request) {
       );
     }
 
-    if (dbUser?.plan === "DEVELOPER") {
-      return NextResponse.json(
-        { error: "Developer plan users get all templates for free." },
-        { status: 400 }
-      );
-    }
-
-    const alreadyPurchased = (dbUser?.purchasedTemplates || []).includes(templateId);
-    if (alreadyPurchased) {
-      // Signal frontend to skip payment and go straight to download
+    if (canDownload(template, dbUser)) {
       return NextResponse.json({ alreadyPurchased: true });
+    }
+    if (!await downloadUrl(template)) {
+      return NextResponse.json({ error: "ZIP temporarily unavailable. Please try later." }, { status: 503 });
     }
 
     const requestOrigin = new URL(req.url).origin;
@@ -88,8 +86,8 @@ export async function POST(req: Request) {
       order_id: orderId,
       payment_session_id: response.data.payment_session_id,
     });
-  } catch (error: any) {
-    console.error("Template Order API Error:", error.response?.data || error.message);
+  } catch (error) {
+    console.error("Template Order API Error:", error instanceof Error ? error.message : "Unknown error");
     return NextResponse.json({ error: "Order creation failed" }, { status: 500 });
   }
 }

@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 
-const fs = require("fs");
-const path = require("path");
-const { spawnSync } = require("child_process");
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { zipSync } from "fflate";
 
-const ROOT_DIR = path.resolve(__dirname, "..");
+const ROOT_DIR = fileURLToPath(new URL("../", import.meta.url));
 const CONFIG_FILE = path.join(ROOT_DIR, "lib/config/templates.ts");
 const REGISTRY_FILE = path.join(ROOT_DIR, "app/preview/[templateId]/page.tsx");
 const SOURCE_EXTENSIONS = [".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs", ".json"];
@@ -116,9 +117,13 @@ const DUMMY_PORTFOLIO_DATA = {
 
 async function main() {
   const options = parseArgs(process.argv.slice(2));
-  const orderedTemplateIds = discoverTemplateIdsInOrder();
+  const catalog = discoverCatalog();
+  const orderedTemplateIds = [...catalog.keys()];
   const templateRegistry = discoverTemplateRegistry();
-  const selectedTemplateIds = orderedTemplateIds.slice(options.offset, options.offset + options.count);
+  const archivesOnly = process.argv.includes("--archives-only");
+  const selectedTemplateIds = archivesOnly
+    ? orderedTemplateIds
+    : orderedTemplateIds.slice(options.offset, options.offset + options.count);
 
   if (selectedTemplateIds.length === 0) {
     throw new Error("No templates matched the requested batch size.");
@@ -131,7 +136,11 @@ async function main() {
 
   for (const templateRecord of exportPlan) {
     try {
+      if (archivesOnly) {
+        templateRecord.outputBaseName = path.basename(catalog.get(templateRecord.templateId), ".zip");
+      }
       exportTemplateProject(templateRecord, options);
+      if (archivesOnly) fs.rmSync(templateRecord.projectDir, { recursive: true });
       results.push({
         templateId: templateRecord.templateId,
         componentFile: path.basename(templateRecord.sourceComponentPath),
@@ -160,7 +169,7 @@ async function main() {
       {
         generatedAt: new Date().toISOString(),
         outputDir: options.outputDir,
-        requestedCount: options.count,
+        requestedCount: selectedTemplateIds.length,
         offset: options.offset,
         exportedCount: results.filter((result) => result.status === "success").length,
         results,
@@ -234,9 +243,15 @@ function parseArgs(args) {
   return { count, offset, outputDir, force };
 }
 
-function discoverTemplateIdsInOrder() {
-  const fileContent = fs.readFileSync(CONFIG_FILE, "utf8");
-  return Array.from(fileContent.matchAll(/id:\s*"([^"]+)"/g), (match) => match[1]);
+function discoverCatalog() {
+  const source = fs.readFileSync(CONFIG_FILE, "utf8");
+  const ids = Array.from(source.matchAll(/^\s*id:\s*"([^"]+)"/gm), match => match[1]);
+  const files = Array.from(source.matchAll(/^\s*sourceCodeFile:\s*"([\w-]+\.zip)"/gm), match => match[1]);
+  if (ids.length !== files.length || new Set(ids).size !== ids.length ||
+      new Set(files).size !== files.length) {
+    throw new Error("Each template needs a unique ID and ZIP filename.");
+  }
+  return new Map(ids.map((id, index) => [id, files[index]]));
 }
 
 function discoverTemplateRegistry() {
@@ -509,19 +524,12 @@ function assertNoBlockedImports(projectDir) {
 }
 
 function createZipArchive(projectDir, zipPath) {
-  const projectDirName = path.basename(projectDir);
-  const zipResult = spawnSync(
-    "zip",
-    ["-rq", path.basename(zipPath), projectDirName, "-x", `${projectDirName}/node_modules/*`, `${projectDirName}/.next/*`],
-    {
-      cwd: path.dirname(projectDir),
-      encoding: "utf8",
-    }
-  );
-
-  if (zipResult.status !== 0) {
-    throw new Error(zipResult.stderr || zipResult.stdout || "zip command failed.");
+  const entries = {};
+  for (const file of walkFiles(projectDir)) {
+    const relative = path.relative(path.dirname(projectDir), file).split(path.sep).join("/");
+    entries[relative] = fs.readFileSync(file);
   }
+  fs.writeFileSync(zipPath, zipSync(entries));
 }
 
 function walkFiles(directoryPath) {

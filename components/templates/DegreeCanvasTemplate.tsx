@@ -1,11 +1,12 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import React from "react";
 import { motion, Variants } from "framer-motion";
-import { Github, Linkedin, ExternalLink, Download, GraduationCap, Briefcase, Code2, Sparkles, MapPin, Mail } from "lucide-react";
+import { Github, Linkedin, ExternalLink, Download, GraduationCap, Briefcase, Code2, Sparkles, Mail } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function DegreeCanvasTemplate({ data }: { data: any }) {
+export default function DegreeCanvasTemplate({ data }: { data: PortfolioData }) {
     
     const fadeUp: Variants = {
         hidden: { opacity: 0, y: 20 },
@@ -64,7 +65,7 @@ export default function DegreeCanvasTemplate({ data }: { data: any }) {
                                     </a>
                                 )}
                                 {(data?.resumeUrl || data?.socials?.resume) && (
-                                    <a href={formatUrl(data.socials?.resume || data.resumeUrl)} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold transition-all shadow-lg shadow-slate-900/20 hover:shadow-xl hover:-translate-y-0.5 text-sm md:text-base ml-0 md:ml-auto w-full md:w-auto justify-center">
+                                    <a href={formatUrl(data.socials?.resume || data.resumeUrl || "")} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold transition-all shadow-lg shadow-slate-900/20 hover:shadow-xl hover:-translate-y-0.5 text-sm md:text-base ml-0 md:ml-auto w-full md:w-auto justify-center">
                                         Resume <Download className="w-4 h-4 md:w-5 md:h-5" />
                                     </a>
                                 )}
@@ -107,7 +108,7 @@ export default function DegreeCanvasTemplate({ data }: { data: any }) {
                             <motion.div variants={fadeUp} className="bg-white p-8 md:p-12 rounded-[2rem] shadow-md shadow-slate-200/40 border border-slate-100">
                                 <h3 className="text-xl md:text-2xl font-bold mb-8 flex items-center gap-3 text-slate-900"><Briefcase className="text-indigo-500 w-6 h-6" /> Experience</h3>
                                 <div className="space-y-8 md:space-y-10">
-                                    {data.experience.map((exp: any, i: number) => (
+                                    {data.experience.map((exp, i: number) => (
                                         <div key={i} className="relative pl-6 md:pl-8 border-l-2 border-slate-100 hover:border-indigo-500 transition-colors group">
                                             <div className="absolute w-4 h-4 bg-white border-4 border-slate-200 group-hover:border-indigo-500 rounded-full -left-[9px] top-1 transition-colors"></div>
                                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
@@ -126,7 +127,7 @@ export default function DegreeCanvasTemplate({ data }: { data: any }) {
                             <motion.div variants={fadeUp} className="bg-white p-8 md:p-12 rounded-[2rem] shadow-md shadow-slate-200/40 border border-slate-100">
                                 <h3 className="text-xl md:text-2xl font-bold mb-8 flex items-center gap-3 text-slate-900"><GraduationCap className="text-purple-500 w-6 h-6" /> Education</h3>
                                 <div className="space-y-8 md:space-y-10">
-                                    {data.education.map((edu: any, i: number) => (
+                                    {data.education.map((edu, i: number) => (
                                         <div key={i} className="relative pl-6 md:pl-8 border-l-2 border-slate-100 hover:border-purple-500 transition-colors group">
                                             <div className="absolute w-4 h-4 bg-white border-4 border-slate-200 group-hover:border-purple-500 rounded-full -left-[9px] top-1 transition-colors"></div>
                                             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-2">
@@ -152,7 +153,7 @@ export default function DegreeCanvasTemplate({ data }: { data: any }) {
                             <div className="h-px flex-1 bg-slate-200"></div>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 md:gap-8">
-                            {data.projects.map((proj: any, i: number) => (
+                            {data.projects.map((proj, i: number) => (
                                 <motion.div key={i} variants={fadeUp} className="bg-white p-8 rounded-[2rem] shadow-sm hover:shadow-xl shadow-slate-200/40 border border-slate-100 flex flex-col h-full group hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
                                     <div className="absolute -right-4 -top-4 w-24 h-24 bg-slate-50 rounded-full group-hover:scale-150 transition-transform duration-500 z-0"></div>
                                     

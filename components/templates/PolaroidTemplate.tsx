@@ -1,6 +1,8 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
+import { useMounted } from "@/lib/hooks/useMounted";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import { 
   Github, 
@@ -15,18 +17,15 @@ import {
 } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function BentoDashboardTemplate({ data }: { data: any }) {
-  const [mounted, setMounted] = useState(false);
+export default function BentoDashboardTemplate({ data }: { data: PortfolioData }) {
+  const mounted = useMounted();
 
   // Prevent hydration mismatch
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   if (!mounted || !data) return null;
 
   // STRICT EXISTENCE CHECKS
-  const hasData = (arr: any) => arr && Array.isArray(arr) && arr.length > 0;
+  const hasData = (arr: unknown) => Array.isArray(arr) && arr.length > 0;
   
   const hasProjects = hasData(data.projects);
   const hasSkills = hasData(data.skills);
@@ -39,7 +38,7 @@ export default function BentoDashboardTemplate({ data }: { data: any }) {
     show: { opacity: 1, transition: { staggerChildren: 0.1 } }
   };
 
-  const itemVariants: any = {
+  const itemVariants: import("framer-motion").Variants = {
     hidden: { opacity: 0, y: 20 },
     show: { opacity: 1, y: 0, transition: { type: "spring", stiffness: 100 } }
   };
@@ -118,7 +117,7 @@ export default function BentoDashboardTemplate({ data }: { data: any }) {
                   <h3 className="text-2xl font-bold text-white">Experience</h3>
                 </div>
                 <div className="space-y-8 relative before:absolute before:inset-0 before:ml-2 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-zinc-700/50 before:to-transparent">
-                  {data.experience.map((exp: any, i: number) => (
+                  {data.experience.map((exp, i: number) => (
                     <div key={i} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
                       <div className="flex items-center justify-center w-5 h-5 rounded-full border border-indigo-500 bg-zinc-900 group-hover:bg-indigo-500 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 absolute left-0 md:left-1/2 -translate-x-1/2 transition-colors" />
                       <div className="w-[calc(100%-2rem)] md:w-[calc(50%-2rem)] p-4 rounded-2xl bg-zinc-800/30 border border-zinc-700/50 group-hover:border-indigo-500/50 transition-colors ml-8 md:ml-0">
@@ -127,7 +126,7 @@ export default function BentoDashboardTemplate({ data }: { data: any }) {
                           <span className="text-xs font-mono text-indigo-400 bg-indigo-500/10 px-2 py-1 rounded-md">{exp.duration}</span>
                         </div>
                         <p className="text-sm font-medium text-zinc-400 mb-2">{exp.company}</p>
-                        <p className="text-sm text-zinc-500 leading-relaxed">{exp.desc}</p>
+                        <p className="text-sm text-zinc-500 leading-relaxed">{(exp.description || exp.desc)}</p>
                       </div>
                     </div>
                   ))}
@@ -143,13 +142,13 @@ export default function BentoDashboardTemplate({ data }: { data: any }) {
                   <h3 className="text-2xl font-bold text-white">Education</h3>
                 </div>
                 <div className="flex flex-col gap-4 flex-1">
-                  {data.education.map((edu: any, i: number) => (
+                  {data.education.map((edu, i: number) => (
                     <div key={i} className="p-5 rounded-2xl bg-zinc-800/30 border border-zinc-700/50 hover:border-emerald-500/50 transition-colors flex-1 flex flex-col justify-center">
                       <div className="flex justify-between items-start gap-4 mb-2">
                         <h4 className="font-bold text-white text-lg">{edu.degree}</h4>
-                        <span className="text-xs font-mono text-emerald-400 shrink-0">{edu.year}</span>
+                        <span className="text-xs font-mono text-emerald-400 shrink-0">{(edu.duration || edu.year)}</span>
                       </div>
-                      <p className="text-sm text-zinc-400">{edu.institution}</p>
+                      <p className="text-sm text-zinc-400">{(edu.school || edu.institution)}</p>
                       {edu.grade && <p className="text-xs font-mono text-zinc-500 mt-3 bg-zinc-800 inline-block w-fit px-2 py-1 rounded">Grade: {edu.grade}</p>}
                     </div>
                   ))}
@@ -188,7 +187,7 @@ export default function BentoDashboardTemplate({ data }: { data: any }) {
               </div>
               
               <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-                {data.projects.map((project: any, i: number) => (
+                {data.projects.map((project, i: number) => (
                   <div 
                     key={i} 
                     className="group relative flex flex-col justify-between bg-zinc-800/30 border border-zinc-700/50 hover:border-cyan-500/50 rounded-2xl p-6 transition-all hover:-translate-y-1 overflow-hidden"

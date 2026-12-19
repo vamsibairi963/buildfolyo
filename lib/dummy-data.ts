@@ -1,48 +1,10 @@
-// lib/dummy-data.ts
+import type { PortfolioData, Project, Education, Experience } from "@/types/portfolio";
 
-export type MockProject = {
-  title: string;
-  desc: string;
-  tech: string[];
-  link: string;
-  github?: string;
-};
-
-export type MockExperience = {
-  company: string;
-  role: string;
-  duration: string;
-  location?: string;
-  description?: string;
-};
-
-export type MockEducation = {
-  school: string;
-  degree: string;
-  duration: string;
-  location?: string;
-};
-
-export type MockSocials = {
-  github: string;
-  linkedin: string;
-  twitter: string;
-  resume: string;
-  leetcode?: string;
-};
-
-export type MockPortfolio = {
-  name: string;
-  role: string;
-  location: string;
-  bio: string;
-  email: string;
-  socials: MockSocials;
-  experience: MockExperience[];
-  education: MockEducation[];
-  skills: string[];
-  projects: MockProject[];
-};
+export type MockProject = Project;
+export type MockExperience = Experience;
+export type MockEducation = Education;
+export type MockSocials = PortfolioData["socials"];
+export type MockPortfolio = PortfolioData;
 
 const cloneMockPortfolio = (portfolio: MockPortfolio): MockPortfolio => ({
   ...portfolio,

@@ -1,10 +1,11 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 import { motion } from "framer-motion";
-import { Mail, MapPin, Phone, Download, Globe } from "lucide-react";
+import { Mail, MapPin, Download } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 import { Github } from "lucide-react";
 
-export default function CVBuilderTemplate({ data }: { data: any }) {
+export default function CVBuilderTemplate({ data }: { data: PortfolioData }) {
     return (
         <div className="min-h-screen bg-white font-sans text-gray-900 print:text-sm">
             <div className="max-w-4xl mx-auto">
@@ -32,7 +33,7 @@ export default function CVBuilderTemplate({ data }: { data: any }) {
 
                             {/* Resume download */}
                             {(data?.socials?.resume || data?.resumeUrl) && (
-                                <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer"
+                                <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer"
                                     className="flex items-center justify-center gap-2 w-full text-xs bg-white text-gray-900 font-black py-2.5 rounded hover:bg-gray-100 transition-colors mb-6">
                                     <Download className="w-3 h-3" /> Download CV
                                 </a>
@@ -60,7 +61,7 @@ export default function CVBuilderTemplate({ data }: { data: any }) {
                             {data?.education?.length > 0 && (
                                 <div>
                                     <h2 className="text-[10px] font-black uppercase tracking-widest text-gray-500 mb-3 border-b border-gray-700 pb-1">Education</h2>
-                                    {data.education.map((e: any, i: number) => (
+                                    {data.education.map((e, i: number) => (
                                         <div key={i} className="mb-3 text-xs">
                                             <p className="font-bold text-white">{e.school}</p>
                                             <p className="text-gray-400">{e.degree}</p>
@@ -90,7 +91,7 @@ export default function CVBuilderTemplate({ data }: { data: any }) {
                                 <h2 className="text-xs font-black uppercase tracking-widest text-gray-400 mb-4 flex items-center gap-2">
                                     <span className="w-4 h-px bg-gray-900 inline-block" /> Work Experience
                                 </h2>
-                                {data.experience.map((j: any, i: number) => (
+                                {data.experience.map((j, i: number) => (
                                     <div key={i} className="mb-5 relative pl-4 border-l-2 border-gray-200">
                                         <div className="absolute -left-1.5 top-1 w-2.5 h-2.5 rounded-full bg-gray-900" />
                                         <div className="flex justify-between flex-wrap gap-1 mb-0.5">
@@ -110,7 +111,7 @@ export default function CVBuilderTemplate({ data }: { data: any }) {
                                 <h2 className="text-xs font-black uppercase tracking-widest text-gray-400 mb-4 flex items-center gap-2">
                                     <span className="w-4 h-px bg-gray-900 inline-block" /> Projects
                                 </h2>
-                                {data.projects.map((p: any, i: number) => (
+                                {data.projects.map((p, i: number) => (
                                     <div key={i} className="mb-4 pb-4 border-b border-gray-100 last:border-0">
                                         <div className="flex justify-between items-baseline flex-wrap gap-1 mb-0.5">
                                             <p className="font-black text-sm">{p.title}</p>

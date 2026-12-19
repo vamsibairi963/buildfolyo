@@ -1,4 +1,5 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -6,7 +7,7 @@ import AvantGardeNavbar from "@/components/portfolio-blocks/Navbars/AvantGardeNa
 import AvantGardeFooter from "@/components/portfolio-blocks/Footers/AvantGardeFooter";
 import { ArrowUpRight } from "lucide-react";
 
-export default function AvantGardeTemplate({ data }: any) {
+export default function AvantGardeTemplate({ data }: { data: PortfolioData }) {
   // Tie animations to the scroll of the page
   const containerRef = useRef(null);
   const { scrollYProgress } = useScroll({
@@ -61,7 +62,7 @@ export default function AvantGardeTemplate({ data }: any) {
              <div className="px-6 md:px-12 py-24 md:py-32 border-b border-black/10">
                 <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-16">History</h2>
                 <div className="flex flex-col">
-                  {data.experience.map((job: any, i: number) => (
+                  {data.experience.map((job, i: number) => (
                     <div key={i} className="group flex flex-col md:flex-row md:items-center justify-between py-10 border-t border-black/10 hover:bg-[#111111] hover:text-white transition-colors duration-500 md:px-8 -mx-6 md:-mx-8 px-6 cursor-default">
                        <div className="md:w-1/2 mb-4 md:mb-0">
                           <p className="font-mono text-sm uppercase tracking-widest text-[#FF4500] mb-2">{job.duration}</p>
@@ -81,7 +82,7 @@ export default function AvantGardeTemplate({ data }: any) {
              <div className="px-6 md:px-12 py-24 md:py-32">
                 <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tighter mb-16">Education</h2>
                 <div className="flex flex-col">
-                  {data.education.map((edu: any, i: number) => (
+                  {data.education.map((edu, i: number) => (
                     <div key={i} className="group flex flex-col md:flex-row md:items-center justify-between py-10 border-t border-black/10 hover:bg-[#FF4500] hover:text-white transition-colors duration-500 md:px-8 -mx-6 md:-mx-8 px-6 cursor-default">
                        <div className="md:w-1/2 mb-4 md:mb-0">
                           <p className="font-mono text-sm uppercase tracking-widest opacity-80 mb-2">{edu.duration}</p>
@@ -109,7 +110,7 @@ export default function AvantGardeTemplate({ data }: any) {
           </div>
 
           <div className="px-6 md:px-12 pt-12 relative">
-             {data.projects.map((project: any, i: number) => {
+             {data.projects.map((project, i: number) => {
                // Calculate a top offset so they stack slightly below each other like browser tabs
                const topOffset = `calc(15vh + ${i * 40}px)`; 
                
@@ -128,7 +129,7 @@ export default function AvantGardeTemplate({ data }: any) {
 
                       <div className="relative z-10 flex justify-between items-start">
                          <div>
-                            <p className="text-[#FF4500] font-mono text-sm uppercase tracking-widest mb-4">0{i + 1} // {project.tech?.[0]}</p>
+                            <p className="text-[#FF4500] font-mono text-sm uppercase tracking-widest mb-4">0{i + 1} {"//"} {project.tech?.[0]}</p>
                             <h3 className="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-6">{project.title}</h3>
                             <div className="flex gap-2 flex-wrap">
                                {project.tech?.map((t: string, j: number) => (

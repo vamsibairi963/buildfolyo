@@ -1,22 +1,14 @@
 "use client";
 
+import Image from "next/image";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import DownloadModal from "@/components/DownloadModal";
 import BuyTemplateModal from "@/components/BuyTemplateModal";
-import { X, ExternalLink, CheckCircle2, Github, Lock, ArrowRight, Menu, ChevronLeft, Zap, Unlock, Layers, ArrowUpRight, Terminal } from "lucide-react";
-import {
-  GlowingGridIcon,
-  GlassLayersIcon,
-  NeonCodeIcon,
-  CyberTerminalIcon,
-  GlassServerIcon,
-  HolographicPenIcon,
-  WireframeCubeIcon,
-  CyberCpuIcon
-} from "@/components/PremiumIcons";
+import { X, ExternalLink, CheckCircle2, Lock, ArrowRight, Menu, ChevronLeft, Zap, Unlock, Layers, ArrowUpRight, Terminal } from "lucide-react";
+import { GlowingGridIcon, NeonCodeIcon, CyberTerminalIcon, GlassServerIcon, HolographicPenIcon, WireframeCubeIcon, CyberCpuIcon } from "@/components/PremiumIcons";
 import {
   GlowingAllIcon,
   GlassMinimalIcon,
@@ -49,13 +41,15 @@ const getCategoryIcon = (category: string) => {
 
 // 1. Define the prop we are receiving from the server
 interface TemplatesGalleryProps {
+  orderId: string;
+  templateId?: string;
   initialUserPlan: string;
   /** Template IDs the current user has already individually purchased */
   purchasedTemplates?: string[];
 }
 
 // 2. Pass the prop into the function
-export default function TemplatesGallery({ initialUserPlan, purchasedTemplates = [] }: TemplatesGalleryProps) {
+export default function TemplatesGallery({ orderId, templateId, initialUserPlan, purchasedTemplates = [] }: TemplatesGalleryProps) {
   const router = useRouter();
   
   const [activeCategory, setActiveCategory] = useState("All");
@@ -70,8 +64,11 @@ export default function TemplatesGallery({ initialUserPlan, purchasedTemplates =
   // Download Modal State (DEVELOPER users)
   const [downloadTemplate, setDownloadTemplate] = useState<TemplateConfig | null>(null);
   // Buy Modal State (FREE / PRO users)
-  const [buyTemplate, setBuyTemplate] = useState<TemplateConfig | null>(null);
-  
+  const [returnOrder, setReturnOrder] = useState(orderId);
+  const [buyTemplate, setBuyTemplate] = useState<TemplateConfig | null>(() =>
+    orderId ? PORTFOLIO_TEMPLATES.find(item => item.id === templateId) ?? null : null
+  );
+
   // 3. Use the prop passed from the server!
   const currentUserPlan = initialUserPlan;
 
@@ -253,7 +250,7 @@ export default function TemplatesGallery({ initialUserPlan, purchasedTemplates =
                     className="relative h-64 lg:h-80 w-full bg-zinc-100 dark:bg-zinc-900 flex items-center justify-center overflow-hidden border-b border-gray-200 dark:border-zinc-800 cursor-pointer"
                     onClick={() => setSelectedTemplate(template)}
                   >
-                    <img
+                    <Image fill sizes="(max-width: 768px) 100vw, 50vw"
                       src={template.thumbnail}
                       alt={`${template.name} Preview`}
                       draggable={false}
@@ -332,7 +329,7 @@ export default function TemplatesGallery({ initialUserPlan, purchasedTemplates =
 
               <div className="w-full h-64 sm:h-80 md:h-[400px] bg-zinc-100 dark:bg-zinc-900 flex items-center justify-center relative shrink-0 border-b border-gray-200 dark:border-zinc-800 overflow-hidden">
                 <div className="absolute inset-0 w-full h-full">
-                  <img
+                  <Image fill sizes="(max-width: 768px) 100vw, 50vw"
                     src={selectedTemplate.thumbnail}
                     alt={`${selectedTemplate.name} Preview`}
                     draggable={false}
@@ -401,14 +398,14 @@ export default function TemplatesGallery({ initialUserPlan, purchasedTemplates =
                         <Terminal className="w-5 h-5 text-fuchsia-400" />
                         Download Source
                       </button>
-                    ) : purchasedTemplates.includes(selectedTemplate.id) ? (
+                    ) : !selectedTemplate.isPremium || purchasedTemplates.includes(selectedTemplate.id) ? (
                       // Already purchased — re-download for free
                       <button
                         onClick={() => setBuyTemplate(selectedTemplate)}
                         className="flex flex-col items-center justify-center gap-1.5 py-4 bg-green-900/30 border border-green-500/30 text-green-400 rounded-xl font-semibold hover:bg-green-900/50 transition-colors text-sm cursor-pointer"
                       >
                         <Terminal className="w-5 h-5 text-green-400" />
-                        Re-download
+                        {selectedTemplate.isPremium ? "Re-download" : "Free ZIP"}
                       </button>
                     ) : (
                       // FREE / PRO — buy for ₹19
@@ -444,7 +441,10 @@ export default function TemplatesGallery({ initialUserPlan, purchasedTemplates =
       {/* --- ALL USERS: BuyTemplateModal --- */}
       <BuyTemplateModal
         isOpen={!!buyTemplate}
-        onClose={() => setBuyTemplate(null)}
+        key={buyTemplate?.id}
+        returnOrder={returnOrder}
+        isFree={buyTemplate?.isPremium === false}
+        onClose={() => { setBuyTemplate(null); setReturnOrder(""); }}
         templateId={buyTemplate?.id || ""}
         templateName={buyTemplate?.name || ""}
         sourceCodeFile={buyTemplate?.sourceCodeFile || ""}

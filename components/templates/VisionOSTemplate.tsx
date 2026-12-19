@@ -1,4 +1,6 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
+import { useMounted } from "@/lib/hooks/useMounted";
 
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -7,7 +9,7 @@ import OSDock from "@/components/portfolio-blocks/Footers/OSDock";
 import { Layers, Globe, Briefcase, GraduationCap, X } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function VisionOSTemplate({ data }: any) {
+export default function VisionOSTemplate({ data }: { data: PortfolioData }) {
   const constraintsRef = useRef(null);
   
   // 1. Manage Z-Indices for spatial layering
@@ -18,11 +20,9 @@ export default function VisionOSTemplate({ data }: any) {
     experience: 13,
     education: 14
   });
-  const [maxZ, setMaxZ] = useState(14);
 
   const bringToFront = (windowName: string) => {
-    setMaxZ(prev => prev + 1);
-    setZIndexes(prev => ({ ...prev, [windowName]: maxZ + 1 }));
+    setZIndexes(prev => ({ ...prev, [windowName]: Math.max(...Object.values(prev)) + 1 }));
   };
 
   // 2. Window Visibility State (For closing and re-opening from Dock)
@@ -39,10 +39,9 @@ export default function VisionOSTemplate({ data }: any) {
   };
 
   // 3. Hydration & Dock Listener
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   
   useEffect(() => {
-    setMounted(true);
 
     const handleHashChange = () => {
       const hash = window.location.hash.replace('#', '');
@@ -151,7 +150,7 @@ export default function VisionOSTemplate({ data }: any) {
               </div>
               
               <div className="flex-1 p-6 overflow-y-auto space-y-4">
-                 {data.projects.map((project: any, i: number) => (
+                 {data.projects.map((project, i: number) => (
                    <div key={i} className="p-5 rounded-[1.5rem] bg-white/5 border border-white/10 hover:bg-white/10 transition-colors flex flex-col md:flex-row gap-6 items-start md:items-center">
                       <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-white/20 to-transparent flex items-center justify-center border border-white/10 flex-shrink-0">
                          <Globe className="w-8 h-8 text-white/70" />
@@ -199,7 +198,7 @@ export default function VisionOSTemplate({ data }: any) {
               </div>
               
               <div className="flex-1 p-6 overflow-y-auto space-y-6">
-                 {data.experience.map((exp: any, i: number) => (
+                 {data.experience.map((exp, i: number) => (
                    <div key={i} className="pl-4 border-l border-white/20 relative">
                       <div className="absolute top-1.5 -left-[5px] w-2 h-2 bg-white/50 rounded-full shadow-[0_0_10px_rgba(255,255,255,0.8)]" />
                       <h3 className="text-lg font-medium mb-1">{exp.role}</h3>
@@ -231,7 +230,7 @@ export default function VisionOSTemplate({ data }: any) {
                  <h2 className="text-sm font-medium tracking-widest uppercase">Academic Matrix</h2>
               </div>
               <div className="space-y-4 max-h-[250px] overflow-y-auto pr-2">
-                {data.education.map((edu: any, i: number) => (
+                {data.education.map((edu, i: number) => (
                   <div key={i} className="p-4 bg-white/5 border border-white/10 rounded-[1.5rem] backdrop-blur-md">
                     <h3 className="text-md font-medium text-white mb-1">{edu.degree}</h3>
                     <p className="text-sm text-white/60 font-light mb-2">{edu.school || edu.institution}</p>

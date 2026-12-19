@@ -1,18 +1,16 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
+import { useMounted } from "@/lib/hooks/useMounted";
 
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import StudioNavbar from "@/components/portfolio-blocks/Navbars/StudioNavbar";
 import StudioFooter from "@/components/portfolio-blocks/Footers/StudioFooter";
 import { ArrowRight } from "lucide-react";
 
-export default function DesignerCanvasTemplate({ data }: any) {
+export default function DesignerCanvasTemplate({ data }: { data: PortfolioData }) {
   // 1. HYDRATION ERROR PREVENTION
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   if (!data || !mounted) return null;
 
@@ -70,7 +68,7 @@ export default function DesignerCanvasTemplate({ data }: any) {
               </h3>
               
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16">
-                {data.experience.map((exp: any, i: number) => (
+                {data.experience.map((exp, i: number) => (
                   <motion.div 
                     key={i}
                     initial={{ opacity: 0, y: 30 }}
@@ -100,7 +98,7 @@ export default function DesignerCanvasTemplate({ data }: any) {
               </h3>
               
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16">
-                {data.education.map((edu: any, i: number) => (
+                {data.education.map((edu, i: number) => (
                   <motion.div 
                     key={i}
                     initial={{ opacity: 0, y: 30 }}
@@ -129,7 +127,7 @@ export default function DesignerCanvasTemplate({ data }: any) {
               </h3>
 
               <div className="flex flex-col gap-12 md:gap-24">
-                {data.projects.map((project: any, i: number) => (
+                {data.projects.map((project, i: number) => (
                   <motion.div 
                     key={i}
                     initial={{ opacity: 0, y: 50 }}
@@ -150,7 +148,7 @@ export default function DesignerCanvasTemplate({ data }: any) {
                     {/* The Details (Right) */}
                     <div className="w-full md:w-2/5 flex flex-col justify-center py-4">
                       <div className="text-sm font-bold uppercase tracking-[0.2em] text-gray-500 mb-4">
-                        0{i + 1} // {project.tech?.[0] || "Concept"}
+                        0{i + 1} {"//"} {project.tech?.[0] || "Concept"}
                       </div>
                       <h4 className="text-4xl md:text-5xl font-black uppercase tracking-tighter mb-6 group-hover:text-gray-300 transition-colors">
                         {project.title}

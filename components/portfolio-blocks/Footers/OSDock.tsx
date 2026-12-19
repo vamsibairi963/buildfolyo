@@ -1,9 +1,10 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { Briefcase, Folder, GraduationCap, Mail, Terminal, User, Github, Linkedin, Twitter } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function OSDock({ data }: { data: any }) {
+export default function OSDock({ data }: { data: PortfolioData }) {
   if (!data) return null;
 
   // 1. STRICT EXISTENCE CHECKS

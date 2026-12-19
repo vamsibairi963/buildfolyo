@@ -15,6 +15,7 @@
 
 # next.js
 /.next/
+/.template-zips/
 /out/
 
 # production

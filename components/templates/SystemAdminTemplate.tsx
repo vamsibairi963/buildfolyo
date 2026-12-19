@@ -1,4 +1,5 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 import { motion } from "framer-motion";
 import { Github, ExternalLink, Download, Mail, Cpu, HardDrive, Zap, MemoryStick } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
@@ -19,7 +20,7 @@ const GaugeBar = ({ label, value, max, color = "bg-green-400" }: { label: string
     );
 };
 
-export default function SystemAdminTemplate({ data }: { data: any }) {
+export default function SystemAdminTemplate({ data }: { data: PortfolioData }) {
     const skills = data?.skills || [];
     const maxSkills = Math.max(skills.length, 1);
 
@@ -36,7 +37,7 @@ export default function SystemAdminTemplate({ data }: { data: any }) {
                 <div className="flex items-center gap-3">
                     {data?.socials?.github && <a href={data.socials.github} target="_blank" rel="noreferrer" className="text-gray-500 hover:text-white"><Github className="w-4 h-4" /></a>}
                     {data?.socials?.leetcode && <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="text-yellow-500/60 hover:text-yellow-400"><LeetCodeIcon className="w-4 h-4" /></a>}
-                    {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="text-xs border border-green-400/30 text-green-400 px-3 py-1 hover:bg-green-400/10 flex items-center gap-1"><Download className="w-3 h-3" /> cv.txt</a>}
+                    {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="text-xs border border-green-400/30 text-green-400 px-3 py-1 hover:bg-green-400/10 flex items-center gap-1"><Download className="w-3 h-3" /> cv.txt</a>}
                 </div>
             </div>
 
@@ -83,7 +84,7 @@ export default function SystemAdminTemplate({ data }: { data: any }) {
                     {data?.experience?.length > 0 && (
                         <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="border border-[#2D3244] bg-[#1A1D25] rounded p-5">
                             <p className="text-xs text-gray-400 uppercase tracking-wider mb-4 flex items-center gap-2"><HardDrive className="w-3.5 h-3.5 text-yellow-400" /> Process List (Experience)</p>
-                            {data.experience.map((j: any, i: number) => (
+                            {data.experience.map((j, i: number) => (
                                 <div key={i} className="py-2.5 border-b border-[#2D3244] last:border-0">
                                     <div className="flex justify-between text-xs mb-0.5"><span className="text-white font-bold">{j.role}</span><span className="text-gray-600 font-mono">{j.duration}</span></div>
                                     <p className="text-green-400/70 text-xs">{j.company}</p>
@@ -97,7 +98,7 @@ export default function SystemAdminTemplate({ data }: { data: any }) {
                     {data?.education?.length > 0 && (
                         <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="border border-[#2D3244] bg-[#1A1D25] rounded p-5">
                             <p className="text-xs text-gray-400 uppercase tracking-wider mb-4 flex items-center gap-2"><MemoryStick className="w-3.5 h-3.5 text-purple-400" /> Boot Log (Education)</p>
-                            {data.education.map((e: any, i: number) => (
+                            {data.education.map((e, i: number) => (
                                 <div key={i} className="py-2.5 border-b border-[#2D3244] last:border-0">
                                     <p className="text-purple-400 font-bold text-xs">[OK] {e.school}</p>
                                     <p className="text-gray-500 text-xs pl-5">{e.degree} · {e.duration}</p>
@@ -112,7 +113,7 @@ export default function SystemAdminTemplate({ data }: { data: any }) {
                     <div>
                         <p className="text-xs text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-2"><Zap className="w-3.5 h-3.5 text-blue-400" /> Active Daemons (Projects)</p>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            {data.projects.map((p: any, i: number) => (
+                            {data.projects.map((p, i: number) => (
                                 <motion.div key={i} whileHover={{ borderColor: "#3D4464" }} className="will-change-transform border border-[#2D3244] bg-[#1A1D25] rounded p-4 group transition-colors">
                                     <div className="flex items-start justify-between gap-2 mb-2">
                                         <div className="flex items-center gap-2">

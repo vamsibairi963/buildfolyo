@@ -1,9 +1,10 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 import { motion } from "framer-motion";
 import { Github, ExternalLink, Download, Mail, MapPin, Briefcase } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function FirstJobTemplate({ data }: { data: any }) {
+export default function FirstJobTemplate({ data }: { data: PortfolioData }) {
     return (
         <div className="min-h-screen bg-[#F8F9FA] font-sans text-gray-900">
             <div className="sticky top-0 z-20 bg-white border-b border-gray-100 px-6 py-4 flex items-center justify-between shadow-sm">
@@ -11,7 +12,7 @@ export default function FirstJobTemplate({ data }: { data: any }) {
                 <div className="flex items-center gap-3">
                     {data?.socials?.github && <a href={data.socials.github} target="_blank" rel="noreferrer" className="text-gray-400 hover:text-gray-900"><Github className="w-4 h-4" /></a>}
                     {data?.socials?.leetcode && <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="text-yellow-500"><LeetCodeIcon className="w-4 h-4" /></a>}
-                    {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="text-xs bg-blue-600 text-white px-4 py-2 rounded-lg font-bold hover:bg-blue-700 flex items-center gap-1.5"><Download className="w-3 h-3" /> Resume</a>}
+                    {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="text-xs bg-blue-600 text-white px-4 py-2 rounded-lg font-bold hover:bg-blue-700 flex items-center gap-1.5"><Download className="w-3 h-3" /> Resume</a>}
                 </div>
             </div>
 
@@ -50,7 +51,7 @@ export default function FirstJobTemplate({ data }: { data: any }) {
                         {data?.education?.length > 0 && (
                             <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
                                 <h2 className="text-xs font-black uppercase tracking-widest text-gray-400 mb-3">Education</h2>
-                                {data.education.map((e: any, i: number) => (
+                                {data.education.map((e, i: number) => (
                                     <div key={i} className="mb-3 last:mb-0">
                                         <p className="font-bold text-sm">{e.school}</p>
                                         <p className="text-xs text-gray-500 mt-0.5">{e.degree}</p>
@@ -66,7 +67,7 @@ export default function FirstJobTemplate({ data }: { data: any }) {
                         {data?.experience?.length > 0 && (
                             <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
                                 <h2 className="text-xs font-black uppercase tracking-widest text-gray-400 mb-4 flex items-center gap-2"><Briefcase className="w-3.5 h-3.5" />Experience</h2>
-                                {data.experience.map((j: any, i: number) => (
+                                {data.experience.map((j, i: number) => (
                                     <div key={i} className="py-3 border-b border-gray-100 last:border-0">
                                         <div className="flex justify-between items-baseline flex-wrap gap-2">
                                             <p className="font-bold text-sm">{j.role}</p>
@@ -82,7 +83,7 @@ export default function FirstJobTemplate({ data }: { data: any }) {
                             <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
                                 <h2 className="text-xs font-black uppercase tracking-widest text-gray-400 mb-4">Projects</h2>
                                 <div className="space-y-4">
-                                    {data.projects.map((p: any, i: number) => (
+                                    {data.projects.map((p, i: number) => (
                                         <div key={i} className="group">
                                             <div className="flex justify-between items-start gap-2 mb-1">
                                                 <h3 className="font-bold text-sm">{p.title}</h3>

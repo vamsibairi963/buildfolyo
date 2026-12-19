@@ -1,25 +1,18 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
+import { useMounted } from "@/lib/hooks/useMounted";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { ExternalLink, Github, Mail, Linkedin, Globe, Twitter } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function DailyDeveloperTemplate({ data }: { data: any }) {
+export default function DailyDeveloperTemplate({ data }: { data: PortfolioData }) {
   // 1. HYDRATION ERROR PREVENTION
-  const [mounted, setMounted] = useState(false);
-  const [today, setToday] = useState("");
-
-  useEffect(() => {
-    // Generate date strictly on the client side
-    setToday(new Date().toLocaleDateString('en-US', { 
-      weekday: 'long', 
-      year: 'numeric', 
-      month: 'long', 
-      day: 'numeric' 
-    }));
-    setMounted(true);
-  }, []);
+  const mounted = useMounted();
+  const [today] = useState(() => new Date().toLocaleDateString("en-US", {
+    weekday: "long", year: "numeric", month: "long", day: "numeric",
+  }));
 
   if (!mounted || !data) return null;
 
@@ -65,7 +58,7 @@ export default function DailyDeveloperTemplate({ data }: { data: any }) {
           </motion.h1>
           
           <div className="flex justify-center items-center gap-4 text-xl md:text-3xl italic font-medium border-y-2 border-[#1A1A1A] py-3">
-            "{data?.role || "Engineering Visionary"} Shakes Up Industry Standards"
+            &quot;{data?.role || "Engineering Visionary"} Shakes Up Industry Standards&quot;
           </div>
         </header>
 
@@ -132,14 +125,14 @@ export default function DailyDeveloperTemplate({ data }: { data: any }) {
                 Special Report: Major Deployments
               </h2>
               
-              {data.projects.map((project: any, i: number) => (
+              {data.projects.map((project, i: number) => (
                 <article key={i} className="group cursor-default pb-8 border-b border-[#1A1A1A]/10 last:border-0">
-                    <p className="text-[10px] font-sans font-bold text-gray-500 uppercase mb-2">Issue #{400 + i} // Built with {project.tech?.[0] || "Code"}</p>
+                    <p className="text-[10px] font-sans font-bold text-gray-500 uppercase mb-2">Issue #{400 + i} {"//"} Built with {project.tech?.[0] || "Code"}</p>
                     <h3 className="text-3xl font-black leading-none mb-4 group-hover:underline decoration-4 underline-offset-4 transition-all">
                       {project.title}
                     </h3>
                     <p className="text-sm leading-relaxed mb-6 italic">
-                      "{project.desc}"
+                      &quot;{project.desc}&quot;
                     </p>
                     <div className="flex items-center gap-6">
                       {project.link && (
@@ -190,7 +183,7 @@ export default function DailyDeveloperTemplate({ data }: { data: any }) {
               {hasExperience && (
                 <div className={`space-y-6 mb-12 ${hasSkills ? 'pt-8 border-t-4 border-double border-[#1A1A1A]/30' : ''}`}>
                     <h3 className="text-xs font-sans font-black uppercase mb-6 text-[#1A1A1A]/70">Career Briefs</h3>
-                    {data.experience.map((job: any, i: number) => (
+                    {data.experience.map((job, i: number) => (
                       <div key={i} className="text-xs leading-tight">
                           <span className="font-black uppercase">{job.role}</span>
                           <span className="mx-2 text-gray-500 font-sans tracking-tighter">({job.duration})</span>
@@ -207,7 +200,7 @@ export default function DailyDeveloperTemplate({ data }: { data: any }) {
               {hasEducation && (
                 <div className={`space-y-6 ${hasSkills || hasExperience ? 'pt-8 border-t-4 border-double border-[#1A1A1A]/30' : ''}`}>
                     <h3 className="text-xs font-sans font-black uppercase mb-6 text-[#1A1A1A]/70">Academic Records</h3>
-                    {data.education.map((edu: any, i: number) => (
+                    {data.education.map((edu, i: number) => (
                       <div key={i} className="text-xs leading-tight">
                           <span className="font-black uppercase">{edu.school || edu.institution}</span>
                           <span className="mx-2 text-gray-500 font-sans tracking-tighter">({edu.duration || edu.year})</span>

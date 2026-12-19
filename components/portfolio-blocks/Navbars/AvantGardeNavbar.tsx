@@ -1,8 +1,9 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { motion } from "framer-motion";
 
-export default function AvantGardeNavbar({ data }: { data?: any }) {
+export default function AvantGardeNavbar({ data }: { data?: PortfolioData }) {
   return (
     <motion.div 
       initial={{ y: -50, opacity: 0 }}

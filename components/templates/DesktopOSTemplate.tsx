@@ -1,4 +1,6 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
+import { useMounted } from "@/lib/hooks/useMounted";
 
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -6,17 +8,15 @@ import OSMenuBar from "@/components/portfolio-blocks/Navbars/OSMenuBar";
 import OSDock from "@/components/portfolio-blocks/Footers/OSDock";
 import { Folder, ExternalLink, Briefcase, GraduationCap } from "lucide-react";
 
-export default function DesktopOSTemplate({ data }: any) {
+export default function DesktopOSTemplate({ data }: { data: PortfolioData }) {
   // 1. Reference for the drag boundaries
   const constraintsRef = useRef(null);
 
   // 2. State to manage which window is on top (Z-Index)
   const [zIndexes, setZIndexes] = useState({ about: 10, skills: 11, projects: 12, experience: 13, education: 14 });
-  const [maxZ, setMaxZ] = useState(14);
 
   const bringToFront = (windowName: string) => {
-    setMaxZ(prev => prev + 1);
-    setZIndexes(prev => ({ ...prev, [windowName]: maxZ + 1 }));
+    setZIndexes(prev => ({ ...prev, [windowName]: Math.max(...Object.values(prev)) + 1 }));
   };
 
   // 3. Window Visibility State (For closing and re-opening from Dock)
@@ -33,10 +33,9 @@ export default function DesktopOSTemplate({ data }: any) {
   };
 
   // 4. Hydration & Dock Listener
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   
   useEffect(() => {
-    setMounted(true);
     
     // Listen to hash changes triggered by the OSDock to re-open closed windows
     const handleHashChange = () => {
@@ -130,7 +129,7 @@ export default function DesktopOSTemplate({ data }: any) {
                   {`{`}
                   <div className="pl-4">
                     {data.skills.map((skill: string, i: number) => (
-                      <div key={i}>"{skill}"{i < data.skills.length - 1 ? "," : ""}</div>
+                      <div key={i}>&quot;{skill}&quot;{i < data.skills.length - 1 ? "," : ""}</div>
                     ))}
                   </div>
                   {`}`}
@@ -161,7 +160,7 @@ export default function DesktopOSTemplate({ data }: any) {
               
               <div className="p-6 h-[400px] overflow-y-auto cursor-auto">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  {data.projects.map((project: any, i: number) => (
+                  {data.projects.map((project, i: number) => (
                     <div key={i} className="bg-white/5 p-4 rounded-lg border border-white/10 hover:bg-blue-600 transition-colors group shadow-sm flex flex-col justify-between">
                       <div>
                         <Folder className="w-8 h-8 text-blue-400 fill-blue-400/20 mb-3 group-hover:text-white group-hover:fill-white/30" />
@@ -209,7 +208,7 @@ export default function DesktopOSTemplate({ data }: any) {
               <div className="p-8 h-[380px] overflow-y-auto cursor-auto font-serif">
                 <h2 className="text-3xl font-bold mb-6 flex items-center gap-3"><Briefcase className="w-6 h-6"/> Career History</h2>
                 <div className="space-y-8">
-                  {data.experience.map((exp: any, i: number) => (
+                  {data.experience.map((exp, i: number) => (
                     <div key={i} className="border-l-4 border-blue-500 pl-5">
                       <h3 className="font-bold text-xl">{exp.role}</h3>
                       <p className="text-sm font-semibold text-blue-600 dark:text-blue-400 mt-1">{exp.company}</p>
@@ -243,7 +242,7 @@ export default function DesktopOSTemplate({ data }: any) {
               <div className="p-6 h-[300px] overflow-y-auto cursor-auto">
                 <h2 className="text-xl font-bold mb-6 flex items-center gap-2 text-black dark:text-white"><GraduationCap className="w-5 h-5"/> Academic Record</h2>
                 <div className="space-y-4">
-                  {data.education.map((edu: any, i: number) => (
+                  {data.education.map((edu, i: number) => (
                     <div key={i} className="bg-black/5 dark:bg-white/5 p-4 rounded-xl border border-black/5 dark:border-white/5">
                       <h3 className="font-bold text-lg text-black dark:text-white">{edu.school || edu.institution}</h3>
                       <p className="text-sm font-medium text-black/80 dark:text-white/80">{edu.degree}</p>

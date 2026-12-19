@@ -1,13 +1,15 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
+import { useMounted } from "@/lib/hooks/useMounted";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Play, Pause, SkipBack, SkipForward, Repeat, Shuffle, Home, Search, Library, PlusSquare, Heart, Volume2, Maximize2, ExternalLink, Github, Linkedin, Mail } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function MusicPlayerTemplate({ data }: { data: any }) {
+export default function MusicPlayerTemplate({ data }: { data: PortfolioData }) {
   const [activeView, setActiveView] = useState("home");
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   
   // New Interactive States
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -16,7 +18,6 @@ export default function MusicPlayerTemplate({ data }: { data: any }) {
   const scrollRef = useRef<HTMLDivElement>(null);
 
   // Prevent Hydration Errors
-  useEffect(() => setMounted(true), []);
 
   // Handle Scroll to update progress bar
   const handleScroll = () => {
@@ -135,7 +136,7 @@ export default function MusicPlayerTemplate({ data }: { data: any }) {
                        <section className="mb-12">
                           <h2 className="text-2xl font-bold text-white mb-6 hover:underline cursor-pointer">Popular Projects</h2>
                           <div className="flex flex-col">
-                             {data.projects.map((project: any, i: number) => (
+                             {data.projects.map((project, i: number) => (
                                 <div key={i} className="group flex items-center gap-4 py-3 px-4 hover:bg-white/10 transition-colors rounded-md cursor-pointer">
                                    <span className="w-4 text-sm text-zinc-500 group-hover:text-white transition-colors">{i + 1}</span>
                                    <div className="w-10 h-10 bg-zinc-800 rounded shrink-0 flex items-center justify-center text-white text-xs font-bold shadow-sm">
@@ -161,7 +162,7 @@ export default function MusicPlayerTemplate({ data }: { data: any }) {
                        <section className="mb-12">
                           <h2 className="text-2xl font-bold text-white mb-6 hover:underline cursor-pointer">Experience History</h2>
                           <div className="flex flex-col gap-2">
-                             {data.experience.map((exp: any, i: number) => (
+                             {data.experience.map((exp, i: number) => (
                                 <div key={i} className="flex flex-col md:flex-row md:items-center justify-between p-4 bg-zinc-900/40 hover:bg-zinc-800 transition-colors rounded-md group border border-transparent hover:border-zinc-700">
                                    <div className="flex-1">
                                       <p className="text-sm font-bold text-zinc-500 uppercase tracking-widest mb-1">{exp.duration}</p>
@@ -184,14 +185,14 @@ export default function MusicPlayerTemplate({ data }: { data: any }) {
                        <section className="mb-12">
                           <h2 className="text-2xl font-bold text-white mb-6 hover:underline cursor-pointer">Academic Background</h2>
                           <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
-                             {data.education.map((edu: any, i: number) => (
+                             {data.education.map((edu, i: number) => (
                                 <div key={i} className="bg-zinc-900 hover:bg-zinc-800 transition-colors p-4 rounded-xl flex flex-col items-center text-center group cursor-pointer">
                                    <div className="w-24 h-24 md:w-32 md:h-32 bg-zinc-800 rounded-full mb-4 flex items-center justify-center text-3xl font-bold text-white shadow-lg group-hover:shadow-2xl transition-shadow">
                                       🎓
                                    </div>
                                    <h3 className="text-white font-bold text-sm line-clamp-2 mb-1">{edu.degree}</h3>
                                    <p className="text-xs text-zinc-400 line-clamp-1">{edu.school}</p>
-                                   {edu.year && <p className="text-[10px] text-zinc-500 mt-2">{edu.year}</p>}
+                                   {(edu.duration || edu.year) && <p className="text-[10px] text-zinc-500 mt-2">{(edu.duration || edu.year)}</p>}
                                 </div>
                              ))}
                           </div>
@@ -301,7 +302,7 @@ export default function MusicPlayerTemplate({ data }: { data: any }) {
   );
 }
 
-const NavItem = ({ icon, label, active, onClick }: { icon: any, label: string, active: boolean, onClick: () => void }) => (
+const NavItem = ({ icon, label, active, onClick }: { icon: React.ReactNode, label: string, active: boolean, onClick: () => void }) => (
   <div 
     onClick={onClick}
     className={`flex items-center gap-4 cursor-pointer transition-all duration-200 ${active ? "text-white" : "text-zinc-400 hover:text-white"}`}

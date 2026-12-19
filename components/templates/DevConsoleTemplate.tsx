@@ -1,18 +1,18 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
+import { useMounted } from "@/lib/hooks/useMounted";
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Activity, Database, Server, ShieldCheck, Terminal, Cpu, HardDrive, Wifi, GraduationCap, Github, Linkedin, Twitter } from "lucide-react";
+import { Activity, Database, Server, ShieldCheck, Cpu, HardDrive, Wifi, GraduationCap, Github, Linkedin, Twitter } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function DevConsoleTemplate({ data }: { data: any }) {
+export default function DevConsoleTemplate({ data }: { data: PortfolioData }) {
   // 1. HYDRATION ERROR PREVENTION & TIME SYNC
-  const [mounted, setMounted] = useState(false);
-  const [time, setTime] = useState("");
+  const mounted = useMounted();
+  const [time, setTime] = useState(() => new Date().toLocaleTimeString());
 
   useEffect(() => {
-    setMounted(true);
-    setTime(new Date().toLocaleTimeString());
     const timer = setInterval(() => setTime(new Date().toLocaleTimeString()), 1000);
     return () => clearInterval(timer);
   }, []);
@@ -67,7 +67,7 @@ export default function DevConsoleTemplate({ data }: { data: any }) {
               
               {data?.bio && (
                 <p className="text-xs leading-relaxed text-gray-400 mt-4 border-l-2 border-green-900/50 pl-4 italic">
-                  "{data.bio}"
+                  &quot;{data.bio}&quot;
                 </p>
               )}
 
@@ -125,7 +125,7 @@ export default function DevConsoleTemplate({ data }: { data: any }) {
                  <Activity className="w-4 h-4" /> DEPLOYMENT_LOGS
               </div>
               <div className="space-y-4 font-mono text-[11px] md:text-xs">
-                {data.experience.map((job: any, i: number) => (
+                {data.experience.map((job, i: number) => (
                   <div key={i} className="flex gap-4 group">
                     <span className="text-green-900 shrink-0">[{job.duration}]</span>
                     <div>
@@ -152,7 +152,7 @@ export default function DevConsoleTemplate({ data }: { data: any }) {
                  <GraduationCap className="w-4 h-4" /> ACADEMIC_RECORDS
               </div>
               <div className="space-y-4 font-mono text-[11px] md:text-xs">
-                {data.education.map((edu: any, i: number) => (
+                {data.education.map((edu, i: number) => (
                   <div key={i} className="flex gap-4">
                     <span className="text-green-900 shrink-0">[{edu.duration || edu.year}]</span>
                     <div>
@@ -173,7 +173,7 @@ export default function DevConsoleTemplate({ data }: { data: any }) {
                  <Database className="w-4 h-4" /> ACTIVE_INSTANCES
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {data.projects.map((project: any, i: number) => (
+                {data.projects.map((project, i: number) => (
                   <motion.div 
                     key={i} whileHover={{ scale: 1.02 }}
                     className="border border-green-900/30 bg-[#050505] p-5 rounded-lg hover:border-green-500 transition-colors flex flex-col justify-between will-change-transform min-h-[160px]"

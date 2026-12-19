@@ -1,12 +1,14 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
+import { useMounted } from "@/lib/hooks/useMounted";
 
-import { useState, useEffect, useRef, useMemo } from "react";
+import { useState, useRef, useMemo } from "react";
 import { Files, Search, GitBranch, Monitor, Settings, X, Play, Bell, CheckCheck, ChevronRight, ChevronLeft } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function VSCodeTemplate({ data }: { data: any }) {
-  const [mounted, setMounted] = useState(false);
+export default function VSCodeTemplate({ data }: { data: PortfolioData }) {
+  const mounted = useMounted();
   const [activeTab, setActiveTab] = useState<string | null>("bio.ts");
   const tabsContainerRef = useRef<HTMLDivElement>(null);
 
@@ -31,15 +33,7 @@ export default function VSCodeTemplate({ data }: { data: any }) {
   }, [data]);
 
   // 2. STATE FOR MANAGING OPEN/CLOSED TABS
-  const [openTabs, setOpenTabs] = useState<string[]>([]);
-
-  useEffect(() => {
-    setMounted(true);
-    if (availableFiles.length > 0 && openTabs.length === 0) {
-      // Auto-open all available files on initial load
-      setOpenTabs(availableFiles.map(f => f.name));
-    }
-  }, [availableFiles]);
+  const [openTabs, setOpenTabs] = useState(() => availableFiles.map(file => file.name));
 
   if (!mounted || !data) return null;
 
@@ -212,15 +206,15 @@ export default function VSCodeTemplate({ data }: { data: any }) {
                   >
                     {activeTab === "bio.ts" && (
                       <div>
-                        <span className="text-[#C586C0]">import</span> <span className="text-[#9CDCFE]">{"{"}</span> <span className="text-[#4EC9B0]">Developer</span> <span className="text-[#9CDCFE]">{"}"}</span> <span className="text-[#C586C0]">from</span> <span className="text-[#CE9178]">'@world/engineers'</span>;<br /><br />
+                        <span className="text-[#C586C0]">import</span> <span className="text-[#9CDCFE]">{"{"}</span> <span className="text-[#4EC9B0]">Developer</span> <span className="text-[#9CDCFE]">{"}"}</span> <span className="text-[#C586C0]">from</span> <span className="text-[#CE9178]">&apos;@world/engineers&apos;</span>;<br /><br />
                         <span className="text-[#C586C0]">export const</span> <span className="text-[#4FC1FF]">profile</span>: <span className="text-[#4EC9B0]">Developer</span> <span className="text-[#D4D4D4]">=</span> <span className="text-[#D4D4D4]">{"{"}</span><br />
-                        &nbsp;&nbsp;<span className="text-[#9CDCFE]">name</span>: <span className="text-[#CE9178]">"{data?.name || "Developer"}"</span>,<br />
-                        &nbsp;&nbsp;<span className="text-[#9CDCFE]">role</span>: <span className="text-[#CE9178]">"{data?.role || "Software Engineer"}"</span>,<br />
-                        &nbsp;&nbsp;<span className="text-[#9CDCFE]">status</span>: <span className="text-[#CE9178]">"Available for new opportunities"</span>,<br />
-                        &nbsp;&nbsp;<span className="text-[#9CDCFE]">bio</span>: <span className="text-[#CE9178]">"{data?.bio || "Building robust systems and immersive web experiences."}"</span>,<br />
-                        &nbsp;&nbsp;<span className="text-[#9CDCFE]">contact</span>: <span className="text-[#DCDCAA]">()</span> <span className="text-[#569CD6]">=&gt;</span> <span className="text-[#CE9178]">"mailto:{data?.email || "hello@example.com"}"</span><br />
+                        &nbsp;&nbsp;<span className="text-[#9CDCFE]">name</span>: <span className="text-[#CE9178]">&quot;{data?.name || "Developer"}&quot;</span>,<br />
+                        &nbsp;&nbsp;<span className="text-[#9CDCFE]">role</span>: <span className="text-[#CE9178]">&quot;{data?.role || "Software Engineer"}&quot;</span>,<br />
+                        &nbsp;&nbsp;<span className="text-[#9CDCFE]">status</span>: <span className="text-[#CE9178]">&quot;Available for new opportunities&quot;</span>,<br />
+                        &nbsp;&nbsp;<span className="text-[#9CDCFE]">bio</span>: <span className="text-[#CE9178]">&quot;{data?.bio || "Building robust systems and immersive web experiences."}&quot;</span>,<br />
+                        &nbsp;&nbsp;<span className="text-[#9CDCFE]">contact</span>: <span className="text-[#DCDCAA]">()</span> <span className="text-[#569CD6]">=&gt;</span> <span className="text-[#CE9178]">&quot;mailto:{data?.email || "hello@example.com"}&quot;</span><br />
                         {data?.socials?.leetcode && (<>
-                          &nbsp;&nbsp;<span className="text-[#9CDCFE]">leetcode</span>: <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="text-[#CE9178] hover:underline">"{data.socials.leetcode}"</a><br />
+                          &nbsp;&nbsp;<span className="text-[#9CDCFE]">leetcode</span>: <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="text-[#CE9178] hover:underline">&quot;{data.socials.leetcode}&quot;</a><br />
                         </>)}
                         <span className="text-[#D4D4D4]">{"}"}</span>;
                       </div>
@@ -229,10 +223,10 @@ export default function VSCodeTemplate({ data }: { data: any }) {
                     {activeTab === "skills.json" && (
                       <div>
                         <span className="text-[#D4D4D4]">{"{"}</span><br />
-                        &nbsp;&nbsp;<span className="text-[#9CDCFE]">"dependencies"</span>: <span className="text-[#D4D4D4]">{"{"}</span><br />
+                        &nbsp;&nbsp;<span className="text-[#9CDCFE]">&quot;dependencies&quot;</span>: <span className="text-[#D4D4D4]">{"{"}</span><br />
                         {data?.skills?.map((skill: string, i: number) => (
                           <div key={i}>
-                            &nbsp;&nbsp;&nbsp;&nbsp;<span className="text-[#CE9178]">"{skill}"</span>: <span className="text-[#CE9178]">"^latest"</span>{i < data.skills.length - 1 ? "," : ""}
+                            &nbsp;&nbsp;&nbsp;&nbsp;<span className="text-[#CE9178]">&quot;{skill}&quot;</span>: <span className="text-[#CE9178]">&quot;^latest&quot;</span>{i < data.skills.length - 1 ? "," : ""}
                           </div>
                         ))}
                         &nbsp;&nbsp;<span className="text-[#D4D4D4]">{"}"}</span><br />
@@ -243,7 +237,7 @@ export default function VSCodeTemplate({ data }: { data: any }) {
                     {activeTab === "experience.md" && (
                       <div className="font-sans text-[#CCCCCC] max-w-3xl pr-4">
                         <h1 className="text-3xl font-bold mb-6 border-b border-[#333333] pb-2 text-white"># Experience History</h1>
-                        {data?.experience?.map((job: any, i: number) => (
+                        {data?.experience?.map((job, i: number) => (
                           <div key={i} className="mb-8">
                             <h2 className="text-xl font-bold text-[#569CD6]">## {job.role}</h2>
                             <p className="text-sm text-[#4EC9B0] mb-4 font-mono">**{job.company}** | {job.duration}</p>
@@ -258,7 +252,7 @@ export default function VSCodeTemplate({ data }: { data: any }) {
                     {activeTab === "education.md" && (
                       <div className="font-sans text-[#CCCCCC] max-w-3xl pr-4">
                         <h1 className="text-3xl font-bold mb-6 border-b border-[#333333] pb-2 text-white"># Academic Background</h1>
-                        {data?.education?.map((edu: any, i: number) => (
+                        {data?.education?.map((edu, i: number) => (
                           <div key={i} className="mb-8">
                             <h2 className="text-xl font-bold text-[#569CD6]">## {edu.school || edu.institution}</h2>
                             <p className="text-sm text-[#4EC9B0] mb-4 font-mono">**{edu.degree}** | {edu.duration || edu.year}</p>
@@ -272,12 +266,12 @@ export default function VSCodeTemplate({ data }: { data: any }) {
                         <span className="text-[#C586C0]">export default function</span> <span className="text-[#DCDCAA]">Projects</span>() <span className="text-[#D4D4D4]">{"{"}</span><br />
                         &nbsp;&nbsp;<span className="text-[#C586C0]">return</span> (<br />
                         &nbsp;&nbsp;&nbsp;&nbsp;<span className="text-[#808080]">{"<div className=\"grid\">"}</span><br />
-                        {data?.projects?.map((project: any, i: number) => (
+                        {data?.projects?.map((project, i: number) => (
                           <div key={i}>
                             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-[#808080]">{"<ProjectCard"}</span><br />
-                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-[#9CDCFE]">title</span>=<span className="text-[#CE9178]">"{project.title}"</span><br />
-                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-[#9CDCFE]">description</span>=<span className="text-[#CE9178]">"{project.desc}"</span><br />
-                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-[#9CDCFE]">stack</span>=<span className="text-[#569CD6]">{"{"}</span>[<span className="text-[#CE9178]">"{project.tech?.join('", "')}"</span>]<span className="text-[#569CD6]">{"}"}</span><br />
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-[#9CDCFE]">title</span>=<span className="text-[#CE9178]">&quot;{project.title}&quot;</span><br />
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-[#9CDCFE]">description</span>=<span className="text-[#CE9178]">&quot;{project.desc}&quot;</span><br />
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-[#9CDCFE]">stack</span>=<span className="text-[#569CD6]">{"{"}</span>[<span className="text-[#CE9178]">&quot;{project.tech?.join('", "')}&quot;</span>]<span className="text-[#569CD6]">{"}"}</span><br />
                             &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span className="text-[#808080]">{"/>"}</span>
                           </div>
                         ))}

@@ -1,4 +1,5 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -8,7 +9,7 @@ import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 const TABS = ["bio", "education", "experience", "projects"] as const;
 type Tab = typeof TABS[number];
 
-export default function NotionStudentTemplate({ data }: { data: any }) {
+export default function NotionStudentTemplate({ data }: { data: PortfolioData }) {
     const [activeTab, setActiveTab] = useState<Tab>("bio");
 
     const coverEmoji = ["🚀", "💻", "🎓", "⚡", "🌟"][((data?.name?.length || 0) % 5)];
@@ -26,7 +27,7 @@ export default function NotionStudentTemplate({ data }: { data: any }) {
                     {data?.socials?.github && <a href={data.socials.github} target="_blank" rel="noreferrer" className="text-gray-400 hover:text-gray-700"><Github className="w-4 h-4" /></a>}
                     {data?.socials?.leetcode && <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="text-yellow-500/60 hover:text-yellow-600"><LeetCodeIcon className="w-4 h-4" /></a>}
                     {(data?.socials?.resume || data?.resumeUrl) && (
-                        <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="text-xs border border-gray-200 px-3 py-1.5 rounded-md hover:bg-gray-50 font-medium text-gray-600 flex items-center gap-1">
+                        <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="text-xs border border-gray-200 px-3 py-1.5 rounded-md hover:bg-gray-50 font-medium text-gray-600 flex items-center gap-1">
                             <Download className="w-3 h-3" /> Export
                         </a>
                     )}
@@ -74,7 +75,7 @@ export default function NotionStudentTemplate({ data }: { data: any }) {
                     {(data?.socials?.resume || data?.resumeUrl) && (
                         <div className="flex items-center px-4 py-3 hover:bg-gray-50 transition-colors">
                             <span className="w-36 text-gray-400 font-medium flex items-center gap-2"><Download className="w-3.5 h-3.5" /> Resume</span>
-                            <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="text-blue-600 hover:underline">Download PDF</a>
+                            <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="text-blue-600 hover:underline">Download PDF</a>
                         </div>
                     )}
                 </div>
@@ -121,7 +122,7 @@ export default function NotionStudentTemplate({ data }: { data: any }) {
 
                         {activeTab === "education" && (
                             <div className="space-y-6">
-                                {data?.education?.map((edu: any, i: number) => (
+                                {data?.education?.map((edu, i: number) => (
                                     <div key={i} className="border border-gray-100 rounded-xl p-5 hover:border-gray-200 transition-colors">
                                         <div className="flex justify-between items-start mb-1">
                                             <h3 className="font-bold text-lg">{edu.school}</h3>
@@ -136,7 +137,7 @@ export default function NotionStudentTemplate({ data }: { data: any }) {
 
                         {activeTab === "experience" && (
                             <div className="space-y-6">
-                                {data?.experience?.map((job: any, i: number) => (
+                                {data?.experience?.map((job, i: number) => (
                                     <div key={i} className="border border-gray-100 rounded-xl p-5 hover:border-gray-200 transition-colors">
                                         <div className="flex justify-between items-start mb-1">
                                             <h3 className="font-bold text-lg">{job.role}</h3>
@@ -151,7 +152,7 @@ export default function NotionStudentTemplate({ data }: { data: any }) {
 
                         {activeTab === "projects" && (
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                {data?.projects?.map((project: any, i: number) => (
+                                {data?.projects?.map((project, i: number) => (
                                     <div key={i} className="border border-gray-100 rounded-xl p-5 hover:border-gray-200 hover:shadow-sm transition-all group">
                                         <div className="flex items-start justify-between gap-2 mb-2">
                                             <h3 className="font-bold">{project.title}</h3>

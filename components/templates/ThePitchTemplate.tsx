@@ -1,4 +1,5 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 import { motion } from "framer-motion";
 import { Github, ExternalLink, Download, Mail, ChevronLeft, ChevronRight, MapPin } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
@@ -6,7 +7,7 @@ import { useState } from "react";
 
 type Slide = { label: string; content: React.ReactNode };
 
-export default function ThePitchTemplate({ data }: { data: any }) {
+export default function ThePitchTemplate({ data }: { data: PortfolioData }) {
     const [current, setCurrent] = useState(0);
 
     const slides: Slide[] = [
@@ -23,7 +24,7 @@ export default function ThePitchTemplate({ data }: { data: any }) {
                     {data?.location && <p className="text-gray-400 text-sm mb-6 flex items-center gap-1"><MapPin className="w-3.5 h-3.5" /> {data.location}</p>}
                     <div className="flex flex-wrap justify-center gap-3 mt-2">
                         {data?.email && <a href={`mailto:${data.email}`} className="flex items-center gap-2 bg-gray-900 text-white font-bold px-6 py-3 rounded-2xl hover:bg-gray-700"><Mail className="w-4 h-4" /> Contact</a>}
-                        {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 border-2 border-gray-200 font-bold px-6 py-3 rounded-2xl hover:border-gray-400"><Download className="w-4 h-4" /> Resume</a>}
+                        {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="flex items-center gap-2 border-2 border-gray-200 font-bold px-6 py-3 rounded-2xl hover:border-gray-400"><Download className="w-4 h-4" /> Resume</a>}
                         {data?.socials?.leetcode && <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-yellow-400 text-gray-900 font-black px-6 py-3 rounded-2xl hover:bg-yellow-300"><LeetCodeIcon className="w-4 h-4" /> LeetCode</a>}
                     </div>
                 </div>
@@ -63,7 +64,7 @@ export default function ThePitchTemplate({ data }: { data: any }) {
                 <div className="flex flex-col justify-center h-full px-12">
                     <p className="text-xs font-bold uppercase tracking-widest text-gray-400 mb-8">Work Experience</p>
                     <div className="space-y-6">
-                        {data.experience.map((j: any, i: number) => (
+                        {data.experience.map((j, i: number) => (
                             <motion.div key={i} initial={{ x: -30, opacity: 0 }} animate={{ x: 0, opacity: 1 }} transition={{ delay: i * 0.1 }}
                                 className="flex gap-5 items-start bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
                                 <div className="w-12 h-12 bg-gradient-to-br from-violet-500 to-blue-500 rounded-xl flex items-center justify-center text-white font-black text-lg flex-shrink-0">
@@ -81,7 +82,7 @@ export default function ThePitchTemplate({ data }: { data: any }) {
             ),
         }] : []),
         // Projects slides (one per project)
-        ...(data?.projects || []).map((p: any) => ({
+        ...(data?.projects || []).map((p) => ({
             label: p.title,
             content: (
                 <div className="flex flex-col justify-center h-full px-12 max-w-3xl mx-auto">
@@ -103,7 +104,7 @@ export default function ThePitchTemplate({ data }: { data: any }) {
             label: "Hire Me",
             content: (
                 <div className="flex flex-col items-center justify-center h-full text-center px-12">
-                    <h2 className="text-5xl font-black mb-4">Let's Build Something.</h2>
+                    <h2 className="text-5xl font-black mb-4">Let&apos;s Build Something.</h2>
                     <p className="text-gray-400 text-xl mb-8">Open to full-time roles, internships, and freelance work.</p>
                     <div className="flex flex-wrap justify-center gap-4">
                         {data?.email && <a href={`mailto:${data.email}`} className="bg-gray-900 text-white font-black px-8 py-4 rounded-2xl text-lg hover:bg-gray-700"><Mail className="inline w-5 h-5 mr-2" />{data.email}</a>}
@@ -129,7 +130,7 @@ export default function ThePitchTemplate({ data }: { data: any }) {
                 <span className="text-xs text-gray-400 font-mono">{current + 1} / {slides.length}</span>
                 <div className="flex items-center gap-2">
                     {data?.socials?.github && <a href={data.socials.github} target="_blank" rel="noreferrer" className="text-gray-400 hover:text-gray-900"><Github className="w-4 h-4" /></a>}
-                    {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="text-xs bg-gray-900 text-white px-4 py-1.5 rounded-lg font-bold hover:bg-gray-700 flex items-center gap-1"><Download className="w-3 h-3" /> Resume</a>}
+                    {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="text-xs bg-gray-900 text-white px-4 py-1.5 rounded-lg font-bold hover:bg-gray-700 flex items-center gap-1"><Download className="w-3 h-3" /> Resume</a>}
                 </div>
             </div>
 

@@ -53,8 +53,8 @@ export default function DownloadModal({
       link.remove();
 
       setTimeout(() => onClose(), 2000);
-    } catch (err: any) {
-      setError(err.message ?? "An unexpected error occurred.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "An unexpected error occurred.");
     } finally {
       setIsDownloading(false);
     }

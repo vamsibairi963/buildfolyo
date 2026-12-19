@@ -1,4 +1,5 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import React from "react";
 import { motion } from "framer-motion";
@@ -6,8 +7,8 @@ import { TerminalSquare, Send, Cpu, Briefcase, GraduationCap, Github, Linkedin, 
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon"; // Adjust path if needed
 import { formatUrl } from "@/lib/utils";
 
-export default function StudentDeveloperTemplate({ data }: { data: any }) {
-    const customEase = [0.25, 1, 0.5, 1] as any;
+export default function StudentDeveloperTemplate({ data }: { data: PortfolioData }) {
+    const customEase = [0.25, 1, 0.5, 1] as const;
 
     const fadeUp = {
         hidden: { opacity: 0, y: 30 },
@@ -64,7 +65,7 @@ export default function StudentDeveloperTemplate({ data }: { data: any }) {
 
                         <motion.div variants={fadeUp} className="flex flex-wrap items-center gap-4">
                             {(data?.socials?.resume || data?.resumeUrl) && (
-                                <a href={formatUrl(data.socials?.resume || data.resumeUrl)} target="_blank" rel="noreferrer" className="px-6 py-3 bg-indigo-600 text-white text-sm font-semibold rounded-lg hover:bg-indigo-700 hover:shadow-lg hover:shadow-indigo-500/20 transition-all flex items-center gap-2">
+                                <a href={formatUrl(data.socials?.resume || data.resumeUrl || "")} target="_blank" rel="noreferrer" className="px-6 py-3 bg-indigo-600 text-white text-sm font-semibold rounded-lg hover:bg-indigo-700 hover:shadow-lg hover:shadow-indigo-500/20 transition-all flex items-center gap-2">
                                     View Resume
                                 </a>
                             )}
@@ -105,7 +106,7 @@ export default function StudentDeveloperTemplate({ data }: { data: any }) {
                                 </h2>
                             </motion.div>
                             <div className="space-y-8 pl-4 border-l-2 border-zinc-100 dark:border-zinc-800/80 ml-3">
-                                {data.experience.map((exp: any, i: number) => (
+                                {data.experience.map((exp, i: number) => (
                                     <motion.div key={i} variants={fadeUp} className="relative pl-6">
                                         <div className="absolute -left-[35px] top-1 w-4 h-4 rounded-full bg-white dark:bg-[#07070A] border-4 border-indigo-500" />
                                         <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100">{exp.role}</h3>
@@ -132,7 +133,7 @@ export default function StudentDeveloperTemplate({ data }: { data: any }) {
                                 </h2>
                             </motion.div>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                {data.education.map((edu: any, i: number) => (
+                                {data.education.map((edu, i: number) => (
                                     <motion.div key={i} variants={fadeUp} className="p-6 bg-zinc-50 dark:bg-[#111116] border border-zinc-200 dark:border-zinc-800/80 rounded-xl hover:border-indigo-500/30 transition-colors">
                                         <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-100 mb-1">{edu.degree}</h3>
                                         <p className="font-medium text-indigo-600 dark:text-indigo-400 text-sm mb-3">{edu.institution || edu.school}</p>
@@ -157,7 +158,7 @@ export default function StudentDeveloperTemplate({ data }: { data: any }) {
                                 </h2>
                             </motion.div>
                             <div className="grid grid-cols-1 gap-6">
-                                {data.projects.map((project: any, i: number) => (
+                                {data.projects.map((project, i: number) => (
                                     <motion.div key={i} variants={fadeUp} className="group p-6 bg-zinc-50 dark:bg-[#111116] border border-zinc-200 dark:border-zinc-800/80 rounded-xl hover:border-indigo-500/50 transition-all flex flex-col md:flex-row gap-6">
                                         <div className="flex-1">
                                             <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">{project.title}</h3>

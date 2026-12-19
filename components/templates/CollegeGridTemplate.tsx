@@ -1,12 +1,13 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import React from "react";
 import { motion, Variants } from "framer-motion";
-import { Github, Linkedin, Download, Calendar, Briefcase, Layers, GraduationCap, ArrowRight, ExternalLink } from "lucide-react";
+import { Github, Linkedin, Download, Calendar, Briefcase, Layers, GraduationCap, ExternalLink } from "lucide-react";
 import { formatUrl } from "@/lib/utils";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function CollegeGridTemplate({ data }: { data: any }) {
+export default function CollegeGridTemplate({ data }: { data: PortfolioData }) {
     const itemVariants: Variants = {
         hidden: { opacity: 0, scale: 0.96, y: 20 },
         show: { opacity: 1, scale: 1, y: 0, transition: { type: "spring", stiffness: 100, damping: 15 } }
@@ -78,7 +79,7 @@ export default function CollegeGridTemplate({ data }: { data: any }) {
                             <h3 className="font-black uppercase tracking-widest text-sm">Education</h3>
                         </div>
                         <div className="space-y-8 relative z-10">
-                            {data.education.slice(0, 2).map((edu: any, i: number) => (
+                            {data.education.slice(0, 2).map((edu, i: number) => (
                                 <div key={i} className={i !== 0 ? "pt-8 border-t border-white/20" : ""}>
                                     <h4 className="text-2xl lg:text-3xl font-bold mb-2 leading-tight">{edu.school}</h4>
                                     <p className="text-blue-200 font-semibold text-lg">{edu.degree}</p>
@@ -112,7 +113,7 @@ export default function CollegeGridTemplate({ data }: { data: any }) {
                 )}
 
                 {/* 4. Experience Cards */}
-                {Array.isArray(data?.experience) && data.experience.map((exp: any, i: number) => (
+                {Array.isArray(data?.experience) && data.experience.map((exp, i: number) => (
                     <motion.div key={`exp-${i}`} variants={itemVariants} className="md:col-span-1 lg:col-span-2 bg-white dark:bg-[#1e293b]/80 backdrop-blur-md rounded-[2.5rem] p-8 lg:p-10 shadow-sm border border-slate-200 dark:border-slate-800/80 flex flex-col group hover:shadow-lg hover:border-indigo-500/50 dark:hover:border-indigo-500/50 transition-all">
                         <div className="flex items-center gap-3 mb-6">
                             <div className="p-2.5 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-xl">
@@ -133,7 +134,7 @@ export default function CollegeGridTemplate({ data }: { data: any }) {
                 ))}
 
                 {/* 5. Project Cards */}
-                {Array.isArray(data?.projects) && data.projects.map((proj: any, i: number) => (
+                {Array.isArray(data?.projects) && data.projects.map((proj, i: number) => (
                     <motion.div key={`proj-${i}`} variants={itemVariants} className="md:col-span-1 lg:col-span-2 bg-white dark:bg-[#1e293b]/80 backdrop-blur-md rounded-[2.5rem] p-8 lg:p-10 shadow-sm border border-slate-200 dark:border-slate-800/80 flex flex-col group hover:shadow-lg hover:-translate-y-1 hover:border-blue-500/50 dark:hover:border-blue-500/50 transition-all duration-300">
                         <div className="flex justify-between items-start mb-6">
                             <h4 className="text-2xl font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors leading-tight">{proj.title}</h4>

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { cashfreeMode } from "@/lib/payments/mode";
+import { useEffect, useEffectEvent, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { load } from "@cashfreepayments/cashfree-js";
@@ -10,10 +11,10 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 
-type CashfreeMode = "sandbox" | "production";
-
 interface BuyTemplateModalProps {
   isOpen: boolean;
+  isFree: boolean;
+  returnOrder: string;
   onClose: () => void;
   templateId: string;
   templateName: string;
@@ -32,19 +33,23 @@ export default function BuyTemplateModal({
   templateId,
   templateName,
   sourceCodeFile,
+  isFree,
+  returnOrder,
   alreadyPurchased = false,
   isDeveloper = false,
 }: BuyTemplateModalProps) {
   const router = useRouter();
-  const [step, setStep] = useState<ModalStep>("info");
+  const [step, setStep] = useState<ModalStep>(returnOrder ? "paying" : "info");
   const [phoneNumber, setPhoneNumber] = useState("");
   const [phoneError, setPhoneError] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState("");
   const [isDownloading, setIsDownloading] = useState(false);
   const [showPrereqTooltip, setShowPrereqTooltip] = useState(false);
   
-  const cashfreeMode: CashfreeMode = "production";
-  const canDownloadFree = isDeveloper || alreadyPurchased;
+
+  const [pendingOrder, setPendingOrder] = useState(returnOrder);
+  const [verified, setVerified] = useState(false);
+  const canDownloadFree = isFree || isDeveloper || alreadyPurchased || verified;
 
   const resetAndClose = () => {
     setStep("info");
@@ -76,8 +81,8 @@ export default function BuyTemplateModal({
       document.body.appendChild(link);
       link.click();
       link.remove();
-    } catch (err: any) {
-      setErrorMessage(err.message ?? "Download failed. Please try again.");
+    } catch (err) {
+      setErrorMessage(err instanceof Error ? err.message : "Download failed. Please try again.");
       setStep("error");
     } finally {
       setIsDownloading(false);
@@ -94,7 +99,8 @@ export default function BuyTemplateModal({
         body: JSON.stringify({ orderId, templateId }),
       });
       const data = await res.json().catch(() => ({}));
-      if (res.ok && data.paid && data.url) {
+      if (res.ok && data.paid) {
+        if (!data.url) return true;
         // Use the URL returned directly from verify (already a signed URL)
         const link = document.createElement("a");
         link.href = data.url;
@@ -108,6 +114,32 @@ export default function BuyTemplateModal({
     }
     return false;
   };
+
+  const verifyPurchase = async (orderId: string) => {
+    setPendingOrder(orderId);
+    setStep("paying");
+    try {
+      if (await pollVerify(orderId)) {
+        setVerified(true);
+        setPendingOrder("");
+        setStep("success");
+        router.refresh();
+        return;
+      }
+    } catch {
+      // Keep the order for a verification retry after a network failure.
+    }
+    setErrorMessage("Payment unconfirmed. Retry verification before paying again.");
+    setStep("error");
+  };
+
+  const resumeCheckout = useEffectEvent(verifyPurchase);
+  useEffect(() => {
+    if (!returnOrder) return;
+    window.history.replaceState(null, "", "/templates");
+    const timer = setTimeout(() => void resumeCheckout(returnOrder), 0);
+    return () => clearTimeout(timer);
+  }, [returnOrder]);
 
   // ── Main payment handler ────────────────────────────────────────────────
   const handlePay = async () => {
@@ -136,7 +168,9 @@ export default function BuyTemplateModal({
 
       // Already purchased — skip payment, go straight to download
       if (data.alreadyPurchased) {
+        setVerified(true);
         setStep("success");
+        router.refresh();
         return;
       }
 
@@ -152,16 +186,9 @@ export default function BuyTemplateModal({
         redirectTarget: "_modal",
       });
 
-      // After Cashfree modal closes, poll for payment confirmation
-      const paid = await pollVerify(data.order_id);
-      if (paid) {
-        setStep("success");
-      } else {
-        setErrorMessage("Payment pending. Check your account shortly or contact support.");
-        setStep("error");
-      }
-    } catch (err: any) {
-      setErrorMessage(err.message ?? "Something went wrong.");
+      await verifyPurchase(data.order_id);
+    } catch (err) {
+      setErrorMessage(err instanceof Error ? err.message : "Something went wrong.");
       setStep("error");
     }
   };
@@ -338,7 +365,7 @@ export default function BuyTemplateModal({
                   {canDownloadFree && (
                     <div className="w-full sm:w-auto">
                       <p className="text-[11px] lg:text-xs text-violet-400 font-bold uppercase tracking-widest">
-                        {isDeveloper ? "Included in your Developer Plan" : "Already Purchased"}
+                        {isFree ? "Free template" : isDeveloper ? "Included in your Developer Plan" : "Already Purchased"}
                       </p>
                     </div>
                   )}
@@ -432,7 +459,7 @@ export default function BuyTemplateModal({
               <div className="flex flex-col items-center text-center py-8">
                 <Loader2 className="w-12 h-12 text-violet-400 animate-spin mb-6" />
                 <h2 className="text-xl font-bold text-white mb-2">Processing Payment…</h2>
-                <p className="text-sm text-zinc-500">Complete the Cashfree checkout popup. We'll handle the rest.</p>
+                <p className="text-sm text-zinc-500">Complete the Cashfree checkout popup. We’ll handle the rest.</p>
               </div>
             )}
 
@@ -475,10 +502,10 @@ export default function BuyTemplateModal({
                 <p className="text-zinc-400 text-sm mb-8">{errorMessage}</p>
                 <div className="flex flex-col gap-3 w-full">
                   <button
-                    onClick={() => { setStep("phone"); setErrorMessage(""); }}
+                    onClick={() => pendingOrder ? verifyPurchase(pendingOrder) : setStep("info")}
                     className="w-full py-3 rounded-xl border border-white/10 text-white text-sm font-semibold hover:bg-white/5 transition-all flex items-center justify-center gap-2"
                   >
-                    Try Again <ArrowRight size={14} />
+                    {pendingOrder ? "Retry verification" : "Try again"} <ArrowRight size={14} />
                   </button>
                   <Link
                     href="/pricing"

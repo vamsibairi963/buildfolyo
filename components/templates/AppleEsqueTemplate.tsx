@@ -1,19 +1,20 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { motion } from "framer-motion";
-import { Github, ExternalLink, Download, Mail, ArrowUpRight, Briefcase, GraduationCap, Code2, Globe } from "lucide-react";
+import { Github, Mail, Briefcase, GraduationCap, Code2, Globe } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 import { formatUrl } from "@/lib/utils";
 
 // Shared Animation Constants for Apple-style fluid movement
-const fadeUp:any = {
+const fadeUp: import("framer-motion").MotionProps = {
     initial: { opacity: 0, y: 40 },
     whileInView: { opacity: 1, y: 0 },
     viewport: { once: true },
     transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] }
 };
 
-export default function AppleEsqueTemplate({ data }: { data: any }) {
+export default function AppleEsqueTemplate({ data }: { data: PortfolioData }) {
     // 1. Logic to completely remove sections if data is missing (UI/UX Improvement)
     const hasProjects = Array.isArray(data?.projects) && data.projects.length > 0;
     const hasExp = Array.isArray(data?.experience) && data.experience.length > 0;
@@ -109,7 +110,7 @@ export default function AppleEsqueTemplate({ data }: { data: any }) {
                             <motion.h3 {...fadeUp} className="text-4xl md:text-6xl font-black tracking-tighter leading-none">Selected Work.</motion.h3>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                            {data.projects.map((project: any, i: number) => (
+                            {data.projects.map((project, i: number) => (
                                 <motion.div 
                                     key={i}
                                     {...fadeUp}
@@ -152,7 +153,7 @@ export default function AppleEsqueTemplate({ data }: { data: any }) {
                         <section id="experience">
                             <motion.h3 {...fadeUp} className="text-4xl font-black mb-10 tracking-tighter italic">History.</motion.h3>
                             <div className="space-y-4">
-                                {data.experience.map((job: any, i: number) => (
+                                {data.experience.map((job, i: number) => (
                                     <motion.div key={i} {...fadeUp} className="p-8 rounded-[2rem] bg-gray-50 dark:bg-white/[0.03] border border-gray-100 dark:border-white/5">
                                         <div className="flex items-center gap-4 mb-4">
                                             <Briefcase className="text-blue-500" size={20} />
@@ -171,7 +172,7 @@ export default function AppleEsqueTemplate({ data }: { data: any }) {
                         <section id="education">
                             <motion.h3 {...fadeUp} className="text-4xl font-black mb-10 tracking-tighter italic">Growth.</motion.h3>
                             <div className="space-y-4">
-                                {data.education.map((edu: any, i: number) => (
+                                {data.education.map((edu, i: number) => (
                                     <motion.div key={i} {...fadeUp} className="p-8 rounded-[2rem] bg-gray-50 dark:bg-white/[0.03] border border-gray-100 dark:border-white/5">
                                         <div className="flex items-center gap-4 mb-4">
                                             <GraduationCap className="text-blue-500" size={22} />
@@ -191,7 +192,7 @@ export default function AppleEsqueTemplate({ data }: { data: any }) {
             {/* --- BIG FOOTER --- */}
             <footer className="bg-gray-50 dark:bg-zinc-950 border-t border-gray-200 dark:border-white/5 py-32">
                 <div className="max-w-7xl mx-auto px-6 text-center">
-                    <h2 className="text-5xl md:text-8xl font-black tracking-tighter mb-12">Let's Connect.</h2>
+                    <h2 className="text-5xl md:text-8xl font-black tracking-tighter mb-12">Let&apos;s Connect.</h2>
                     <div className="flex flex-wrap justify-center gap-8">
                         {data.email && <a href={`mailto:${data.email}`} className="text-xl font-bold border-b-2 border-black dark:border-white pb-2">Email Me</a>}
                         {data.socials?.github && <a href={formatUrl(data.socials.github)} className="text-xl font-bold border-b-2 border-black dark:border-white pb-2">GitHub</a>}

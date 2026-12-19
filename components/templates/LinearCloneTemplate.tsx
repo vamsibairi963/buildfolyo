@@ -1,10 +1,11 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { motion } from "framer-motion";
-import { Github, ExternalLink, Download, Mail, MapPin } from "lucide-react";
+import { Github, ExternalLink, Download, MapPin } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function LinearCloneTemplate({ data }: { data: any }) {
+export default function LinearCloneTemplate({ data }: { data: PortfolioData }) {
     return (
         <div className="min-h-screen bg-[#08070B] text-white font-sans selection:bg-purple-500/30 overflow-hidden relative">
             {/* Glow effects */}
@@ -29,7 +30,7 @@ export default function LinearCloneTemplate({ data }: { data: any }) {
                         </a>
                     )}
                     {(data?.socials?.resume || data?.resumeUrl) && (
-                        <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="text-xs border border-white/15 px-4 py-1.5 rounded-lg hover:border-purple-500/50 hover:bg-purple-500/10 transition-all flex items-center gap-1.5 font-medium">
+                        <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="text-xs border border-white/15 px-4 py-1.5 rounded-lg hover:border-purple-500/50 hover:bg-purple-500/10 transition-all flex items-center gap-1.5 font-medium">
                             <Download className="w-3 h-3" /> Resume
                         </a>
                     )}
@@ -76,7 +77,7 @@ export default function LinearCloneTemplate({ data }: { data: any }) {
                     <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                         <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-white/30 mb-8">Experience</h2>
                         <div className="space-y-8">
-                            {data.experience.map((job: any, i: number) => (
+                            {data.experience.map((job, i: number) => (
                                 <div key={i} className="group relative pl-6 border-l border-white/10 hover:border-purple-500/40 transition-colors">
                                     <div className="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-[#08070B] border-2 border-white/20 group-hover:border-purple-500 transition-colors" />
                                     <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
@@ -96,7 +97,7 @@ export default function LinearCloneTemplate({ data }: { data: any }) {
                     <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                         <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-white/30 mb-8">Education</h2>
                         <div className="space-y-6">
-                            {data.education.map((edu: any, i: number) => (
+                            {data.education.map((edu, i: number) => (
                                 <div key={i} className="flex justify-between items-start border border-white/5 rounded-xl p-5 hover:border-white/10 transition-colors bg-white/2">
                                     <div>
                                         <p className="font-bold text-white">{edu.school}</p>
@@ -114,7 +115,7 @@ export default function LinearCloneTemplate({ data }: { data: any }) {
                     <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                         <h2 className="text-xs font-bold uppercase tracking-[0.2em] text-white/30 mb-8">Projects</h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            {data.projects.map((project: any, i: number) => (
+                            {data.projects.map((project, i: number) => (
                                 <motion.div key={i} whileHover={{ y: -2 }}
                                     className="will-change-transform border border-white/8 rounded-xl p-6 hover:border-purple-500/30 hover:bg-purple-500/5 transition-all bg-white/[0.02] group"
                                 >

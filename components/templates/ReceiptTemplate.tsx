@@ -1,24 +1,23 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
+import { useMounted } from "@/lib/hooks/useMounted";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { ExternalLink, Github, Linkedin, Twitter } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function ReceiptTemplate({ data }: { data: any }) {
+export default function ReceiptTemplate({ data }: { data: PortfolioData }) {
   // 1. HYDRATION FIX: Manage dynamic data in state
-  const [mounted, setMounted] = useState(false);
-  const [orderInfo, setOrderInfo] = useState({ number: "", date: "", time: "" });
-
-  useEffect(() => {
+  const mounted = useMounted();
+  const [orderInfo] = useState(() => {
     const today = new Date();
-    setOrderInfo({
+    return {
       number: Math.floor(1000 + Math.random() * 9000).toString(),
-      date: today.toLocaleDateString('en-US'),
-      time: today.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' })
-    });
-    setMounted(true);
-  }, []);
+      date: today.toLocaleDateString("en-US"),
+      time: today.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" }),
+    };
+  });
 
   if (!mounted || !data) return null;
 
@@ -106,7 +105,7 @@ export default function ReceiptTemplate({ data }: { data: any }) {
               <div>
                 <h2 className="font-bold text-sm uppercase mb-3">** TRANSACTION HISTORY **</h2>
                 <div className="flex flex-col gap-4 text-xs">
-                  {data.experience.map((job: any, i: number) => (
+                  {data.experience.map((job, i: number) => (
                     <div key={i} className="flex flex-col">
                       <div className="flex justify-between font-bold">
                         <span className="uppercase">{job.role}</span>
@@ -125,7 +124,7 @@ export default function ReceiptTemplate({ data }: { data: any }) {
               <div>
                 <h2 className="font-bold text-sm uppercase mb-3">** ACADEMIC CREDITS **</h2>
                 <div className="flex flex-col gap-4 text-xs">
-                  {data.education.map((edu: any, i: number) => (
+                  {data.education.map((edu, i: number) => (
                     <div key={i} className="flex flex-col">
                       <div className="flex justify-between font-bold">
                         <span className="uppercase">{edu.school || edu.institution}</span>
@@ -144,7 +143,7 @@ export default function ReceiptTemplate({ data }: { data: any }) {
                 <div className="w-full border-b-2 border-dashed border-gray-400 mb-6"></div>
                 <h2 className="font-bold text-sm uppercase mb-3 text-center">** DEPLOYED ARCHITECTURES **</h2>
                 <div className="flex flex-col gap-6 text-xs">
-                  {data.projects.map((project: any, i: number) => (
+                  {data.projects.map((project, i: number) => (
                     <div key={i} className="flex flex-col border border-gray-300 p-3 relative">
                       <div className="absolute top-1 right-1 text-[8px] text-gray-400">0{i + 1}</div>
                       <div className="font-bold uppercase mb-1">{project.title}</div>

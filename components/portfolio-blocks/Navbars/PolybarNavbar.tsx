@@ -1,9 +1,10 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { useState, useEffect } from "react";
 import { Cpu, MemoryStick, Clock, Wifi } from "lucide-react";
 
-export default function PolybarNavbar({ data }: { data?: any }) {
+export default function PolybarNavbar({ data }: { data?: PortfolioData }) {
   const [time, setTime] = useState("");
 
   useEffect(() => {

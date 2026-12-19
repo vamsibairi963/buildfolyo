@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowRight, Terminal, Globe, LayoutTemplate, Zap, CheckCircle2 } from "lucide-react";
+import { ArrowRight, Globe, LayoutTemplate, Zap } from "lucide-react";
 import { motion, Variants } from "framer-motion";
 import { useAuth } from "@clerk/nextjs"; 
 import { useEffect, useState } from "react";
@@ -14,7 +14,7 @@ const GlowingBeam = ({
   color = "from-violet-500", 
   duration = 5, 
   delay = 0 
-}: any) => {
+}: { className?: string; vertical?: boolean; reverse?: boolean; color?: string; duration?: number; delay?: number }) => {
   return (
     <div className={`absolute bg-white/5 overflow-hidden ${className} pointer-events-none`}>
       <motion.div
@@ -50,7 +50,7 @@ export default function Hero() {
       setTerminalStep((prev) => (prev < terminalLogs.length - 1 ? prev + 1 : prev));
     }, 1200); 
     return () => clearInterval(timer);
-  }, []);
+  }, [terminalLogs.length]);
 
   const fadeUp: Variants = {
     hidden: { opacity: 0, y: 40 },

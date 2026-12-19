@@ -33,7 +33,7 @@ export async function sendFeedbackAction(formData: FormData) {
 
     const resend = new Resend(resendApiKey);
 
-    const { data, error } = await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: "BuildFolyo Feedback <onboarding@resend.dev>", // Resend testing domain
       to: ["buildfolyo.support@gmail.com"],
       subject: `[BuildFolyo ${type}] from ${userName}`,
@@ -60,8 +60,8 @@ export async function sendFeedbackAction(formData: FormData) {
 
     return { success: true, message: "Feedback sent successfully." };
 
-  } catch (error: any) {
+  } catch (error) {
     console.error("sendFeedbackAction Error:", error);
-    return { error: error.message || "An unexpected error occurred." };
+    return { error: error instanceof Error ? error.message : "An unexpected error occurred." };
   }
 }

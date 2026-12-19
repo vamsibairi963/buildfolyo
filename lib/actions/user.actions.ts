@@ -1,5 +1,7 @@
 "use server";
 
+import type { PortfolioData, Experience, Education } from "@/types/portfolio";
+import { activePlan } from "@/lib/access";
 import { connectToDatabase } from "../db";
 import User from "../models/User";
 import { auth } from "@clerk/nextjs/server";
@@ -9,10 +11,10 @@ import { getMockUserBySeed } from "@/lib/dummy-data";
 import { currentUser } from "@clerk/nextjs/server"; // Make sure this is imported at the top!
 import { PORTFOLIO_TEMPLATES, normalizeTemplateId } from "@/lib/config/templates";
 
-const hasValue = (value: any) =>
+const hasValue = (value: unknown) =>
   typeof value === "string" && value.trim().length > 0;
 
-const normalizeExperience = (experience: any[] = []) =>
+const normalizeExperience = (experience: Experience[] = []) =>
   (experience || [])
     .map((item) => ({
       company: item?.company || "",
@@ -30,7 +32,7 @@ const normalizeExperience = (experience: any[] = []) =>
         hasValue(item.description)
     );
 
-const normalizeEducation = (education: any[] = []) =>
+const normalizeEducation = (education: Education[] = []) =>
   (education || [])
     .map((item) => ({
       school: item?.school || "",
@@ -46,37 +48,6 @@ const normalizeEducation = (education: any[] = []) =>
         hasValue(item.location)
     );
 
-export async function savePortfolioData(userData: any) {
-  try {
-    // FIX: Added 'await' here!
-    const { userId } = await auth();
-
-    if (!userId) {
-      throw new Error("You must be logged in to save.");
-    }
-
-    await connectToDatabase();
-
-    const updatedUser = await User.findOneAndUpdate(
-      { clerkId: userId },
-      {
-        clerkId: userId,
-        ...userData
-      },
-      { returnDocument: "after", upsert: true }
-    );
-
-    revalidatePath("/builder");
-
-    return { success: true, message: "Portfolio saved successfully!" };
-
-  } catch (error: any) {
-    console.error("Error saving portfolio:", error);
-    return { success: false, message: error.message };
-  }
-}
-
-// Add this to the bottom of lib/actions/user.actions.ts
 export async function getUserPortfolio() {
   try {
     const { userId } = await auth();
@@ -90,15 +61,11 @@ export async function getUserPortfolio() {
 
     if (!user) return null;
 
-    const now = new Date();
-    const hasActiveSubscription =
-      (user.plan === "PRO" || user.plan === "DEVELOPER") &&
-      !!user.subscriptionDetails?.expiresAt &&
-      new Date(user.subscriptionDetails.expiresAt) > now;
-
+    const plan = activePlan(user);
     const payload = {
       ...user,
-      isPro: hasActiveSubscription,
+      plan,
+      isPro: plan !== "FREE",
     };
 
     // We must stringify and parse the data to pass it safely from Server to Client
@@ -137,34 +104,26 @@ export async function getUserAccount() {
 
     // 3. THE SELF-HEALING FALLBACK — uses upsert to avoid E11000 duplicate key errors
     if (!dbUser) {
-      const email = clerkUser.emailAddresses[0]?.emailAddress || "";
-      const name = `${clerkUser.firstName || ''} ${clerkUser.lastName || ''}`.trim() || "New Developer";
-
-      // Use findOneAndUpdate with upsert on email so if a doc already exists
-      // with that email (e.g. from a webhook race), we just claim it instead of crashing.
+      const email = clerkUser.primaryEmailAddress?.emailAddress;
+      if (!email) return null;
+      const name = clerkUser.fullName || "New Developer";
       dbUser = await User.findOneAndUpdate(
-        { email },
-        { $set: { clerkId: clerkUser.id, name } },
-        { upsert: true, returnDocument: "after", setDefaultsOnInsert: true }
+        { clerkId: clerkUser.id },
+        { $setOnInsert: { email, name } },
+        { upsert: true, returnDocument: "after" }
       ).lean();
-
-      console.log("⚠️ Webhook was missed, but Dashboard successfully self-healed the account!");
     }
 
     // 👇 THE ARCHITECT'S FIX: FETCH THE REAL THEME 👇
     // 4. Reach into the Portfolio database to see what theme they actually deployed!
     const userPortfolio = await Portfolio.findOne({ user: dbUser._id }).lean();
 
-    const now = new Date();
-    const hasActiveSubscription =
-      (dbUser.plan === "PRO" || dbUser.plan === "DEVELOPER") &&
-      !!dbUser.subscriptionDetails?.expiresAt &&
-      new Date(dbUser.subscriptionDetails.expiresAt) > now;
-
+    const plan = activePlan(dbUser);
     // 5. Stitch the Account Data and the Portfolio Data together
     const dashboardPayload = {
       ...dbUser,
-      isPro: hasActiveSubscription,
+      plan,
+      isPro: plan !== "FREE",
       // If they have a portfolio, use its theme. Otherwise, fallback to default.
       theme: userPortfolio?.theme || "default"
     };
@@ -214,6 +173,10 @@ export async function updateUserAccount(accountData: { name: string; username: s
 
     await connectToDatabase();
 
+    if (typeof accountData?.name !== "string" || typeof accountData.username !== "string" ||
+        !/^[a-z0-9-]+$/.test(accountData.username)) {
+      return { success: false, error: "Enter a valid username." };
+    }
     // We check if the username is taken by someone else
     if (accountData.username) {
       const existingUser = await User.findOne({ username: accountData.username, clerkId: { $ne: userId } });
@@ -224,15 +187,16 @@ export async function updateUserAccount(accountData: { name: string; username: s
 
     const updatedUser = await User.findOneAndUpdate(
       { clerkId: userId },
-      { $set: accountData },
-      { returnDocument: "after", upsert: true }
+      { $set: { name: accountData.name, username: accountData.username } },
+      { returnDocument: "after" }
     );
 
+    if (!updatedUser) return { success: false, error: "Account unavailable." };
     return { success: true, data: JSON.parse(JSON.stringify(updatedUser)) };
-  } catch (error: any) {
+  } catch (error) {
     console.error("Error updating account:", error);
     // MongoDB duplicate key error code is 11000
-    if (error.code === 11000) {
+    if (error instanceof Error && "code" in error && error.code === 11000) {
       return { success: false, error: "That username is already taken!" };
     }
     return { success: false, error: "Failed to update account settings." };
@@ -333,7 +297,7 @@ export async function getPortfolio() {
   }
 }
 // 2. Save the Builder data
-export async function savePortfolio(portfolioData: any) {
+export async function savePortfolio(portfolioData: PortfolioData) {
   try {
     const { userId } = await auth();
     if (!userId) throw new Error("Unauthorized");
@@ -344,6 +308,11 @@ export async function savePortfolio(portfolioData: any) {
     const user = await User.findOne({ clerkId: userId });
     if (!user) throw new Error("User not found");
 
+    const theme = normalizeTemplateId(portfolioData.theme || "default");
+    const template = PORTFOLIO_TEMPLATES.find(item => item.id === theme);
+    if (!template || (template.isPremium && activePlan(user) === "FREE")) {
+      return { success: false, error: "Select a template available on your plan." };
+    }
     const normalizedSocials = {
       github: portfolioData?.socials?.github || "",
       linkedin: portfolioData?.socials?.linkedin || "",
@@ -359,7 +328,14 @@ export async function savePortfolio(portfolioData: any) {
       { user: user._id },
       {
         $set: {
-          ...portfolioData,
+          name: portfolioData.name,
+          role: portfolioData.role,
+          email: portfolioData.email,
+          location: portfolioData.location,
+          bio: portfolioData.bio,
+          skills: portfolioData.skills,
+          projects: portfolioData.projects,
+          theme,
           socials: normalizedSocials,
           experience: normalizedExperience,
           education: normalizedEducation,
@@ -396,16 +372,12 @@ export async function getPortfolioByUsername(username: string) {
     // If they claimed a username but never clicked "Save" in the builder yet
     if (!portfolio) return null;
 
-    // Extract subscription details to enforce Pro Subdomains!
-    const now = new Date();
-    const isPro = (user.plan === "PRO" || user.plan === "DEVELOPER") && 
-                  !!user.subscriptionDetails?.expiresAt && 
-                  new Date(user.subscriptionDetails.expiresAt) > now;
-
+    const plan = activePlan(user);
     const payload = {
       ...portfolio,
-      userPlan: user.plan || "FREE",
-      isPro
+      clerkId: user.clerkId,
+      userPlan: plan,
+      isPro: plan !== "FREE",
     };
 
     // Return the clean data to the public web page
@@ -443,13 +415,7 @@ export async function updateUserTheme(themeId: string) {
 
     // 👇 2. SECURITY CHECK: If it's a premium template, verify their subscription!
     if (requestedTemplate.isPremium) {
-      const now = new Date();
-      const hasActiveSubscription = 
-        (dbUser.plan === "PRO" || dbUser.plan === "DEVELOPER") && 
-        dbUser.subscriptionDetails?.expiresAt && 
-        dbUser.subscriptionDetails.expiresAt > now;
-
-      if (!hasActiveSubscription) {
+      if (activePlan(dbUser) === "FREE") {
         return { 
           success: false, 
           error: "You need an active PRO or DEVELOPER plan to use this premium architecture." 
@@ -475,8 +441,8 @@ export async function updateUserTheme(themeId: string) {
     revalidatePath("/builder");
 
     return { success: true };
-  } catch (error: any) {
-    return { success: false, error: error.message };
+  } catch (error) {
+    return { success: false, error: error instanceof Error ? error.message : "Could not update theme." };
   }
 }
 

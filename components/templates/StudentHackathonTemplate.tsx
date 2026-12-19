@@ -1,15 +1,16 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import React from "react";
 import { motion } from "framer-motion";
 import StudentNavbar from "../portfolio-templates/shared/StudentNavbar";
 import StudentProjectCard from "../portfolio-templates/shared/StudentProjectCard";
 import EducationSection from "../portfolio-templates/shared/EducationSection";
-import { Terminal, Award, Zap, Code, Briefcase, Github } from "lucide-react";
+import { Terminal, Award, Zap, Code, Github } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function StudentHackathonTemplate({ data }: { data: any }) {
-    const customEase = [0.16, 1, 0.3, 1] as any;
+export default function StudentHackathonTemplate({ data }: { data: PortfolioData }) {
+    const customEase = [0.16, 1, 0.3, 1] as const;
 
     const fadeUp = {
         hidden: { opacity: 0, y: 30 },
@@ -22,7 +23,7 @@ export default function StudentHackathonTemplate({ data }: { data: any }) {
     };
 
     // Check if any project is a hackathon project
-    const projects = data?.projects?.map((p: any, i: number) => ({
+    const projects = data?.projects?.map((p, i: number) => ({
         ...p,
         isHackathonWinner: i === 0 || p.title.toLowerCase().includes("hackathon"),
         award: i === 0 ? "1st Place Overall" : (p.title.toLowerCase().includes("hackathon") ? "Best UI/UX" : undefined)
@@ -93,7 +94,7 @@ export default function StudentHackathonTemplate({ data }: { data: any }) {
                             </motion.div>
 
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 w-full">
-                                {projects.map((project: any, i: number) => (
+                                {projects.map((project, i: number) => (
                                     <StudentProjectCard key={i} project={project} index={i} />
                                 ))}
                             </div>
@@ -114,7 +115,7 @@ export default function StudentHackathonTemplate({ data }: { data: any }) {
                             </motion.div>
                             
                             <div className="space-y-8 pl-4 md:pl-8 border-l-2 border-zinc-200 dark:border-zinc-800">
-                                {data.experience.map((exp: any, i: number) => (
+                                {data.experience.map((exp, i: number) => (
                                     <motion.div key={i} variants={fadeUp} className="relative group">
                                         {/* Glowing Node on the timeline */}
                                         <div className="absolute -left-[21px] md:-left-[37px] top-1.5 w-4 h-4 rounded-full bg-white dark:bg-zinc-900 border-2 border-indigo-500 group-hover:bg-indigo-500 transition-colors shadow-[0_0_10px_rgba(99,102,241,0.5)]" />

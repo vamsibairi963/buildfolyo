@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "pack:templates": "node scripts/pack-template.mjs --output-dir .template-zips --archives-only --force",
+    "predev": "npm run pack:templates",
+    "prebuild": "npm run pack:templates",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
@@ -43,8 +46,9 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "eslint": "^4.1.1",
-    "eslint-config-next": "^0.2.4",
+    "eslint": "^9.39.2",
+    "eslint-config-next": "^16.1.6",
+    "fflate": "^0.8.2",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

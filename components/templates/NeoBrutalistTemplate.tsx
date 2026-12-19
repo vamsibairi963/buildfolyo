@@ -1,19 +1,17 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
+import { useMounted } from "@/lib/hooks/useMounted";
 
-import { useEffect, useState } from "react";
 import { motion, Variants } from "framer-motion";
 import NeoNavbar from "@/components/portfolio-blocks/Navbars/NeoNavbar";
 import NeoFooter from "@/components/portfolio-blocks/Footers/NeoFooter";
 import { ArrowUpRight, Code, Zap, Github, Linkedin, Twitter } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function NeoBrutalistTemplate({ data }: any) {
+export default function NeoBrutalistTemplate({ data }: { data: PortfolioData }) {
   // 1. HYDRATION ERROR PREVENTION
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   if (!data || !mounted) return null;
 
@@ -97,7 +95,7 @@ export default function NeoBrutalistTemplate({ data }: any) {
             <h2 className="text-4xl md:text-6xl font-black uppercase mb-16 text-center">Stuff I Built</h2>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-               {data.projects.map((project: any, i: number) => (
+               {data.projects.map((project, i: number) => (
                  <a 
                    href={project.link || project.github || "#"} 
                    target="_blank" rel="noreferrer"
@@ -134,7 +132,7 @@ export default function NeoBrutalistTemplate({ data }: any) {
             <h2 className="text-4xl md:text-6xl font-black uppercase mb-16 text-center">My Journey</h2>
             
             <div className="flex flex-col gap-8 max-w-4xl mx-auto">
-               {data.experience.map((exp: any, i: number) => (
+               {data.experience.map((exp, i: number) => (
                  <div key={i} className="bg-white border-4 border-black rounded-[2rem] p-8 shadow-[8px_8px_0px_rgba(0,0,0,1)] hover:-translate-y-2 transition-transform">
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-b-4 border-black pb-4 mb-4 gap-4">
                        <h3 className="text-3xl font-black uppercase tracking-tight">{exp.role}</h3>
@@ -156,7 +154,7 @@ export default function NeoBrutalistTemplate({ data }: any) {
             <h2 className="text-4xl md:text-6xl font-black uppercase mb-16 text-center">Education</h2>
             
             <div className="flex flex-col gap-8 max-w-4xl mx-auto">
-               {data.education.map((edu: any, i: number) => (
+               {data.education.map((edu, i: number) => (
                  <div key={i} className="bg-[#90A8ED] border-4 border-black rounded-[2rem] p-8 shadow-[8px_8px_0px_rgba(0,0,0,1)] hover:-translate-y-2 transition-transform">
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-center border-b-4 border-black pb-4 mb-4 gap-4">
                        <h3 className="text-3xl font-black uppercase tracking-tight">{edu.school || edu.institution}</h3>

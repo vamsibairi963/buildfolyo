@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import { notFound, useRouter } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, CheckCircle2, Lock, Lightbulb } from "lucide-react";
-import { getMockUserByIndex, mockUser, mockUsers } from "@/lib/dummy-data";
+import { getMockUserBySeed } from "@/lib/dummy-data";
 import { updateUserTheme, getUserAccount } from "@/lib/actions/user.actions";
 import { normalizeTemplateId, PORTFOLIO_TEMPLATES } from "@/lib/config/templates";
 import TemplateLoading from "@/components/TemplateLoading";
@@ -165,7 +165,7 @@ export default function PreviewPage({ params }: PreviewPageProps) {
   const [isVisible, setIsVisible] = useState(true);
   const [isHovering, setIsHovering] = useState(false);
   const [isDeploying, setIsDeploying] = useState(false);
-  const [previewUser, setPreviewUser] = useState(mockUser);
+  const previewUser = getMockUserBySeed(templateId);
   // Fetch user plan from the DB via server action
   const [userPlan, setUserPlan] = useState<string>("LOADING");
   const timerRef = useRef<NodeJS.Timeout | null>(null);
@@ -181,12 +181,12 @@ export default function PreviewPage({ params }: PreviewPageProps) {
   // Fetch the user's plan from DB on mount
   useEffect(() => {
     getUserAccount().then((user) => {
-      setUserPlan(user?.plan || "FREE");
+      setUserPlan(user ? user.plan : "GUEST");
     });
   }, []);
 
   const handleDeployTheme = async () => {
-    if (!userPlan || userPlan === "FREE") {
+    if (userPlan === "GUEST") {
       router.push("/sign-up");
       return;
     }
@@ -202,11 +202,6 @@ export default function PreviewPage({ params }: PreviewPageProps) {
 
     setIsDeploying(false);
   };
-
-  useEffect(() => {
-    const randomIndex = Math.floor(Math.random() * mockUsers.length);
-    setPreviewUser(getMockUserByIndex(randomIndex));
-  }, [templateId]);
 
   useEffect(() => {
     const handleActivity = () => {

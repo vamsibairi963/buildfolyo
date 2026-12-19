@@ -1,4 +1,5 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 import { motion, useScroll, useTransform, useSpring, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Download, Mail, Github, ExternalLink, MapPin, Linkedin, Twitter } from "lucide-react";
@@ -62,7 +63,7 @@ function MetalCard({ children, className = "" }: { children: React.ReactNode; cl
     );
 }
 
-export default function LiquidMetalTemplate({ data }: { data: any }) {
+export default function LiquidMetalTemplate({ data }: { data: PortfolioData }) {
     const containerRef = useRef<HTMLDivElement>(null);
     const { scrollYProgress } = useScroll();
     const smoothY = useSpring(scrollYProgress, { stiffness: 60, damping: 20 });
@@ -106,7 +107,7 @@ export default function LiquidMetalTemplate({ data }: { data: any }) {
                 <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75 }}
                     className="flex flex-wrap gap-3">
                     {(data?.socials?.resume || data?.resumeUrl) && (
-                        <motion.a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer"
+                        <motion.a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer"
                             whileHover={{ scale: 1.06, boxShadow: "0 0 30px rgba(200,200,200,0.4)" }} whileTap={{ scale: 0.97 }}
                             className="will-change-transform flex items-center gap-2 font-black text-sm px-7 py-3.5 rounded-2xl text-gray-900"
                             style={{ background: metal }}>
@@ -170,7 +171,7 @@ export default function LiquidMetalTemplate({ data }: { data: any }) {
                 <section className="relative z-10 py-20 px-6 md:px-16 max-w-6xl mx-auto border-t border-white/5">
                     <Reveal><p className="text-white/20 text-[10px] font-black uppercase tracking-[0.45em] mb-12">Career</p></Reveal>
                     <div className="grid md:grid-cols-2 gap-4">
-                        {data.experience.map((j: any, i: number) => (
+                        {data.experience.map((j, i: number) => (
                             <Reveal key={i} delay={i * 0.1}>
                                 <MetalCard className="p-6">
                                     <div className="flex justify-between items-start gap-3 mb-2">
@@ -191,7 +192,7 @@ export default function LiquidMetalTemplate({ data }: { data: any }) {
                 <section className="relative z-10 py-20 px-6 md:px-16 max-w-6xl mx-auto border-t border-white/5">
                     <Reveal><p className="text-white/20 text-[10px] font-black uppercase tracking-[0.45em] mb-12">Education</p></Reveal>
                     <div className="grid md:grid-cols-2 gap-4">
-                        {data.education.map((e: any, i: number) => (
+                        {data.education.map((e, i: number) => (
                             <Reveal key={i} delay={i * 0.1}>
                                 <MetalCard className="p-6">
                                     <p className="font-black text-white mb-1">{e.school}</p>
@@ -209,7 +210,7 @@ export default function LiquidMetalTemplate({ data }: { data: any }) {
                 <section className="relative z-10 py-20 px-6 md:px-16 max-w-6xl mx-auto border-t border-white/5">
                     <Reveal><p className="text-white/20 text-[10px] font-black uppercase tracking-[0.45em] mb-12">Projects</p></Reveal>
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-                        {data.projects.map((p: any, i: number) => (
+                        {data.projects.map((p, i: number) => (
                             <Reveal key={i} delay={i * 0.07}>
                                 <MetalCard className="p-6 h-full flex flex-col">
                                     <div className="flex justify-between items-start gap-3 mb-3">
@@ -237,7 +238,7 @@ export default function LiquidMetalTemplate({ data }: { data: any }) {
                 <Reveal>
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                         <div>
-                            <h2 className="font-black text-3xl mb-1" style={{ background: metal, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Let's build.</h2>
+                            <h2 className="font-black text-3xl mb-1" style={{ background: metal, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Let&apos;s build.</h2>
                             {data?.email && <a href={`mailto:${data.email}`} className="text-white/40 hover:text-white text-sm font-bold transition-colors">{data.email}</a>}
                         </div>
                         <div className="flex gap-4">

@@ -1,15 +1,15 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import React from "react";
 import { motion, Variants } from "framer-motion";
 import StudentNavbar from "../portfolio-templates/shared/StudentNavbar";
-import StudentProjectCard from "../portfolio-templates/shared/StudentProjectCard";
 import EducationSection from "../portfolio-templates/shared/EducationSection";
 import { Telescope, Library, FileText, ArrowUpRight, Briefcase, Github } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function StudentResearchTemplate({ data }: { data: any }) {
-    const customEase = [0.16, 1, 0.3, 1] as any;
+export default function StudentResearchTemplate({ data }: { data: PortfolioData }) {
+    const customEase = [0.16, 1, 0.3, 1] as const;
 
     const fadeUp: Variants = {
         hidden: { opacity: 0, y: 30 },
@@ -59,7 +59,7 @@ export default function StudentResearchTemplate({ data }: { data: any }) {
 
                         <motion.div variants={fadeUp} className="flex gap-4">
                             {(data?.socials?.resume || data?.resumeUrl) && (
-                                <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded shadow-md transition-all hover:-translate-y-0.5">
+                                <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded shadow-md transition-all hover:-translate-y-0.5">
                                     <FileText size={18} /> View Curriculum Vitae
                                 </a>
                             )}
@@ -78,7 +78,7 @@ export default function StudentResearchTemplate({ data }: { data: any }) {
                             </motion.div>
 
                             <div className="grid grid-cols-1 gap-8 w-full">
-                                {data.projects.map((project: any, i: number) => (
+                                {data.projects.map((project, i: number) => (
                                     <motion.div
                                         key={i}
                                         variants={fadeUp}
@@ -126,7 +126,7 @@ export default function StudentResearchTemplate({ data }: { data: any }) {
                             </motion.div>
 
                             <div className="space-y-10 pl-2">
-                                {data.experience.map((exp: any, i: number) => (
+                                {data.experience.map((exp, i: number) => (
                                     <motion.div key={i} variants={fadeUp} className="relative pl-6 border-l-2 border-gray-300 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-400 transition-colors group">
                                         <div className="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-white dark:bg-[#080B10] border-4 border-gray-300 dark:border-gray-700 group-hover:border-blue-500 dark:group-hover:border-blue-400 transition-colors" />
                                         

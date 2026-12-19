@@ -1,4 +1,5 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { motion } from "framer-motion";
 import { Github, ExternalLink, Download, GitCommit, GitMerge, Link as LinkIcon, Mail } from "lucide-react";
@@ -12,7 +13,7 @@ function CommitHash({ seed }: { seed: number }) {
     return <span className="font-mono text-[10px] md:text-xs text-[#E3B341] bg-[#E3B341]/10 border border-[#E3B341]/20 px-1.5 py-0.5 rounded cursor-pointer hover:underline">{hash}</span>;
 }
 
-export default function CommitLogTemplate({ data }: { data: any }) {
+export default function CommitLogTemplate({ data }: { data: PortfolioData }) {
     // Bulletproof array checks
     const hasEducation = Array.isArray(data?.education) && data.education.length > 0;
     const hasExperience = Array.isArray(data?.experience) && data.experience.length > 0;
@@ -53,7 +54,7 @@ export default function CommitLogTemplate({ data }: { data: any }) {
                         </a>
                     )}
                     {(data?.socials?.resume || data?.resumeUrl) && (
-                        <a href={formatUrl(data.socials?.resume || data.resumeUrl)} target="_blank" rel="noreferrer" className="text-xs font-semibold text-[#C9D1D9] border border-[#30363D] px-2 md:px-3 py-1.5 md:py-2 rounded-md bg-[#21262D] hover:bg-[#30363D] hover:border-[#8B949E] transition-all flex items-center gap-1.5">
+                        <a href={formatUrl(data.socials?.resume || data.resumeUrl || "")} target="_blank" rel="noreferrer" className="text-xs font-semibold text-[#C9D1D9] border border-[#30363D] px-2 md:px-3 py-1.5 md:py-2 rounded-md bg-[#21262D] hover:bg-[#30363D] hover:border-[#8B949E] transition-all flex items-center gap-1.5">
                             <Download className="w-3 h-3 md:w-4 md:h-4" /> <span className="hidden md:inline">Resume</span>
                         </a>
                     )}
@@ -81,7 +82,7 @@ export default function CommitLogTemplate({ data }: { data: any }) {
                         </div>
                         <div className="p-6 md:p-8 text-[#C9D1D9] leading-relaxed">
                             <h1 className="text-2xl md:text-3xl font-bold text-white mb-4 border-b border-[#30363D] pb-2">
-                                Hi, I'm {data.name || "Developer"} 👋
+                                Hi, I&apos;m {data.name || "Developer"} 👋
                             </h1>
                             <h2 className="text-lg font-semibold text-[#8B949E] mb-6">{data.role}</h2>
                             <p className="text-base">{data.bio}</p>
@@ -109,7 +110,7 @@ export default function CommitLogTemplate({ data }: { data: any }) {
                                     <span>merged</span>
                                     <span className="text-[#8250DF] bg-[#8250DF]/10 border border-[#8250DF]/20 px-1.5 py-0.5 rounded font-mono">feat/experience</span>
                                 </div>
-                                {data.experience.map((job: any, i: number) => (
+                                {data.experience.map((job, i: number) => (
                                     <div key={i} className="flex flex-col md:flex-row md:items-start gap-4 px-4 py-4 border-b border-[#30363D] last:border-0 hover:bg-[#161B22] transition-colors group">
                                         <div className="flex-1 min-w-0">
                                             <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-2 md:gap-4 mb-2">
@@ -145,7 +146,7 @@ export default function CommitLogTemplate({ data }: { data: any }) {
                                     <span>merged</span>
                                     <span className="text-[#238636] bg-[#238636]/10 border border-[#238636]/20 px-1.5 py-0.5 rounded font-mono">feat/education</span>
                                 </div>
-                                {data.education.map((edu: any, i: number) => (
+                                {data.education.map((edu, i: number) => (
                                     <div key={i} className="flex flex-col md:flex-row md:items-start gap-4 px-4 py-4 border-b border-[#30363D] last:border-0 hover:bg-[#161B22] transition-colors group">
                                         <div className="flex-1 min-w-0">
                                             <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-2 md:gap-4 mb-2">
@@ -180,7 +181,7 @@ export default function CommitLogTemplate({ data }: { data: any }) {
                                     <span>merged</span>
                                     <span className="text-[#D29922] bg-[#D29922]/10 border border-[#D29922]/20 px-1.5 py-0.5 rounded font-mono">feat/projects</span>
                                 </div>
-                                {data.projects.map((project: any, i: number) => (
+                                {data.projects.map((project, i: number) => (
                                     <div key={i} className="flex flex-col px-4 py-4 border-b border-[#30363D] last:border-0 hover:bg-[#161B22] transition-colors group">
                                         <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-2 md:gap-4 mb-2">
                                             <span className="font-semibold text-[#C9D1D9] text-sm md:text-base group-hover:text-[#58A6FF] transition-colors cursor-pointer">

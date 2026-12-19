@@ -82,13 +82,16 @@ export default function DashboardPage() {
     name: "", email: "Loading...", username: "", theme: "default", plan: "FREE", activatedAt: null, expiresAt: null
   });
   
+  const [accountError, setAccountError] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
 
   const [isEditingUsername, setIsEditingUsername] = useState(false);
   const [isSavingUsername, setIsSavingUsername] = useState(false);
   const [originalUsername, setOriginalUsername] = useState("");
   const [usernameError, setUsernameError] = useState("");
-  const [isCheckingUsername, setIsCheckingUsername] = useState(false);
+  const [checkedUsername, setCheckedUsername] = useState("");
+  const isCheckingUsername = isEditingUsername && !!formData.username &&
+    formData.username !== originalUsername && checkedUsername !== formData.username;
   const [copied, setCopied] = useState(false);
   const [showRoutingSuccess, setShowRoutingSuccess] = useState(false);
   
@@ -98,31 +101,38 @@ export default function DashboardPage() {
   const [uniqueVisitors, setUniqueVisitors] = useState<number | string>("---");
   const [isLoadingAnalytics, setIsLoadingAnalytics] = useState(true);
 
+  const [dailyViews, setDailyViews] = useState<number[]>([]);
+  const [analyticsError, setAnalyticsError] = useState(false);
+  const [retry, setRetry] = useState(0);
+
   useEffect(() => {
-    const fetchAnalytics = async () => {
-      if (!isLoaded || !user?.id) return;
+    if (!isLoaded || !user?.id || formData.plan === "FREE") return;
+    const controller = new AbortController();
+    async function fetchAnalytics() {
       setIsLoadingAnalytics(true);
+      setAnalyticsError(false);
       try {
-        const response = await fetch('/api/analytics?userId=' + user.id);
+        const response = await fetch("/api/analytics", { signal: controller.signal });
+        if (!response.ok) throw new Error("Analytics unavailable");
         const data = await response.json();
-        if (data.totalViews !== undefined) {
-          setTotalViews(data.totalViews);
-          setUniqueVisitors(data.uniqueVisitors);
-        } else {
-          setTotalViews(0); setUniqueVisitors(0);
-        }
-      } catch (error) {
-        setTotalViews(0); setUniqueVisitors(0);
+        if (controller.signal.aborted) return;
+        setTotalViews(data.totalViews);
+        setUniqueVisitors(data.uniqueVisitors);
+        setDailyViews(data.dailyViews);
+      } catch {
+        if (!controller.signal.aborted) setAnalyticsError(true);
       } finally {
-        setIsLoadingAnalytics(false);
+        if (!controller.signal.aborted) setIsLoadingAnalytics(false);
       }
-    };
-    fetchAnalytics();
-  }, [isLoaded, user]);
+    }
+    void fetchAnalytics();
+    return () => controller.abort();
+  }, [isLoaded, user?.id, formData.plan, retry]);
 
   useEffect(() => {
     const loadAccount = async () => {
-      const dbUser = await getUserAccount();
+      const dbUser = await getUserAccount().catch(() => null);
+      setAccountError(!dbUser);
       if (dbUser) {
         setFormData({
           name: dbUser.name || "", 
@@ -141,31 +151,22 @@ export default function DashboardPage() {
   }, []);
 
   useEffect(() => {
-    if (!isEditingUsername || !formData.username) {
-      setUsernameError(""); 
-      setIsCheckingUsername(false);
-      return;
-    }
-
-    if (formData.username === originalUsername) {
-      setUsernameError(""); 
-      setIsCheckingUsername(false); 
-      return; 
-    }
-
-    setIsCheckingUsername(true); 
-    setUsernameError("");
-    
-    const delayDebounceFn = setTimeout(async () => {
-      const formatted = formData.username.toLowerCase().replace(/[^a-z0-9-]/g, '-');
-      const result = await checkUsernameAvailability(formatted);
-      if (!result.available && result.error) {
-        setUsernameError(result.error);
-      }
-      setIsCheckingUsername(false);
+    const username = formData.username;
+    if (!isEditingUsername || !username || username === originalUsername) return;
+    let canceled = false;
+    const timer = setTimeout(async () => {
+      const formatted = username.toLowerCase().replace(/[^a-z0-9-]/g, '-');
+      const result = await checkUsernameAvailability(formatted).catch(() => ({
+        available: false, error: "Could not verify username.",
+      }));
+      if (canceled) return;
+      setUsernameError(result.available ? "" : result.error || "Username unavailable.");
+      setCheckedUsername(username);
     }, 500);
-    
-    return () => clearTimeout(delayDebounceFn);
+    return () => {
+      canceled = true;
+      clearTimeout(timer);
+    };
   }, [formData.username, isEditingUsername, originalUsername]);
 
   const handleUsernameSave = async () => {
@@ -178,7 +179,8 @@ export default function DashboardPage() {
     setIsSavingUsername(true); 
     setUsernameError("");
     const formattedUsername = formData.username.toLowerCase().replace(/[^a-z0-9-]/g, '-');
-    const result = await updateUserAccount({ name: formData.name, username: formattedUsername });
+    const result = await updateUserAccount({ name: formData.name, username: formattedUsername })
+      .catch(() => ({ success: false, error: "Could not save username." }));
     
     if (result.success) {
       setFormData(prev => ({ ...prev, username: formattedUsername }));
@@ -236,6 +238,15 @@ export default function DashboardPage() {
   };
 
   const planTheme = getPlanTheme();
+
+  if (accountError) {
+    return (
+      <div className="min-h-screen flex items-center justify-center gap-4" role="alert">
+        Could not load your account.
+        <button className="underline" onClick={() => window.location.reload()}>Retry</button>
+      </div>
+    );
+  }
 
   if (isLoading) {
     return (
@@ -343,7 +354,7 @@ export default function DashboardPage() {
                       </div>
                       <input
                         type="text" disabled={!isEditingUsername} value={formData.username}
-                        onChange={(e) => { setFormData({ ...formData, username: e.target.value }); setUsernameError(""); }}
+                        onChange={(e) => { setFormData({ ...formData, username: e.target.value }); setCheckedUsername(""); setUsernameError(""); }}
                         className="w-full px-6 py-5 outline-none text-xl font-black text-white bg-transparent disabled:text-zinc-600 placeholder:text-zinc-700"
                         placeholder="your-alias"
                       />
@@ -357,7 +368,7 @@ export default function DashboardPage() {
                             <button onClick={() => { setFormData(prev => ({ ...prev, username: originalUsername })); setIsEditingUsername(false); setUsernameError(""); }} className="p-3 text-zinc-400 hover:text-white transition-colors cursor-pointer bg-white/[0.05] rounded-lg border-2 border-white/[0.05]">
                               <X className="w-6 h-6" />
                             </button>
-                            <button onClick={handleUsernameSave} disabled={isSavingUsername || isCheckingUsername || !!usernameError} className="px-6 py-3 text-lg font-bold text-white bg-violet-600 hover:bg-violet-500 rounded-lg transition-colors disabled:opacity-50 flex items-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(139,92,246,0.4)]">
+                            <button onClick={handleUsernameSave} disabled={!formData.username || isSavingUsername || isCheckingUsername || !!usernameError} className="px-6 py-3 text-lg font-bold text-white bg-violet-600 hover:bg-violet-500 rounded-lg transition-colors disabled:opacity-50 flex items-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(139,92,246,0.4)]">
                               {isSavingUsername ? <Loader2 className="w-6 h-6 animate-spin" /> : "Deploy"}
                             </button>
                           </div>
@@ -409,7 +420,7 @@ export default function DashboardPage() {
                         <div className={`flex items-stretch border-2 rounded-xl overflow-hidden transition-all duration-300 bg-[#000000] ${usernameError ? 'border-red-500/50 focus-within:ring-2 focus-within:ring-red-500/50' : 'border-white/[0.08] hover:border-white/[0.15] focus-within:border-violet-500/50 focus-within:ring-4 focus-within:ring-violet-500/10'}`}>
                           <input
                             type="text" disabled={!isEditingUsername} value={formData.username}
-                            onChange={(e) => { setFormData({ ...formData, username: e.target.value }); setUsernameError(""); }}
+                            onChange={(e) => { setFormData({ ...formData, username: e.target.value }); setCheckedUsername(""); setUsernameError(""); }}
                             className="w-full px-6 py-5 outline-none text-xl font-black text-white bg-transparent disabled:text-zinc-600 text-right placeholder:text-zinc-700"
                             placeholder="subdomain"
                           />
@@ -427,7 +438,7 @@ export default function DashboardPage() {
                                 <button onClick={() => { setFormData(prev => ({ ...prev, username: originalUsername })); setIsEditingUsername(false); setUsernameError(""); }} className="p-3 text-zinc-400 hover:text-white transition-colors cursor-pointer bg-white/[0.05] rounded-lg border-2 border-white/[0.05]">
                                   <X className="w-6 h-6" />
                                 </button>
-                                <button onClick={handleUsernameSave} disabled={isSavingUsername || isCheckingUsername || !!usernameError} className="px-6 py-3 text-lg font-bold text-white bg-violet-600 hover:bg-violet-500 rounded-lg transition-colors disabled:opacity-50 flex items-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(139,92,246,0.4)]">
+                                <button onClick={handleUsernameSave} disabled={!formData.username || isSavingUsername || isCheckingUsername || !!usernameError} className="px-6 py-3 text-lg font-bold text-white bg-violet-600 hover:bg-violet-500 rounded-lg transition-colors disabled:opacity-50 flex items-center gap-2 cursor-pointer shadow-[0_0_15px_rgba(139,92,246,0.4)]">
                                   {isSavingUsername ? <Loader2 className="w-6 h-6 animate-spin" /> : "Deploy"}
                                 </button>
                               </div>
@@ -574,8 +585,8 @@ export default function DashboardPage() {
           >
             <div className="p-8 border-b-2 border-white/[0.04] flex items-center justify-between bg-black/40 relative z-10">
               <div>
-                <h2 className="text-2xl font-black text-white tracking-tight">Live Telemetry</h2>
-                <p className="text-lg text-zinc-400 mt-2 font-medium">Real-time traffic metrics.</p>
+                <h2 className="text-2xl font-black text-white tracking-tight">Portfolio traffic</h2>
+                <p className="text-lg text-zinc-400 mt-2 font-medium">All-time views and unique visitors.</p>
               </div>
               {/* REPLACED WITH HANDCRAFTED ANIMATED SVG */}
               <div className="w-16 h-16 bg-violet-500/10 rounded-xl border-2 border-violet-500/20 shadow-[0_0_15px_rgba(139,92,246,0.1)] flex items-center justify-center">
@@ -592,6 +603,11 @@ export default function DashboardPage() {
                   <Link href="/pricing" className="px-8 py-3 bg-violet-600/10 border-2 border-violet-500/20 text-violet-400 text-lg font-bold rounded-xl hover:bg-violet-600/20 transition-colors cursor-pointer">
                     Upgrade Tier
                   </Link>
+                </div>
+              ) : analyticsError ? (
+                <div role="alert">
+                  Analytics unavailable.
+                  <button className="ml-3 underline" onClick={() => setRetry(value => value + 1)}>Retry</button>
                 </div>
               ) : (
                 <>
@@ -614,64 +630,21 @@ export default function DashboardPage() {
                     </div>
                   </div>
 
-                  {/* NEW DOUBLE POLYNOMIAL GRAPH (ADAPTED TO VIOLET THEME) */}
-                  <div className="w-full h-72 relative mt-auto border-t-2 border-white/[0.04] pt-4">
-                     
-                     <svg viewBox="0 0 600 200" className="w-full h-full relative z-10 overflow-visible" preserveAspectRatio="none">
-                      <defs>
-                        <linearGradient id="primaryCurve" x1="0" y1="0" x2="1" y2="0">
-                          <stop offset="0%" stopColor="#22d3ee" /> {/* Cyan Start */}
-                          <stop offset="50%" stopColor="#8b5cf6" /> {/* Violet Middle */}
-                          <stop offset="100%" stopColor="#fbcfe8" /> {/* Pink End */}
-                        </linearGradient>
-                        <linearGradient id="secondaryCurve" x1="0" y1="0" x2="1" y2="0">
-                          <stop offset="0%" stopColor="#4c1d95" stopOpacity="0.5" />
-                          <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0.8" />
-                        </linearGradient>
-                        <linearGradient id="curveFill" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="0%" stopColor="#8b5cf6" stopOpacity="0.25" />
-                          <stop offset="100%" stopColor="#000000" stopOpacity="0" />
-                        </linearGradient>
-                      </defs>
-
-                      {/* Secondary/Background Curve */}
-                      <motion.path 
-                        initial={{ pathLength: 0, opacity: 0 }} 
-                        animate={{ pathLength: 1, opacity: 1 }} 
-                        transition={{ duration: 2, ease: "easeInOut" }}
-                        d="M 0,160 C 150,160 200,100 300,120 C 400,140 450,50 600,70" 
-                        fill="none" stroke="url(#secondaryCurve)" strokeWidth="2" strokeLinecap="round"
-                        strokeDasharray="6 6"
-                      />
-
-                      {/* Primary/Foreground Double Polynomial */}
-                      <motion.path 
-                        initial={{ opacity: 0 }} 
-                        animate={{ opacity: 1 }} 
-                        transition={{ duration: 1.5 }}
-                        d="M 0,180 C 100,180 160,50 300,80 C 440,110 500,20 600,30 L 600,200 L 0,200 Z" 
-                        fill="url(#curveFill)" 
-                      />
-
-                      <motion.path 
-                        initial={{ pathLength: 0 }} 
-                        animate={{ pathLength: 1 }} 
-                        transition={{ duration: 2.5, ease: "easeInOut", delay: 0.2 }}
-                        d="M 0,180 C 100,180 160,50 300,80 C 440,110 500,20 600,30" 
-                        fill="none" stroke="url(#primaryCurve)" strokeWidth="4" strokeLinecap="round"
-                        className="drop-shadow-[0_0_12px_rgba(139,92,246,0.8)]"
-                      />
-                      
-                      {/* Glowing end node (Pink to match the gradient end) */}
-                      <motion.circle
-                         initial={{ opacity: 0, scale: 0 }} 
-                         animate={{ opacity: 1, scale: 1 }} 
-                         transition={{ delay: 2.5, duration: 0.5, type: "spring" }}
-                         cx="600" cy="30" r="6" fill="#000" stroke="#fbcfe8" strokeWidth="4"
-                         className="drop-shadow-[0_0_15px_rgba(251,207,232,1)]"
-                      />
-                    </svg>
-                  </div>
+                  {!isLoadingAnalytics && (
+                    <figure>
+                      <figcaption className="text-zinc-400">Daily views through today</figcaption>
+                      <div className="flex gap-2 mt-6 items-end">
+                        {dailyViews.map((count, index) => (
+                          <div key={index} className="flex-1 text-center text-sm">
+                            {count}
+                            <div className="bg-violet-500 rounded-t mt-2"
+                              style={{ height: 120 * count / Math.max(1, ...dailyViews) }} />
+                            <span className="text-zinc-400">{index === 6 ? "Today" : (6 - index) + "d ago"}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </figure>
+                  )}
                 </>
               )}
             </div>
@@ -727,7 +700,7 @@ export default function DashboardPage() {
                     </div>
                     <div>
                       <p className="text-sm font-mono font-bold text-zinc-500 uppercase tracking-widest mb-2 flex items-center gap-2">
-                        <Zap className={`w-5 h-5 ${planTheme.accent}`} /> Renews
+                        <Zap className={`w-5 h-5 ${planTheme.accent}`} /> Expires
                       </p>
                       <p className="text-xl font-black text-white">{formatDate(formData.expiresAt)}</p>
                     </div>
@@ -756,7 +729,7 @@ export default function DashboardPage() {
                     </>
                  ) : (
                     <>
-                      {["Free Modules", "buildfolyo.com Subdomain", "Basic Analytics"].map((f, i) => (
+                      {["Free templates", "Public portfolio URL", "Free template ZIPs"].map((f, i) => (
                         <div key={i} className="flex items-center gap-4 text-lg font-bold text-zinc-400">
                           <Check className="w-6 h-6 text-zinc-600 stroke-[3]" /> {f}
                         </div>

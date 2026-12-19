@@ -1,8 +1,9 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { Book, Code, Terminal, User, Briefcase, FileText } from "lucide-react";
 
-export default function DocSidebar({ data }: { data?: any }) {
+export default function DocSidebar({ data }: { data?: PortfolioData }) {
   return (
     <aside className="hidden md:flex flex-col w-64 h-screen fixed left-0 top-0 border-r border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#0A0A0A] pt-4 overflow-y-auto z-40">
       
@@ -49,7 +50,7 @@ export default function DocSidebar({ data }: { data?: any }) {
   );
 }
 
-const NavLink = ({ href, icon, text, active, external }: any) => (
+const NavLink = ({ href, icon, text, active, external }: { href: string; icon: React.ReactNode; text: string; active?: boolean; external?: boolean }) => (
   <a 
     href={href} 
     target={external ? "_blank" : "_self"}

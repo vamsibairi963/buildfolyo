@@ -1,3 +1,5 @@
+import type { PortfolioData } from "@/types/portfolio";
+import { portfolioSubdomain } from "@/lib/config/site";
 import { getPortfolioByUsername } from "@/lib/actions/user.actions";
 import Link from "next/link";
 import dynamic from "next/dynamic";
@@ -216,7 +218,7 @@ const MagneticFlowTemplate = dynamic(() => import("@/components/templates/Magnet
 const ScrollyTellerTemplate = dynamic(() => import("@/components/templates/ScrollyTellerTemplate"), { loading: () => <div className="flex h-full items-center justify-center p-8 text-violet-400 animate-pulse font-medium">Loading Pro Template...</div> });
 
 // THE COMPONENT DICTIONARY
-const TEMPLATE_REGISTRY: Record<string, any> = {
+const TEMPLATE_REGISTRY: Record<string, React.ComponentType<{ data: PortfolioData }>> = {
   "default": ModernTemplate,
   "dark": CyberpunkTemplate,
   "bento": BentoTemplate,
@@ -365,7 +367,7 @@ export default async function LivePortfolioPage({ params }: { params: Promise<{ 
         <h1 className="text-5xl font-extrabold text-gray-900 dark:text-white mb-4 tracking-tight">404</h1>
         <h2 className="text-2xl font-bold text-gray-700 dark:text-gray-300 mb-2">Portfolio Not Found</h2>
         <p className="text-gray-500 dark:text-gray-400 mb-8 max-w-md">
-          The developer <strong>"{username}"</strong> hasn't published their portfolio yet, or the link is incorrect.
+          The developer <strong>&quot;{username}&quot;</strong> hasn&apos;t published their portfolio yet, or the link is incorrect.
         </p>
         <Link href="/" className="px-6 py-3 bg-violet-600 hover:bg-violet-700 text-white font-medium rounded-xl transition-all shadow-lg shadow-violet-500/30 hover:scale-105">
           Build your own Folyo
@@ -378,17 +380,7 @@ export default async function LivePortfolioPage({ params }: { params: Promise<{ 
   const headersList = await headers();
   const hostname = headersList.get("host") || "";
   
-  const rootDomains = [
-    "localhost:3000",
-    "buildfolyo.com",
-    "www.buildfolyo.com",
-    "buildfolyo.in",
-    "www.buildfolyo.in",
-    "buildfolyo.com.vercel.app",
-    "buildbuildfolyo.com.vercel.app"
-  ];
-
-  const isSubdomain = !rootDomains.includes(hostname);
+  const isSubdomain = portfolioSubdomain(hostname);
 
   if (isSubdomain && !portfolioData.isPro) {
     return (
@@ -398,7 +390,7 @@ export default async function LivePortfolioPage({ params }: { params: Promise<{ 
         </div>
         <h1 className="text-4xl font-extrabold text-gray-900 dark:text-white mb-3 tracking-tight">Domain Inactive</h1>
         <p className="text-gray-500 dark:text-gray-400 mb-8 max-w-md text-lg">
-          This custom domain is parked. The developer <strong>"{username}"</strong> needs to upgrade to a Pro or Developer plan to activate custom subdomain hosting.
+          This custom domain is parked. The developer <strong>&quot;{username}&quot;</strong> needs to upgrade to a Pro or Developer plan to activate custom subdomain hosting.
         </p>
         <Link href="/" className="px-6 py-3 bg-zinc-900 dark:bg-white text-white dark:text-black font-bold rounded-xl transition-all hover:scale-105">
           Learn about BuildFolyo Plans

@@ -1,11 +1,11 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
-import { motion } from "framer-motion";
 import { Github, ExternalLink, Download, Mail, CheckCircle2, GitCommit, FileDiff, Info, GraduationCap, GitMerge } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 import { formatUrl } from "@/lib/utils";
 
-export default function PullRequestTemplate({ data }: { data: any }) {
+export default function PullRequestTemplate({ data }: { data: PortfolioData }) {
     // Generate a stable pseudo-random PR number based on name length
     const prNumber = Math.floor((data?.name?.length || 5) * 37 + 142);
 
@@ -91,7 +91,7 @@ export default function PullRequestTemplate({ data }: { data: any }) {
                                 </div>
                                 <div className="bg-[#161B22] border border-[#30363D] rounded-lg overflow-hidden">
                                     <div className="divide-y divide-[#30363D]">
-                                        {data.experience.map((job: any, i: number) => (
+                                        {data.experience.map((job, i: number) => (
                                             <div key={i} className="p-4 hover:bg-[#1C2128] transition-colors flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                                                 <div className="flex-1">
                                                     <p className="font-bold text-white text-base mb-1 hover:text-[#58A6FF] transition-colors cursor-pointer">{job.role}</p>
@@ -104,7 +104,7 @@ export default function PullRequestTemplate({ data }: { data: any }) {
                                                 </div>
                                                 <div className="shrink-0 flex items-center gap-2 text-xs font-mono">
                                                     <span className="text-[#238636] flex items-center gap-1"><CheckCircle2 className="w-3.5 h-3.5" /> Verified</span>
-                                                    <span className="text-[#58A6FF]">{Math.random().toString(36).substring(2, 9)}</span>
+                                                    <span className="text-[#58A6FF]">{(prNumber * 65537 + i).toString(16).padStart(7, "0")}</span>
                                                 </div>
                                             </div>
                                         ))}
@@ -124,7 +124,7 @@ export default function PullRequestTemplate({ data }: { data: any }) {
                                 </div>
                                 
                                 <div className="space-y-4">
-                                    {data.projects.map((project: any, i: number) => (
+                                    {data.projects.map((project, i: number) => (
                                         <div key={i} className="bg-[#161B22] border border-[#30363D] rounded-lg overflow-hidden">
                                             <div className="bg-[#161B22] border-b border-[#30363D] px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
                                                 <div className="flex items-center gap-2 text-sm">
@@ -165,7 +165,7 @@ export default function PullRequestTemplate({ data }: { data: any }) {
                                             <GraduationCap className="w-5 h-5 text-[#8B949E]" /> Academic Checks passed
                                         </h3>
                                         <div className="space-y-4 w-full">
-                                            {data.education.map((edu: any, i: number) => (
+                                            {data.education.map((edu, i: number) => (
                                                 <div key={i} className="flex flex-col sm:flex-row justify-between items-start sm:items-center p-3 border border-[#30363D] rounded-md bg-[#0D1117] gap-2">
                                                     <div className="flex items-center gap-3">
                                                         <span className="text-[#3FB950] font-bold">✓</span>
@@ -225,7 +225,7 @@ export default function PullRequestTemplate({ data }: { data: any }) {
                             <h3 className="text-xs font-bold text-[#8B949E] mb-3">Merge Options</h3>
                             <div className="space-y-2">
                                 {(data?.socials?.resume || data?.resumeUrl) && (
-                                    <a href={formatUrl(data.socials?.resume || data.resumeUrl)} target="_blank" rel="noreferrer" className="w-full flex items-center justify-center gap-2 bg-[#238636] hover:bg-[#2EA043] text-white text-sm font-bold px-4 py-2 rounded-md transition-colors shadow-sm">
+                                    <a href={formatUrl(data.socials?.resume || data.resumeUrl || "")} target="_blank" rel="noreferrer" className="w-full flex items-center justify-center gap-2 bg-[#238636] hover:bg-[#2EA043] text-white text-sm font-bold px-4 py-2 rounded-md transition-colors shadow-sm">
                                         <Download className="w-4 h-4" /> Download Resume
                                     </a>
                                 )}

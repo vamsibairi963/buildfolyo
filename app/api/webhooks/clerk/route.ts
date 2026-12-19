@@ -22,8 +22,7 @@ export async function POST(req: Request) {
     return new Response('Error occured -- no svix headers', { status: 400 })
   }
 
-  const payload = await req.json()
-  const body = JSON.stringify(payload)
+  const body = await req.text()
   const wh = new Webhook(WEBHOOK_SECRET)
   let evt: WebhookEvent
 
@@ -44,27 +43,22 @@ export async function POST(req: Request) {
   if (eventType === 'user.created') {
     const { id, email_addresses, first_name, last_name } = evt.data
 
-    const email = email_addresses[0]?.email_address || ""
+    const email = email_addresses.find(item => item.id === evt.data.primary_email_address_id)?.email_address
+    if (!email) return new Response("Missing primary email", { status: 400 })
     const name = `${first_name || ''} ${last_name || ''}`.trim() || 'New Developer'
 
     try {
       await connectToDatabase()
 
-      // 1. ONLY Create the Account settings (Users collection)
-      const newUser = new User({
-        clerkId: id,
-        name: name,
-        email: email, // Email is safely stored immediately!
-        portfolioDesign: "default"
-      })
-      
-      await newUser.save()
-      
-      console.log(`✅ Success: Base Account created for ${email}! (Portfolio will be created later upon first save)`)
-    } catch (error) {
-      console.error("❌ Error saving to MongoDB:", error)
+      await User.updateOne(
+        { clerkId: id },
+        { $setOnInsert: { name, email } },
+        { upsert: true }
+      )
+    } catch {
+      return new Response("Account setup failed", { status: 503 })
     }
   }
 
-  return new Response('', { status: 200 })
+  return new Response(null, { status: 200 })
 }

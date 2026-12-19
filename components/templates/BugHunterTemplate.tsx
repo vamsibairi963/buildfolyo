@@ -1,11 +1,12 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { motion, Variants } from "framer-motion";
 import { Github, ExternalLink, Download, Shield, Skull, AlertTriangle, Terminal, Mail, Target, Zap, Crosshair,Code2 as Code2} from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 import { formatUrl } from "@/lib/utils";
 
-export default function BugHunterTemplate({ data }: { data: any }) {
+export default function BugHunterTemplate({ data }: { data: PortfolioData }) {
     const glitchUp: Variants = {
         hidden: { opacity: 0, y: 10, filter: "brightness(2) contrast(1.5) blur(4px)" },
         show: { opacity: 1, y: 0, filter: "brightness(1) contrast(1) blur(0px)", transition: { duration: 0.4, ease: "circOut" } }
@@ -61,7 +62,7 @@ export default function BugHunterTemplate({ data }: { data: any }) {
                         </a>
                     )}
                     {(data?.socials?.resume || data?.resumeUrl) && (
-                        <a href={formatUrl(data.socials?.resume || data.resumeUrl)} target="_blank" rel="noreferrer" className="text-[10px] md:text-xs border border-[#FF0040] px-3 py-1.5 hover:bg-[#FF0040] hover:text-black transition-all flex items-center gap-1.5 font-bold uppercase shadow-[0_0_10px_rgba(255,0,64,0.2)]">
+                        <a href={formatUrl(data.socials?.resume || data.resumeUrl || "")} target="_blank" rel="noreferrer" className="text-[10px] md:text-xs border border-[#FF0040] px-3 py-1.5 hover:bg-[#FF0040] hover:text-black transition-all flex items-center gap-1.5 font-bold uppercase shadow-[0_0_10px_rgba(255,0,64,0.2)]">
                             <Download className="w-3 h-3" /> <span className="hidden sm:inline">Dossier</span>
                         </a>
                     )}
@@ -136,7 +137,7 @@ export default function BugHunterTemplate({ data }: { data: any }) {
                                 <Terminal className="w-5 h-5" /> OPERATION LOG
                             </div>
                             <div className="space-y-6 md:space-y-8">
-                                {data.experience.map((job: any, i: number) => (
+                                {data.experience.map((job, i: number) => (
                                     <motion.div key={i} variants={glitchUp} className="relative pl-6 md:pl-8 border-l border-[#FF0040]/30 hover:border-[#FF0040] transition-colors group">
                                         <div className="absolute w-2 h-2 md:w-3 md:h-3 bg-[#FF0040] -left-[5px] md:-left-[6.5px] top-1.5 shadow-[0_0_10px_rgba(255,0,64,0.8)]"></div>
                                         <div className="flex flex-col xl:flex-row xl:items-baseline justify-between gap-2 mb-2">
@@ -158,7 +159,7 @@ export default function BugHunterTemplate({ data }: { data: any }) {
                                 <Zap className="w-5 h-5" /> TRAINING RECORDS
                             </div>
                             <div className="space-y-4 md:space-y-6">
-                                {data.education.map((edu: any, i: number) => (
+                                {data.education.map((edu, i: number) => (
                                     <motion.div key={i} variants={glitchUp} className="border border-[#FF0040]/20 bg-[#FF0040]/5 p-4 md:p-6 hover:border-[#FF0040]/50 transition-colors relative overflow-hidden group">
                                         <div className="absolute top-0 left-0 w-1 h-full bg-[#FF0040] opacity-50 group-hover:opacity-100 transition-opacity"></div>
                                         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 mb-2">
@@ -183,7 +184,7 @@ export default function BugHunterTemplate({ data }: { data: any }) {
                             <Code2 className="w-5 h-5" /> EXPLOITS & TOOLS
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-                            {data.projects.map((project: any, i: number) => (
+                            {data.projects.map((project, i: number) => (
                                 <motion.div key={i} variants={glitchUp} className="flex flex-col border border-[#FF0040]/30 bg-black p-5 md:p-6 hover:border-[#FF0040] hover:shadow-[0_0_20px_rgba(255,0,64,0.15)] transition-all group relative">
                                     {/* Decorative Corner Brackets */}
                                     <div className="absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-[#FF0040] opacity-50 group-hover:opacity-100"></div>

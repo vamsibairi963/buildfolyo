@@ -1,6 +1,7 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 import { motion } from "framer-motion";
-import { Github, ExternalLink, Download, Mail, MapPin, Phone } from "lucide-react";
+import { Github, ExternalLink, Download, Mail, MapPin } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
 const Section = ({ title, children }: { title: string; children: React.ReactNode }) => (
@@ -13,7 +14,7 @@ const Section = ({ title, children }: { title: string; children: React.ReactNode
     </div>
 );
 
-export default function CorporateStarterTemplate({ data }: { data: any }) {
+export default function CorporateStarterTemplate({ data }: { data: PortfolioData }) {
     return (
         <div className="min-h-screen bg-white text-gray-900 font-serif">
             <div className="max-w-3xl mx-auto px-8 py-12">
@@ -26,7 +27,7 @@ export default function CorporateStarterTemplate({ data }: { data: any }) {
                         {data?.location && <span className="flex items-center gap-1"><MapPin className="w-3.5 h-3.5" /> {data.location}</span>}
                         {data?.socials?.github && <a href={data.socials.github} target="_blank" rel="noreferrer" className="flex items-center gap-1 hover:text-gray-900"><Github className="w-3.5 h-3.5" /> GitHub</a>}
                         {data?.socials?.leetcode && <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="flex items-center gap-1 hover:text-yellow-600 text-yellow-500"><LeetCodeIcon className="w-3.5 h-3.5" /> LeetCode</a>}
-                        {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-blue-700 hover:text-blue-900 font-semibold"><Download className="w-3.5 h-3.5" /> Download CV</a>}
+                        {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="flex items-center gap-1 text-blue-700 hover:text-blue-900 font-semibold"><Download className="w-3.5 h-3.5" /> Download CV</a>}
                     </div>
                 </motion.div>
 
@@ -34,7 +35,7 @@ export default function CorporateStarterTemplate({ data }: { data: any }) {
 
                 {data?.experience?.length > 0 && (
                     <Section title="Professional Experience">
-                        {data.experience.map((j: any, i: number) => (
+                        {data.experience.map((j, i: number) => (
                             <div key={i} className="mb-4 font-sans">
                                 <div className="flex justify-between items-baseline flex-wrap gap-2">
                                     <h3 className="font-bold text-gray-900">{j.role}</h3>
@@ -49,7 +50,7 @@ export default function CorporateStarterTemplate({ data }: { data: any }) {
 
                 {data?.education?.length > 0 && (
                     <Section title="Education">
-                        {data.education.map((e: any, i: number) => (
+                        {data.education.map((e, i: number) => (
                             <div key={i} className="mb-3 font-sans flex justify-between items-baseline flex-wrap gap-2">
                                 <div><h3 className="font-bold text-gray-900">{e.school}</h3><p className="text-sm text-gray-600">{e.degree}</p></div>
                                 <span className="text-sm text-gray-500">{e.duration}</span>
@@ -68,7 +69,7 @@ export default function CorporateStarterTemplate({ data }: { data: any }) {
 
                 {data?.projects?.length > 0 && (
                     <Section title="Notable Projects">
-                        {data.projects.map((p: any, i: number) => (
+                        {data.projects.map((p, i: number) => (
                             <div key={i} className="mb-3 font-sans">
                                 <div className="flex items-baseline justify-between gap-2 flex-wrap">
                                     <h3 className="font-bold text-gray-900">{p.title}</h3>

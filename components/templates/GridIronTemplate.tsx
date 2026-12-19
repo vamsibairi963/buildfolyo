@@ -1,10 +1,11 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { motion } from "framer-motion";
 import { Github, ExternalLink, Download, Mail, MapPin } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function GridIronTemplate({ data }: { data: any }) {
+export default function GridIronTemplate({ data }: { data: PortfolioData }) {
     return (
         <div className="min-h-screen bg-white text-gray-900 font-sans selection:bg-gray-200">
             {/* Strict grid nav */}
@@ -38,7 +39,7 @@ export default function GridIronTemplate({ data }: { data: any }) {
                                 </a>
                             )}
                             {(data?.socials?.resume || data?.resumeUrl) && (
-                                <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider border border-gray-900 bg-gray-900 text-white px-4 py-2.5 hover:bg-white hover:text-gray-900 transition-colors">
+                                <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider border border-gray-900 bg-gray-900 text-white px-4 py-2.5 hover:bg-white hover:text-gray-900 transition-colors">
                                     <Download className="w-3.5 h-3.5" /> Resume
                                 </a>
                             )}
@@ -72,7 +73,7 @@ export default function GridIronTemplate({ data }: { data: any }) {
                         <div className="border-b border-gray-900 p-8">
                             <p className="text-[10px] uppercase tracking-[0.25em] text-gray-400 mb-6 font-bold">Experience</p>
                             <div className="space-y-0">
-                                {data.experience.map((job: any, i: number) => (
+                                {data.experience.map((job, i: number) => (
                                     <div key={i} className="grid grid-cols-12 border-b border-gray-100 last:border-0 py-4 gap-4">
                                         <div className="col-span-3 text-[10px] text-gray-400 font-mono uppercase pt-0.5">{job.duration}</div>
                                         <div className="col-span-9">
@@ -90,7 +91,7 @@ export default function GridIronTemplate({ data }: { data: any }) {
                     {data?.education?.length > 0 && (
                         <div className="border-b border-gray-900 p-8">
                             <p className="text-[10px] uppercase tracking-[0.25em] text-gray-400 mb-6 font-bold">Education</p>
-                            {data.education.map((edu: any, i: number) => (
+                            {data.education.map((edu, i: number) => (
                                 <div key={i} className="grid grid-cols-12 border-b border-gray-100 last:border-0 py-4 gap-4">
                                     <div className="col-span-3 text-[10px] text-gray-400 font-mono uppercase pt-0.5">{edu.duration}</div>
                                     <div className="col-span-9">
@@ -107,7 +108,7 @@ export default function GridIronTemplate({ data }: { data: any }) {
                         <div className="p-8">
                             <p className="text-[10px] uppercase tracking-[0.25em] text-gray-400 mb-6 font-bold">Projects</p>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
-                                {data.projects.map((project: any, i: number) => (
+                                {data.projects.map((project, i: number) => (
                                     <div key={i} className="border border-gray-200 p-6 hover:bg-gray-50 transition-colors group">
                                         <div className="flex items-start justify-between gap-2 mb-2">
                                             <h3 className="font-black text-sm uppercase">{project.title}</h3>

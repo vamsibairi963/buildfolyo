@@ -1,6 +1,7 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
+import { useMounted } from "@/lib/hooks/useMounted";
 
-import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { FileText, Github, ExternalLink, Mail, Linkedin, Globe } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
@@ -11,11 +12,10 @@ const safeFormatUrl = (url: string) => {
    return url.startsWith("http") ? url : `https://${url}`;
 };
 
-export default function ExecutiveSheetTemplate({ data }: { data: any }) {
-   const [mounted, setMounted] = useState(false);
+export default function ExecutiveSheetTemplate({ data }: { data: PortfolioData }) {
+   const mounted = useMounted();
 
    // Prevent Hydration Errors
-   useEffect(() => setMounted(true), []);
 
    const dateStr = new Date().toLocaleDateString('en-US', {
       month: 'long',
@@ -34,7 +34,7 @@ export default function ExecutiveSheetTemplate({ data }: { data: any }) {
             <div className="flex items-center gap-4">
                <span>{dateStr}</span>
                {(data?.socials?.resume || data?.resumeUrl) && (
-                  <a href={safeFormatUrl(data.socials?.resume || data.resumeUrl)} target="_blank" rel="noreferrer" className="flex items-center gap-1 bg-black text-white px-3 py-1.5 rounded hover:bg-zinc-800 transition-colors">
+                  <a href={safeFormatUrl(data.socials?.resume || data.resumeUrl || "")} target="_blank" rel="noreferrer" className="flex items-center gap-1 bg-black text-white px-3 py-1.5 rounded hover:bg-zinc-800 transition-colors">
                      <FileText size={12} />
                      RESUME
                   </a>
@@ -124,7 +124,7 @@ export default function ExecutiveSheetTemplate({ data }: { data: any }) {
                         03 // Selected Works
                      </div>
                      <div className="md:col-span-8 space-y-16">
-                        {data.projects.map((project: any, i: number) => (
+                        {data.projects.map((project, i: number) => (
                            <motion.div
                               key={i} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
                               className="group flex flex-col gap-4 will-change-opacity"
@@ -162,7 +162,7 @@ export default function ExecutiveSheetTemplate({ data }: { data: any }) {
                         04 // Experience
                      </div>
                      <div className="md:col-span-8 space-y-12">
-                        {data.experience.map((job: any, i: number) => (
+                        {data.experience.map((job, i: number) => (
                            <div key={i} className="flex flex-col gap-2">
                               <div className="flex flex-col md:flex-row md:justify-between md:items-baseline gap-1">
                                  <h4 className="text-xl font-bold">{job.role}</h4>
@@ -187,12 +187,12 @@ export default function ExecutiveSheetTemplate({ data }: { data: any }) {
                         05 // Academic Record
                      </div>
                      <div className="md:col-span-8 space-y-8">
-                        {data.education.map((edu: any, i: number) => (
+                        {data.education.map((edu, i: number) => (
                            <div key={i} className="flex flex-col gap-1">
                               <h4 className="text-xl font-medium tracking-tight text-zinc-900">{edu.degree}</h4>
                               <div className="flex flex-col md:flex-row md:justify-between md:items-baseline gap-1">
                                  <span className="text-sm text-zinc-500 italic">{edu.school}</span>
-                                 {edu.year && <span className="text-xs font-mono text-zinc-400">{edu.year}</span>}
+                                 {(edu.duration || edu.year) && <span className="text-xs font-mono text-zinc-400">{(edu.duration || edu.year)}</span>}
                               </div>
                            </div>
                         ))}

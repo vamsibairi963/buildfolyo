@@ -1,9 +1,10 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 import { motion } from "framer-motion";
-import { Github, ExternalLink, Download, Mail, ArrowRight } from "lucide-react";
+import { Github, ExternalLink, Download, Mail } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function FreelanceJuniorTemplate({ data }: { data: any }) {
+export default function FreelanceJuniorTemplate({ data }: { data: PortfolioData }) {
     return (
         <div className="min-h-screen bg-[#FFFDF7] font-sans text-gray-900">
             {/* Sticky availability banner */}
@@ -25,7 +26,7 @@ export default function FreelanceJuniorTemplate({ data }: { data: any }) {
                     {/* Big hire me CTAs */}
                     <div className="flex flex-wrap justify-center gap-3">
                         {data?.email && <motion.a whileHover={{ scale: 1.03 }} href={`mailto:${data.email}`} className="will-change-transform flex items-center gap-2 bg-orange-500 text-white font-black px-8 py-4 rounded-2xl text-lg shadow-xl shadow-orange-200 hover:bg-orange-600 transition-colors"><Mail className="w-5 h-5" /> Hire Me</motion.a>}
-                        {(data?.socials?.resume || data?.resumeUrl) && <motion.a whileHover={{ scale: 1.03 }} href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="will-change-transform flex items-center gap-2 border-2 border-gray-900 text-gray-900 font-black px-8 py-4 rounded-2xl text-lg hover:bg-gray-900 hover:text-white transition-colors"><Download className="w-5 h-5" /> My Resume</motion.a>}
+                        {(data?.socials?.resume || data?.resumeUrl) && <motion.a whileHover={{ scale: 1.03 }} href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="will-change-transform flex items-center gap-2 border-2 border-gray-900 text-gray-900 font-black px-8 py-4 rounded-2xl text-lg hover:bg-gray-900 hover:text-white transition-colors"><Download className="w-5 h-5" /> My Resume</motion.a>}
                     </div>
                     <div className="flex justify-center gap-4 mt-4">
                         {data?.socials?.github && <a href={data.socials.github} target="_blank" rel="noreferrer" className="text-gray-400 hover:text-gray-900 flex items-center gap-1 text-sm"><Github className="w-4 h-4" /> GitHub</a>}
@@ -48,7 +49,7 @@ export default function FreelanceJuniorTemplate({ data }: { data: any }) {
                     <div className="mb-14">
                         <h2 className="text-sm font-black uppercase tracking-widest text-gray-400 text-center mb-6">Recent Work</h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            {data.projects.map((p: any, i: number) => (
+                            {data.projects.map((p, i: number) => (
                                 <motion.div key={i} whileHover={{ y: -4 }} className="will-change-transform bg-white border-2 border-gray-100 rounded-2xl p-6 hover:border-orange-200 hover:shadow-lg transition-all group">
                                     <div className="flex justify-between items-start gap-2 mb-2">
                                         <h3 className="font-black text-gray-900">{p.title}</h3>
@@ -70,7 +71,7 @@ export default function FreelanceJuniorTemplate({ data }: { data: any }) {
                     {data?.experience?.length > 0 && (
                         <div>
                             <h2 className="text-sm font-black uppercase tracking-widest text-gray-400 mb-4">Experience</h2>
-                            {data.experience.map((j: any, i: number) => (
+                            {data.experience.map((j, i: number) => (
                                 <div key={i} className="mb-4 border-l-2 border-orange-200 pl-4">
                                     <p className="font-black text-gray-900">{j.role}</p>
                                     <p className="text-orange-500 text-sm font-semibold">{j.company}</p>
@@ -83,7 +84,7 @@ export default function FreelanceJuniorTemplate({ data }: { data: any }) {
                     {data?.education?.length > 0 && (
                         <div>
                             <h2 className="text-sm font-black uppercase tracking-widest text-gray-400 mb-4">Education</h2>
-                            {data.education.map((e: any, i: number) => (
+                            {data.education.map((e, i: number) => (
                                 <div key={i} className="mb-4 border-l-2 border-pink-200 pl-4">
                                     <p className="font-black text-gray-900">{e.school}</p>
                                     <p className="text-pink-500 text-sm">{e.degree}</p>

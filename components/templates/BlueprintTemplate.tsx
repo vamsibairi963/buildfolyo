@@ -1,15 +1,15 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
+import { useMounted } from "@/lib/hooks/useMounted";
 
-import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Hexagon, Box, Layers, PenTool, ExternalLink, Github, BookOpen } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon"; // Imported your custom icon
 
-export default function BlueprintTemplate({ data }: { data: any }) {
-  const [mounted, setMounted] = useState(false);
+export default function BlueprintTemplate({ data }: { data: PortfolioData }) {
+  const mounted = useMounted();
   
   // Prevent Hydration Errors
-  useEffect(() => setMounted(true), []);
 
   // Classic architectural drafting date format
   const dateStr = new Date().toLocaleDateString('en-US', { year: 'numeric', month: '2-digit', day: '2-digit' }).replace(/\//g, '.');
@@ -146,7 +146,7 @@ export default function BlueprintTemplate({ data }: { data: any }) {
                 </div>
                 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {data.projects.map((project: any, i: number) => (
+                  {data.projects.map((project, i: number) => (
                     <div key={i} className="border-2 border-[#E0E1DD] p-6 relative group hover:bg-[#E0E1DD]/5 transition-colors">
                       {/* Architectural corner markers */}
                       <div className="absolute top-0 left-0 w-2 h-2 border-t-2 border-l-2 border-[#0A192F] bg-[#E0E1DD] -translate-x-[2px] -translate-y-[2px]"></div>
@@ -195,13 +195,13 @@ export default function BlueprintTemplate({ data }: { data: any }) {
                   <Hexagon className="w-4 h-4" /> Construction History
                 </div>
                 <div className="space-y-8 border-l-2 border-dashed border-[#E0E1DD]/30 pl-6 ml-2 relative">
-                  {data.experience.map((job: any, i: number) => (
+                  {data.experience.map((job, i: number) => (
                     <div key={i} className="relative">
                       {/* Node indicator */}
                       <div className="absolute w-3 h-3 bg-[#E0E1DD] -left-[31px] top-1 rounded-sm rotate-45"></div>
                       
                       <h4 className="text-lg font-bold uppercase tracking-widest">{job.role}</h4>
-                      <div className="text-xs tracking-[0.2em] text-[#8D99AE] mb-3">ORG: {job.company} // T: {job.duration}</div>
+                      <div className="text-xs tracking-[0.2em] text-[#8D99AE] mb-3">ORG: {job.company} {"//"} T: {job.duration}</div>
                       {job.description && (
                         <p className="text-xs uppercase leading-relaxed text-[#E0E1DD]/80">
                           {job.description}
@@ -220,13 +220,13 @@ export default function BlueprintTemplate({ data }: { data: any }) {
                   <BookOpen className="w-4 h-4" /> Academic Schematics
                 </div>
                 <div className="space-y-6 border-l-2 border-[#E0E1DD]/30 pl-6 ml-2 relative">
-                  {data.education.map((edu: any, i: number) => (
+                  {data.education.map((edu, i: number) => (
                     <div key={i} className="relative">
                       {/* Node indicator */}
                       <div className="absolute w-3 h-3 bg-[#E0E1DD] -left-[31px] top-1 rounded-full"></div>
                       
                       <h4 className="text-base font-bold uppercase tracking-widest">{edu.degree}</h4>
-                      <div className="text-xs tracking-[0.2em] text-[#8D99AE]">INST: {edu.school} {edu.year && `// Y: ${edu.year}`}</div>
+                      <div className="text-xs tracking-[0.2em] text-[#8D99AE]">INST: {edu.school} {(edu.duration || edu.year) && `// Y: ${(edu.duration || edu.year)}`}</div>
                     </div>
                   ))}
                 </div>

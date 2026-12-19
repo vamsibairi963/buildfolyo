@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Twitter, Linkedin, MapPin, Mail, Sparkles, Hexagon } from "lucide-react";
+import { Twitter, Linkedin, MapPin, Mail, Hexagon } from "lucide-react";
 import { useAuth } from "@clerk/nextjs"; 
 
 const Footer = () => {

@@ -1,10 +1,11 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { motion } from "framer-motion";
-import { Github, ExternalLink, Download, Mail, MapPin, Linkedin } from "lucide-react";
+import { Github, ExternalLink, Download, Mail, MapPin } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function BoldResumeTemplate({ data }: { data: any }) {
+export default function BoldResumeTemplate({ data }: { data: PortfolioData }) {
     return (
         <div className="min-h-screen bg-black text-white font-sans selection:bg-white selection:text-black overflow-hidden">
             {/* Side accent line */}
@@ -17,7 +18,7 @@ export default function BoldResumeTemplate({ data }: { data: any }) {
                     {data?.socials?.github && <a href={data.socials.github} target="_blank" rel="noreferrer" className="text-white/40 hover:text-white"><Github className="w-5 h-5" /></a>}
                     {data?.socials?.leetcode && <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="text-yellow-500/50 hover:text-yellow-400"><LeetCodeIcon className="w-5 h-5" /></a>}
                     {(data?.socials?.resume || data?.resumeUrl) && (
-                        <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="border border-white text-white px-5 py-2 text-sm font-bold hover:bg-white hover:text-black transition-colors flex items-center gap-2">
+                        <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="border border-white text-white px-5 py-2 text-sm font-bold hover:bg-white hover:text-black transition-colors flex items-center gap-2">
                             <Download className="w-4 h-4" /> Resume
                         </a>
                     )}
@@ -66,7 +67,7 @@ export default function BoldResumeTemplate({ data }: { data: any }) {
                     <section className="py-16 border-b border-white/10">
                         <h2 className="text-xs font-bold uppercase tracking-[0.3em] text-white/25 mb-10">Experience</h2>
                         <div className="space-y-12">
-                            {data.experience.map((job: any, i: number) => (
+                            {data.experience.map((job, i: number) => (
                                 <motion.div key={i} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
                                     <div className="flex flex-wrap items-baseline justify-between gap-4 mb-2">
                                         <h3 className="text-3xl md:text-4xl font-black uppercase tracking-tighter">{job.role}</h3>
@@ -85,7 +86,7 @@ export default function BoldResumeTemplate({ data }: { data: any }) {
                     <section className="py-16 border-b border-white/10">
                         <h2 className="text-xs font-bold uppercase tracking-[0.3em] text-white/25 mb-10">Education</h2>
                         <div className="space-y-8">
-                            {data.education.map((edu: any, i: number) => (
+                            {data.education.map((edu, i: number) => (
                                 <div key={i} className="flex flex-wrap items-baseline justify-between gap-4">
                                     <div>
                                         <h3 className="text-2xl font-black">{edu.school}</h3>
@@ -103,7 +104,7 @@ export default function BoldResumeTemplate({ data }: { data: any }) {
                     <section className="py-16">
                         <h2 className="text-xs font-bold uppercase tracking-[0.3em] text-white/25 mb-10">Projects</h2>
                         <div className="space-y-10">
-                            {data.projects.map((project: any, i: number) => (
+                            {data.projects.map((project, i: number) => (
                                 <motion.div key={i} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
                                     className="flex flex-wrap justify-between items-start gap-6 py-8 border-b border-white/5"
                                 >

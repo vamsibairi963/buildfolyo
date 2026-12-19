@@ -1,15 +1,15 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import React from "react";
 import { motion } from "framer-motion";
 import StudentNavbar from "../portfolio-templates/shared/StudentNavbar";
-import StudentProjectCard from "../portfolio-templates/shared/StudentProjectCard";
 import EducationSection from "../portfolio-templates/shared/EducationSection";
 import { Sparkles, Palette, Layers, Briefcase, Github } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function StudentCreativeTemplate({ data }: { data: any }) {
-    const customEase = [0.16, 1, 0.3, 1] as any;
+export default function StudentCreativeTemplate({ data }: { data: PortfolioData }) {
+    const customEase = [0.16, 1, 0.3, 1] as const;
 
     const fadeUp = {
         hidden: { opacity: 0, scale: 0.95, y: 30 },
@@ -75,7 +75,7 @@ export default function StudentCreativeTemplate({ data }: { data: any }) {
                             </motion.div>
 
                             <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6 w-full max-w-[1200px] mx-auto px-4">
-                                {data.projects.map((project: any, i: number) => (
+                                {data.projects.map((project, i: number) => (
                                     <motion.div
                                         key={i} variants={fadeUp}
                                         className="break-inside-avoid bg-white/60 dark:bg-[#1A1816]/60 backdrop-blur-md border border-[#EBE5DE] dark:border-[#332C28] p-6 lg:p-8 rounded-[2rem] shadow-sm hover:shadow-xl transition-all duration-500 group hover:-translate-y-2"
@@ -115,7 +115,7 @@ export default function StudentCreativeTemplate({ data }: { data: any }) {
                             </motion.div>
 
                             <div className="space-y-6 px-4">
-                                {data.experience.map((exp: any, i: number) => (
+                                {data.experience.map((exp, i: number) => (
                                     <motion.div key={i} variants={fadeUp} className="group relative bg-white/60 dark:bg-[#1A1816]/60 backdrop-blur-md border border-[#EBE5DE] dark:border-[#332C28] p-8 rounded-3xl hover:border-rose-300 dark:hover:border-rose-700 transition-all duration-300 hover:shadow-lg">
                                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
                                             <div>

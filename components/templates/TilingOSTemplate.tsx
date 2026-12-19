@@ -1,16 +1,17 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
+import { useMounted } from "@/lib/hooks/useMounted";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import OSMenuBar from "@/components/portfolio-blocks/Navbars/OSMenuBar";
 import { TerminalSquare, Cpu, Terminal, ArrowRight, Code, Maximize2, Mail, Github, Linkedin, Twitter } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function TilingOSTemplate({ data }: any) {
-  const [mounted, setMounted] = useState(false);
+export default function TilingOSTemplate({ data }: { data: PortfolioData }) {
+  const mounted = useMounted();
   const [activeTile, setActiveTile] = useState<string | null>(null);
 
-  useEffect(() => setMounted(true), []);
 
   if (!mounted || !data) return null;
 
@@ -149,7 +150,7 @@ const ExpandOverlay = () => (
   </div>
 );
 
-const TileHeader = ({ title, icon, isModal = false, onClose }: any) => (
+const TileHeader = ({ title, icon, isModal = false, onClose }: { title: string; icon: React.ReactNode; isModal?: boolean; onClose?: () => void }) => (
   <div className="bg-white/5 border-b border-white/10 px-4 py-3 flex items-center justify-between select-none shrink-0">
     <div className="flex items-center gap-3">
        <div className="flex gap-1.5">
@@ -167,7 +168,7 @@ const TileHeader = ({ title, icon, isModal = false, onClose }: any) => (
 
 // --- CONTENT RENDERERS (Reused for Grid & Modal) ---
 
-const ProfileContent = ({ data }: { data: any }) => (
+const ProfileContent = ({ data }: { data: PortfolioData }) => (
   <div className="flex flex-col h-full">
     <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-cyan-400 to-purple-500 p-[2px] mb-6 shadow-[0_0_20px_rgba(6,182,212,0.3)] shrink-0">
        <div className="w-full h-full bg-[#0A0A0A] rounded-[14px] flex items-center justify-center text-4xl font-black text-transparent bg-clip-text bg-gradient-to-br from-cyan-400 to-purple-500">
@@ -185,13 +186,13 @@ const ProfileContent = ({ data }: { data: any }) => (
     </div>
 
     <div className="p-4 bg-white/5 border border-white/10 rounded-xl text-sm leading-relaxed text-gray-400">
-      <span className="text-green-400">/* BIO */</span><br/>
+      <span className="text-green-400">{"/* BIO */"}</span><br/>
       {data?.bio || "A highly optimized engineer building scalable systems and immersive interfaces."}
     </div>
 
     {/* Contact Information & Socials */}
     <div className="mt-auto pt-6 flex flex-col gap-3">
-      <span className="text-green-400 text-xs font-bold mb-1">/* CONTACT & LINKS */</span>
+      <span className="text-green-400 text-xs font-bold mb-1">{"/* CONTACT & LINKS */"}</span>
       {data?.email && (
         <a href={`mailto:${data.email}`} className="flex items-center gap-3 text-xs font-bold uppercase tracking-widest text-cyan-500 hover:text-white transition-colors">
           <Mail className="w-4 h-4" /> {data.email}
@@ -223,9 +224,9 @@ const ProfileContent = ({ data }: { data: any }) => (
   </div>
 );
 
-const SkillsContent = ({ data }: { data: any }) => (
+const SkillsContent = ({ data }: { data: PortfolioData }) => (
   <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-6 items-start h-full">
-    {data?.skills?.map((skill: any, i: number) => {
+    {data?.skills?.map((skill: string | { name: string; level?: number }, i: number) => {
       const skillName = typeof skill === "string" ? skill : skill.name;
       const usage = typeof skill === "object" && skill.level ? skill.level : 75 + ((i * 17) % 25); 
       return (
@@ -243,13 +244,13 @@ const SkillsContent = ({ data }: { data: any }) => (
   </div>
 );
 
-const CareerContent = ({ data }: { data: any }) => (
+const CareerContent = ({ data }: { data: PortfolioData }) => (
   <div className="flex flex-col md:flex-row gap-8 h-full">
     {data?.experience?.length > 0 && (
       <div className="flex-1">
         <p className="text-yellow-400 font-bold mb-6 text-xs bg-yellow-500/10 px-3 py-1.5 inline-block rounded border border-yellow-500/20">root@folyo:~# ./print_experience.sh</p>
         <div className="space-y-6">
-          {data.experience.map((job: any, i: number) => (
+          {data.experience.map((job, i: number) => (
             <div key={i} className="border-l-2 border-cyan-500/30 pl-4 relative">
               <div className="absolute top-0 -left-[5px] w-2 h-2 bg-cyan-400 rounded-full shadow-[0_0_10px_rgba(34,211,238,0.8)]"></div>
               <p className="font-bold text-white text-base leading-tight mb-1">{job.role}</p>
@@ -264,7 +265,7 @@ const CareerContent = ({ data }: { data: any }) => (
       <div className="flex-1 border-t md:border-t-0 md:border-l border-white/10 pt-6 md:pt-0 md:pl-8">
         <p className="text-green-400 font-bold mb-6 text-xs bg-green-500/10 px-3 py-1.5 inline-block rounded border border-green-500/20">root@folyo:~# ./print_education.sh</p>
         <div className="space-y-6">
-          {data.education.map((edu: any, i: number) => (
+          {data.education.map((edu, i: number) => (
             <div key={i} className="border-l-2 border-green-500/30 pl-4 relative">
               <div className="absolute top-0 -left-[5px] w-2 h-2 bg-green-400 rounded-full shadow-[0_0_10px_rgba(74,222,128,0.8)]"></div>
               <p className="font-bold text-white text-base leading-tight mb-1">{edu.school || edu.institution}</p>
@@ -278,9 +279,9 @@ const CareerContent = ({ data }: { data: any }) => (
   </div>
 );
 
-const ProjectsContent = ({ data, isModal = false }: { data: any, isModal?: boolean }) => (
+const ProjectsContent = ({ data, isModal = false }: { data: PortfolioData, isModal?: boolean }) => (
   <div className="flex flex-col gap-0 h-full">
-    {data?.projects?.map((project: any, i: number) => (
+    {data?.projects?.map((project, i: number) => (
       <div key={i} className="shrink-0 bg-[#050505]/50 border-b border-white/5 hover:bg-white/5 transition-all p-6 md:px-8">
         <div>
           <h3 className="font-bold text-lg mb-2 tracking-tight">

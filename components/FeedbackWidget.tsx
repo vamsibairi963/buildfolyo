@@ -46,7 +46,7 @@ export default function FeedbackWidget() {
         setMessage("");
         setIsOpen(false);
       }
-    } catch (err) {
+    } catch {
       toast.error("An unexpected error occurred.");
     } finally {
       setLoading(false);
@@ -97,7 +97,7 @@ export default function FeedbackWidget() {
                  <MessageSquare className="text-indigo-400" size={20} />
                  Send Feedback
                </h3>
-               <p className="text-sm text-gray-400 mt-1 relative z-10">We'd love to hear your thoughts or bug reports so we can improve BuildFolyo.</p>
+               <p className="text-sm text-gray-400 mt-1 relative z-10">We&apos;d love to hear your thoughts or bug reports so we can improve BuildFolyo.</p>
             </div>
 
             <form onSubmit={handleSubmit} className="p-6 space-y-6">

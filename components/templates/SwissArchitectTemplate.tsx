@@ -1,4 +1,5 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect } from "react";
 import { Download, Mail, Github, ExternalLink, MapPin, Linkedin, Twitter } from "lucide-react";
@@ -43,7 +44,7 @@ function GridCell({ children, breakAmount = 8, className = "" }: { children: Rea
     );
 }
 
-export default function SwissArchitectTemplate({ data }: { data: any }) {
+export default function SwissArchitectTemplate({ data }: { data: PortfolioData }) {
     const [cursorExpanded, setCursorExpanded] = useState(false);
 
     return (
@@ -65,7 +66,7 @@ export default function SwissArchitectTemplate({ data }: { data: any }) {
                         <span className="text-xs font-black uppercase tracking-[0.4em] text-black/30">{data?.role || "Developer"}</span>
                         <div className="flex gap-4">
                             {(data?.socials?.resume || data?.resumeUrl) && (
-                                <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer"
+                                <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer"
                                     onMouseEnter={() => setCursorExpanded(true)} onMouseLeave={() => setCursorExpanded(false)}
                                     className="flex items-center gap-1.5 text-xs font-black uppercase px-4 py-2 border border-black hover:bg-black hover:text-white transition-all">
                                     <Download className="w-3 h-3" /> Resume ↗
@@ -145,7 +146,7 @@ export default function SwissArchitectTemplate({ data }: { data: any }) {
             {data?.experience?.length > 0 && (
                 <section className="py-20 px-6 md:px-16 max-w-6xl mx-auto border-b border-black/8">
                     <Reveal><span className="block text-[10px] font-black uppercase tracking-[0.45em] text-black/30 mb-14">Career</span></Reveal>
-                    {data.experience.map((j: any, i: number) => (
+                    {data.experience.map((j, i: number) => (
                         <Reveal key={i} delay={i * 0.08}>
                             <GridCell breakAmount={i % 2 === 0 ? 8 : -8} className="flex gap-6 py-9 border-b border-black/8 group">
                                 <span className="text-black/10 font-black text-4xl tabular-nums w-12 flex-shrink-0">{String(i + 1).padStart(2, "0")}</span>
@@ -168,7 +169,7 @@ export default function SwissArchitectTemplate({ data }: { data: any }) {
                 <section className="py-20 px-6 md:px-16 max-w-6xl mx-auto border-b border-black/8">
                     <Reveal><span className="block text-[10px] font-black uppercase tracking-[0.45em] text-black/30 mb-12">Education</span></Reveal>
                     <div className="grid md:grid-cols-2 gap-0 border border-black/10">
-                        {data.education.map((e: any, i: number) => (
+                        {data.education.map((e, i: number) => (
                             <Reveal key={i} delay={i * 0.1}>
                                 <GridCell breakAmount={5} className={`p-7 ${i % 2 === 0 ? "border-r border-black/10" : ""} border-b border-black/10`}>
                                     <p className="font-black text-black text-lg">{e.school}</p>
@@ -186,7 +187,7 @@ export default function SwissArchitectTemplate({ data }: { data: any }) {
                 <section className="py-20 px-6 md:px-16 max-w-6xl mx-auto border-b border-black/8">
                     <Reveal><span className="block text-[10px] font-black uppercase tracking-[0.45em] text-black/30 mb-14">Projects</span></Reveal>
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-0 border border-black/10">
-                        {data.projects.map((p: any, i: number) => (
+                        {data.projects.map((p, i: number) => (
                             <Reveal key={i} delay={i * 0.07}>
                                 <GridCell breakAmount={i % 3 === 0 ? 6 : i % 3 === 1 ? -4 : 5}
                                     className={`p-6 border-b border-black/10 ${i % 3 !== 2 ? "md:border-r" : ""} group`}>

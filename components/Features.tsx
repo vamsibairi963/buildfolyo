@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MonitorPlay, Zap, BarChart2, Search, Smartphone, Rocket, Activity, Link2 } from "lucide-react";
+import { MonitorPlay, Zap, Search, Smartphone, Rocket, Activity, Link2 } from "lucide-react";
 import { useState, useEffect } from "react";
 
 const Features = () => {

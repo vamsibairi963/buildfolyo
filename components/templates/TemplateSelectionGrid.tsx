@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { memo } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Eye } from "lucide-react";
@@ -45,7 +46,7 @@ function TemplateSelectionGridComponent({
               className="relative h-64 lg:h-80 w-full bg-zinc-100 dark:bg-zinc-900 flex items-center justify-center overflow-hidden border-b border-gray-200 dark:border-zinc-800 cursor-pointer"
               onClick={() => onTemplateSelect(template)}
             >
-              <img
+              <Image fill sizes="(max-width: 768px) 100vw, 50vw"
                 src={template.thumbnail}
                 alt={`${template.name} Preview`}
                 className="w-full h-full object-cover object-top opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"

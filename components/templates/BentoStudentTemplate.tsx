@@ -1,4 +1,5 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { motion } from "framer-motion";
 import { Github, ExternalLink, Download, Mail, MapPin } from "lucide-react";
@@ -6,7 +7,7 @@ import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
 const cell = "rounded-2xl bg-white p-5 border border-gray-200/70 shadow-sm";
 
-export default function BentoStudentTemplate({ data }: { data: any }) {
+export default function BentoStudentTemplate({ data }: { data: PortfolioData }) {
     return (
         <div className="min-h-screen bg-[#EFEFEC] font-sans selection:bg-black selection:text-white">
             {/* ── Minimal sticky nav ── */}
@@ -69,7 +70,7 @@ export default function BentoStudentTemplate({ data }: { data: any }) {
                             )}
                             {(data?.socials?.resume || data?.resumeUrl) && (
                                 <a
-                                    href={data.socials?.resume || data.resumeUrl}
+                                    href={data.socials?.resume || data.resumeUrl || ""}
                                     target="_blank"
                                     rel="noreferrer"
                                     className="flex items-center justify-center gap-2 bg-white text-purple-700 text-sm font-black px-4 py-2.5 rounded-xl hover:opacity-90 transition-opacity w-full"
@@ -161,7 +162,7 @@ export default function BentoStudentTemplate({ data }: { data: any }) {
                         >
                             <p className="text-[11px] font-black uppercase tracking-[0.15em] text-gray-400 mb-4">🎓 Education</p>
                             <div className="space-y-4">
-                                {data.education.map((edu: any, i: number) => (
+                                {data.education.map((edu, i: number) => (
                                     <div key={i} className="border-l-2 border-gray-200 pl-3">
                                         <p className="font-black text-gray-900 text-sm">{edu.school}</p>
                                         <p className="text-xs text-gray-400 font-medium mt-0.5">
@@ -194,7 +195,7 @@ export default function BentoStudentTemplate({ data }: { data: any }) {
                     >
                         <p className="text-[11px] font-black uppercase tracking-[0.15em] text-gray-500 mb-5">💼 Experience</p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-                            {data.experience.map((job: any, i: number) => (
+                            {data.experience.map((job, i: number) => (
                                 <div key={i} className="bg-white/5 rounded-xl p-4 border border-white/8 hover:border-white/20 transition-colors">
                                     <p className="font-black text-white text-sm mb-0.5">{job.role}</p>
                                     <p className="text-xs text-purple-400 font-semibold mb-0.5">{job.company}</p>
@@ -213,7 +214,7 @@ export default function BentoStudentTemplate({ data }: { data: any }) {
                     <>
                         <p className="text-[11px] font-black uppercase tracking-[0.15em] text-gray-400 mb-3 px-1">🚀 Projects</p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                            {data.projects.map((project: any, i: number) => (
+                            {data.projects.map((project, i: number) => (
                                 <motion.div
                                     key={i}
                                     initial={{ opacity: 0, y: 10 }}

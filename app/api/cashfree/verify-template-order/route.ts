@@ -1,83 +1,29 @@
-import { NextResponse } from "next/server";
 import { auth } from "@clerk/nextjs/server";
-import { createClient } from "@supabase/supabase-js";
-import { cashfree } from "@/lib/payments/cashfree";
-import { connectToDatabase } from "@/lib/db";
-import User from "@/lib/models/User";
-import { PORTFOLIO_TEMPLATES } from "@/lib/config/templates";
-
-const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
-);
+import { cashfree, syncCashfreePayment } from "@/lib/payments/cashfree";
+import { downloadUrl } from "@/lib/template-files";
 
 export async function POST(req: Request) {
+  const { userId } = await auth();
+  if (!userId) return Response.json({ error: "Unauthorized" }, { status: 401 });
+  const body = await req.json().catch(() => null);
+  const id = body?.orderId;
+  if (typeof id !== "string" || !/^tpl_[\w-]+$/.test(id) || !body.templateId) {
+    return Response.json({ error: "Invalid order" }, { status: 400 });
+  }
   try {
-    const { userId } = await auth();
-    if (!userId) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const { data } = await cashfree.PGFetchOrder(id);
+    if (data.customer_details?.customer_id !== userId || data.order_id !== id ||
+        data.order_tags?.type !== "template" || data.order_tags.templateId !== body.templateId) {
+      return Response.json({ error: "Order does not match this purchase." }, { status: 403 });
     }
-
-    const body = await req.json().catch(() => ({}));
-    const orderId = typeof body?.orderId === "string" ? body.orderId.trim() : "";
-    const templateId = typeof body?.templateId === "string" ? body.templateId.trim() : "";
-
-    if (!orderId || !templateId) {
-      return NextResponse.json({ error: "Missing orderId or templateId" }, { status: 400 });
+    if (data.order_status !== "PAID") {
+      return Response.json({ paid: false, orderStatus: data.order_status });
     }
-
-    // Find the template config to get the sourceCodeFile
-    const templateConfig = PORTFOLIO_TEMPLATES.find((t) => t.id === templateId);
-    if (!templateConfig) {
-      return NextResponse.json({ error: "Template not found" }, { status: 404 });
-    }
-
-    // Fetch order from Cashfree
-    const response = await cashfree.PGFetchOrder(orderId);
-    const order = response.data;
-
-    // Security: ensure this order belongs to the current user
-    const orderCustomerId = order.customer_details?.customer_id || "";
-    const belongsToCurrentUser = orderCustomerId === userId;
-
-    if (!belongsToCurrentUser) {
-      return NextResponse.json({ error: "Forbidden" }, { status: 403 });
-    }
-
-    if (order.order_status !== "PAID") {
-      return NextResponse.json({
-        paid: false,
-        orderStatus: order.order_status || "UNKNOWN",
-      });
-    }
-
-    // Record purchase in MongoDB (idempotent via $addToSet)
-    await connectToDatabase();
-    await User.findOneAndUpdate(
-      { clerkId: userId },
-      { $addToSet: { purchasedTemplates: templateId } }
-    );
-
-    // Generate a 60-second Supabase signed URL
-    const { data, error } = await supabase.storage
-      .from("premium-templates")
-      .createSignedUrl(templateConfig.sourceCodeFile, 60);
-
-    if (error || !data?.signedUrl) {
-      console.error("[verify-template-order] Supabase error:", error);
-      return NextResponse.json(
-        { error: "Payment recorded but download link failed. Contact support." },
-        { status: 500 }
-      );
-    }
-
-    return NextResponse.json({
-      paid: true,
-      orderStatus: order.order_status,
-      url: data.signedUrl,
-    });
-  } catch (error: any) {
-    console.error("Verify template order failed:", error.response?.data || error.message);
-    return NextResponse.json({ error: "Could not verify payment" }, { status: 500 });
+    const { template } = await syncCashfreePayment(data);
+    if (!template) throw new Error("Missing template");
+    const url = await downloadUrl(template).catch(() => null);
+    return Response.json({ paid: true, orderStatus: data.order_status, url });
+  } catch {
+    return Response.json({ error: "Could not verify payment. Retry verification." }, { status: 503 });
   }
 }

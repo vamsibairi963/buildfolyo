@@ -1,11 +1,12 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { motion } from "framer-motion";
 import CyberNavbar from "@/components/portfolio-blocks/Navbars/CyberNavbar";
 import CyberFooter from "@/components/portfolio-blocks/Footers/CyberFooter";
 import { Terminal, Database, Cpu, ExternalLink, Code, Briefcase } from "lucide-react";
 
-export default function Cyberpunk({ data }: any) {
+export default function Cyberpunk({ data }: { data: PortfolioData }) {
   return (
     <div className="min-h-screen bg-[#020202] text-lime-500 font-mono selection:bg-lime-500 selection:text-black relative overflow-hidden">
 
@@ -107,9 +108,9 @@ export default function Cyberpunk({ data }: any) {
               {/* Experience */}
               {data?.experience?.length > 0 && (
                 <div>
-                  <p className="text-gray-500 mb-6 font-bold">&gt; grep -r "experience" /history/</p>
+                  <p className="text-gray-500 mb-6 font-bold">&gt; grep -r &quot;experience&quot; /history/</p>
                   <div className="space-y-8">
-                    {data.experience.map((job: any, i: number) => (
+                    {data.experience.map((job, i: number) => (
                       <div key={i} className="border-l-2 border-lime-500 pl-4 relative">
                         <div className="absolute top-0 -left-[5px] w-2 h-2 bg-lime-500"></div>
                         <h4 className="text-lg font-bold text-white">{job.role}</h4>
@@ -127,9 +128,9 @@ export default function Cyberpunk({ data }: any) {
               {/* Education */}
               {data?.education?.length > 0 && (
                 <div>
-                  <p className="text-gray-500 mb-6 font-bold">&gt; grep -r "education" /history/</p>
+                  <p className="text-gray-500 mb-6 font-bold">&gt; grep -r &quot;education&quot; /history/</p>
                   <div className="space-y-8">
-                    {data.education.map((edu: any, i: number) => (
+                    {data.education.map((edu, i: number) => (
                       <div key={i} className="border-l-2 border-gray-700 pl-4 relative">
                         <div className="absolute top-0 -left-[5px] w-2 h-2 bg-gray-700"></div>
                         <h4 className="text-lg font-bold text-white">{edu.school}</h4>
@@ -155,7 +156,7 @@ export default function Cyberpunk({ data }: any) {
             </div>
 
             <div className="flex flex-col gap-6">
-              {data.projects.map((project: any, i: number) => {
+              {data.projects.map((project, i: number) => {
                 const fakePID = 4000 + ((i * 123) % 5000);
 
                 return (

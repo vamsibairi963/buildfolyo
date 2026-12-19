@@ -1,10 +1,11 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { motion } from "framer-motion";
 import { Github, ExternalLink, Download, Mail, Terminal, Code2, Briefcase, GraduationCap, FolderGit2 } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function CodeBlockTemplate({ data }: { data: any }) {
+export default function CodeBlockTemplate({ data }: { data: PortfolioData }) {
     // Strict, bulletproof checks to prevent crashes and empty spaces
     const hasSkills = Array.isArray(data?.skills) && data.skills.length > 0;
     const hasExperience = Array.isArray(data?.experience) && data.experience.length > 0;
@@ -36,7 +37,7 @@ export default function CodeBlockTemplate({ data }: { data: any }) {
                         </a>
                     )}
                     {(data?.socials?.resume || data?.resumeUrl) && (
-                        <a href={formatUrl(data.socials?.resume || data.resumeUrl)} target="_blank" rel="noreferrer" className="border-2 border-black px-3 py-2 bg-green-400 font-black text-xs md:text-sm hover:bg-black hover:text-green-400 transition-all flex items-center gap-2 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px]">
+                        <a href={formatUrl(data.socials?.resume || data.resumeUrl || "")} target="_blank" rel="noreferrer" className="border-2 border-black px-3 py-2 bg-green-400 font-black text-xs md:text-sm hover:bg-black hover:text-green-400 transition-all flex items-center gap-2 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px]">
                             <Download className="w-4 h-4" /> <span className="hidden md:inline">RESUME</span>
                         </a>
                     )}
@@ -86,7 +87,7 @@ export default function CodeBlockTemplate({ data }: { data: any }) {
                             <div className="p-6 md:p-10 flex flex-wrap gap-3">
                                 {data.skills.map((skill: string, i: number) => (
                                     <span key={i} className="border-2 border-black px-4 py-2 font-bold text-xs md:text-sm bg-white hover:bg-black hover:text-white transition-all cursor-default shadow-[2px_2px_0px_0px_#000] hover:shadow-none hover:translate-x-[2px] hover:translate-y-[2px]">
-                                        "{skill}"
+                                        &quot;{skill}&quot;
                                     </span>
                                 ))}
                             </div>
@@ -102,7 +103,7 @@ export default function CodeBlockTemplate({ data }: { data: any }) {
                                 <Briefcase className="w-4 h-4 text-yellow-400" /> experience.log
                             </div>
                             <div className="divide-y-4 divide-black">
-                                {data.experience.map((job: any, i: number) => (
+                                {data.experience.map((job, i: number) => (
                                     <div key={i} className="p-6 md:p-10 hover:bg-yellow-50 transition-colors group">
                                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
                                             <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight">{job.role}</h3>
@@ -125,7 +126,7 @@ export default function CodeBlockTemplate({ data }: { data: any }) {
                                 <GraduationCap className="w-4 h-4 text-purple-400" /> education.csv
                             </div>
                             <div className="divide-y-4 divide-black">
-                                {data.education.map((edu: any, i: number) => (
+                                {data.education.map((edu, i: number) => (
                                     <div key={i} className="p-6 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 hover:bg-purple-50 transition-colors">
                                         <div>
                                             <h3 className="font-black text-xl md:text-2xl uppercase mb-2">{edu.school || edu.institution}</h3>
@@ -151,7 +152,7 @@ export default function CodeBlockTemplate({ data }: { data: any }) {
                                 <FolderGit2 className="w-4 h-4 text-red-400" /> repositories.db
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-2 divide-y-4 md:divide-y-0 md:divide-x-4 divide-black border-b-4 border-black last:border-0 [&>*:nth-child(even)]:border-t-4 md:[&>*:nth-child(even)]:border-t-0 [&>*:nth-child(n+3)]:border-t-4 border-black">
-                                {data.projects.map((project: any, i: number) => (
+                                {data.projects.map((project, i: number) => (
                                     <div key={i} className="p-6 md:p-8 flex flex-col h-full hover:bg-gray-50 transition-colors">
                                         <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
                                             <h3 className="text-xl md:text-2xl font-black uppercase">{project.title}</h3>

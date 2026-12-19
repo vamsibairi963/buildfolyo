@@ -1,4 +1,5 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import React from "react";
 import { motion, Variants } from "framer-motion";
@@ -6,8 +7,8 @@ import { Github, Linkedin, Download, BookOpen, Briefcase, GraduationCap, MapPin,
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon"; // Adjust path if needed
 import { formatUrl } from "@/lib/utils";
 
-export default function ScholarBaseTemplate({ data }: { data: any }) {
-    const customEase = [0.16, 1, 0.3, 1] as any;
+export default function ScholarBaseTemplate({ data }: { data: PortfolioData }) {
+    const customEase = [0.16, 1, 0.3, 1] as const;
 
     const fadeUp: Variants = {
         hidden: { opacity: 0, y: 20 },
@@ -48,7 +49,7 @@ export default function ScholarBaseTemplate({ data }: { data: any }) {
                     <motion.div variants={fadeUp} className="mt-8">
                         <div className="flex flex-wrap gap-4 font-sans text-sm">
                             {(data?.resumeUrl || data?.socials?.resume) && (
-                                <a href={formatUrl(data.socials?.resume || data.resumeUrl)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 px-4 py-2 hover:bg-zinc-700 hover:text-white dark:hover:bg-white transition-colors rounded-sm shadow-sm">
+                                <a href={formatUrl(data.socials?.resume || data.resumeUrl || "")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-zinc-900 dark:bg-zinc-100 text-white dark:text-zinc-900 px-4 py-2 hover:bg-zinc-700 hover:text-white dark:hover:bg-white transition-colors rounded-sm shadow-sm">
                                     <Download className="w-4 h-4" /> Curriculum Vitae
                                 </a>
                             )}
@@ -85,7 +86,7 @@ export default function ScholarBaseTemplate({ data }: { data: any }) {
                         <motion.section initial="hidden" whileInView="show" viewport={{ once: true }} variants={staggerChildren}>
                             <motion.h2 variants={fadeUp} className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 mb-6 border-b border-zinc-200 dark:border-zinc-800 pb-2 flex items-center gap-2"><GraduationCap className="w-5 h-5 text-rose-700 dark:text-rose-400" /> Education</motion.h2>
                             <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-zinc-200 dark:before:via-zinc-800 before:to-transparent">
-                                {data.education.map((edu: any, i: number) => (
+                                {data.education.map((edu, i: number) => (
                                     <motion.div key={i} variants={fadeUp} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
                                         <div className="flex items-center justify-center w-10 h-10 rounded-full border border-white dark:border-zinc-900 bg-zinc-100 dark:bg-zinc-800 text-zinc-500 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
                                             <GraduationCap className="w-4 h-4" />
@@ -109,7 +110,7 @@ export default function ScholarBaseTemplate({ data }: { data: any }) {
                         <motion.section initial="hidden" whileInView="show" viewport={{ once: true }} variants={staggerChildren}>
                             <motion.h2 variants={fadeUp} className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 mb-6 border-b border-zinc-200 dark:border-zinc-800 pb-2 flex items-center gap-2"><Briefcase className="w-5 h-5 text-rose-700 dark:text-rose-400" /> Experience</motion.h2>
                             <div className="space-y-8 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-zinc-200 dark:before:via-zinc-800 before:to-transparent">
-                                {data.experience.map((exp: any, i: number) => (
+                                {data.experience.map((exp, i: number) => (
                                     <motion.div key={i} variants={fadeUp} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
                                         <div className="flex items-center justify-center w-10 h-10 rounded-full border border-white dark:border-zinc-900 bg-zinc-100 dark:bg-zinc-800 text-zinc-500 shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 z-10">
                                             <Briefcase className="w-4 h-4" />
@@ -133,7 +134,7 @@ export default function ScholarBaseTemplate({ data }: { data: any }) {
                         <motion.section initial="hidden" whileInView="show" viewport={{ once: true }} variants={staggerChildren}>
                             <motion.h2 variants={fadeUp} className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 mb-6 border-b border-zinc-200 dark:border-zinc-800 pb-2 flex items-center gap-2"><LayoutDashboard className="w-5 h-5 text-rose-700 dark:text-rose-400" /> Selected Works</motion.h2>
                             <div className="space-y-6">
-                                {data.projects.map((project: any, i: number) => (
+                                {data.projects.map((project, i: number) => (
                                     <motion.div key={i} variants={fadeUp} className="p-6 border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors rounded-sm shadow-sm">
                                         <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                                             <div>

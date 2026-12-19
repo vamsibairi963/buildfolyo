@@ -1,6 +1,7 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 import { motion } from "framer-motion";
-import { Github, ExternalLink, Download, Mail, BookOpen, Brain, Link2 } from "lucide-react";
+import { Github, ExternalLink, Download, Mail, BookOpen, Brain } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
 const ModelCard = ({ title, children }: { title: string; children: React.ReactNode }) => (
@@ -13,7 +14,7 @@ const ModelCard = ({ title, children }: { title: string; children: React.ReactNo
     </div>
 );
 
-export default function AIResearcherTemplate({ data }: { data: any }) {
+export default function AIResearcherTemplate({ data }: { data: PortfolioData }) {
     return (
         <div className="min-h-screen bg-white text-gray-900 font-sans">
             {/* Simple top bar */}
@@ -25,7 +26,7 @@ export default function AIResearcherTemplate({ data }: { data: any }) {
                 <div className="flex items-center gap-3">
                     {data?.socials?.github && <a href={data.socials.github} target="_blank" rel="noreferrer" className="text-gray-500 hover:text-gray-900"><Github className="w-4 h-4" /></a>}
                     {data?.socials?.leetcode && <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="text-yellow-600 hover:text-yellow-700"><LeetCodeIcon className="w-4 h-4" /></a>}
-                    {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="text-xs bg-blue-600 text-white px-3 py-1.5 rounded-lg hover:bg-blue-700 flex items-center gap-1"><Download className="w-3 h-3" /> CV</a>}
+                    {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="text-xs bg-blue-600 text-white px-3 py-1.5 rounded-lg hover:bg-blue-700 flex items-center gap-1"><Download className="w-3 h-3" /> CV</a>}
                 </div>
             </div>
 
@@ -55,7 +56,7 @@ export default function AIResearcherTemplate({ data }: { data: any }) {
                 </ModelCard>
 
                 <ModelCard title="Training Data (Education)">
-                    {data?.education?.length > 0 ? data.education.map((e: any, i: number) => (
+                    {data?.education?.length > 0 ? data.education.map((e, i: number) => (
                         <div key={i} className="flex justify-between items-start py-2 border-b border-gray-100 last:border-0">
                             <div><p className="font-bold text-sm text-gray-900">{e.school}</p><p className="text-xs text-gray-500">{e.degree}</p></div>
                             <span className="text-xs text-gray-400 font-mono">{e.duration}</span>
@@ -64,7 +65,7 @@ export default function AIResearcherTemplate({ data }: { data: any }) {
                 </ModelCard>
 
                 <ModelCard title="Deployment History (Experience)">
-                    {data?.experience?.length > 0 ? data.experience.map((j: any, i: number) => (
+                    {data?.experience?.length > 0 ? data.experience.map((j, i: number) => (
                         <div key={i} className="py-3 border-b border-gray-100 last:border-0">
                             <div className="flex justify-between items-baseline gap-2"><p className="font-bold text-sm">{j.role}</p><span className="text-xs text-gray-400 font-mono">{j.duration}</span></div>
                             <p className="text-blue-600 text-xs font-medium">{j.company}</p>
@@ -75,7 +76,7 @@ export default function AIResearcherTemplate({ data }: { data: any }) {
 
                 <ModelCard title="Research & Projects">
                     <div className="space-y-4">
-                        {data?.projects?.map((p: any, i: number) => (
+                        {data?.projects?.map((p, i: number) => (
                             <div key={i} className="hover:bg-gray-50 p-2 rounded-lg transition-colors group">
                                 <div className="flex items-start justify-between gap-2 mb-1">
                                     <h3 className="font-bold text-sm text-gray-900">{p.title}</h3>

@@ -1,4 +1,5 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import React from "react";
 import { motion } from "framer-motion";
@@ -6,7 +7,7 @@ import { Github, Linkedin, ArrowUpRight, MapPin, Mail, ExternalLink } from "luci
 import { formatUrl } from "@/lib/utils";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon"; // Adjust path if needed
 
-export default function AlumniSimpleTemplate({ data }: { data: any }) {
+export default function AlumniSimpleTemplate({ data }: { data: PortfolioData }) {
     const hasEducation = data?.education && data.education.length > 0;
     const hasExperience = data?.experience && data.experience.length > 0;
     const hasProjects = data?.projects && data.projects.length > 0;
@@ -44,7 +45,7 @@ export default function AlumniSimpleTemplate({ data }: { data: any }) {
                             {data?.socials?.linkedin && <a href={formatUrl(data.socials.linkedin)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"><Linkedin className="w-4 h-4" /> LinkedIn <ArrowUpRight className="w-4 h-4" /></a>}
                             {data?.socials?.github && <a href={formatUrl(data.socials.github)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"><Github className="w-4 h-4" /> GitHub <ArrowUpRight className="w-4 h-4" /></a>}
                             {data?.socials?.leetcode && <a href={formatUrl(data.socials.leetcode)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-yellow-600 dark:hover:text-yellow-500 transition-colors"><LeetCodeIcon className="w-4 h-4" /> LeetCode <ArrowUpRight className="w-4 h-4" /></a>}
-                            {(data?.resumeUrl || data?.socials?.resume) && <a href={formatUrl(data.socials?.resume || data.resumeUrl)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Resume <ArrowUpRight className="w-4 h-4" /></a>}
+                            {(data?.resumeUrl || data?.socials?.resume) && <a href={formatUrl(data.socials?.resume || data.resumeUrl || "")} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Resume <ArrowUpRight className="w-4 h-4" /></a>}
                         </div>
                     </div>
                 </motion.div>
@@ -57,7 +58,7 @@ export default function AlumniSimpleTemplate({ data }: { data: any }) {
                         <motion.h2 initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="text-2xl md:text-4xl font-black uppercase tracking-tighter mb-16">Selected Works</motion.h2>
 
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
-                            {data.projects.map((project: any, i: number) => (
+                            {data.projects.map((project, i: number) => (
                                 <motion.div
                                     key={i}
                                     initial={{ opacity: 0, y: 30 }}
@@ -112,7 +113,7 @@ export default function AlumniSimpleTemplate({ data }: { data: any }) {
                             <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}>
                                 <h2 className="text-2xl md:text-4xl font-black uppercase tracking-tighter mb-16 border-b-2 border-zinc-900 dark:border-white pb-6">Professional History</h2>
                                 <div className="space-y-16">
-                                    {data.experience.map((exp: any, i: number) => (
+                                    {data.experience.map((exp, i: number) => (
                                         <div key={i} className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-12 group">
                                             <div className="md:col-span-3 text-sm font-bold uppercase tracking-widest text-zinc-400 dark:text-zinc-500 mt-1 border-l-2 border-transparent group-hover:border-zinc-900 dark:group-hover:border-white pl-4 transition-all">
                                                 {exp.duration || "Present"}
@@ -133,7 +134,7 @@ export default function AlumniSimpleTemplate({ data }: { data: any }) {
                             <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}>
                                 <h2 className="text-2xl md:text-4xl font-black uppercase tracking-tighter mb-16 border-b-2 border-zinc-900 dark:border-white pb-6">Formal Education</h2>
                                 <div className="space-y-16">
-                                    {data.education.map((edu: any, i: number) => (
+                                    {data.education.map((edu, i: number) => (
                                         <div key={i} className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-12 group">
                                             <div className="md:col-span-3 text-sm font-bold uppercase tracking-widest text-zinc-400 dark:text-zinc-500 mt-1 border-l-2 border-transparent group-hover:border-zinc-900 dark:group-hover:border-white pl-4 transition-all">
                                                 {edu.duration || "Present"}

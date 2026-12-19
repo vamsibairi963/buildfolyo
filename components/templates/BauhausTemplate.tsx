@@ -1,11 +1,12 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { motion } from "framer-motion";
 import { Github, ExternalLink, Linkedin, FileText } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon"; // Ensure this path matches your setup
 import { formatUrl } from "@/lib/utils";
 
-export default function BauhausTemplate({ data }: { data: any }) {
+export default function BauhausTemplate({ data }: { data: PortfolioData }) {
   const hasProjects = data?.projects && data.projects.length > 0;
   const hasSkills = data?.skills && data.skills.length > 0;
   const hasExperience = data?.experience && data.experience.length > 0;
@@ -51,7 +52,7 @@ export default function BauhausTemplate({ data }: { data: any }) {
               <h2 className="text-3xl font-black uppercase tracking-widest underline decoration-8 underline-offset-8">Trajectory</h2>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-              {data.experience.map((exp: any, i: number) => (
+              {data.experience.map((exp, i: number) => (
                 <div key={i} className="border-8 border-black p-8 bg-white relative hover:-translate-y-2 hover:-translate-x-2 transition-transform shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] group">
                   <div className="absolute -left-4 -top-4 w-8 h-8 bg-yellow-400 border-4 border-black group-hover:rotate-45 transition-transform" />
                   <h3 className="text-3xl font-black uppercase mb-2 text-black leading-none">{exp.role}</h3>
@@ -75,7 +76,7 @@ export default function BauhausTemplate({ data }: { data: any }) {
              </div>
 
              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
-                {data.projects.map((project: any, i: number) => {
+                {data.projects.map((project, i: number) => {
                   const shapes = ["rounded-none", "rounded-full", "rounded-tr-[100px] rounded-bl-[100px]"];
                   const colors = ["bg-[#457B9D]", "bg-[#E63946]", "bg-yellow-400"];
                   
@@ -109,14 +110,14 @@ export default function BauhausTemplate({ data }: { data: any }) {
               <h2 className="text-3xl font-black uppercase tracking-widest underline decoration-8 underline-offset-8">Foundation</h2>
             </div>
             <div className="space-y-8">
-              {data.education.map((edu: any, i: number) => (
+              {data.education.map((edu, i: number) => (
                 <div key={i} className="flex flex-col md:flex-row border-8 border-black bg-white group hover:bg-[#F1FAEE] transition-colors">
                   <div className="bg-[#457B9D] p-6 flex flex-col justify-center items-center border-b-8 md:border-b-0 md:border-r-8 border-black md:w-1/3">
                      <span className="text-white font-black text-xl text-center uppercase">{edu.duration}</span>
                   </div>
                   <div className="p-8 md:w-2/3">
                     <h3 className="text-2xl font-black uppercase mb-2">{edu.degree}</h3>
-                    <h4 className="text-lg font-bold uppercase text-[#E63946]">{edu.institution}</h4>
+                    <h4 className="text-lg font-bold uppercase text-[#E63946]">{(edu.school || edu.institution)}</h4>
                     {edu.description && <p className="mt-4 text-sm font-bold uppercase tracking-wide border-t-4 border-black pt-4 inline-block">{edu.description}</p>}
                   </div>
                 </div>
@@ -165,7 +166,7 @@ export default function BauhausTemplate({ data }: { data: any }) {
                  {data?.socials?.linkedin && <a href={formatUrl(data.socials.linkedin)} target="_blank" rel="noreferrer" className="p-4 bg-white text-black hover:bg-[#457B9D] hover:text-white transition-colors border-4 border-white font-black"><Linkedin size={24} /></a>}
                  {data?.socials?.github && <a href={formatUrl(data.socials.github)} target="_blank" rel="noreferrer" className="p-4 bg-white text-black hover:bg-[#E63946] hover:text-white transition-colors border-4 border-white font-black"><Github size={24} /></a>}
                  {data?.socials?.leetcode && <a href={formatUrl(data.socials.leetcode)} target="_blank" rel="noreferrer" className="p-4 bg-white text-black hover:bg-yellow-400 transition-colors border-4 border-white font-black"><LeetCodeIcon className="w-6 h-6" /></a>}
-                 {(data?.socials?.resume || data?.resumeUrl) && <a href={formatUrl(data.socials?.resume || data.resumeUrl)} target="_blank" rel="noreferrer" className="p-4 bg-transparent text-white hover:bg-white hover:text-black transition-colors border-4 border-white font-black"><FileText size={24} /></a>}
+                 {(data?.socials?.resume || data?.resumeUrl) && <a href={formatUrl(data.socials?.resume || data.resumeUrl || "")} target="_blank" rel="noreferrer" className="p-4 bg-transparent text-white hover:bg-white hover:text-black transition-colors border-4 border-white font-black"><FileText size={24} /></a>}
                </div>
             </div>
 

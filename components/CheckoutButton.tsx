@@ -1,5 +1,6 @@
 "use client";
 
+import { cashfreeMode } from "@/lib/payments/mode";
 import { useState } from "react";
 import { load } from "@cashfreepayments/cashfree-js";
 import { AnimatePresence, motion } from "framer-motion";
@@ -25,7 +26,7 @@ export default function CheckoutButton({ plan = "pro" }: Props) {
   const [phoneNumber, setPhoneNumber] = useState("");
   const [phoneError, setPhoneError] = useState<string | null>(null);
 
-  const cashfreeMode = "production" as const;
+
 
   const openModal = () => {
     setPhoneNumber("");
@@ -56,7 +57,7 @@ export default function CheckoutButton({ plan = "pro" }: Props) {
       });
       const data = (await res.json().catch(() => ({}))) as CreateOrderResponse;
 
-      if (!res.ok || !data.payment_session_id) {
+      if (!res.ok || !data.payment_session_id || !data.order_id) {
         throw new Error(data.error || "Failed to create payment session.");
       }
 
@@ -67,6 +68,7 @@ export default function CheckoutButton({ plan = "pro" }: Props) {
         paymentSessionId: data.payment_session_id,
         redirectTarget: "_modal",
       });
+      window.location.assign("/pricing?order_id=" + encodeURIComponent(data.order_id));
     } catch (err) {
       const message =
         err instanceof Error ? err.message : "Payment initialization failed.";

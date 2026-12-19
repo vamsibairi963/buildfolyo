@@ -1,18 +1,19 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 import { motion } from "framer-motion";
 import { Github, ExternalLink, Download, Mail, GitCommit, CheckCircle2, Circle, ArrowRight } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
 type Stage = { label: string; status: "done" | "running" | "pending"; detail?: string };
 
-export default function DevOpsPipelineTemplate({ data }: { data: any }) {
-    const expStages: Stage[] = (data?.experience || []).map((j: any) => ({
+export default function DevOpsPipelineTemplate({ data }: { data: PortfolioData }) {
+    const expStages: Stage[] = (data?.experience || []).map((j) => ({
         label: j.company || "Company",
         status: "done",
         detail: `${j.role} · ${j.duration}`,
     }));
 
-    const eduStages: Stage[] = (data?.education || []).map((e: any) => ({
+    const eduStages: Stage[] = (data?.education || []).map((e) => ({
         label: e.school || "School",
         status: "done",
         detail: `${e.degree} · ${e.duration}`,
@@ -42,7 +43,7 @@ export default function DevOpsPipelineTemplate({ data }: { data: any }) {
                 <div className="flex items-center gap-3">
                     {data?.socials?.github && <a href={data.socials.github} target="_blank" rel="noreferrer" className="text-[#8B949E] hover:text-white"><Github className="w-4 h-4" /></a>}
                     {data?.socials?.leetcode && <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="text-yellow-500/60 hover:text-yellow-400"><LeetCodeIcon className="w-4 h-4" /></a>}
-                    {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="text-xs bg-green-600 text-white px-3 py-1.5 rounded hover:bg-green-700 flex items-center gap-1"><Download className="w-3 h-3" /> Resume</a>}
+                    {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="text-xs bg-green-600 text-white px-3 py-1.5 rounded hover:bg-green-700 flex items-center gap-1"><Download className="w-3 h-3" /> Resume</a>}
                 </div>
             </div>
 
@@ -89,7 +90,7 @@ export default function DevOpsPipelineTemplate({ data }: { data: any }) {
                                 <div key={i} className="flex items-center gap-2 font-mono text-xs">
                                     <span className="text-blue-400">SKILL_{String(i).padStart(2, "0")}</span>
                                     <ArrowRight className="w-3 h-3 text-[#30363D]" />
-                                    <span className="text-green-300">"{s}"</span>
+                                    <span className="text-green-300">&quot;{s}&quot;</span>
                                 </div>
                             ))}
                         </div>
@@ -101,7 +102,7 @@ export default function DevOpsPipelineTemplate({ data }: { data: any }) {
                     <div>
                         <div className="text-xs text-[#8B949E] font-bold uppercase tracking-wider mb-3">Workflow Jobs (Projects)</div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            {data.projects.map((p: any, i: number) => (
+                            {data.projects.map((p, i: number) => (
                                 <motion.div key={i} whileHover={{ borderColor: "#238636" }} className="will-change-transform border border-[#30363D] rounded-xl p-4 bg-[#161B22] hover:bg-[#21262D] transition-all group">
                                     <div className="flex items-start justify-between gap-2 mb-2">
                                         <div className="flex items-center gap-2">

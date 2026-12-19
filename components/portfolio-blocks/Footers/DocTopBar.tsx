@@ -1,8 +1,9 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { Search, Github, Twitter, Linkedin, ChevronRight } from "lucide-react";
 
-export default function DocTopBar({ data }: { data?: any }) {
+export default function DocTopBar({ data }: { data?: PortfolioData }) {
   return (
     <header className="fixed top-0 left-0 md:left-64 right-0 h-14 bg-white/80 dark:bg-[#050505]/80 backdrop-blur-md border-b border-gray-200 dark:border-white/10 z-30 flex items-center justify-between px-6">
       

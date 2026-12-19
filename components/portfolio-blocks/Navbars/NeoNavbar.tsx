@@ -1,9 +1,10 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { motion } from "framer-motion";
 import { Mail } from "lucide-react";
 
-export default function NeoNavbar({ data }: { data?: any }) {
+export default function NeoNavbar({ data }: { data?: PortfolioData }) {
   return (
     <motion.nav 
       initial={{ y: -50, opacity: 0 }}

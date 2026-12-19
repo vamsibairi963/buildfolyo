@@ -1,4 +1,5 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 import { motion } from "framer-motion";
 import { Github, ExternalLink, Download, Mail, Battery, Wifi } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
@@ -6,7 +7,7 @@ import { useState } from "react";
 
 type Tab = "home" | "exp" | "projects" | "skills";
 
-export default function MobileFirstTemplate({ data }: { data: any }) {
+export default function MobileFirstTemplate({ data }: { data: PortfolioData }) {
     const [tab, setTab] = useState<Tab>("home");
 
     const tabs: { id: Tab; label: string; icon: string }[] = [
@@ -80,7 +81,7 @@ export default function MobileFirstTemplate({ data }: { data: any }) {
                                     </a>
                                 )}
                                 {(data?.socials?.resume || data?.resumeUrl) && (
-                                    <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="bg-violet-600 rounded-2xl p-4 flex flex-col gap-2 active:scale-95 transition-transform shadow-sm">
+                                    <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="bg-violet-600 rounded-2xl p-4 flex flex-col gap-2 active:scale-95 transition-transform shadow-sm">
                                         <Download className="w-5 h-5 text-white" />
                                         <span className="text-xs font-bold text-white">Resume</span>
                                     </a>
@@ -91,7 +92,7 @@ export default function MobileFirstTemplate({ data }: { data: any }) {
                             {data?.education?.length > 0 && (
                                 <div className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
                                     <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-3">Education</p>
-                                    {data.education.map((e: any, i: number) => (
+                                    {data.education.map((e, i: number) => (
                                         <div key={i} className="py-2.5 border-b border-gray-100 last:border-0">
                                             <p className="font-bold text-gray-900 text-sm">{e.school}</p>
                                             <p className="text-xs text-gray-500 font-medium mt-0.5">{e.degree} · {e.duration}</p>
@@ -106,7 +107,7 @@ export default function MobileFirstTemplate({ data }: { data: any }) {
                     {tab === "exp" && (
                         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="p-4 space-y-3">
                             <p className="text-[11px] font-bold text-gray-500 uppercase tracking-wider px-1">Experience</p>
-                            {data?.experience?.length > 0 ? data.experience.map((j: any, i: number) => (
+                            {data?.experience?.length > 0 ? data.experience.map((j, i: number) => (
                                 <div key={i} className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
                                     <p className="font-bold text-gray-900">{j.role}</p>
                                     <p className="text-blue-600 text-sm font-bold mt-0.5">{j.company}</p>
@@ -123,7 +124,7 @@ export default function MobileFirstTemplate({ data }: { data: any }) {
                     {tab === "projects" && (
                         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="p-4 space-y-3">
                             <p className="text-[11px] font-bold text-gray-500 uppercase tracking-wider px-1">Projects</p>
-                            {data?.projects?.length > 0 ? data.projects.map((p: any, i: number) => (
+                            {data?.projects?.length > 0 ? data.projects.map((p, i: number) => (
                                 <div key={i} className="bg-white rounded-2xl p-4 shadow-sm border border-gray-100">
                                     <div className="flex justify-between items-start gap-2 mb-2">
                                         <h3 className="font-bold text-gray-900">{p.title}</h3>

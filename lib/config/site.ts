@@ -13,3 +13,8 @@ export function buildExternalDocsUrl(pathname = "", search = "") {
   const nextPath = normalizedPath ? `/${normalizedPath}` : "";
   return `${normalizedBase}${nextPath}${search}`;
 }
+
+export function portfolioSubdomain(hostname: string) {
+  const match = /^([a-z0-9-]+)\.(?:buildfolyo\.(?:com|in)|localhost)(?::\d+)?$/i.exec(hostname);
+  return match && match[1].toLowerCase() !== "www" ? match[1].toLowerCase() : null;
+}

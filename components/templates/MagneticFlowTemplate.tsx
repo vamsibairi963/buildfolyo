@@ -1,5 +1,6 @@
 "use client";
-import { motion, useMotionValue, useSpring, useTransform, useInView } from "framer-motion";
+import type { PortfolioData } from "@/types/portfolio";
+import { motion, useMotionValue, useSpring, useInView } from "framer-motion";
 import { useRef, useCallback } from "react";
 import { Download, Mail, Github, ExternalLink, MapPin, Linkedin, Twitter } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
@@ -50,7 +51,7 @@ function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
     );
 }
 
-export default function MagneticFlowTemplate({ data }: { data: any }) {
+export default function MagneticFlowTemplate({ data }: { data: PortfolioData }) {
     return (
         <div className="bg-[#08080F] text-white font-sans overflow-x-hidden">
 
@@ -85,7 +86,7 @@ export default function MagneticFlowTemplate({ data }: { data: any }) {
                     className="flex flex-wrap gap-4">
                     {(data?.socials?.resume || data?.resumeUrl) && (
                         <Magnet strength={0.4}>
-                            <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer"
+                            <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer"
                                 className="flex items-center gap-2 bg-white text-gray-900 font-black text-sm px-7 py-3.5 rounded-2xl shadow-xl hover:bg-gray-100 transition-colors">
                                 <Download className="w-4 h-4" /> Resume
                             </a>
@@ -147,7 +148,7 @@ export default function MagneticFlowTemplate({ data }: { data: any }) {
             {data?.experience?.length > 0 && (
                 <section className="relative z-10 py-20 px-6 md:px-16 max-w-6xl mx-auto border-t border-white/5">
                     <Reveal><p className="text-white/15 text-[10px] font-black uppercase tracking-[0.45em] mb-14">Experience</p></Reveal>
-                    {data.experience.map((j: any, i: number) => (
+                    {data.experience.map((j, i: number) => (
                         <Reveal key={i} delay={i * 0.1}>
                             <div className="py-9 border-b border-white/5 group flex gap-6 items-start">
                                 <span className="text-white/8 font-black text-3xl tabular-nums w-10 flex-shrink-0">{String(i + 1).padStart(2, "0")}</span>
@@ -170,7 +171,7 @@ export default function MagneticFlowTemplate({ data }: { data: any }) {
                 <section className="relative z-10 py-20 px-6 md:px-16 max-w-6xl mx-auto border-t border-white/5">
                     <Reveal><p className="text-white/15 text-[10px] font-black uppercase tracking-[0.45em] mb-12">Education</p></Reveal>
                     <div className="grid md:grid-cols-2 gap-4">
-                        {data.education.map((e: any, i: number) => (
+                        {data.education.map((e, i: number) => (
                             <Reveal key={i} delay={i * 0.1}>
                                 <div className="border border-white/8 bg-white/[0.03] rounded-2xl p-6 hover:border-violet-500/30 transition-colors">
                                     <p className="font-black text-white">{e.school}</p>
@@ -188,7 +189,7 @@ export default function MagneticFlowTemplate({ data }: { data: any }) {
                 <section className="relative z-10 py-20 px-6 md:px-16 max-w-6xl mx-auto border-t border-white/5">
                     <Reveal><p className="text-white/15 text-[10px] font-black uppercase tracking-[0.45em] mb-12">Projects</p></Reveal>
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-                        {data.projects.map((p: any, i: number) => (
+                        {data.projects.map((p, i: number) => (
                             <Reveal key={i} delay={i * 0.07}>
                                 <Magnet strength={0.12} className="h-full w-full">
                                     <div className="w-full h-full border border-white/10 bg-white/[0.04] rounded-2xl p-6 flex flex-col hover:border-violet-500/30 hover:bg-violet-500/5 transition-all group">
@@ -220,7 +221,7 @@ export default function MagneticFlowTemplate({ data }: { data: any }) {
                 <Reveal>
                     <div className="flex flex-col md:flex-row justify-between gap-8">
                         <div>
-                            <h2 className="font-black text-4xl text-white mb-2">Let's connect.</h2>
+                            <h2 className="font-black text-4xl text-white mb-2">Let&apos;s connect.</h2>
                             {data?.email && <a href={`mailto:${data.email}`} className="text-white/35 hover:text-white text-sm font-bold transition-colors">{data.email}</a>}
                         </div>
                         <div className="flex gap-3 flex-wrap">
@@ -229,7 +230,7 @@ export default function MagneticFlowTemplate({ data }: { data: any }) {
                                 data?.socials?.linkedin && { href: data.socials.linkedin, label: "LinkedIn", icon: <Linkedin className="w-4 h-4" /> },
                                 data?.socials?.twitter && { href: data.socials.twitter, label: "Twitter", icon: <Twitter className="w-4 h-4" /> },
                                 data?.socials?.leetcode && { href: data.socials.leetcode, label: "LeetCode", icon: <LeetCodeIcon className="w-4 h-4" /> },
-                            ].filter(Boolean).map((link: any, i: number) => (
+                            ].filter(link => !!link).map((link, i: number) => (
                                 <Magnet key={i} strength={0.4}>
                                     <a href={link.href} target="_blank" rel="noreferrer"
                                         className="flex items-center gap-2 border border-white/12 bg-white/[0.04] text-white/50 hover:text-white hover:border-white/25 font-bold text-xs px-4 py-2.5 rounded-xl transition-all">

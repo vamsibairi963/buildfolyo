@@ -1,17 +1,18 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { Mail, Github, Linkedin, Twitter } from "lucide-react";
 import { formatUrl } from "@/lib/utils";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function MassiveFooter({ data }: { data: any }) {
+export default function MassiveFooter({ data }: { data: PortfolioData }) {
   return (
     <footer id="page-3-footer" className="w-full flex flex-col items-center justify-center relative z-10 px-6 pt-32 pb-10 bg-black border-t border-white/5">
 
       {/* Massive call to action text */}
       <div className="max-w-4xl mx-auto text-center space-y-10 mb-32">
         <h2 className="text-5xl md:text-7xl lg:text-8xl font-black text-white tracking-tighter">
-          Let's build something <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-500">extraordinary.</span>
+          Let&apos;s build something <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-emerald-500">extraordinary.</span>
         </h2>
 
         <p className="text-xl text-slate-400 font-light mt-10">

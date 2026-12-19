@@ -1,13 +1,14 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 import { motion } from "framer-motion";
 import { Github, ExternalLink, Download, Mail, Zap } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-const NeonText = ({ children, color = "text-[#00FFFF]" }: any) => (
+const NeonText = ({ children, color = "text-[#00FFFF]" }: { children: React.ReactNode; color?: string }) => (
     <span className={`${color} font-black`} style={{ textShadow: `0 0 10px currentColor, 0 0 30px currentColor` }}>{children}</span>
 );
 
-export default function Web3ScholarTemplate({ data }: { data: any }) {
+export default function Web3ScholarTemplate({ data }: { data: PortfolioData }) {
     return (
         <div className="min-h-screen bg-[#050510] text-white font-sans overflow-hidden">
             {/* Animated grid bg */}
@@ -22,7 +23,7 @@ export default function Web3ScholarTemplate({ data }: { data: any }) {
                 <div className="flex items-center gap-3">
                     {data?.socials?.github && <a href={data.socials.github} target="_blank" rel="noreferrer" className="text-white/40 hover:text-[#00FFFF] transition-colors"><Github className="w-4 h-4" /></a>}
                     {data?.socials?.leetcode && <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="text-yellow-400/60 hover:text-yellow-400 transition-colors"><LeetCodeIcon className="w-4 h-4" /></a>}
-                    {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="text-xs border border-[#00FFFF]/40 px-3 py-1.5 text-[#00FFFF] hover:bg-[#00FFFF]/10 transition-colors flex items-center gap-1"><Download className="w-3 h-3" /> Resume</a>}
+                    {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="text-xs border border-[#00FFFF]/40 px-3 py-1.5 text-[#00FFFF] hover:bg-[#00FFFF]/10 transition-colors flex items-center gap-1"><Download className="w-3 h-3" /> Resume</a>}
                 </div>
             </div>
 
@@ -63,7 +64,7 @@ export default function Web3ScholarTemplate({ data }: { data: any }) {
                     {data?.education?.length > 0 && (
                         <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
                             <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#BF5FFF]/60 mb-4">Education</p>
-                            {data.education.map((e: any, i: number) => (
+                            {data.education.map((e, i: number) => (
                                 <div key={i} className="border border-[#BF5FFF]/20 rounded-xl p-4 mb-3 hover:border-[#BF5FFF]/40 transition-colors">
                                     <p className="font-black text-[#BF5FFF]">{e.school}</p>
                                     <p className="text-white/40 text-xs mt-0.5">{e.degree} · {e.duration}</p>
@@ -74,7 +75,7 @@ export default function Web3ScholarTemplate({ data }: { data: any }) {
                     {data?.experience?.length > 0 && (
                         <motion.div initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
                             <p className="text-xs font-bold uppercase tracking-[0.3em] text-[#00FFFF]/60 mb-4">Experience</p>
-                            {data.experience.map((j: any, i: number) => (
+                            {data.experience.map((j, i: number) => (
                                 <div key={i} className="border border-[#00FFFF]/20 rounded-xl p-4 mb-3 hover:border-[#00FFFF]/40 transition-colors">
                                     <div className="flex justify-between"><p className="font-black text-[#00FFFF]">{j.role}</p><span className="text-white/25 text-xs">{j.duration}</span></div>
                                     <p className="text-white/50 text-xs mt-0.5">{j.company}</p>
@@ -90,7 +91,7 @@ export default function Web3ScholarTemplate({ data }: { data: any }) {
                     <div>
                         <p className="text-xs font-bold uppercase tracking-[0.3em] text-white/30 text-center mb-6">Projects</p>
                         <div className="grid md:grid-cols-2 gap-4">
-                            {data.projects.map((p: any, i: number) => (
+                            {data.projects.map((p, i: number) => (
                                 <motion.div key={i} whileHover={{ y: -4, borderColor: "rgba(0,255,255,0.4)" }}
                                     className="will-change-transform border border-white/10 rounded-2xl p-5 hover:bg-[#00FFFF]/5 transition-all group">
                                     <div className="flex justify-between items-start gap-2 mb-2">

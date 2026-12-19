@@ -1,6 +1,7 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 import { motion } from "framer-motion";
-import { Github, ExternalLink, Download, Mail, MapPin } from "lucide-react";
+import { Github, ExternalLink, Download } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
 const ResumeSection = ({ title, children }: { title: string; children: React.ReactNode }) => (
@@ -12,7 +13,7 @@ const ResumeSection = ({ title, children }: { title: string; children: React.Rea
     </div>
 );
 
-export default function ResumePlusTemplate({ data }: { data: any }) {
+export default function ResumePlusTemplate({ data }: { data: PortfolioData }) {
     return (
         <div className="min-h-screen bg-white font-sans text-gray-900">
             <div className="max-w-3xl mx-auto px-8 py-12">
@@ -34,7 +35,7 @@ export default function ResumePlusTemplate({ data }: { data: any }) {
                     <div className="border-t border-gray-300" />
                     {(data?.socials?.resume || data?.resumeUrl) && (
                         <div className="mt-3 flex justify-end">
-                            <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="text-xs flex items-center gap-1 text-blue-600 hover:text-blue-800 font-semibold"><Download className="w-3 h-3" /> Download PDF</a>
+                            <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="text-xs flex items-center gap-1 text-blue-600 hover:text-blue-800 font-semibold"><Download className="w-3 h-3" /> Download PDF</a>
                         </div>
                     )}
                 </motion.div>
@@ -48,7 +49,7 @@ export default function ResumePlusTemplate({ data }: { data: any }) {
                 {data?.experience?.length > 0 && (
                     <ResumeSection title="Experience">
                         <div className="space-y-5">
-                            {data.experience.map((j: any, i: number) => (
+                            {data.experience.map((j, i: number) => (
                                 <div key={i}>
                                     <div className="flex justify-between flex-wrap gap-2 mb-0.5">
                                         <p className="font-bold text-sm text-gray-900">{j.role}</p>
@@ -65,7 +66,7 @@ export default function ResumePlusTemplate({ data }: { data: any }) {
                 {data?.education?.length > 0 && (
                     <ResumeSection title="Education">
                         <div className="space-y-3">
-                            {data.education.map((e: any, i: number) => (
+                            {data.education.map((e, i: number) => (
                                 <div key={i}>
                                     <div className="flex justify-between flex-wrap gap-2">
                                         <p className="font-bold text-sm">{e.school}</p>
@@ -87,7 +88,7 @@ export default function ResumePlusTemplate({ data }: { data: any }) {
                 {data?.projects?.length > 0 && (
                     <ResumeSection title="Projects">
                         <div className="space-y-4">
-                            {data.projects.map((p: any, i: number) => (
+                            {data.projects.map((p, i: number) => (
                                 <div key={i}>
                                     <div className="flex items-baseline justify-between flex-wrap gap-2 mb-0.5">
                                         <p className="font-bold text-sm">{p.title}</p>

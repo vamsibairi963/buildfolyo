@@ -1,9 +1,10 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { motion } from "framer-motion";
 import { Github, Linkedin, Twitter } from "lucide-react";
 
-export default function NeoFooter({ data }: { data?: any }) {
+export default function NeoFooter({ data }: { data?: PortfolioData }) {
   return (
     <footer className="bg-[#90A8ED] border-t-8 border-black pt-16 pb-8 overflow-hidden relative">
       
@@ -16,7 +17,7 @@ export default function NeoFooter({ data }: { data?: any }) {
         >
           {/* We repeat the text to make it infinite */}
           {[...Array(10)].map((_, i) => (
-            <span key={i}>LET'S WORK TOGETHER ✨</span>
+            <span key={i}>LET&apos;S WORK TOGETHER ✨</span>
           ))}
         </motion.div>
       </div>
@@ -39,7 +40,7 @@ export default function NeoFooter({ data }: { data?: any }) {
   );
 }
 
-const SocialBlock = ({ href, icon, color }: any) => (
+const SocialBlock = ({ href, icon, color }: { href: string; icon: React.ReactNode; color: string }) => (
   <a 
     href={href} 
     target="_blank" 

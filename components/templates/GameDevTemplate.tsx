@@ -1,7 +1,7 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 import { motion } from "framer-motion";
-import { Github, ExternalLink, Download, Mail, Gamepad2 } from "lucide-react";
-import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
+import { Github, ExternalLink, Gamepad2 } from "lucide-react";
 
 const PixelBadge = ({ text }: { text: string }) => (
     <span className="inline-block text-[10px] font-bold px-2 py-0.5 border-2 border-[#00FF41] text-[#00FF41] bg-black tracking-wider" style={{ fontFamily: "'Courier New', monospace", imageRendering: "pixelated" }}>
@@ -9,7 +9,7 @@ const PixelBadge = ({ text }: { text: string }) => (
     </span>
 );
 
-export default function GameDevTemplate({ data }: { data: any }) {
+export default function GameDevTemplate({ data }: { data: PortfolioData }) {
     return (
         <div className="min-h-screen bg-[#0A0E14] text-white" style={{ fontFamily: "'Courier New', monospace" }}>
             {/* Pixel-style scanline overlay */}
@@ -25,7 +25,7 @@ export default function GameDevTemplate({ data }: { data: any }) {
                 <div className="flex items-center gap-3">
                     {data?.socials?.github && <a href={data.socials.github} target="_blank" rel="noreferrer"><PixelBadge text="GH" /></a>}
                     {data?.socials?.leetcode && <a href={data.socials.leetcode} target="_blank" rel="noreferrer"><PixelBadge text="LC" /></a>}
-                    {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer"><PixelBadge text="[RESUME]" /></a>}
+                    {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer"><PixelBadge text="[RESUME]" /></a>}
                 </div>
             </div>
 
@@ -72,7 +72,7 @@ export default function GameDevTemplate({ data }: { data: any }) {
                     <div className="mb-6">
                         <div className="text-[#00FF41]/60 text-xs mb-4 tracking-widest">── PORTFOLIO ─────────────────</div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            {data.projects.map((p: any, i: number) => (
+                            {data.projects.map((p, i: number) => (
                                 <motion.div key={i} whileHover={{ borderColor: "#00FF41" }} className="will-change-transform border-2 border-[#00FF41]/20 p-5 hover:bg-[#00FF41]/5 transition-all group">
                                     <div className="flex items-start justify-between mb-2">
                                         <h3 className="font-black text-[#00FF41] tracking-wider">{p.title}</h3>
@@ -93,7 +93,7 @@ export default function GameDevTemplate({ data }: { data: any }) {
                 {data?.experience?.length > 0 && (
                     <div className="mb-6">
                         <div className="text-[#00FF41]/60 text-xs mb-4 tracking-widest">── QUEST LOG ─────────────────</div>
-                        {data.experience.map((j: any, i: number) => (
+                        {data.experience.map((j, i: number) => (
                             <div key={i} className="border border-[#00FF41]/20 p-4 mb-3 hover:border-[#00FF41]/50 transition-colors">
                                 <div className="flex flex-wrap justify-between gap-2">
                                     <p className="font-black text-white tracking-wide">{j.role}</p>
@@ -110,7 +110,7 @@ export default function GameDevTemplate({ data }: { data: any }) {
                 {data?.education?.length > 0 && (
                     <div>
                         <div className="text-[#00FF41]/60 text-xs mb-4 tracking-widest">── BACKSTORY ─────────────────</div>
-                        {data.education.map((e: any, i: number) => (
+                        {data.education.map((e, i: number) => (
                             <div key={i} className="border border-[#00FF41]/20 p-4 mb-3">
                                 <p className="font-black text-[#00FF41]">{e.school}</p>
                                 <p className="text-white/40 text-xs mt-0.5">{e.degree} · {e.duration}</p>

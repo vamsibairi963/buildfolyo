@@ -1,10 +1,11 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { motion } from "framer-motion";
-import { Github, ExternalLink, Globe, Cpu, Briefcase, ChevronDown, GraduationCap, Activity, Terminal } from "lucide-react";
+import { Github, ExternalLink, Briefcase, ChevronDown, GraduationCap, Activity, Terminal } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function OrbitTemplate({ data }: { data: any }) {
+export default function OrbitTemplate({ data }: { data: PortfolioData }) {
   const projects = data?.projects || [];
   const skills = data?.skills || [];
 
@@ -91,7 +92,7 @@ export default function OrbitTemplate({ data }: { data: any }) {
               transition={{ duration: 100, repeat: Infinity, ease: "linear" }}
               className="absolute inset-0 pointer-events-none z-30"
             >
-              {projects.slice(0, 6).map((project: any, i: number) => {
+              {projects.slice(0, 6).map((project, i: number) => {
                 const angle = (i / Math.min(projects.length, 6)) * 360;
                 return (
                   <div 
@@ -175,7 +176,7 @@ export default function OrbitTemplate({ data }: { data: any }) {
                <p className="text-zinc-600 text-[10px] uppercase font-bold tracking-widest">Career Trajectory</p>
             </div>
             <div className="md:col-span-8 space-y-16">
-               {data.experience.map((job: any, i: number) => (
+               {data.experience.map((job, i: number) => (
                  <div key={i} className="group border-l border-white/10 pl-8 relative hover:border-cyan-500 transition-colors duration-500">
                     <div className="absolute left-[-4px] top-0 w-2 h-2 rounded-full bg-cyan-500 shadow-[0_0_10px_rgba(6,182,212,0.8)] opacity-50 group-hover:opacity-100 transition-opacity" />
                     <div className="flex flex-col md:flex-row md:justify-between md:items-start mb-4 gap-2">
@@ -204,7 +205,7 @@ export default function OrbitTemplate({ data }: { data: any }) {
                <p className="text-zinc-600 text-[10px] uppercase font-bold tracking-widest">Knowledge Base</p>
             </div>
             <div className="md:col-span-8 space-y-12">
-               {data.education.map((edu: any, i: number) => (
+               {data.education.map((edu, i: number) => (
                  <div key={i} className="flex gap-6 group">
                     <div className="mt-1">
                       <div className="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:border-cyan-500 transition-colors">
@@ -214,7 +215,7 @@ export default function OrbitTemplate({ data }: { data: any }) {
                     <div>
                       <h3 className="text-xl font-bold uppercase tracking-tight text-zinc-100">{edu.degree}</h3>
                       <div className="flex flex-wrap gap-3 items-center mt-2 mb-3">
-                        <span className="text-cyan-500 text-sm font-medium tracking-wide">{edu.institution}</span>
+                        <span className="text-cyan-500 text-sm font-medium tracking-wide">{(edu.school || edu.institution)}</span>
                         <span className="w-1 h-1 bg-zinc-700 rounded-full hidden md:block" />
                         <span className="text-[10px] font-black text-zinc-600 uppercase tracking-widest">{edu.duration}</span>
                      </div>

@@ -1,32 +1,10 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { motion } from "framer-motion";
-import { Github, ExternalLink, Download, Wifi, Battery, Signal, Mail } from "lucide-react";
+import { Github, ExternalLink, Download, Mail } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
-import { useState, useEffect } from "react";
-
-function TopBar({ name }: { name: string }) {
-    const [time, setTime] = useState("");
-    useEffect(() => {
-        const update = () => setTime(new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }));
-        update();
-        const t = setInterval(update, 1000);
-        return () => clearInterval(t);
-    }, []);
-    return (
-        <div className="h-8 bg-[#2E3440] flex items-center justify-between px-4 text-xs text-white select-none">
-            <span className="font-bold">{name || "Developer"}&apos;s Portfolio</span>
-            <div className="flex items-center gap-3">
-                <Signal className="w-3 h-3" />
-                <Wifi className="w-3 h-3" />
-                <Battery className="w-3 h-3" />
-                <span suppressHydrationWarning>{time}</span>
-            </div>
-        </div>
-    );
-}
-
-export default function GlassCampusTemplate({ data }: { data: any }) {
+export default function GlassCampusTemplate({ data }: { data: PortfolioData }) {
     return (
         <div className="min-h-screen bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 text-white selection:bg-white/30 overflow-hidden relative">
             {/* Floating blobs */}
@@ -66,7 +44,7 @@ export default function GlassCampusTemplate({ data }: { data: any }) {
                                     </a>
                                 )}
                                 {(data?.socials?.resume || data?.resumeUrl) && (
-                                    <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-white text-purple-900 hover:bg-white/90 px-5 py-2.5 rounded-xl font-black text-sm transition-all">
+                                    <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-white text-purple-900 hover:bg-white/90 px-5 py-2.5 rounded-xl font-black text-sm transition-all">
                                         <Download className="w-4 h-4" /> Resume
                                     </a>
                                 )}
@@ -99,7 +77,7 @@ export default function GlassCampusTemplate({ data }: { data: any }) {
                         >
                             <h2 className="text-2xl font-black mb-6">💼 Experience</h2>
                             <div className="space-y-6">
-                                {data.experience.map((job: any, i: number) => (
+                                {data.experience.map((job, i: number) => (
                                     <div key={i} className="border-l-2 border-white/30 pl-4">
                                         <p className="font-black text-white">{job.role}</p>
                                         <p className="text-white/60 text-sm">{job.company} · {job.duration}</p>
@@ -115,7 +93,7 @@ export default function GlassCampusTemplate({ data }: { data: any }) {
                         >
                             <h2 className="text-2xl font-black mb-6">🎓 Education</h2>
                             <div className="space-y-6">
-                                {data.education.map((edu: any, i: number) => (
+                                {data.education.map((edu, i: number) => (
                                     <div key={i} className="border-l-2 border-white/30 pl-4">
                                         <p className="font-black text-white">{edu.school}</p>
                                         <p className="text-white/60 text-sm">{edu.degree}</p>
@@ -132,7 +110,7 @@ export default function GlassCampusTemplate({ data }: { data: any }) {
                     <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                         <h2 className="text-2xl font-black mb-6">🚀 Projects</h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            {data.projects.map((project: any, i: number) => (
+                            {data.projects.map((project, i: number) => (
                                 <motion.div
                                     key={i}
                                     whileHover={{ y: -4 }}

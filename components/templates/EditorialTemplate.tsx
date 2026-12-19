@@ -1,19 +1,15 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
+import { useMounted } from "@/lib/hooks/useMounted";
 
-import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { ExternalLink, Github } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function EditorialTemplate({ data }: { data: any }) {
+export default function EditorialTemplate({ data }: { data: PortfolioData }) {
   // 1. HYDRATION GUARD: Ensures server and client HTML match perfectly
-  const [mounted, setMounted] = useState(false);
-  const [currentYear, setCurrentYear] = useState("");
-
-  useEffect(() => {
-    setMounted(true);
-    setCurrentYear(new Date().getFullYear().toString());
-  }, []);
+  const mounted = useMounted();
+  const currentYear = new Date().getFullYear();
 
   if (!mounted || !data) return null;
 
@@ -86,7 +82,7 @@ export default function EditorialTemplate({ data }: { data: any }) {
              </div>
 
              <div className="flex overflow-x-auto scrollbar-none snap-x snap-mandatory px-6 md:px-12 gap-4 md:gap-8 pb-10">
-                {data.projects.map((project: any, i: number) => (
+                {data.projects.map((project, i: number) => (
                   <div key={i} className="snap-center shrink-0 w-[70vw] md:w-[28vw] group cursor-pointer">
                     <div className="aspect-[3/4] bg-zinc-100 mb-6 overflow-hidden relative border border-[#1A1A1A]/5 shadow-sm">
                         <div className="absolute inset-0 bg-[#1A1A1A] text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 p-8 text-center">
@@ -132,10 +128,10 @@ export default function EditorialTemplate({ data }: { data: any }) {
                 <div className="md:col-span-8 grid grid-cols-1 md:grid-cols-2 gap-12">
                    {hasExperience && (
                      <div className="space-y-12">
-                       {data.experience.map((exp: any, i: number) => (
+                       {data.experience.map((exp, i: number) => (
                          <div key={i}>
                            <h4 className="text-2xl font-bold tracking-tighter mb-1 uppercase">{exp.role}</h4>
-                           <p className="font-sans text-[10px] font-bold uppercase text-gray-500 mb-4">{exp.company} // {exp.duration}</p>
+                           <p className="font-sans text-[10px] font-bold uppercase text-gray-500 mb-4">{exp.company} {"//"} {exp.duration}</p>
                            <p className="text-gray-700 leading-relaxed text-sm">{exp.description || exp.desc}</p>
                          </div>
                        ))}
@@ -143,7 +139,7 @@ export default function EditorialTemplate({ data }: { data: any }) {
                    )}
                    {hasEducation && (
                      <div className="space-y-12">
-                       {data.education.map((edu: any, i: number) => (
+                       {data.education.map((edu, i: number) => (
                          <div key={i}>
                            <h4 className="text-2xl font-bold tracking-tighter mb-1 uppercase">{edu.school || edu.institution}</h4>
                            <p className="font-sans text-[10px] font-bold uppercase text-[#1A1A1A]">{edu.degree}</p>
@@ -180,7 +176,7 @@ export default function EditorialTemplate({ data }: { data: any }) {
       {/* --- FOOTER: THE BACK PAGE --- */}
       <footer className="px-6 md:px-12 py-20 bg-[#1A1A1A] text-white">
          <div className="max-w-[1600px] mx-auto flex flex-col md:flex-row justify-between items-end gap-12">
-            <a href={`mailto:${data.email}`} className="text-5xl md:text-8xl font-black uppercase tracking-tighter hover:italic transition-all">Let's Talk.</a>
+            <a href={`mailto:${data.email}`} className="text-5xl md:text-8xl font-black uppercase tracking-tighter hover:italic transition-all">Let&apos;s Talk.</a>
             <div className="text-right font-sans text-[9px] font-bold uppercase tracking-widest leading-loose text-gray-400">
                <p>© {currentYear} {data.name}</p>
                <p>All Rights Reserved</p>

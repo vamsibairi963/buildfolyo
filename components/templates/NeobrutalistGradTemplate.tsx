@@ -1,11 +1,12 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { motion } from "framer-motion";
-import { Github, ExternalLink, Download, Mail, MapPin, Linkedin, Briefcase, GraduationCap, Code2, Layers } from "lucide-react";
+import { Github, ExternalLink, Download, Mail, MapPin, Briefcase, GraduationCap, Code2, Layers } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 import { formatUrl } from "@/lib/utils";
 
-export default function NeobrutalistGradTemplate({ data }: { data: any }) {
+export default function NeobrutalistGradTemplate({ data }: { data: PortfolioData }) {
     const accent = "bg-[#FFD600]"; // Bright Yellow
     const border = "border-4 border-black";
     const shadow = "shadow-[4px_4px_0_0_#000] hover:shadow-[8px_8px_0_0_#000] active:shadow-none hover:-translate-x-1 hover:-translate-y-1 active:translate-x-0 active:translate-y-0 transition-all";
@@ -27,19 +28,19 @@ export default function NeobrutalistGradTemplate({ data }: { data: any }) {
                 
                 <div className="flex gap-2 md:gap-3">
                     {data?.socials?.github && (
-                        <a href={formatUrl(data.socials.github)} target="_blank" rel="noreferrer" 
+                        <a href={formatUrl(data.socials.github)} target="_blank" rel="noreferrer"
                            className={`${border} p-2 bg-white text-black hover:${accent} transition-colors shadow-[3px_3px_0_0_#000] active:shadow-none active:translate-x-[3px] active:translate-y-[3px]`}>
                             <Github className="w-5 h-5" />
                         </a>
                     )}
                     {data?.socials?.leetcode && (
-                        <a href={formatUrl(data.socials.leetcode)} target="_blank" rel="noreferrer" 
+                        <a href={formatUrl(data.socials.leetcode)} target="_blank" rel="noreferrer"
                            className={`${border} p-2 bg-white text-black hover:${accent} transition-colors shadow-[3px_3px_0_0_#000] active:shadow-none active:translate-x-[3px] active:translate-y-[3px]`}>
                             <LeetCodeIcon className="w-5 h-5" />
                         </a>
                     )}
                     {(data?.socials?.resume || data?.resumeUrl) && (
-                        <a href={formatUrl(data.socials?.resume || data.resumeUrl)} target="_blank" rel="noreferrer" 
+                        <a href={formatUrl(data.socials?.resume || data.resumeUrl || "")} target="_blank" rel="noreferrer"
                            className={`${border} hidden sm:flex items-center gap-2 px-4 py-2 font-black uppercase text-sm bg-black text-white hover:${accent} hover:text-black transition-all shadow-[3px_3px_0_0_#000] active:shadow-none active:translate-x-[3px] active:translate-y-[3px]`}>
                             <Download className="w-4 h-4" /> Resume
                         </a>
@@ -68,7 +69,7 @@ export default function NeobrutalistGradTemplate({ data }: { data: any }) {
                         <div className="flex flex-wrap gap-4 pt-4">
                             {data?.email && (
                                 <a href={`mailto:${data.email}`} className={`${border} ${accent} px-8 py-4 font-black uppercase text-lg ${shadow} flex items-center gap-3`}>
-                                    <Mail className="w-6 h-6" /> Let's Talk
+                                    <Mail className="w-6 h-6" /> Let&apos;s Talk
                                 </a>
                             )}
                             {data?.location && (
@@ -109,7 +110,7 @@ export default function NeobrutalistGradTemplate({ data }: { data: any }) {
                                 <Briefcase className="w-8 h-8" /> Experience
                             </h2>
                             <div className="space-y-6">
-                                {data.experience.map((exp: any, i: number) => (
+                                {data.experience.map((exp, i: number) => (
                                     <div key={i} className={`${border} bg-white p-6 shadow-[6px_6px_0_0_#000] group hover:bg-blue-50 transition-colors`}>
                                         <div className="flex flex-col md:flex-row justify-between mb-4 gap-2">
                                             <h3 className="font-black text-xl md:text-2xl uppercase leading-tight">{exp.role}</h3>
@@ -132,7 +133,7 @@ export default function NeobrutalistGradTemplate({ data }: { data: any }) {
                                 <GraduationCap className="w-8 h-8" /> Education
                             </h2>
                             <div className="space-y-6">
-                                {data.education.map((edu: any, i: number) => (
+                                {data.education.map((edu, i: number) => (
                                     <div key={i} className={`${border} bg-white p-6 shadow-[6px_6px_0_0_#000] group hover:bg-green-50 transition-colors`}>
                                         <div className="flex flex-col md:flex-row justify-between mb-4 gap-2">
                                             <h3 className="font-black text-xl md:text-2xl uppercase leading-tight">{edu.school || edu.institution}</h3>
@@ -156,7 +157,7 @@ export default function NeobrutalistGradTemplate({ data }: { data: any }) {
                             <Layers className="w-10 h-10" /> Projects
                         </h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                            {data.projects.map((project: any, i: number) => (
+                            {data.projects.map((project, i: number) => (
                                 <div key={i} className={`${border} bg-white overflow-hidden shadow-[10px_10px_0_0_#000] flex flex-col group`}>
                                     <div className={`p-6 md:p-8 flex-1`}>
                                         <div className="flex items-start justify-between gap-4 mb-4">
@@ -165,13 +166,13 @@ export default function NeobrutalistGradTemplate({ data }: { data: any }) {
                                             </h3>
                                             <div className="flex gap-2">
                                                 {project.github && (
-                                                    <a href={formatUrl(project.github)} target="_blank" rel="noreferrer" 
+                                                    <a href={formatUrl(project.github)} target="_blank" rel="noreferrer"
                                                        className={`${border} p-2 bg-white text-black hover:${accent} transition-colors shadow-[3px_3px_0_0_#000] active:shadow-none`}>
                                                         <Github className="w-5 h-5" />
                                                     </a>
                                                 )}
                                                 {project.link && (
-                                                    <a href={formatUrl(project.link)} target="_blank" rel="noreferrer" 
+                                                    <a href={formatUrl(project.link)} target="_blank" rel="noreferrer"
                                                        className={`${border} p-2 ${accent} text-black hover:bg-black hover:text-white transition-colors shadow-[3px_3px_0_0_#000] active:shadow-none`}>
                                                         <ExternalLink className="w-5 h-5" />
                                                     </a>

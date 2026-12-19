@@ -1,15 +1,15 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
+import { useMounted } from "@/lib/hooks/useMounted";
 
-import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Github, ExternalLink, Terminal, Shield, AlertTriangle, Cpu, Mail, Database, Activity } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function GlitchTemplate({ data }: { data: any }) {
-  const [mounted, setMounted] = useState(false);
+export default function GlitchTemplate({ data }: { data: PortfolioData }) {
+  const mounted = useMounted();
 
   // Prevent Hydration Errors
-  useEffect(() => setMounted(true), []);
 
   if (!mounted) return null;
 
@@ -87,11 +87,11 @@ export default function GlitchTemplate({ data }: { data: any }) {
                      <Database size={16} /> Memory_Banks
                   </h3>
                   <div className="space-y-4">
-                     {data.education.map((edu: any, i: number) => (
+                     {data.education.map((edu, i: number) => (
                        <div key={i} className="border-l-2 border-pink-500/50 pl-4 py-1">
                           <h4 className="text-sm font-black text-white uppercase">{edu.degree}</h4>
                           <p className="text-xs text-pink-500/70 uppercase mt-1">{edu.school}</p>
-                          {edu.year && <p className="text-[10px] mt-2 opacity-50">[{edu.year}]</p>}
+                          {(edu.duration || edu.year) && <p className="text-[10px] mt-2 opacity-50">[{(edu.duration || edu.year)}]</p>}
                        </div>
                      ))}
                   </div>
@@ -123,7 +123,7 @@ export default function GlitchTemplate({ data }: { data: any }) {
                  </h3>
 
                  <div className="space-y-6">
-                    {data.projects.map((project: any, i: number) => (
+                    {data.projects.map((project, i: number) => (
                       <motion.div 
                         key={i} initial={{ opacity: 0, x: 20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
                         className="group border border-pink-500/20 bg-zinc-950 p-6 md:p-8 relative overflow-hidden will-change-transform"
@@ -171,7 +171,7 @@ export default function GlitchTemplate({ data }: { data: any }) {
                  </h3>
 
                  <div className="space-y-6">
-                    {data.experience.map((exp: any, i: number) => (
+                    {data.experience.map((exp, i: number) => (
                       <div key={i} className="border border-pink-500/20 bg-zinc-950 p-6 hover:border-pink-500/60 transition-colors relative">
                          <div className="absolute left-0 top-0 bottom-0 w-1 bg-pink-500/50"></div>
                          <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-2 mb-4">
@@ -204,7 +204,7 @@ export default function GlitchTemplate({ data }: { data: any }) {
                <Shield size={16} /> Connection Secure
             </div>
             <div className="text-[10px] text-pink-500/40 uppercase font-black">
-               © {new Date().getFullYear()} NODE_{data?.name?.substring(0,3).toUpperCase() || "USR"} // ALL RIGHTS RESERVED
+               © {new Date().getFullYear()} NODE_{data?.name?.substring(0,3).toUpperCase() || "USR"} {"//"} ALL RIGHTS RESERVED
             </div>
          </div>
       </footer>

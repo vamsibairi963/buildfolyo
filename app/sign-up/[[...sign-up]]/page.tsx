@@ -4,7 +4,7 @@ import { SignUp, ClerkLoaded, ClerkLoading } from "@clerk/nextjs";
 import { dark } from "@clerk/themes";
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { Sparkles, ArrowLeft, Loader2 } from "lucide-react";
+import { Sparkles, ArrowLeft } from "lucide-react";
 
 export default function SignUpPage() {
   return (

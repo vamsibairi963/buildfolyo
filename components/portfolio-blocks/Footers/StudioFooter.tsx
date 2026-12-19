@@ -1,9 +1,9 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
-import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
-export default function StudioFooter({ data }: { data?: any }) {
+export default function StudioFooter({ data }: { data?: PortfolioData }) {
   return (
     <footer id="contact" className="bg-white text-black py-24 md:py-40 px-6 md:px-12 rounded-t-[3rem] md:rounded-t-[5rem] relative -mt-10 z-20 flex flex-col items-center text-center">
       
@@ -13,7 +13,7 @@ export default function StudioFooter({ data }: { data?: any }) {
       
       <h2 className="text-[12vw] md:text-[8vw] font-black uppercase tracking-tighter leading-[0.85] mb-12 hover:scale-105 transition-transform duration-500 cursor-pointer">
         <a href={`mailto:${data?.email || "hello@example.com"}`}>
-          Let's Talk
+          Let&apos;s Talk
         </a>
       </h2>
 

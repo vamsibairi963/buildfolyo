@@ -1,4 +1,5 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform, Variants } from "framer-motion";
@@ -6,7 +7,7 @@ import { Github, Linkedin, ArrowRight, Download, Terminal, Briefcase, Graduation
 import { formatUrl } from "@/lib/utils";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function GradFlowTemplate({ data }: { data: any }) {
+export default function GradFlowTemplate({ data }: { data: PortfolioData }) {
     const containerRef = useRef<HTMLDivElement>(null);
     const { scrollYProgress } = useScroll({
         target: containerRef,
@@ -22,9 +23,9 @@ export default function GradFlowTemplate({ data }: { data: any }) {
 
     // Combine timeline items smartly, sorting by category to create a logical flow
     const timelineItems = [
-        ...(Array.isArray(data?.experience) ? data.experience.map((e: any) => ({ ...e, type: "experience", title: e.role, subtitle: e.company, date: e.duration, icon: Briefcase, desc: e.description })) : []),
-        ...(Array.isArray(data?.education) ? data.education.map((e: any) => ({ ...e, type: "education", title: e.degree, subtitle: e.school || e.institution, date: e.duration, icon: GraduationCap, desc: e.description })) : []),
-        ...(Array.isArray(data?.projects) ? data.projects.map((p: any) => ({ ...p, type: "project", title: p.title, subtitle: Array.isArray(p.tech) ? p.tech.join(" • ") : "", date: "Project", icon: Code, desc: p.desc, github: p.github, link: p.link })) : [])
+        ...(Array.isArray(data?.experience) ? data.experience.map((e) => ({ ...e, type: "experience" as const, title: e.role, subtitle: e.company, date: e.duration, icon: Briefcase, desc: e.description })) : []),
+        ...(Array.isArray(data?.education) ? data.education.map((e) => ({ ...e, type: "education" as const, title: e.degree, subtitle: e.school || e.institution, date: e.duration, icon: GraduationCap, desc: e.description })) : []),
+        ...(Array.isArray(data?.projects) ? data.projects.map((p) => ({ ...p, type: "project" as const, title: p.title, subtitle: Array.isArray(p.tech) ? p.tech.join(" • ") : "", date: "Project", icon: Code, desc: p.desc, github: p.github, link: p.link })) : [])
     ];
 
     return (
@@ -84,7 +85,7 @@ export default function GradFlowTemplate({ data }: { data: any }) {
                     </div>
 
                     <div className="space-y-12 md:space-y-24">
-                        {timelineItems.map((item: any, i: number) => {
+                        {timelineItems.map((item, i: number) => {
                             const isEven = i % 2 === 0;
                             const Icon = item.icon;
                             

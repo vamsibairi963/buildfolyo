@@ -1,6 +1,7 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
+import { useMounted } from "@/lib/hooks/useMounted";
 
-import { useEffect, useState } from "react";
 import { motion, Variants } from "framer-motion";
 import { Github, Linkedin, Sparkles, ArrowRight, Mail, FileText, Briefcase, GraduationCap, MapPin, Calendar } from "lucide-react";
 import RetroGrid from "@/components/magicui/retro-grid";
@@ -8,13 +9,10 @@ import DynamicNavbar from "@/components/portfolio-blocks/Navbars/DynamicNavbar";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 import { formatUrl } from "@/lib/utils";
 
-export default function SaaSTemplate({ data }: { data: any }) {
-  const [mounted, setMounted] = useState(false);
+export default function SaaSTemplate({ data }: { data: PortfolioData }) {
+  const mounted = useMounted();
 
   // Prevention of Hydration Errors
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   if (!data || !mounted) return null;
 
@@ -65,7 +63,7 @@ export default function SaaSTemplate({ data }: { data: any }) {
           </motion.div>
           
           <motion.h1 variants={fadeUp} className="text-6xl md:text-8xl font-black tracking-tighter mb-6 text-white leading-[1.1]">
-            Hi, I'm {data.name}.<br/>
+            Hi, I&apos;m {data.name}.<br/>
             <span className="bg-clip-text text-transparent bg-gradient-to-r from-violet-400 via-fuchsia-400 to-pink-400">
               {data.role}
             </span>
@@ -113,7 +111,7 @@ export default function SaaSTemplate({ data }: { data: any }) {
             </motion.div>
 
             <div className="space-y-4">
-              {data.experience.map((exp: any, i: number) => (
+              {data.experience.map((exp, i: number) => (
                 <motion.div 
                   key={i} variants={fadeUp}
                   className="p-6 rounded-2xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] transition-all group flex flex-col md:flex-row md:items-center justify-between gap-4"
@@ -156,7 +154,7 @@ export default function SaaSTemplate({ data }: { data: any }) {
               </motion.div>
 
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {data.projects.map((project: any, index: number) => (
+                {data.projects.map((project, index: number) => (
                   <motion.article
                     key={index} variants={fadeUp} whileHover={{ y: -4 }}
                     className="group relative overflow-hidden rounded-3xl border border-white/10 bg-[#0f0f10] p-8 shadow-xl hover:border-fuchsia-500/30 transition-colors"
@@ -204,7 +202,7 @@ export default function SaaSTemplate({ data }: { data: any }) {
             </motion.div>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              {data.education.map((edu: any, i: number) => (
+              {data.education.map((edu, i: number) => (
                 <motion.div 
                   key={i} variants={fadeUp}
                   className="p-8 rounded-3xl border border-white/5 bg-gradient-to-br from-white/[0.03] to-transparent hover:border-fuchsia-500/20 transition-colors"
@@ -229,7 +227,7 @@ export default function SaaSTemplate({ data }: { data: any }) {
         <div className="max-w-5xl mx-auto px-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-10">
             <div>
                 <h2 className="text-4xl md:text-5xl font-black text-white mb-4 tracking-tighter">Ready to deploy?</h2>
-                <p className="text-gray-500 max-w-sm text-lg">Let's build something scalable.</p>
+                <p className="text-gray-500 max-w-sm text-lg">Let&apos;s build something scalable.</p>
             </div>
 
             <div className="flex gap-4">

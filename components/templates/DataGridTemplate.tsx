@@ -1,6 +1,6 @@
 "use client";
-import { motion } from "framer-motion";
-import { Github, ExternalLink, Download, Mail, Play } from "lucide-react";
+import type { PortfolioData } from "@/types/portfolio";
+import { Github, ExternalLink, Download, Play } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
 const Cell = ({ label, children, out }: { label: string; children: React.ReactNode; out?: React.ReactNode }) => (
@@ -14,7 +14,7 @@ const Cell = ({ label, children, out }: { label: string; children: React.ReactNo
     </div>
 );
 
-export default function DataGridTemplate({ data }: { data: any }) {
+export default function DataGridTemplate({ data }: { data: PortfolioData }) {
     return (
         <div className="min-h-screen bg-[#FAFAFA] text-gray-900 font-mono">
             {/* Jupyter-style toolbar */}
@@ -27,7 +27,7 @@ export default function DataGridTemplate({ data }: { data: any }) {
                 <div className="flex items-center gap-2">
                     {data?.socials?.github && <a href={data.socials.github} target="_blank" rel="noreferrer" className="text-gray-500 hover:text-gray-900 text-xs border border-gray-200 px-2 py-1 rounded hover:bg-gray-50">GitHub</a>}
                     {data?.socials?.leetcode && <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="text-yellow-600 hover:text-yellow-700 text-xs border border-yellow-200 px-2 py-1 rounded hover:bg-yellow-50 flex items-center gap-1"><LeetCodeIcon className="w-3 h-3" /> LeetCode</a>}
-                    {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="text-xs bg-orange-500 text-white px-3 py-1 rounded hover:bg-orange-600 flex items-center gap-1"><Download className="w-3 h-3" /> Resume</a>}
+                    {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="text-xs bg-orange-500 text-white px-3 py-1 rounded hover:bg-orange-600 flex items-center gap-1"><Download className="w-3 h-3" /> Resume</a>}
                 </div>
             </div>
 
@@ -43,7 +43,7 @@ export default function DataGridTemplate({ data }: { data: any }) {
 
                 {/* Bio cell */}
                 {data?.bio && (
-                    <Cell label="In [2]:" out={<span className="text-gray-600 italic">"{data.bio.substring(0, 80)}..."</span>}>
+                    <Cell label="In [2]:" out={<span className="text-gray-600 italic">&quot;{data.bio.substring(0, 80)}...&quot;</span>}>
                         <p><span className="text-blue-600">{data?.name?.split(" ")[0]?.toLowerCase() || "dev"}</span>.<span className="text-orange-500">bio</span></p>
                     </Cell>
                 )}
@@ -65,7 +65,7 @@ export default function DataGridTemplate({ data }: { data: any }) {
                         <div className="overflow-x-auto">
                             <table className="w-full text-xs border-collapse">
                                 <thead><tr className="border-b border-gray-200">{["role", "company", "duration"].map(h => <th key={h} className="text-left py-1 pr-6 text-gray-500 font-normal">{h}</th>)}</tr></thead>
-                                <tbody>{data.experience.map((j: any, i: number) => <tr key={`${j.role}-${i}`} className="border-b border-gray-100"><td className="py-1 pr-6 text-blue-600">{j.role}</td><td className="py-1 pr-6">{j.company}</td><td className="py-1 text-gray-500">{j.duration}</td></tr>)}</tbody>
+                                <tbody>{data.experience.map((j, i: number) => <tr key={`${j.role}-${i}`} className="border-b border-gray-100"><td className="py-1 pr-6 text-blue-600">{j.role}</td><td className="py-1 pr-6">{j.company}</td><td className="py-1 text-gray-500">{j.duration}</td></tr>)}</tbody>
                             </table>
                         </div>
                     }>
@@ -77,7 +77,7 @@ export default function DataGridTemplate({ data }: { data: any }) {
                 {data?.education?.length > 0 && (
                     <Cell label="In [5]:">
                         <div className="space-y-2">
-                            {data.education.map((e: any, i: number) => (
+                            {data.education.map((e, i: number) => (
                                 <p key={i}><span className="text-gray-400"># </span><span className="text-green-700 font-bold">{e.school}</span> — <span className="text-gray-600">{e.degree}</span> <span className="text-gray-400">({e.duration})</span></p>
                             ))}
                         </div>
@@ -85,7 +85,7 @@ export default function DataGridTemplate({ data }: { data: any }) {
                 )}
 
                 {/* Projects as outputs */}
-                {data?.projects?.length > 0 && data.projects.map((p: any, i: number) => (
+                {data?.projects?.length > 0 && data.projects.map((p, i: number) => (
                     <Cell key={i} label={`In [${6 + i}]:`} out={
                         <div>
                             <span className="text-blue-600 font-bold">{p.title}</span>
@@ -96,7 +96,7 @@ export default function DataGridTemplate({ data }: { data: any }) {
                             </div>
                         </div>
                     }>
-                        <p><span className="text-orange-500">run_project</span>(<span className="text-green-600">"{p.title}"</span>, tech=[{p.tech?.map((t: string) => `"${t}"`).join(", ")}])</p>
+                        <p><span className="text-orange-500">run_project</span>(<span className="text-green-600">&quot;{p.title}&quot;</span>, tech=[{p.tech?.map((t: string) => `"${t}"`).join(", ")}])</p>
                     </Cell>
                 ))}
             </div>

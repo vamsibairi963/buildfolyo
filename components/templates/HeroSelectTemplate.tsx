@@ -1,15 +1,15 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
+import { useMounted } from "@/lib/hooks/useMounted";
 
-import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { Sword, Shield, Zap, Target, Star, ChevronRight, Github, ExternalLink, Trophy, Book } from "lucide-react";
+import { Sword, Shield, Zap, Target, ChevronRight, Github, ExternalLink, Trophy, Book } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function HeroSelectTemplate({ data }: { data: any }) {
-  const [mounted, setMounted] = useState(false);
+export default function HeroSelectTemplate({ data }: { data: PortfolioData }) {
+  const mounted = useMounted();
 
   // Prevent Hydration Errors
-  useEffect(() => setMounted(true), []);
 
   // Classic fighting game color palette
   const accentColor = "text-[#FFD700]"; // Gold
@@ -93,7 +93,7 @@ export default function HeroSelectTemplate({ data }: { data: any }) {
                   <Zap className="w-4 h-4" /> Origin Story
                 </h3>
                 <p className="text-lg font-medium leading-relaxed italic opacity-80">
-                  "{data.bio}"
+                  &quot;{data.bio}&quot;
                 </p>
               </div>
             )}
@@ -105,11 +105,11 @@ export default function HeroSelectTemplate({ data }: { data: any }) {
                    <Book className="w-5 h-5 text-[#FFD700]" /> Training Academy
                 </h3>
                 <div className="space-y-4">
-                   {data.education.map((edu: any, i: number) => (
+                   {data.education.map((edu, i: number) => (
                       <div key={i} className="border-l-2 border-[#FFD700] pl-4">
                          <h4 className="font-bold uppercase text-white leading-tight">{edu.degree}</h4>
                          <p className="text-xs font-bold text-blue-300 uppercase mt-1">{edu.school}</p>
-                         {edu.year && <p className="text-[10px] text-zinc-500 mt-1 font-mono">{edu.year}</p>}
+                         {(edu.duration || edu.year) && <p className="text-[10px] text-zinc-500 mt-1 font-mono">{(edu.duration || edu.year)}</p>}
                       </div>
                    ))}
                 </div>
@@ -132,7 +132,7 @@ export default function HeroSelectTemplate({ data }: { data: any }) {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {data.projects.map((project: any, i: number) => (
+                  {data.projects.map((project, i: number) => (
                     <motion.div
                       key={i} whileHover={{ y: -5, scale: 1.02 }}
                       className="group bg-gradient-to-br from-blue-900/40 to-black border-2 border-blue-500/20 p-6 relative overflow-hidden cursor-pointer will-change-transform"
@@ -173,7 +173,7 @@ export default function HeroSelectTemplate({ data }: { data: any }) {
                 </div>
                 
                 <div className="space-y-6">
-                  {data.experience.map((exp: any, i: number) => (
+                  {data.experience.map((exp, i: number) => (
                     <div key={i} className="bg-blue-900/10 border border-blue-500/30 p-5 relative group hover:bg-blue-900/30 transition-colors">
                        <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#FFD700] scale-y-0 group-hover:scale-y-100 transition-transform origin-top"></div>
                        <div className="flex flex-col md:flex-row md:justify-between md:items-start mb-3 gap-2">

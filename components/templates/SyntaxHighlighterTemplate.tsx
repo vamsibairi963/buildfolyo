@@ -1,4 +1,5 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { motion } from "framer-motion";
 import { Github, ExternalLink, Download } from "lucide-react";
@@ -18,7 +19,7 @@ const T = {
     bracket: "text-[#D4D4D4]",   // gray/white
 };
 
-export default function SyntaxHighlighterTemplate({ data }: { data: any }) {
+export default function SyntaxHighlighterTemplate({ data }: { data: PortfolioData }) {
     // Bulletproof array checks
     const hasEducation = Array.isArray(data?.education) && data.education.length > 0;
     const hasExperience = Array.isArray(data?.experience) && data.experience.length > 0;
@@ -55,7 +56,7 @@ export default function SyntaxHighlighterTemplate({ data }: { data: any }) {
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
                         {/* Imports */}
                         <div className="whitespace-nowrap">
-                            <span className={T.keyword}>import</span> <span className={T.var}>{"{ Developer }"}</span> <span className={T.keyword}>from</span> <span className={T.str}>'@/types/engineers'</span>;
+                            <span className={T.keyword}>import</span> <span className={T.var}>{"{ Developer }"}</span> <span className={T.keyword}>from</span> <span className={T.str}>&apos;@/types/engineers&apos;</span>;
                         </div>
                         <div className="mt-4 md:mt-6" />
 
@@ -65,19 +66,19 @@ export default function SyntaxHighlighterTemplate({ data }: { data: any }) {
                             <span className={T.keyword}>export const</span> <span className={T.const}>profile</span><span className={T.bracket}>:</span> <span className={T.type}>Developer</span> <span className={T.bracket}>= {"{"}</span>
                         </div>
                         <div className="pl-6 md:pl-8 whitespace-nowrap">
-                            <span className={T.var}>name</span><span className={T.bracket}>:</span> <span className={T.str}>"{data?.name || "Developer"}"</span>,
+                            <span className={T.var}>name</span><span className={T.bracket}>:</span> <span className={T.str}>&quot;{data?.name || "Developer"}&quot;</span>,
                         </div>
                         <div className="pl-6 md:pl-8 whitespace-nowrap">
-                            <span className={T.var}>role</span><span className={T.bracket}>:</span> <span className={T.str}>"{data?.role || "Software Engineer"}"</span>,
+                            <span className={T.var}>role</span><span className={T.bracket}>:</span> <span className={T.str}>&quot;{data?.role || "Software Engineer"}&quot;</span>,
                         </div>
                         {data?.location && (
                             <div className="pl-6 md:pl-8 whitespace-nowrap">
-                                <span className={T.var}>location</span><span className={T.bracket}>:</span> <span className={T.str}>"{data.location}"</span>,
+                                <span className={T.var}>location</span><span className={T.bracket}>:</span> <span className={T.str}>&quot;{data.location}&quot;</span>,
                             </div>
                         )}
                         {data?.email && (
                             <div className="pl-6 md:pl-8 whitespace-nowrap">
-                                <span className={T.var}>email</span><span className={T.bracket}>:</span> <a href={`mailto:${data.email}`} className={`${T.str} hover:underline`}>"{data.email}"</a>,
+                                <span className={T.var}>email</span><span className={T.bracket}>:</span> <a href={`mailto:${data.email}`} className={`${T.str} hover:underline`}>&quot;{data.email}&quot;</a>,
                             </div>
                         )}
                         <div className={T.bracket}>{"}"};</div>
@@ -106,7 +107,7 @@ export default function SyntaxHighlighterTemplate({ data }: { data: any }) {
                             <div className="pl-6 md:pl-8 whitespace-nowrap flex items-center gap-2">
                                 <span className={T.var}>github</span><span className={T.bracket}>:</span> 
                                 <a href={formatUrl(data.socials.github)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-[#CE9178] hover:underline">
-                                    <Github className="w-3 h-3 md:w-4 md:h-4 text-[#D4D4D4]" /> "{data.socials.github}"
+                                    <Github className="w-3 h-3 md:w-4 md:h-4 text-[#D4D4D4]" /> &quot;{data.socials.github}&quot;
                                 </a>,
                             </div>
                         )}
@@ -114,7 +115,7 @@ export default function SyntaxHighlighterTemplate({ data }: { data: any }) {
                             <div className="pl-6 md:pl-8 whitespace-nowrap flex items-center gap-2">
                                 <span className={T.var}>leetcode</span><span className={T.bracket}>:</span> 
                                 <a href={formatUrl(data.socials.leetcode)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-[#CE9178] hover:underline">
-                                    <LeetCodeIcon className="w-3 h-3 md:w-4 md:h-4 text-yellow-500" /> "{data.socials.leetcode}"
+                                    <LeetCodeIcon className="w-3 h-3 md:w-4 md:h-4 text-yellow-500" /> &quot;{data.socials.leetcode}&quot;
                                 </a>,
                             </div>
                         )}
@@ -122,15 +123,15 @@ export default function SyntaxHighlighterTemplate({ data }: { data: any }) {
                             <div className="pl-6 md:pl-8 whitespace-nowrap flex items-center gap-2">
                                 <span className={T.var}>linkedin</span><span className={T.bracket}>:</span> 
                                 <a href={formatUrl(data.socials.linkedin)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-[#CE9178] hover:underline">
-                                    <span className="font-bold text-blue-400 text-[10px] md:text-xs">in</span> "{data.socials.linkedin}"
+                                    <span className="font-bold text-blue-400 text-[10px] md:text-xs">in</span> &quot;{data.socials.linkedin}&quot;
                                 </a>,
                             </div>
                         )}
                         {(data?.socials?.resume || data?.resumeUrl) && (
                             <div className="pl-6 md:pl-8 whitespace-nowrap flex items-center gap-2">
                                 <span className={T.var}>resume</span><span className={T.bracket}>:</span> 
-                                <a href={formatUrl(data.socials?.resume || data.resumeUrl)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-[#CE9178] hover:underline">
-                                    <Download className="w-3 h-3 md:w-4 md:h-4 text-green-400" /> "download_pdf"
+                                <a href={formatUrl(data.socials?.resume || data.resumeUrl || "")} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-[#CE9178] hover:underline">
+                                    <Download className="w-3 h-3 md:w-4 md:h-4 text-green-400" /> &quot;download_pdf&quot;
                                 </a>,
                             </div>
                         )}
@@ -148,7 +149,7 @@ export default function SyntaxHighlighterTemplate({ data }: { data: any }) {
                                 <div className="pl-6 md:pl-8 flex flex-wrap gap-x-2 max-w-3xl leading-relaxed">
                                     {data.skills.map((s: string, i: number) => (
                                         <span key={i} className={T.str}>
-                                            "{s}"{i < data.skills.length - 1 ? <span className={T.bracket}>,</span> : ""}
+                                            &quot;{s}&quot;{i < data.skills.length - 1 ? <span className={T.bracket}>,</span> : ""}
                                         </span>
                                     ))}
                                 </div>
@@ -164,17 +165,17 @@ export default function SyntaxHighlighterTemplate({ data }: { data: any }) {
                                 <div className="whitespace-nowrap">
                                     <span className={T.keyword}>const</span> <span className={T.const}>education</span><span className={T.bracket}>:</span> <span className={T.type}>Degree[]</span> <span className={T.bracket}>= [</span>
                                 </div>
-                                {data.education.map((edu: any, i: number) => (
+                                {data.education.map((edu, i: number) => (
                                     <div key={i} className="pl-6 md:pl-8 mb-4 whitespace-nowrap">
                                         <div className={T.bracket}>{"{"}</div>
                                         <div className="pl-6 md:pl-8">
-                                            <span className={T.var}>institution</span><span className={T.bracket}>:</span> <span className={T.str}>"{edu.school || edu.institution}"</span><span className={T.bracket}>,</span>
+                                            <span className={T.var}>institution</span><span className={T.bracket}>:</span> <span className={T.str}>&quot;{edu.school || edu.institution}&quot;</span><span className={T.bracket}>,</span>
                                         </div>
                                         <div className="pl-6 md:pl-8">
-                                            <span className={T.var}>degree</span><span className={T.bracket}>:</span> <span className={T.str}>"{edu.degree}"</span><span className={T.bracket}>,</span>
+                                            <span className={T.var}>degree</span><span className={T.bracket}>:</span> <span className={T.str}>&quot;{edu.degree}&quot;</span><span className={T.bracket}>,</span>
                                         </div>
                                         <div className="pl-6 md:pl-8">
-                                            <span className={T.var}>duration</span><span className={T.bracket}>:</span> <span className={T.str}>"{edu.duration}"</span><span className={T.bracket}>,</span>
+                                            <span className={T.var}>duration</span><span className={T.bracket}>:</span> <span className={T.str}>&quot;{edu.duration}&quot;</span><span className={T.bracket}>,</span>
                                         </div>
                                         <div className={T.bracket}>{"}"}{i < data.education.length - 1 ? "," : ""}</div>
                                     </div>
@@ -191,22 +192,22 @@ export default function SyntaxHighlighterTemplate({ data }: { data: any }) {
                                 <div className="whitespace-nowrap">
                                     <span className={T.keyword}>const</span> <span className={T.const}>experience</span><span className={T.bracket}>:</span> <span className={T.type}>Job[]</span> <span className={T.bracket}>= [</span>
                                 </div>
-                                {data.experience.map((job: any, i: number) => (
+                                {data.experience.map((job, i: number) => (
                                     <div key={i} className="pl-6 md:pl-8 mb-4">
                                         <div className={T.bracket}>{"{"}</div>
                                         <div className="pl-6 md:pl-8 whitespace-nowrap">
-                                            <span className={T.var}>company</span><span className={T.bracket}>:</span> <span className={T.str}>"{job.company}"</span><span className={T.bracket}>,</span>
+                                            <span className={T.var}>company</span><span className={T.bracket}>:</span> <span className={T.str}>&quot;{job.company}&quot;</span><span className={T.bracket}>,</span>
                                         </div>
                                         <div className="pl-6 md:pl-8 whitespace-nowrap">
-                                            <span className={T.var}>role</span><span className={T.bracket}>:</span> <span className={T.str}>"{job.role}"</span><span className={T.bracket}>,</span>
+                                            <span className={T.var}>role</span><span className={T.bracket}>:</span> <span className={T.str}>&quot;{job.role}&quot;</span><span className={T.bracket}>,</span>
                                         </div>
                                         <div className="pl-6 md:pl-8 whitespace-nowrap">
-                                            <span className={T.var}>duration</span><span className={T.bracket}>:</span> <span className={T.str}>"{job.duration}"</span><span className={T.bracket}>,</span>
+                                            <span className={T.var}>duration</span><span className={T.bracket}>:</span> <span className={T.str}>&quot;{job.duration}&quot;</span><span className={T.bracket}>,</span>
                                         </div>
                                         {job.description && (
                                             <div className="pl-6 md:pl-8 flex">
                                                 <span className={`${T.var} mr-2`}>desc<span className={T.bracket}>:</span></span> 
-                                                <span className={`${T.str} opacity-80 whitespace-pre-wrap max-w-2xl`}>"{job.description}"</span><span className={T.bracket}>,</span>
+                                                <span className={`${T.str} opacity-80 whitespace-pre-wrap max-w-2xl`}>&quot;{job.description}&quot;</span><span className={T.bracket}>,</span>
                                             </div>
                                         )}
                                         <div className={T.bracket}>{"}"}{i < data.experience.length - 1 ? "," : ""}</div>
@@ -224,23 +225,23 @@ export default function SyntaxHighlighterTemplate({ data }: { data: any }) {
                                 <div className="whitespace-nowrap">
                                     <span className={T.keyword}>const</span> <span className={T.const}>projects</span><span className={T.bracket}>:</span> <span className={T.type}>Project[]</span> <span className={T.bracket}>= [</span>
                                 </div>
-                                {data.projects.map((project: any, i: number) => (
+                                {data.projects.map((project, i: number) => (
                                     <div key={i} className="pl-6 md:pl-8 mb-4">
                                         <div className={T.bracket}>{"{"}</div>
                                         <div className="pl-6 md:pl-8 whitespace-nowrap">
-                                            <span className={T.var}>title</span><span className={T.bracket}>:</span> <span className={T.str}>"{project.title}"</span><span className={T.bracket}>,</span>
+                                            <span className={T.var}>title</span><span className={T.bracket}>:</span> <span className={T.str}>&quot;{project.title}&quot;</span><span className={T.bracket}>,</span>
                                         </div>
                                         {project.desc && (
                                             <div className="pl-6 md:pl-8 flex">
                                                 <span className={`${T.var} mr-2`}>desc<span className={T.bracket}>:</span></span> 
-                                                <span className={`${T.str} opacity-80 whitespace-pre-wrap max-w-2xl`}>"{project.desc}"</span><span className={T.bracket}>,</span>
+                                                <span className={`${T.str} opacity-80 whitespace-pre-wrap max-w-2xl`}>&quot;{project.desc}&quot;</span><span className={T.bracket}>,</span>
                                             </div>
                                         )}
                                         {Array.isArray(project.tech) && project.tech.length > 0 && (
                                             <div className="pl-6 md:pl-8 whitespace-nowrap flex flex-wrap gap-x-2">
                                                 <span className={T.var}>stack</span><span className={T.bracket}>:</span> <span className={T.bracket}>[</span>
                                                 {project.tech.map((t: string, j: number) => (
-                                                    <span key={j} className={T.str}>"{t}"{j < project.tech.length - 1 ? <span className={T.bracket}>, </span> : ""}</span>
+                                                    <span key={j} className={T.str}>&quot;{t}&quot;{j < project.tech.length - 1 ? <span className={T.bracket}>, </span> : ""}</span>
                                                 ))}<span className={T.bracket}>],</span>
                                             </div>
                                         )}
@@ -248,7 +249,7 @@ export default function SyntaxHighlighterTemplate({ data }: { data: any }) {
                                             <div className="pl-6 md:pl-8 whitespace-nowrap flex items-center gap-2">
                                                 <span className={T.var}>demo</span><span className={T.bracket}>:</span> 
                                                 <a href={formatUrl(project.link)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-[#CE9178] hover:underline">
-                                                    <ExternalLink className="w-3 h-3 md:w-4 md:h-4 text-[#D4D4D4]" /> "{project.link}"
+                                                    <ExternalLink className="w-3 h-3 md:w-4 md:h-4 text-[#D4D4D4]" /> &quot;{project.link}&quot;
                                                 </a><span className={T.bracket}>,</span>
                                             </div>
                                         )}
@@ -256,7 +257,7 @@ export default function SyntaxHighlighterTemplate({ data }: { data: any }) {
                                             <div className="pl-6 md:pl-8 whitespace-nowrap flex items-center gap-2">
                                                 <span className={T.var}>repo</span><span className={T.bracket}>:</span> 
                                                 <a href={formatUrl(project.github)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-[#CE9178] hover:underline">
-                                                    <Github className="w-3 h-3 md:w-4 md:h-4 text-[#D4D4D4]" /> "source_code"
+                                                    <Github className="w-3 h-3 md:w-4 md:h-4 text-[#D4D4D4]" /> &quot;source_code&quot;
                                                 </a><span className={T.bracket}>,</span>
                                             </div>
                                         )}

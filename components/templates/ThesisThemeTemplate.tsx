@@ -1,4 +1,5 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import React from "react";
 import { motion, Variants } from "framer-motion";
@@ -6,7 +7,7 @@ import { Github, Linkedin, Download, BookMarked, Code, ExternalLink, GraduationC
 import { formatUrl } from "@/lib/utils";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function ThesisThemeTemplate({ data }: { data: any }) {
+export default function ThesisThemeTemplate({ data }: { data: PortfolioData }) {
     const fadeUp: Variants = {
         hidden: { opacity: 0, y: 15 },
         show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } }
@@ -45,7 +46,7 @@ export default function ThesisThemeTemplate({ data }: { data: any }) {
                         
                         <div className="pt-4 flex flex-col gap-4 border-t border-[#eee] dark:border-[#333]">
                             {(data?.socials?.resume || data?.resumeUrl) && (
-                                <a href={formatUrl(data.socials?.resume || data.resumeUrl)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 hover:text-black dark:hover:text-white transition-colors">
+                                <a href={formatUrl(data.socials?.resume || data.resumeUrl || "")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 hover:text-black dark:hover:text-white transition-colors">
                                     <Download className="w-4 h-4" /> Curriculum Vitae [PDF]
                                 </a>
                             )}
@@ -101,7 +102,7 @@ export default function ThesisThemeTemplate({ data }: { data: any }) {
                                 <Code className="w-6 h-6 text-[#888]" /> 1. Implementations
                             </h2>
                             <div className="space-y-16">
-                                {data.projects.map((project: any, i: number) => (
+                                {data.projects.map((project, i: number) => (
                                     <div key={i} className="group">
                                         <div className="flex flex-col md:flex-row md:items-baseline justify-between mb-4 gap-2">
                                             <h3 className="text-2xl font-medium text-[#2c2c2c] dark:text-white">1.{i + 1} {project.title}</h3>
@@ -129,7 +130,7 @@ export default function ThesisThemeTemplate({ data }: { data: any }) {
                                 <Briefcase className="w-6 h-6 text-[#888]" /> 2. Professional Background
                             </h2>
                             <div className="space-y-12">
-                                {data.experience.map((exp: any, i: number) => (
+                                {data.experience.map((exp, i: number) => (
                                     <div key={i} className="relative pl-6 md:pl-8 border-l border-[#ccc] dark:border-[#444]">
                                         <div className="absolute w-2 h-2 bg-[#2c2c2c] dark:bg-[#e0e0e0] rounded-full -left-[4.5px] top-2"></div>
                                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-2">
@@ -151,7 +152,7 @@ export default function ThesisThemeTemplate({ data }: { data: any }) {
                                 <GraduationCap className="w-6 h-6 text-[#888]" /> 3. Academic Credentials
                             </h2>
                             <div className="space-y-10">
-                                {data.education.map((edu: any, i: number) => (
+                                {data.education.map((edu, i: number) => (
                                     <div key={i} className="flex flex-col md:flex-row gap-6 md:gap-12 items-start">
                                         <div className="w-full md:w-1/3 shrink-0">
                                             <p className="font-sans text-sm font-bold uppercase tracking-widest text-[#888]">{edu.duration}</p>

@@ -1,4 +1,5 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Github, ExternalLink, Download, Mail } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
@@ -31,7 +32,7 @@ const TiltCard = ({ children, className }: { children: React.ReactNode; classNam
     );
 };
 
-export default function FrontendPlayTemplate({ data }: { data: any }) {
+export default function FrontendPlayTemplate({ data }: { data: PortfolioData }) {
     const [hoveredSkill, setHoveredSkill] = useState<number | null>(null);
 
     return (
@@ -43,7 +44,7 @@ export default function FrontendPlayTemplate({ data }: { data: any }) {
                 <div className="flex items-center gap-3">
                     {data?.socials?.github && <motion.a whileHover={{ scale: 1.1, rotate: 5 }} href={data.socials.github} target="_blank" rel="noreferrer" className="text-gray-400 hover:text-gray-900"><Github className="w-5 h-5" /></motion.a>}
                     {data?.socials?.leetcode && <motion.a whileHover={{ scale: 1.1, rotate: -5 }} href={data.socials.leetcode} target="_blank" rel="noreferrer" className="text-yellow-500"><LeetCodeIcon className="w-5 h-5" /></motion.a>}
-                    {(data?.socials?.resume || data?.resumeUrl) && <motion.a whileHover={{ scale: 1.05 }} href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="text-xs bg-gradient-to-r from-violet-600 to-blue-500 text-white px-4 py-2 rounded-full font-bold shadow-md hover:shadow-violet-200 flex items-center gap-1"><Download className="w-3 h-3" /> Resume</motion.a>}
+                    {(data?.socials?.resume || data?.resumeUrl) && <motion.a whileHover={{ scale: 1.05 }} href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="text-xs bg-gradient-to-r from-violet-600 to-blue-500 text-white px-4 py-2 rounded-full font-bold shadow-md hover:shadow-violet-200 flex items-center gap-1"><Download className="w-3 h-3" /> Resume</motion.a>}
                 </div>
             </motion.nav>
 
@@ -87,7 +88,7 @@ export default function FrontendPlayTemplate({ data }: { data: any }) {
                     <div className="mb-14">
                         <p className="text-center text-xs font-bold uppercase tracking-widest text-gray-400 mb-6">Projects</p>
                         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                            {data.projects.map((p: any, i: number) => (
+                            {data.projects.map((p, i: number) => (
                                 <TiltCard key={i} className="bg-white rounded-2xl p-5 shadow-md hover:shadow-2xl transition-shadow border border-gray-100 group">
                                     <div className="flex items-start justify-between gap-2 mb-3">
                                         <div className="w-10 h-10 rounded-xl flex items-center justify-center text-white font-black text-lg flex-shrink-0"
@@ -115,7 +116,7 @@ export default function FrontendPlayTemplate({ data }: { data: any }) {
                     <div className="mb-14">
                         <p className="text-center text-xs font-bold uppercase tracking-widest text-gray-400 mb-6">Experience</p>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            {data.experience.map((j: any, i: number) => (
+                            {data.experience.map((j, i: number) => (
                                 <motion.div key={i} whileHover={{ y: -4, boxShadow: "0 16px 40px rgba(0,0,0,0.1)" }}
                                     className="will-change-transform bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
                                     <div className="flex justify-between items-baseline gap-2 mb-1">
@@ -135,7 +136,7 @@ export default function FrontendPlayTemplate({ data }: { data: any }) {
                     <div>
                         <p className="text-center text-xs font-bold uppercase tracking-widest text-gray-400 mb-6">Education</p>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            {data.education.map((e: any, i: number) => (
+                            {data.education.map((e, i: number) => (
                                 <motion.div key={i} whileHover={{ y: -2 }} className="will-change-transform bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
                                     <p className="font-black text-gray-900">{e.school}</p>
                                     <p className="text-sm text-gray-400 mt-0.5">{e.degree} · {e.duration}</p>

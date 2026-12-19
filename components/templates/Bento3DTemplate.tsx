@@ -1,15 +1,16 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
+import { useMounted } from "@/lib/hooks/useMounted";
 
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { Github, ExternalLink, Cpu, Globe, ArrowUpRight, Mail, User, Briefcase, GraduationCap, X, Plus } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function Bento3DTemplate({ data }: { data: any }) {
-  const [mounted, setMounted] = useState(false);
+export default function Bento3DTemplate({ data }: { data: PortfolioData }) {
+  const mounted = useMounted();
   const [expandedSection, setExpandedSection] = useState<string | null>(null);
 
-  useEffect(() => setMounted(true), []);
 
   // 3D Tilt Logic
   const x = useMotionValue(0);
@@ -92,7 +93,7 @@ export default function Bento3DTemplate({ data }: { data: any }) {
                   <p className="text-zinc-500 text-sm">Click to expand gallery (0{projects.length})</p>
                </div>
                <div className="mt-auto p-8 pt-0 grid grid-cols-1 gap-3">
-                  {projects.slice(0, 2).map((p: any, i: number) => (
+                  {projects.slice(0, 2).map((p, i: number) => (
                     <div key={i} className="bg-zinc-800/50 p-4 rounded-2xl border border-zinc-700/50 flex justify-between items-center group/item">
                        <div>
                           <p className="font-bold text-sm">{p.title}</p>
@@ -118,7 +119,7 @@ export default function Bento3DTemplate({ data }: { data: any }) {
                   <h3 className="text-xl font-bold mb-1">Experience</h3>
                   <p className="text-xs text-zinc-500 font-bold uppercase tracking-widest mb-6">Career Timeline</p>
                   <div className="space-y-4">
-                     {data.experience.slice(0, 2).map((exp: any, i: number) => (
+                     {data.experience.slice(0, 2).map((exp, i: number) => (
                         <div key={i} className="border-l border-zinc-800 pl-4 py-1">
                            <p className="text-xs font-bold text-white">{exp.role}</p>
                            <p className="text-[10px] text-zinc-500">{exp.company}</p>
@@ -175,7 +176,7 @@ export default function Bento3DTemplate({ data }: { data: any }) {
               </div>
               
               <div className="p-8 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-6">
-                {expandedSection === "projects" && data.projects.map((p: any, i: number) => (
+                {expandedSection === "projects" && data.projects.map((p, i: number) => (
                   <div key={i} className="bg-zinc-800/50 p-8 rounded-3xl border border-zinc-700/30 group hover:border-indigo-500 transition-colors">
                     <div className="flex justify-between mb-4">
                       <span className="text-[10px] font-black text-indigo-400">PROJECT 0{i+1}</span>
@@ -194,7 +195,7 @@ export default function Bento3DTemplate({ data }: { data: any }) {
                   </div>
                 ))}
 
-                {expandedSection === "experience" && data.experience.map((exp: any, i: number) => (
+                {expandedSection === "experience" && data.experience.map((exp, i: number) => (
                   <div key={i} className="border-l-2 border-indigo-500 pl-8 py-4 bg-zinc-800/20 rounded-r-3xl pr-8">
                     <span className="text-xs font-mono text-zinc-500 mb-2 block">{exp.duration}</span>
                     <h4 className="text-2xl font-bold mb-1">{exp.role}</h4>
@@ -212,7 +213,7 @@ export default function Bento3DTemplate({ data }: { data: any }) {
 }
 
 // Sub-components for cleaner code
-const BentoCard = ({ children, className, onClick }: any) => (
+const BentoCard = ({ children, className, onClick }: { className?: string; children: React.ReactNode; onClick?: () => void }) => (
   <motion.div 
     whileHover={{ y: -5 }}
     onClick={onClick}
@@ -222,7 +223,7 @@ const BentoCard = ({ children, className, onClick }: any) => (
   </motion.div>
 );
 
-const SocialIcon = ({ href, icon }: any) => (
+const SocialIcon = ({ href, icon }: { href: string; icon: React.ReactNode }) => (
   <a href={href} target="_blank" rel="noreferrer" className="p-3 bg-zinc-800 rounded-full hover:bg-white hover:text-black transition-all">
     {icon}
   </a>

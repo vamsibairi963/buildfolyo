@@ -1,17 +1,14 @@
-// @ts-nocheck
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
+import { useMounted } from "@/lib/hooks/useMounted";
 
-import { useState, useEffect } from "react";
 import { Terminal as TerminalIcon, Github, Linkedin, ExternalLink, ChevronRight } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 import { Terminal, TypingAnimation, AnimatedSpan } from "@/components/magicui/terminal";
 
-export default function TerminalTemplate({ data }: { data: any }) {
-  const [mounted, setMounted] = useState(false);
+export default function TerminalTemplate({ data }: { data: PortfolioData }) {
+  const mounted = useMounted();
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   if (!data) return null;
 
@@ -55,7 +52,7 @@ export default function TerminalTemplate({ data }: { data: any }) {
       {/* ================= PAGE 1: HERO ================= */}
       <section id="boot" className="scroll-mt-24 min-h-screen w-full flex flex-col justify-center px-6 lg:px-12 relative z-10 pt-20 pb-10">
         <Terminal className="shadow-none md:shadow-[0_0_50px_rgba(34,197,94,0.1)]">
-            <TypingAnimation>&gt; ./initialize_portfolio.sh --user="{data.name}"</TypingAnimation>
+            <TypingAnimation>&gt; ./initialize_portfolio.sh --user=&quot;{data.name}&quot;</TypingAnimation>
             <AnimatedSpan className="text-green-400"><span className="text-green-600">[*]</span> Loading system profile...</AnimatedSpan>
             <AnimatedSpan className="text-blue-400 mt-4"><span className="bg-blue-500/20 px-2 py-0.5">ℹ ACCESS GRANTED</span></AnimatedSpan>
             
@@ -88,7 +85,7 @@ export default function TerminalTemplate({ data }: { data: any }) {
                     <span className="text-zinc-500">root@folyo:~#</span> cat /var/log/experience
                 </div>
                 <div className="space-y-12 border-l border-green-900/40 pl-6 ml-2">
-                    {data.experience.map((exp: any, i: number) => (
+                    {data.experience.map((exp, i: number) => (
                         <div key={i} className="relative">
                             <div className="absolute -left-[31px] top-1.5 w-4 h-4 rounded-full bg-black border-2 border-green-500 shadow-[0_0_10px_rgba(34,197,94,0.5)]" />
                             <div className="flex flex-col gap-1">
@@ -111,7 +108,7 @@ export default function TerminalTemplate({ data }: { data: any }) {
                     <span className="text-zinc-500">root@folyo:~#</span> ls -la /projects
                 </div>
                 <div className="flex flex-col border border-green-900/30 bg-[#020202] rounded-lg p-6 space-y-8">
-                    {data.projects.map((project: any, i: number) => (
+                    {data.projects.map((project, i: number) => (
                         <div key={i} className="group flex flex-col gap-4 border-b border-green-900/20 pb-8 last:border-0 last:pb-0">
                             <div className="flex justify-between items-start">
                                 <h4 className="text-2xl font-bold text-green-400 flex items-center gap-2">
@@ -144,7 +141,7 @@ export default function TerminalTemplate({ data }: { data: any }) {
                     <span className="text-zinc-500">root@folyo:~#</span> cat education.log
                 </div>
                 <div className="border border-green-900/30 bg-[#020202] rounded-lg p-6 font-mono space-y-6">
-                    {data.education.map((edu: any, i: number) => (
+                    {data.education.map((edu, i: number) => (
                         <div key={i} className="flex gap-4">
                             <span className="text-green-800">[OK]</span>
                             <div>
@@ -168,10 +165,10 @@ export default function TerminalTemplate({ data }: { data: any }) {
                 </div>
                 <div className="border border-green-900/30 bg-[#020202] rounded-lg p-6 sm:p-10 font-mono text-sm sm:text-base leading-loose overflow-x-auto scrollbar-none">
                     <span className="text-zinc-500">{`{`}</span><br/>
-                    <span className="ml-4 text-zinc-300">"capabilities"</span><span className="text-zinc-500">: [</span><br/>
+                    <span className="ml-4 text-zinc-300">&quot;capabilities&quot;</span><span className="text-zinc-500">: [</span><br/>
                     {data.skills.map((skill: string, i: number) => (
                         <span key={i} className="ml-8 text-green-400">
-                            "{skill}"{i < data.skills.length - 1 ? <span className="text-zinc-500">,</span> : ""}<br/>
+                            &quot;{skill}&quot;{i < data.skills.length - 1 ? <span className="text-zinc-500">,</span> : ""}<br/>
                         </span>
                     ))}
                     <span className="ml-4 text-zinc-500">{`]`}</span><br/>

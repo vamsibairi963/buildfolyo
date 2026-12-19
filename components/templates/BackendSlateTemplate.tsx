@@ -1,6 +1,7 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 import { motion } from "framer-motion";
-import { Github, ExternalLink, Download, Mail, Terminal, Server, Database } from "lucide-react";
+import { Github, ExternalLink, Download, Terminal, Server, Database } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
 const Row = ({ label, value }: { label: string; value: React.ReactNode }) => (
@@ -10,7 +11,7 @@ const Row = ({ label, value }: { label: string; value: React.ReactNode }) => (
     </div>
 );
 
-export default function BackendSlateTemplate({ data }: { data: any }) {
+export default function BackendSlateTemplate({ data }: { data: PortfolioData }) {
     return (
         <div className="min-h-screen bg-[#0A0C10] text-slate-200 font-mono">
             {/* Top bar */}
@@ -23,7 +24,7 @@ export default function BackendSlateTemplate({ data }: { data: any }) {
                 <div className="flex items-center gap-3">
                     {data?.socials?.github && <a href={data.socials.github} target="_blank" rel="noreferrer" className="text-slate-500 hover:text-slate-200 transition-colors"><Github className="w-4 h-4" /></a>}
                     {data?.socials?.leetcode && <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="text-yellow-600/60 hover:text-yellow-400 transition-colors"><LeetCodeIcon className="w-4 h-4" /></a>}
-                    {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="text-xs border border-slate-700 px-3 py-1 hover:bg-slate-800 transition-colors flex items-center gap-1.5"><Download className="w-3 h-3" /> cv.pdf</a>}
+                    {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="text-xs border border-slate-700 px-3 py-1 hover:bg-slate-800 transition-colors flex items-center gap-1.5"><Download className="w-3 h-3" /> cv.pdf</a>}
                 </div>
             </div>
 
@@ -39,9 +40,9 @@ export default function BackendSlateTemplate({ data }: { data: any }) {
                             <span className="text-slate-600 text-xs">profile.json</span>
                         </div>
                         <div className="p-4">
-                            <Row label="name" value={<span className="text-green-400">"{data?.name || "Dev"}"</span>} />
-                            <Row label="role" value={<span className="text-blue-400">"{data?.role || "Backend Engineer"}"</span>} />
-                            {data?.location && <Row label="location" value={<span className="text-slate-300">"{data.location}"</span>} />}
+                            <Row label="name" value={<span className="text-green-400">&quot;{data?.name || "Dev"}&quot;</span>} />
+                            <Row label="role" value={<span className="text-blue-400">&quot;{data?.role || "Backend Engineer"}&quot;</span>} />
+                            {data?.location && <Row label="location" value={<span className="text-slate-300">&quot;{data.location}&quot;</span>} />}
                             {data?.email && <Row label="email" value={<a href={`mailto:${data.email}`} className="text-cyan-400 hover:underline">{data.email}</a>} />}
                             {data?.bio && <Row label="bio" value={<span className="text-slate-400 text-xs leading-relaxed">{data.bio}</span>} />}
                         </div>
@@ -70,7 +71,7 @@ export default function BackendSlateTemplate({ data }: { data: any }) {
                     <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="mb-10">
                         <div className="flex items-center gap-2 text-slate-600 text-xs mb-4"><Terminal className="w-3 h-3" /><span>$ history | grep work</span></div>
                         <div className="border border-slate-800 rounded bg-[#0D1117] divide-y divide-slate-800">
-                            {data.experience.map((j: any, i: number) => (
+                            {data.experience.map((j, i: number) => (
                                 <div key={i} className="p-4 hover:bg-slate-800/30 transition-colors">
                                     <div className="flex flex-wrap items-baseline justify-between gap-2 mb-1">
                                         <span className="text-green-400 font-bold text-sm">{j.role}</span>
@@ -88,7 +89,7 @@ export default function BackendSlateTemplate({ data }: { data: any }) {
                 {data?.education?.length > 0 && (
                     <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="mb-10">
                         <div className="flex items-center gap-2 text-slate-600 text-xs mb-4"><Terminal className="w-3 h-3" /><span>$ cat education.log</span></div>
-                        {data.education.map((e: any, i: number) => (
+                        {data.education.map((e, i: number) => (
                             <div key={i} className="border border-slate-800 rounded p-4 mb-2 bg-[#0D1117] hover:border-slate-700 transition-colors">
                                 <p className="text-slate-200 font-bold text-sm">{e.school}</p>
                                 <p className="text-slate-400 text-xs mt-0.5">{e.degree} <span className="text-slate-600">({e.duration})</span></p>
@@ -102,7 +103,7 @@ export default function BackendSlateTemplate({ data }: { data: any }) {
                     <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}>
                         <div className="flex items-center gap-2 text-slate-600 text-xs mb-4"><Terminal className="w-3 h-3" /><span>$ ls -la ./projects/</span></div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            {data.projects.map((p: any, i: number) => (
+                            {data.projects.map((p, i: number) => (
                                 <motion.div key={i} whileHover={{ borderColor: "#475569" }} className="will-change-transform border border-slate-800 rounded p-4 bg-[#0D1117] transition-colors group">
                                     <div className="flex items-start justify-between gap-2 mb-2">
                                         <span className="text-cyan-400 font-bold text-sm">{p.title}/</span>

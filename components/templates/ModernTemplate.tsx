@@ -1,5 +1,6 @@
-// @ts-nocheck
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
+import { useMounted } from "@/lib/hooks/useMounted";
 
 /**
  * ModernTemplate — "Minimalist Developer"
@@ -13,7 +14,6 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import {
   ArrowUpRight, Github, Linkedin, Twitter, Mail,
@@ -28,15 +28,14 @@ const safeUrl = (url: string) => {
 };
 
 // fade-in used on every direct child that needs an entrance animation
-const fadeIn = {
+const fadeIn: import("framer-motion").Variants = {
   hidden: { opacity: 0, y: 16 },
   show:   { opacity: 1,  y: 0,  transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
 };
 
 // ─── Component ────────────────────────────────────────────────────────────────
-export default function ModernTemplate({ data }: { data: any }) {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => { setMounted(true); }, []);
+export default function ModernTemplate({ data }: { data: PortfolioData }) {
+  const mounted = useMounted();
   
   if (!mounted || !data) return (
     <div className="min-h-screen bg-[#080808]" />
@@ -190,7 +189,7 @@ export default function ModernTemplate({ data }: { data: any }) {
               variants={{ show: { transition: { staggerChildren: 0.08 } } }}
               className="mt-10 space-y-4"
             >
-              {data.projects.map((project: any, i: number) => (
+              {data.projects.map((project, i: number) => (
                 <motion.div
                   /* BUG FIX 1: Changed ?? to || to prevent duplicate empty string keys */
                   key={project.id || `proj-${i}`}
@@ -259,7 +258,7 @@ export default function ModernTemplate({ data }: { data: any }) {
               variants={{ show: { transition: { staggerChildren: 0.08 } } }}
               className="mt-10 space-y-0"
             >
-              {data.experience.map((job: any, i: number) => (
+              {data.experience.map((job, i: number) => (
                 <motion.div
                   key={job.id || `exp-${i}`}
                   initial="hidden"
@@ -308,7 +307,7 @@ export default function ModernTemplate({ data }: { data: any }) {
               variants={{ show: { transition: { staggerChildren: 0.08 } } }}
               className="mt-10 grid gap-4 sm:grid-cols-2"
             >
-              {data.education.map((edu: any, i: number) => (
+              {data.education.map((edu, i: number) => (
                 <motion.div
                   key={edu.id || `edu-${i}`}
                   initial="hidden"
@@ -380,7 +379,7 @@ export default function ModernTemplate({ data }: { data: any }) {
             <div>
               <div className="flex items-center gap-2 mb-4">
                 <Zap size={16} className="text-violet-400" />
-                <span className="text-xs font-bold uppercase tracking-widest text-zinc-500">Let's work together</span>
+                <span className="text-xs font-bold uppercase tracking-widest text-zinc-500">Let&apos;s work together</span>
               </div>
               <h2 className="text-4xl md:text-5xl font-semibold tracking-tighter">
                 Build something<br />
@@ -446,7 +445,7 @@ export default function ModernTemplate({ data }: { data: any }) {
 function SectionLabel({ index, label }: { index: string; label: string }) {
   return (
     <div className="flex items-center gap-4">
-      <span className="text-[10px] font-black text-zinc-700 font-mono tracking-widest">{index} //</span>
+      <span className="text-[10px] font-black text-zinc-700 font-mono tracking-widest">{index} {"//"}</span>
       <h2 className="text-xs font-black uppercase tracking-[0.25em] text-zinc-500">{label}</h2>
       <div className="flex-1 h-px bg-white/[0.05]" />
     </div>

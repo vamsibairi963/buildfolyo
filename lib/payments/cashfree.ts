@@ -1,197 +1,82 @@
-import { Cashfree, CFEnvironment } from "cashfree-pg";
-
+import { Cashfree, CFEnvironment, type OrderEntity } from "cashfree-pg";
 import { connectToDatabase } from "@/lib/db";
 import User from "@/lib/models/User";
+import { PORTFOLIO_TEMPLATES } from "@/lib/config/templates";
+import { activePlan } from "@/lib/access";
+import { cashfreeMode } from "./mode";
 
-export type CashfreeCheckoutPlan = "pro" | "developer";
-export type PaidPlan = "PRO" | "DEVELOPER";
-
-type CashfreeOrderLike = {
-  orderId: string;
-  orderStatus?: string | null;
-  orderAmount?: number | null;
-  planTag?: string | null;
-  customerId?: string | null;
-  customerEmail?: string | null;
-  paidAt?: Date | string | null;
-};
-
-const PLAN_CONFIG: Record<CashfreeCheckoutPlan, { amount: number; plan: PaidPlan }> = {
+const plans = {
   pro: { amount: 39, plan: "PRO" },
   developer: { amount: 399, plan: "DEVELOPER" },
-};
+} as const;
 
-// Single template purchase price (₹19 one-time)
 export const TEMPLATE_UNIT_PRICE = 19;
-
-export const cashfreeEnvironment = CFEnvironment.PRODUCTION;
-
 export const cashfree = new Cashfree(
-  cashfreeEnvironment,
+  cashfreeMode === "sandbox" ? CFEnvironment.SANDBOX : CFEnvironment.PRODUCTION,
   process.env.CASHFREE_APP_ID!,
   process.env.CASHFREE_SECRET_KEY!
 );
 
-export function getCashfreePlanConfig(plan: string | null | undefined) {
-  if (!plan) return null;
-
-  const normalizedPlan = plan.toLowerCase() as CashfreeCheckoutPlan;
-  return PLAN_CONFIG[normalizedPlan] || null;
+export function getCashfreePlanConfig(plan: unknown) {
+  const key = typeof plan === "string" ? plan.toLowerCase() : "";
+  return key === "pro" || key === "developer" ? plans[key] : null;
 }
 
-export function resolvePaidPlan({
-  planTag,
-  orderAmount,
-}: {
-  planTag?: string | null;
-  orderAmount?: number | null;
-}): PaidPlan | null {
-  const taggedPlan = getCashfreePlanConfig(planTag);
-  if (taggedPlan) return taggedPlan.plan;
-
-  if (orderAmount === PLAN_CONFIG.pro.amount) return PLAN_CONFIG.pro.plan;
-  if (orderAmount === PLAN_CONFIG.developer.amount) return PLAN_CONFIG.developer.plan;
-
-  return null;
-}
-
-export function isCashfreeOrderPaid(orderStatus?: string | null) {
-  return orderStatus === "PAID";
-}
-
-function addOneYear(date: Date) {
-  const nextDate = new Date(date);
-  nextDate.setFullYear(nextDate.getFullYear() + 1);
-  return nextDate;
-}
-
-function getNextExpiryDate(existingExpiry: Date | undefined, paidAt: Date) {
-  if (existingExpiry && existingExpiry > paidAt) {
-    return addOneYear(existingExpiry);
+// Both callbacks and browser verification use the order fetched from Cashfree.
+export async function syncCashfreePayment(order: OrderEntity, paidAt = new Date()) {
+  const { order_id: orderId, order_tags: tags, order_amount: amount } = order;
+  const clerkId = order.customer_details?.customer_id;
+  if (!orderId || !clerkId || order.order_status !== "PAID" || order.order_currency !== "INR") {
+    throw new Error("Invalid payment details");
   }
 
-  return addOneYear(paidAt);
-}
-
-function getFinalPlan(currentPlan: string | undefined, purchasedPlan: PaidPlan): PaidPlan {
-  if (currentPlan === "DEVELOPER") return "DEVELOPER";
-  if (purchasedPlan === "DEVELOPER") return "DEVELOPER";
-  return "PRO";
-}
-
-async function findOrCreateCashfreeUser({
-  customerId,
-  customerEmail,
-}: {
-  customerId?: string | null;
-  customerEmail?: string | null;
-}) {
-  let user = customerId ? await User.findOne({ clerkId: customerId }) : null;
-
-  if (!user && customerEmail) {
-    user = await User.findOne({ email: customerEmail });
-  }
-
-  if (!user && customerId && customerEmail) {
-    user = await User.create({
-      clerkId: customerId,
-      email: customerEmail,
-      name: "New Developer",
+  if (tags?.type === "template") {
+    const template = PORTFOLIO_TEMPLATES.find(t => t.id === tags.templateId);
+    if (!template || amount !== TEMPLATE_UNIT_PRICE || !orderId.startsWith("tpl_")) {
+      throw new Error("Invalid template payment");
+    }
+    await connectToDatabase();
+    const result = await User.updateOne({ clerkId }, {
+      $addToSet: { purchasedTemplates: template.id, processedCashfreeOrderIds: orderId },
     });
+    if (!result.matchedCount) throw new Error("Payment account missing");
+    return { template, alreadyProcessed: result.modifiedCount === 0 };
   }
 
-  return user;
-}
-
-export async function syncCashfreePayment(order: CashfreeOrderLike) {
-  if (!order.orderId) {
-    return { ok: false as const, reason: "missing_order_id" as const };
+  // Older plan orders may have no tags.
+  const plan = tags?.plan ? getCashfreePlanConfig(tags.plan)
+    : Object.values(plans).find(item => item.amount === amount);
+  if (!orderId.startsWith("order_") || !plan || amount !== plan.amount || tags?.templateId) {
+    throw new Error("Invalid subscription payment");
   }
-
-  if (!isCashfreeOrderPaid(order.orderStatus)) {
-    return {
-      ok: false as const,
-      reason: "order_not_paid" as const,
-      orderStatus: order.orderStatus || null,
-    };
-  }
-
-  const purchasedPlan = resolvePaidPlan({
-    planTag: order.planTag,
-    orderAmount: order.orderAmount,
-  });
-
-  if (!purchasedPlan) {
-    return {
-      ok: false as const,
-      reason: "unknown_plan" as const,
-      orderAmount: order.orderAmount ?? null,
-      planTag: order.planTag ?? null,
-    };
-  }
-
   await connectToDatabase();
-
-  const user = await findOrCreateCashfreeUser({
-    customerId: order.customerId,
-    customerEmail: order.customerEmail,
-  });
-
-  if (!user) {
-    return {
-      ok: false as const,
-      reason: "user_not_found" as const,
-      customerId: order.customerId ?? null,
-      customerEmail: order.customerEmail ?? null,
-    };
+  // Compare the last order on write so concurrent renewals stack exactly once.
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const user = await User.findOne({ clerkId }).lean();
+    if (!user) throw new Error("Payment account missing");
+    const previous = user.subscriptionDetails;
+    if (user.processedCashfreeOrderIds?.includes(orderId) || previous?.orderId === orderId) {
+      return { alreadyProcessed: true, plan: activePlan(user), expiresAt: previous?.expiresAt };
+    }
+    // A delayed Pro confirmation must not replace an active Developer plan.
+    const finalPlan = activePlan(user) === "DEVELOPER" ? "DEVELOPER" : plan.plan;
+    const base = previous?.expiresAt > paidAt
+      ? previous.expiresAt : paidAt;
+    const expiresAt = new Date(base);
+    expiresAt.setUTCFullYear(expiresAt.getUTCFullYear() + 1);
+    const result = await User.updateOne({
+      clerkId,
+      processedCashfreeOrderIds: { $ne: orderId },
+      "subscriptionDetails.orderId": previous?.orderId ?? null,
+    }, {
+      $addToSet: { processedCashfreeOrderIds: orderId },
+      $set: {
+        plan: finalPlan,
+        isPro: true,
+        subscriptionDetails: { orderId, activatedAt: paidAt, expiresAt },
+      },
+    });
+    if (result.matchedCount) return { alreadyProcessed: false, plan: finalPlan, expiresAt };
   }
-
-  const processedOrderIds = new Set(
-    ((user.processedCashfreeOrderIds as string[] | undefined) || []).map(String)
-  );
-
-  if (processedOrderIds.has(order.orderId)) {
-    return {
-      ok: true as const,
-      alreadyProcessed: true as const,
-      plan: user.plan as PaidPlan | "FREE",
-      expiresAt: user.subscriptionDetails?.expiresAt || null,
-      userId: user.clerkId,
-    };
-  }
-
-  const paidAt =
-    order.paidAt instanceof Date
-      ? order.paidAt
-      : order.paidAt
-        ? new Date(order.paidAt)
-        : new Date();
-
-  const existingExpiry = user.subscriptionDetails?.expiresAt
-    ? new Date(user.subscriptionDetails.expiresAt)
-    : undefined;
-
-  const newExpiryDate = getNextExpiryDate(existingExpiry, paidAt);
-  const finalPlan = getFinalPlan(user.plan, purchasedPlan);
-
-  processedOrderIds.add(order.orderId);
-
-  user.isPro = true;
-  user.plan = finalPlan;
-  user.processedCashfreeOrderIds = Array.from(processedOrderIds);
-  user.subscriptionDetails = {
-    orderId: order.orderId,
-    activatedAt: paidAt,
-    expiresAt: newExpiryDate,
-  };
-
-  await user.save();
-
-  return {
-    ok: true as const,
-    alreadyProcessed: false as const,
-    plan: finalPlan,
-    expiresAt: newExpiryDate,
-    userId: user.clerkId,
-  };
+  throw new Error("Concurrent renewal, retry verification");
 }

@@ -75,43 +75,72 @@ export const TypingAnimation = ({
   as?: React.ElementType;
   _inView?: boolean;
 }) => {
-  const [displayedText, setDisplayedText] = useState("");
-  const [started, setStarted] = useState(false);
   const text = useMemo(() => getTextContent(children), [children]);
-
-  useEffect(() => {
-    setStarted(false);
-    setDisplayedText("");
-    if (!_inView) return;
-    const t = setTimeout(() => setStarted(true), delay);
-    return () => clearTimeout(t);
-  }, [delay, _inView, text]);
-
-  useEffect(() => {
-    if (!started || text.length === 0) return;
-
-    let i = 0;
-    const interval = setInterval(() => {
-      if (i < text.length) {
-        setDisplayedText((prev) => prev + text.charAt(i));
-        i++;
-      } else {
-        clearInterval(interval);
-      }
-    }, duration);
-
-    return () => clearInterval(interval);
-  }, [started, text, duration]);
-
   return (
-    <Component className={cn("", className)}>
-      {displayedText}
-      {started && displayedText.length < text.length && (
-        <span className="animate-pulse ml-0.5 inline-block w-2 h-4 bg-green-500 align-middle" />
-      )}
+    <Component className={className}>
+      {_inView && <TypedText key={text} text={text} delay={delay} duration={duration} />}
     </Component>
   );
 };
+
+function TypedText({ text, delay, duration }: { text: string; delay: number; duration: number }) {
+  const [length, setLength] = useState(-1);
+  useEffect(() => {
+    let interval: ReturnType<typeof setInterval>;
+    const timer = setTimeout(() => {
+      setLength(0);
+      let index = 0;
+      interval = setInterval(() => {
+        index++;
+        setLength(index);
+        if (index >= text.length) clearInterval(interval);
+      }, duration);
+    }, delay);
+    return () => {
+      clearTimeout(timer);
+      clearInterval(interval);
+    };
+  }, [delay, duration, text]);
+
+  return (
+    <>
+      {text.slice(0, Math.max(0, length))}
+      {length >= 0 && length < text.length && (
+        <span className="animate-pulse ml-0.5 inline-block w-2 h-4 bg-green-500 align-middle" />
+      )}
+    </>
+  );
+}
+
+function sequenceChildren(children: React.ReactNode, sequence: boolean, inView: boolean) {
+  let currentDelay = 0;
+
+  // This perfectly mimics the Magic UI "automatic sequencing"
+  return React.Children.map(children, (child) => {
+    // 1. Safety Check: If it's not a valid element (like just a string), return it as is
+    if (!React.isValidElement(child)) return child;
+
+    // 2. Cast to ReactElement to access props safely
+    const element = child as React.ReactElement<{ children?: React.ReactNode; delay?: number; duration?: number; _inView?: boolean }>;
+
+    const childDelay = element.props.delay || 0;
+    const injectedDelay = sequence ? currentDelay + childDelay : childDelay;
+
+    if (element.type === TypingAnimation) {
+      const textLength = getTextContent(element.props.children).length;
+      const duration = element.props.duration || 60;
+      if (sequence) currentDelay += (textLength * duration) + childDelay + 150; 
+    } else if (element.type === AnimatedSpan) {
+      if (sequence) currentDelay += 200 + childDelay; 
+    }
+
+    return React.cloneElement(element, {
+      delay: injectedDelay,
+      _inView: inView, 
+    });
+  });
+
+}
 
 export const Terminal = ({
   children,
@@ -137,32 +166,7 @@ export const Terminal = ({
     return () => observer.disconnect();
   }, [startOnView]);
 
-  let currentDelay = 0;
-
-  // This perfectly mimics the Magic UI "automatic sequencing"
-  const sequencedChildren = React.Children.map(children, (child) => {
-    // 1. Safety Check: If it's not a valid element (like just a string), return it as is
-    if (!React.isValidElement(child)) return child;
-
-    // 2. Cast to ReactElement to access props safely
-    const element = child as React.ReactElement<any>;
-
-    const childDelay = element.props.delay || 0;
-    const injectedDelay = sequence ? currentDelay + childDelay : childDelay;
-
-    if (element.type === TypingAnimation) {
-      const textLength = getTextContent(element.props.children).length;
-      const duration = element.props.duration || 60;
-      if (sequence) currentDelay += (textLength * duration) + childDelay + 150; 
-    } else if (element.type === AnimatedSpan) {
-      if (sequence) currentDelay += 200 + childDelay; 
-    }
-
-    return React.cloneElement(element, {
-      delay: injectedDelay,
-      _inView: inView, 
-    });
-  });
+  const sequencedChildren = sequenceChildren(children, sequence, inView);
 
   return (
     <div

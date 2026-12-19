@@ -1,4 +1,5 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { motion } from "framer-motion";
 import {
@@ -8,7 +9,7 @@ import {
 import { formatUrl } from "@/lib/utils";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function MinimalistProTemplate({ data }: any) {
+export default function MinimalistProTemplate({ data }: { data: PortfolioData }) {
   const fadeUp = {
     hidden: { opacity: 0, y: 20 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
@@ -37,7 +38,7 @@ export default function MinimalistProTemplate({ data }: any) {
               {data?.name ? data.name.charAt(0).toUpperCase() : "D"}
             </div>
             <div>
-              <h1 className="text-3xl font-bold tracking-tight mb-2">Hi, I'm {data?.name?.split(" ")[0] || "Developer"} 👋</h1>
+              <h1 className="text-3xl font-bold tracking-tight mb-2">Hi, I&apos;m {data?.name?.split(" ")[0] || "Developer"} 👋</h1>
               <div className="flex flex-wrap items-center gap-3 text-gray-600 dark:text-gray-400 font-medium">
                 <span>{data?.role || "Software Engineer"}</span>
 
@@ -66,7 +67,7 @@ export default function MinimalistProTemplate({ data }: any) {
           <motion.section id="experience" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="space-y-6 scroll-mt-24">
             <h2 className="text-xl font-bold tracking-tight">Work Experience</h2>
             <div className="space-y-8">
-              {data.experience.map((job: any, i: number) => (
+              {data.experience.map((job, i: number) => (
                 <div key={i} className="flex gap-4">
                   <div className="flex flex-col items-center mt-1">
                     <div className="w-3 h-3 rounded-full bg-gray-300 dark:bg-gray-700"></div>
@@ -95,7 +96,7 @@ export default function MinimalistProTemplate({ data }: any) {
           <motion.section id="education" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="space-y-6 scroll-mt-24">
             <h2 className="text-xl font-bold tracking-tight">Education</h2>
             <div className="space-y-6">
-              {data.education.map((edu: any, i: number) => (
+              {data.education.map((edu, i: number) => (
                 <div key={i} className="flex flex-col sm:flex-row sm:justify-between sm:items-baseline">
                   <div>
                     <h3 className="font-semibold text-base">{edu.school}</h3>
@@ -113,7 +114,7 @@ export default function MinimalistProTemplate({ data }: any) {
           <motion.section id="skills" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="space-y-6 scroll-mt-24">
             <h2 className="text-xl font-bold tracking-tight">Skills</h2>
             <div className="flex flex-wrap gap-2">
-              {data.skills.map((skill: any, i: number) => {
+              {data.skills.map((skill: string | { name: string; level?: number }, i: number) => {
                 const skillName = typeof skill === "string" ? skill : skill.name;
                 return (
                   <div key={i} className="flex items-center gap-1.5 px-3 py-1.5 bg-gray-100 dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-md text-sm font-medium">
@@ -132,12 +133,12 @@ export default function MinimalistProTemplate({ data }: any) {
             <div className="text-center mb-10">
               <h2 className="text-3xl font-bold tracking-tight mb-4">Check out my latest work</h2>
               <p className="text-gray-600 dark:text-gray-400 text-sm max-w-md mx-auto">
-                I've worked on a variety of projects, from simple websites to complex web applications. Here are a few of my favorites.
+                I&apos;ve worked on a variety of projects, from simple websites to complex web applications. Here are a few of my favorites.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {data.projects.map((project: any, i: number) => (
+              {data.projects.map((project, i: number) => (
                 <div key={i} className="flex flex-col h-full bg-white dark:bg-[#09090B] border border-gray-200 dark:border-white/10 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
                   <div className="w-full h-40 bg-gray-100 dark:bg-white/5 border-b border-gray-200 dark:border-white/10 flex items-center justify-center">
                     <span className="text-xs text-gray-400 font-mono">Project Preview</span>
@@ -180,7 +181,7 @@ export default function MinimalistProTemplate({ data }: any) {
         <motion.section id="contact" initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="space-y-6 pt-10 border-t border-gray-200 dark:border-white/10 text-center scroll-mt-24">
           <h2 className="text-3xl font-bold tracking-tight mb-2">Get in Touch</h2>
           <p className="text-gray-600 dark:text-gray-400 text-sm max-w-md mx-auto mb-8">
-            Want to chat? Just shoot me a direct message on Twitter or send an email and I'll respond whenever I can.
+            Want to chat? Just shoot me a direct message on Twitter or send an email and I&apos;ll respond whenever I can.
           </p>
 
           <div className="flex items-center justify-center gap-4">

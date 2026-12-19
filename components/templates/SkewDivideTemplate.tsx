@@ -1,10 +1,11 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { motion } from "framer-motion";
-import { Github, ExternalLink, Mail, ArrowRight, Zap, Code, Command, Briefcase, GraduationCap } from "lucide-react";
+import { Github, Mail, ArrowRight, Zap, Code, Command, Briefcase, GraduationCap } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function SkewDivideTemplate({ data }: { data: any }) {
+export default function SkewDivideTemplate({ data }: { data: PortfolioData }) {
   return (
     <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white font-sans overflow-x-hidden selection:bg-yellow-400 selection:text-black">
       
@@ -70,7 +71,7 @@ export default function SkewDivideTemplate({ data }: { data: any }) {
                  <div className="border-b-8 border-yellow-400 pb-4 mb-16 inline-block">
                     <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tighter">System.Projects</h2>
                  </div>
-                 {data.projects.map((project: any, i: number) => (
+                 {data.projects.map((project, i: number) => (
                    <motion.div 
                      key={i} initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
                      className="group relative"
@@ -110,13 +111,13 @@ export default function SkewDivideTemplate({ data }: { data: any }) {
                       <Briefcase className="text-yellow-500" size={36} /> System.Experience
                     </h2>
                  </div>
-                 {data.experience.map((exp: any, i: number) => (
+                 {data.experience.map((exp, i: number) => (
                    <motion.div 
                      key={i} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
                      className="border-l-4 border-black dark:border-white pl-8 group hover:border-yellow-400 transition-colors"
                    >
                      <h3 className="text-3xl md:text-4xl font-black uppercase tracking-tight mb-2">{exp.role}</h3>
-                     <p className="text-xl font-bold text-yellow-500 mb-6">{exp.company} // {exp.duration}</p>
+                     <p className="text-xl font-bold text-yellow-500 mb-6">{exp.company} {"//"} {exp.duration}</p>
                      <p className="text-lg text-zinc-600 dark:text-zinc-400 max-w-3xl leading-relaxed">
                        {exp.description}
                      </p>
@@ -133,13 +134,13 @@ export default function SkewDivideTemplate({ data }: { data: any }) {
                       <GraduationCap className="text-yellow-500" size={36} /> System.Education
                     </h2>
                  </div>
-                 {data.education.map((edu: any, i: number) => (
+                 {data.education.map((edu, i: number) => (
                    <motion.div 
                      key={i} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}
                      className="border-l-4 border-black dark:border-white pl-8 group hover:border-yellow-400 transition-colors"
                    >
                      <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight mb-2">{edu.degree}</h3>
-                     <p className="text-lg font-bold text-yellow-500 mb-4">{edu.institution} // {edu.duration}</p>
+                     <p className="text-lg font-bold text-yellow-500 mb-4">{(edu.school || edu.institution)} {"//"} {edu.duration}</p>
                      <p className="text-base text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed">
                        {edu.description}
                      </p>
@@ -181,7 +182,7 @@ export default function SkewDivideTemplate({ data }: { data: any }) {
               )}
            </div>
            <p suppressHydrationWarning className="mt-32 text-[10px] font-black uppercase tracking-[0.5em] opacity-40">
-             © {new Date().getFullYear()} {data?.name || "DEVELOPER"} // DEPLOYED_BY_
+             © {new Date().getFullYear()} {data?.name || "DEVELOPER"} {"//"} DEPLOYED_BY_
            </p>
         </div>
       </footer>

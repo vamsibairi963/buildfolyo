@@ -1,4 +1,5 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 import { motion, useScroll, useTransform, useSpring, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Github, ExternalLink, Download, Mail, MapPin, ArrowDown, ChevronRight } from "lucide-react";
@@ -27,7 +28,7 @@ function MagLink({ href, children, className = "" }: { href: string; children: R
     );
 }
 
-export default function AwwwardsScrollTemplate({ data }: { data: any }) {
+export default function AwwwardsScrollTemplate({ data }: { data: PortfolioData }) {
     const heroRef = useRef<HTMLDivElement>(null);
     const { scrollYProgress } = useScroll();
     const smooth = useSpring(scrollYProgress, { stiffness: 60, damping: 20 });
@@ -35,8 +36,6 @@ export default function AwwwardsScrollTemplate({ data }: { data: any }) {
     // Hero parallax — works on any scroll container
     const heroY = useTransform(smooth, [0, 0.25], [0, -80]);
     const heroOpacity = useTransform(smooth, [0, 0.22], [1, 0]);
-    const sectionScale = useTransform(smooth, [0.05, 0.25], [0.97, 1]);
-    const bgHue = useTransform(smooth, [0, 1], [240, 190]);
 
     return (
         <div className="bg-[#06060F] text-white font-sans overflow-x-hidden">
@@ -84,7 +83,7 @@ export default function AwwwardsScrollTemplate({ data }: { data: any }) {
                     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.5, duration: 0.6 }}
                         className="flex flex-wrap gap-4 items-center mb-8">
                         {(data?.socials?.resume || data?.resumeUrl) && (
-                            <MagLink href={data.socials?.resume || data.resumeUrl}
+                            <MagLink href={data.socials?.resume || data.resumeUrl || ""}
                                 className="bg-white text-black px-7 py-3.5 rounded-full text-sm hover:bg-gray-100 transition-colors shadow-2xl">
                                 <Download className="w-4 h-4" /> Download Resume
                             </MagLink>
@@ -156,7 +155,7 @@ export default function AwwwardsScrollTemplate({ data }: { data: any }) {
                             <p className="text-white/15 text-[10px] font-black uppercase tracking-[0.5em] mb-16">Career</p>
                         </Reveal>
                         <div className="space-y-0">
-                            {data.experience.map((j: any, i: number) => (
+                            {data.experience.map((j, i: number) => (
                                 <Reveal key={i} delay={i * 0.1}>
                                     <div className="flex gap-8 py-10 border-b border-white/5 group cursor-default">
                                         <span className="text-white/10 font-black text-4xl tabular-nums w-12 flex-shrink-0 group-hover:text-violet-500/40 transition-colors">
@@ -189,7 +188,7 @@ export default function AwwwardsScrollTemplate({ data }: { data: any }) {
                             <p className="text-white/15 text-[10px] font-black uppercase tracking-[0.5em] mb-12">Education</p>
                         </Reveal>
                         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-                            {data.education.map((e: any, i: number) => (
+                            {data.education.map((e, i: number) => (
                                 <Reveal key={i} delay={i * 0.1}>
                                     <div className="border border-white/8 rounded-2xl p-6 bg-white/3 hover:bg-white/6 transition-colors hover:border-white/15">
                                         <p className="font-black text-white text-lg mb-1">{e.school}</p>
@@ -213,7 +212,7 @@ export default function AwwwardsScrollTemplate({ data }: { data: any }) {
                             <p className="text-white/15 text-[10px] font-black uppercase tracking-[0.5em] mb-16">Selected Work</p>
                         </Reveal>
                         <div className="space-y-5">
-                            {data.projects.map((p: any, i: number) => (
+                            {data.projects.map((p, i: number) => (
                                 <Reveal key={i} delay={i * 0.08}>
                                     <motion.div
                                         whileHover={{ paddingLeft: "2rem", backgroundColor: "rgba(255,255,255,0.04)" }}
@@ -247,7 +246,7 @@ export default function AwwwardsScrollTemplate({ data }: { data: any }) {
                 <div className="max-w-7xl mx-auto px-6 md:px-16">
                     <Reveal>
                         <h2 className="font-black text-white mb-6" style={{ fontSize: "clamp(2rem, 6vw, 5rem)", lineHeight: 1, letterSpacing: "-0.03em" }}>
-                            Let's build<br /><span className="text-white/20">something great.</span>
+                            Let&apos;s build<br /><span className="text-white/20">something great.</span>
                         </h2>
                     </Reveal>
                     <Reveal delay={0.15}>

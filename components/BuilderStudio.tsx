@@ -1,5 +1,6 @@
 "use client";
 
+import type { PortfolioData, Experience, Education, Project } from "@/types/portfolio";
 import { savePortfolio, getPortfolio } from "@/lib/actions/user.actions";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
@@ -142,7 +143,7 @@ const LoadingState = () => (
   </div>
 );
 
-const TEMPLATE_REGISTRY: Record<string, any> = {
+const TEMPLATE_REGISTRY: Record<string, React.ComponentType<{ data: PortfolioData }>> = {
   "default": ModernTemplate,
   "dark": CyberpunkTemplate,
   "bento": BentoTemplate,
@@ -261,7 +262,7 @@ const TEMPLATE_REGISTRY: Record<string, any> = {
 };
 
 // ─── Wizard Tab Order ────────────────────────────────────────────────────────
-const TAB_ORDER = ["personal", "skills", "projects", "socials", "more"] as const;
+const TAB_ORDER = ["personal", "skills", "projects", "socials", "more"];
 const TAB_LABELS: Record<string, string> = {
   personal: "Profile",
   skills:   "Stack",
@@ -270,9 +271,9 @@ const TAB_LABELS: Record<string, string> = {
   more:     "More",
 };
 
-const hasValue = (value: any) => typeof value === "string" && value.trim().length > 0;
+const hasValue = (value: unknown) => typeof value === "string" && value.trim().length > 0;
 
-const normalizeExperience = (experience: any[] = []) =>
+const normalizeExperience = (experience: Experience[] = []) =>
   (experience || [])
     .map((item) => ({
       company: item?.company || "",
@@ -290,7 +291,7 @@ const normalizeExperience = (experience: any[] = []) =>
         hasValue(item.description)
     );
 
-const normalizeEducation = (education: any[] = []) =>
+const normalizeEducation = (education: Education[] = []) =>
   (education || [])
     .map((item) => ({
       school: item?.school || "",
@@ -306,13 +307,15 @@ const normalizeEducation = (education: any[] = []) =>
         hasValue(item.location)
     );
 
-const normalizePortfolioPayload = (data: any) => ({
+const normalizePortfolioPayload = (data: PortfolioData) => ({
   ...data,
   experience: normalizeExperience(data?.experience),
   education: normalizeEducation(data?.education),
 });
 
-const INITIAL_DATA = {
+type EditorData = Omit<PortfolioData, "projects"> & { projects: (Project & { id: string })[] };
+
+const INITIAL_DATA: EditorData = {
   name: "Mukesh lala",
   role: "Software Engineer",
   location: "",
@@ -321,9 +324,9 @@ const INITIAL_DATA = {
   theme: "default",
   socials: { github: "", linkedin: "", twitter: "", leetcode: "", resume: "" },
   skills: ["React", "Next.js", "TypeScript"],
-  projects: [] as any[], 
-  experience: [] as any[],
-  education: [] as any[],
+  projects: [],
+  experience: [],
+  education: [],
 };
 
 export default function BuilderStudio() {
@@ -344,7 +347,7 @@ export default function BuilderStudio() {
       try {
         const dbPortfolio = await getPortfolio();
         if (dbPortfolio) {
-          const projectsWithIds = dbPortfolio.projects?.map((p: any, i: number) => ({
+          const projectsWithIds = dbPortfolio.projects?.map((p: Project, i: number) => ({
             ...p, id: p.id || `proj-${Date.now()}-${i}`
           })) || [];
           const normalizedSocials = {
@@ -376,12 +379,12 @@ export default function BuilderStudio() {
     loadData();
   }, []);
 
-  const handleInputChange = (e: any) => {
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
     setUserData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const addSkill = (e: any) => {
+  const addSkill = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter" && skillInput.trim() !== "") {
       e.preventDefault();
       setUserData((prev) => {
@@ -407,9 +410,9 @@ export default function BuilderStudio() {
     }));
   };
 
-  const updateProject = (index: number, field: string, value: any) => {
+  const updateProject = (index: number, field: string, value: string) => {
     setUserData((prev) => {
-      const newProjects: any[] = prev.projects.map((p, i) => {
+      const newProjects = prev.projects.map((p, i) => {
         if (i !== index) return p;
         if (field === "tech") return { ...p, [field]: value.split(",").map((t: string) => t.trim()) };
         return { ...p, [field]: value };
@@ -435,7 +438,7 @@ export default function BuilderStudio() {
 
   const updateExperience = (index: number, field: string, value: string) => {
     setUserData((prev) => {
-      const newExperience = (prev.experience || []).map((item: any, i: number) =>
+      const newExperience = (prev.experience || []).map((item, i: number) =>
         i === index ? { ...item, [field]: value } : item
       );
       return { ...prev, experience: newExperience };
@@ -445,7 +448,7 @@ export default function BuilderStudio() {
   const removeExperience = (index: number) => {
     setUserData((prev) => ({
       ...prev,
-      experience: (prev.experience || []).filter((_: any, i: number) => i !== index),
+      experience: (prev.experience || []).filter((_, i: number) => i !== index),
     }));
   };
 
@@ -462,7 +465,7 @@ export default function BuilderStudio() {
 
   const updateEducation = (index: number, field: string, value: string) => {
     setUserData((prev) => {
-      const newEducation = (prev.education || []).map((item: any, i: number) =>
+      const newEducation = (prev.education || []).map((item, i: number) =>
         i === index ? { ...item, [field]: value } : item
       );
       return { ...prev, education: newEducation };
@@ -472,13 +475,13 @@ export default function BuilderStudio() {
   const removeEducation = (index: number) => {
     setUserData((prev) => ({
       ...prev,
-      education: (prev.education || []).filter((_: any, i: number) => i !== index),
+      education: (prev.education || []).filter((_, i: number) => i !== index),
     }));
   };
 
   // ─── Wizard Navigation ──────────────────────────────────────────────────
   const handleNext = () => {
-    const idx = TAB_ORDER.indexOf(activeTab as any);
+    const idx = TAB_ORDER.indexOf(activeTab);
     if (idx < TAB_ORDER.length - 1) {
       setActiveTab(TAB_ORDER[idx + 1]);
       sidebarScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
@@ -486,19 +489,20 @@ export default function BuilderStudio() {
   };
 
   const handlePrev = () => {
-    const idx = TAB_ORDER.indexOf(activeTab as any);
+    const idx = TAB_ORDER.indexOf(activeTab);
     if (idx > 0) {
       setActiveTab(TAB_ORDER[idx - 1]);
       sidebarScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" });
     }
   };
 
-  const handleDragEnd = (result: any) => {
-    if (!result.destination) return;
+  const handleDragEnd = (result: import("@hello-pangea/dnd").DropResult) => {
+    const { destination } = result;
+    if (!destination) return;
     setUserData((prev) => {
       const items = Array.from(prev.projects);
       const [reorderedItem] = items.splice(result.source.index, 1);
-      items.splice(result.destination.index, 0, reorderedItem);
+      items.splice(destination.index, 0, reorderedItem);
       return { ...prev, projects: items };
     });
   };
@@ -550,7 +554,7 @@ export default function BuilderStudio() {
           { duration: Infinity, position: "top-center" }
         );
       } else toast.error("Deployment Failed: " + result.error, { position: "top-center" });
-    } catch (error) {
+    } catch {
       toast.error("System Error!", { position: "top-center" });
     } finally {
       setIsSaving(false);
@@ -569,7 +573,7 @@ export default function BuilderStudio() {
   const previewData = userData;
   const currentSnapshot = JSON.stringify(normalizePortfolioPayload(userData));
   const hasUnsavedChanges = currentSnapshot !== savedSnapshot;
-  const usernameSlug = ((userData as any)?.username || "")
+  const usernameSlug = (userData?.username || "")
     .toString()
     .trim()
     .toLowerCase()
@@ -659,7 +663,7 @@ export default function BuilderStudio() {
             <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} className="space-y-6">
               <InputField label="Full Name" name="name" value={userData.name} onChange={handleInputChange} placeholder="e.g. John Doe" />
               <InputField label="Job Title" name="role" value={userData.role} onChange={handleInputChange} placeholder="e.g. Senior Architect" />
-              <InputField label="Location" name="location" value={(userData as any).location || ""} onChange={handleInputChange} placeholder="e.g. San Francisco, CA" />
+              <InputField label="Location" name="location" value={userData.location || ""} onChange={handleInputChange} placeholder="e.g. San Francisco, CA" />
               <TextAreaField label="Biography" name="bio" value={userData.bio} onChange={handleInputChange} placeholder="Tell your story..." />
               <InputField label="Contact Email" name="email" value={userData.email} onChange={handleInputChange} placeholder="hello@example.com" />
             </motion.div>
@@ -711,14 +715,14 @@ export default function BuilderStudio() {
                               </button>
                               
                               <div className="pt-6">
-                                <InputField label="Project Title" value={project.title} onChange={(e: any) => updateProject(index, "title", e.target.value)} placeholder="e.g. E-Commerce Platform" />
+                                <InputField label="Project Title" value={project.title} onChange={(e) => updateProject(index, "title", e.target.value)} placeholder="e.g. E-Commerce Platform" />
                               </div>
-                              <TextAreaField label="Description" value={project.desc} onChange={(e: any) => updateProject(index, "desc", e.target.value)} placeholder="What does this project do?" />
-                              <InputField label="Tech Stack (Comma separated)" value={(project.tech || []).join(", ")} onChange={(e: any) => updateProject(index, "tech", e.target.value)} placeholder="React, Node.js, MongoDB" />
+                              <TextAreaField label="Description" value={project.desc} onChange={(e) => updateProject(index, "desc", e.target.value)} placeholder="What does this project do?" />
+                              <InputField label="Tech Stack (Comma separated)" value={(project.tech || []).join(", ")} onChange={(e) => updateProject(index, "tech", e.target.value)} placeholder="React, Node.js, MongoDB" />
                               
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                <InputField label="Live URL" value={project.link || ""} onChange={(e: any) => updateProject(index, "link", e.target.value)} placeholder="https://..." />
-                                <InputField label="GitHub Repo" value={project.github || ""} onChange={(e: any) => updateProject(index, "github", e.target.value)} placeholder="https://github.com/..." />
+                                <InputField label="Live URL" value={project.link || ""} onChange={(e) => updateProject(index, "link", e.target.value)} placeholder="https://..." />
+                                <InputField label="GitHub Repo" value={project.github || ""} onChange={(e) => updateProject(index, "github", e.target.value)} placeholder="https://github.com/..." />
                               </div>
                             </div>
                           )}
@@ -734,11 +738,11 @@ export default function BuilderStudio() {
 
           {activeTab === "socials" && (
             <motion.div initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} className="space-y-6">
-              <IconInputField icon={<Github size={16} />} label="GitHub Profile" value={userData.socials.github || ""} onChange={(e: any) => setUserData({ ...userData, socials: { ...userData.socials, github: e.target.value } })} placeholder="https://github.com/username" />
-              <IconInputField icon={<Globe size={16} />} label="LinkedIn Profile" value={userData.socials.linkedin || ""} onChange={(e: any) => setUserData({ ...userData, socials: { ...userData.socials, linkedin: e.target.value } })} placeholder="https://linkedin.com/in/username" />
-              <IconInputField icon={<User size={16} />} label="Twitter / X Profile" value={userData.socials.twitter || ""} onChange={(e: any) => setUserData({ ...userData, socials: { ...userData.socials, twitter: e.target.value } })} placeholder="https://twitter.com/username" />
-              <IconInputField icon={<Code2 size={16} />} label="LeetCode Profile" value={(userData.socials as any).leetcode || ""} onChange={(e: any) => setUserData({ ...userData, socials: { ...userData.socials, leetcode: e.target.value } })} placeholder="https://leetcode.com/u/username" />
-              <IconInputField icon={<ExternalLink size={16} />} label="Resume Link (PDF)" value={userData.socials.resume || ""} onChange={(e: any) => setUserData({ ...userData, socials: { ...userData.socials, resume: e.target.value } })} placeholder="https://drive.google.com/..." />
+              <IconInputField icon={<Github size={16} />} label="GitHub Profile" value={userData.socials.github || ""} onChange={(e) => setUserData({ ...userData, socials: { ...userData.socials, github: e.target.value } })} placeholder="https://github.com/username" />
+              <IconInputField icon={<Globe size={16} />} label="LinkedIn Profile" value={userData.socials.linkedin || ""} onChange={(e) => setUserData({ ...userData, socials: { ...userData.socials, linkedin: e.target.value } })} placeholder="https://linkedin.com/in/username" />
+              <IconInputField icon={<User size={16} />} label="Twitter / X Profile" value={userData.socials.twitter || ""} onChange={(e) => setUserData({ ...userData, socials: { ...userData.socials, twitter: e.target.value } })} placeholder="https://twitter.com/username" />
+              <IconInputField icon={<Code2 size={16} />} label="LeetCode Profile" value={userData.socials.leetcode || ""} onChange={(e) => setUserData({ ...userData, socials: { ...userData.socials, leetcode: e.target.value } })} placeholder="https://leetcode.com/u/username" />
+              <IconInputField icon={<ExternalLink size={16} />} label="Resume Link (PDF)" value={userData.socials.resume || ""} onChange={(e) => setUserData({ ...userData, socials: { ...userData.socials, resume: e.target.value } })} placeholder="https://drive.google.com/..." />
             </motion.div>
           )}
 
@@ -762,15 +766,15 @@ export default function BuilderStudio() {
                     New entries appear instantly in the preview. Empty fields are hidden automatically upon deployment.
                   </p>
 
-                  {(userData.education || []).map((edu: any, index: number) => (
+                  {(userData.education || []).map((edu, index: number) => (
                     <div key={`edu-${index}`} className="p-6 rounded-2xl border border-white/10 bg-[#111111] space-y-5 relative">
                       <button onClick={() => removeEducation(index)} className="absolute top-4 right-4 text-gray-500 hover:text-red-400 p-2 bg-white/5 hover:bg-red-500/10 rounded-full transition-colors z-10 cursor-pointer" title="Delete Education">
                         <Trash2 size={16} />
                       </button>
-                      <InputField label="School / University" value={edu.school || ""} onChange={(e: any) => updateEducation(index, "school", e.target.value)} placeholder="e.g. Stanford University" />
-                      <InputField label="Degree" value={edu.degree || ""} onChange={(e: any) => updateEducation(index, "degree", e.target.value)} placeholder="e.g. B.S. in Computer Science" />
-                      <InputField label="Duration" value={edu.duration || ""} onChange={(e: any) => updateEducation(index, "duration", e.target.value)} placeholder="e.g. 2018 - 2022" />
-                      <InputField label="Location" value={edu.location || ""} onChange={(e: any) => updateEducation(index, "location", e.target.value)} placeholder="e.g. Boston, MA" />
+                      <InputField label="School / University" value={edu.school || ""} onChange={(e) => updateEducation(index, "school", e.target.value)} placeholder="e.g. Stanford University" />
+                      <InputField label="Degree" value={edu.degree || ""} onChange={(e) => updateEducation(index, "degree", e.target.value)} placeholder="e.g. B.S. in Computer Science" />
+                      <InputField label="Duration" value={edu.duration || ""} onChange={(e) => updateEducation(index, "duration", e.target.value)} placeholder="e.g. 2018 - 2022" />
+                      <InputField label="Location" value={edu.location || ""} onChange={(e) => updateEducation(index, "location", e.target.value)} placeholder="e.g. Boston, MA" />
                     </div>
                   ))}
                 </div>
@@ -792,16 +796,16 @@ export default function BuilderStudio() {
                     New entries appear instantly in the preview. Empty fields are hidden automatically upon deployment.
                   </p>
 
-                  {(userData.experience || []).map((job: any, index: number) => (
+                  {(userData.experience || []).map((job, index: number) => (
                     <div key={`exp-${index}`} className="p-6 rounded-2xl border border-white/10 bg-[#111111] space-y-5 relative">
                       <button onClick={() => removeExperience(index)} className="absolute top-4 right-4 text-gray-500 hover:text-red-400 p-2 bg-white/5 hover:bg-red-500/10 rounded-full transition-colors z-10 cursor-pointer" title="Delete Experience">
                         <Trash2 size={16} />
                       </button>
-                      <InputField label="Company" value={job.company || ""} onChange={(e: any) => updateExperience(index, "company", e.target.value)} placeholder="e.g. Acme Inc." />
-                      <InputField label="Role" value={job.role || ""} onChange={(e: any) => updateExperience(index, "role", e.target.value)} placeholder="e.g. Senior Software Engineer" />
-                      <InputField label="Duration" value={job.duration || ""} onChange={(e: any) => updateExperience(index, "duration", e.target.value)} placeholder="e.g. 2022 - Present" />
-                      <InputField label="Location" value={job.location || ""} onChange={(e: any) => updateExperience(index, "location", e.target.value)} placeholder="e.g. Remote, US" />
-                      <TextAreaField label="Description (Optional)" value={job.description || ""} onChange={(e: any) => updateExperience(index, "description", e.target.value)} placeholder="What did you work on?" />
+                      <InputField label="Company" value={job.company || ""} onChange={(e) => updateExperience(index, "company", e.target.value)} placeholder="e.g. Acme Inc." />
+                      <InputField label="Role" value={job.role || ""} onChange={(e) => updateExperience(index, "role", e.target.value)} placeholder="e.g. Senior Software Engineer" />
+                      <InputField label="Duration" value={job.duration || ""} onChange={(e) => updateExperience(index, "duration", e.target.value)} placeholder="e.g. 2022 - Present" />
+                      <InputField label="Location" value={job.location || ""} onChange={(e) => updateExperience(index, "location", e.target.value)} placeholder="e.g. Remote, US" />
+                      <TextAreaField label="Description (Optional)" value={job.description || ""} onChange={(e) => updateExperience(index, "description", e.target.value)} placeholder="What did you work on?" />
                     </div>
                   ))}
                 </div>
@@ -814,10 +818,9 @@ export default function BuilderStudio() {
 
         {/* ─── Wizard Navigation Footer ─────────────────────────────────── */}
         {(() => {
-          const idx = TAB_ORDER.indexOf(activeTab as any);
+          const idx = TAB_ORDER.indexOf(activeTab);
           const isFirst = idx === 0;
           const isLast  = idx === TAB_ORDER.length - 1;
-          const nextLabel = !isLast ? TAB_LABELS[TAB_ORDER[idx + 1]] : "";
           const prevLabel = !isFirst ? TAB_LABELS[TAB_ORDER[idx - 1]] : "";
           return (
             <div className="px-6 py-4 border-t border-white/5 flex items-center justify-between gap-3 bg-[#0A0A0A] shrink-0">
@@ -912,7 +915,7 @@ export default function BuilderStudio() {
 // --- HELPER COMPONENTS ---
 
 // 👇 FIX 2: Added truncate to text and flex shrinking so the "More" tab doesn't overflow!
-const TabButton = ({ active, id, icon, label, onClick }: any) => {
+const TabButton = ({ active, id, icon, label, onClick }: { active: string; id: string; icon: React.ReactNode; label: string; onClick: (id: string) => void }) => {
   const isActive = active === id;
   return (
     <button
@@ -929,21 +932,21 @@ const TabButton = ({ active, id, icon, label, onClick }: any) => {
   );
 };
 
-const InputField = ({ label, ...props }: any) => (
+const InputField = ({ label, ...props }: React.ComponentProps<"input"> & { label: string; }) => (
   <div className="group">
     <label className="text-xs font-black text-gray-400 uppercase tracking-[0.2em] mb-2.5 block pl-1 group-focus-within:text-violet-400 transition-colors cursor-pointer">{label}</label>
     <input {...props} className="w-full px-5 py-3.5 rounded-xl border border-white/10 bg-[#050505] text-white text-base font-semibold focus:border-violet-500 focus:ring-1 focus:ring-violet-500/50 outline-none transition-all placeholder-gray-700 cursor-text shadow-inner" />
   </div>
 );
 
-const TextAreaField = ({ label, ...props }: any) => (
+const TextAreaField = ({ label, ...props }: React.ComponentProps<"textarea"> & { label: string; }) => (
   <div className="group">
     <label className="text-xs font-black text-gray-400 uppercase tracking-[0.2em] mb-2.5 block pl-1 group-focus-within:text-violet-400 transition-colors cursor-pointer">{label}</label>
     <textarea {...props} rows={4} className="w-full px-5 py-3.5 rounded-xl border border-white/10 bg-[#050505] text-white text-base font-semibold focus:border-violet-500 focus:ring-1 focus:ring-violet-500/50 outline-none transition-all placeholder-gray-700 resize-none cursor-text shadow-inner" />
   </div>
 );
 
-const IconInputField = ({ label, icon, ...props }: any) => (
+const IconInputField = ({ label, icon, ...props }: React.ComponentProps<"input"> & { label: string; icon: React.ReactNode; }) => (
   <div className="group">
     <label className="text-xs font-black text-gray-400 uppercase tracking-[0.2em] mb-2.5 block pl-1 group-focus-within:text-violet-400 transition-colors cursor-pointer">{label}</label>
     <div className="relative">

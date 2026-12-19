@@ -1,4 +1,5 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import React from "react";
 import { motion, Variants } from "framer-motion";
@@ -6,7 +7,7 @@ import { Github, Linkedin, Download, GraduationCap, MapPin, Search, ExternalLink
 import { formatUrl } from "@/lib/utils";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon"; // Assumed path based on previous templates
 
-export default function SeniorCapstoneTemplate({ data }: { data: any }) {
+export default function SeniorCapstoneTemplate({ data }: { data: PortfolioData }) {
     const fadeUp: Variants = {
         hidden: { opacity: 0, y: 30 },
         show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } }
@@ -25,12 +26,12 @@ export default function SeniorCapstoneTemplate({ data }: { data: any }) {
 
     // Find the longest/most detailed project to act as the "Capstone"
     const capstoneProject = hasProjects
-        ? data.projects.reduce((prev: any, current: any) =>
+        ? data.projects.reduce((prev, current) =>
             (prev.desc?.length || 0) > (current.desc?.length || 0) ? prev : current
         )
         : null;
 
-    const otherProjects = data?.projects?.filter((p: any) => p !== capstoneProject) || [];
+    const otherProjects = data?.projects?.filter((p) => p !== capstoneProject) || [];
 
     return (
         <div className="min-h-screen bg-[#0B1120] text-slate-100 font-sans selection:bg-teal-500/30 overflow-x-hidden">
@@ -55,7 +56,7 @@ export default function SeniorCapstoneTemplate({ data }: { data: any }) {
 
                     <motion.div variants={fadeUp} className="flex flex-wrap md:flex-col gap-3 w-full md:w-auto shrink-0 mt-4 md:mt-0">
                         {(data?.resumeUrl || data?.socials?.resume) && (
-                            <a href={formatUrl(data.socials?.resume || data.resumeUrl)} target="_blank" rel="noopener noreferrer" className="flex-1 md:flex-none flex items-center justify-center gap-2 bg-teal-500 text-slate-950 px-6 py-3 rounded-xl hover:bg-teal-400 transition-all shadow-[0_0_20px_rgba(20,184,166,0.2)] hover:shadow-[0_0_25px_rgba(20,184,166,0.4)] font-bold text-sm uppercase tracking-widest">
+                            <a href={formatUrl(data.socials?.resume || data.resumeUrl || "")} target="_blank" rel="noopener noreferrer" className="flex-1 md:flex-none flex items-center justify-center gap-2 bg-teal-500 text-slate-950 px-6 py-3 rounded-xl hover:bg-teal-400 transition-all shadow-[0_0_20px_rgba(20,184,166,0.2)] hover:shadow-[0_0_25px_rgba(20,184,166,0.4)] font-bold text-sm uppercase tracking-widest">
                                 Access CV <Download className="w-4 h-4" />
                             </a>
                         )}
@@ -114,7 +115,7 @@ export default function SeniorCapstoneTemplate({ data }: { data: any }) {
                             <motion.section initial="hidden" whileInView="show" viewport={{ once: true, margin: "-50px" }} variants={stagger}>
                                 <h3 className="text-xl md:text-2xl font-bold mb-10 flex items-center gap-3 text-white"><GraduationCap className="text-teal-400 w-6 h-6" /> Academic Timeline</h3>
                                 <div className="space-y-10 pl-4 border-l-2 border-slate-800">
-                                    {data.education.map((edu: any, i: number) => (
+                                    {data.education.map((edu, i: number) => (
                                         <motion.div key={i} variants={fadeUp} className="relative group">
                                             <div className="absolute w-3 h-3 bg-slate-700 group-hover:bg-teal-500 transition-colors rounded-full -left-[23px] top-1.5 ring-4 ring-[#0B1120]"></div>
                                             <p className="text-xs md:text-sm font-bold text-teal-400 uppercase tracking-widest mb-2 bg-teal-500/10 w-fit px-2 py-1 rounded">{edu.duration}</p>
@@ -132,7 +133,7 @@ export default function SeniorCapstoneTemplate({ data }: { data: any }) {
                             <motion.section initial="hidden" whileInView="show" viewport={{ once: true, margin: "-50px" }} variants={stagger}>
                                 <h3 className="text-xl md:text-2xl font-bold mb-10 flex items-center gap-3 text-white"><Briefcase className="text-teal-400 w-6 h-6" /> Professional Experience</h3>
                                 <div className="space-y-10 pl-4 border-l-2 border-slate-800">
-                                    {data.experience.map((exp: any, i: number) => (
+                                    {data.experience.map((exp, i: number) => (
                                         <motion.div key={i} variants={fadeUp} className="relative group">
                                             <div className="absolute w-3 h-3 bg-slate-700 group-hover:bg-teal-500 transition-colors rounded-full -left-[23px] top-1.5 ring-4 ring-[#0B1120]"></div>
                                             <p className="text-xs md:text-sm font-bold text-slate-400 uppercase tracking-widest mb-2 bg-slate-800 w-fit px-2 py-1 rounded">{exp.duration}</p>
@@ -154,7 +155,7 @@ export default function SeniorCapstoneTemplate({ data }: { data: any }) {
                                 <Search className="text-teal-400 w-6 h-6"/> Additional Works
                             </h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                {otherProjects.map((proj: any, i: number) => (
+                                {otherProjects.map((proj, i: number) => (
                                     <motion.div key={i} variants={fadeUp} className="p-6 md:p-8 border border-slate-800 bg-slate-900/50 hover:bg-slate-800 transition-all rounded-3xl flex flex-col h-full group hover:border-slate-600">
                                         <div className="flex justify-between items-start mb-4 gap-4">
                                             <h4 className="text-lg md:text-xl font-bold text-white group-hover:text-teal-400 transition-colors leading-tight">{proj.title}</h4>

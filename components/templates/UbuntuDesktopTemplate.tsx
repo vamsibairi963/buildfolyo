@@ -1,4 +1,5 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -29,7 +30,7 @@ function Taskbar({ name }: { name: string }) {
     );
 }
 
-export default function UbuntuDesktopTemplate({ data }: { data: any }) {
+export default function UbuntuDesktopTemplate({ data }: { data: PortfolioData }) {
     const [openWindow, setOpenWindow] = useState<string>("about");
 
     // Strict Data Constraints: Only render if data exists
@@ -122,7 +123,7 @@ export default function UbuntuDesktopTemplate({ data }: { data: any }) {
                                                 <h1 className="text-3xl font-black text-white">{data.name}</h1>
                                                 <p className="text-orange-400 font-mono text-sm">{data.role || "Software Engineer"}</p>
                                             </div>
-                                            {data.bio && <p className="text-white/70 leading-relaxed font-light italic">"{data.bio}"</p>}
+                                            {data.bio && <p className="text-white/70 leading-relaxed font-light italic">&quot;{data.bio}&quot;</p>}
                                         </div>
 
                                         {hasSkills && (
@@ -155,7 +156,7 @@ export default function UbuntuDesktopTemplate({ data }: { data: any }) {
 
                                 {openWindow === "projects" && hasProjects && (
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                        {data.projects.map((p: any, i: number) => (
+                                        {data.projects.map((p, i: number) => (
                                             <div key={i} className="bg-black/20 border border-white/5 p-6 rounded-xl hover:border-orange-500/40 transition-all group">
                                                 <div className="flex justify-between items-start mb-4">
                                                     <h3 className="text-white font-bold text-lg group-hover:text-orange-400 transition-colors">{p.title}</h3>
@@ -179,7 +180,7 @@ export default function UbuntuDesktopTemplate({ data }: { data: any }) {
 
                                 {openWindow === "experience" && hasExperience && (
                                     <div className="space-y-8 max-w-3xl mx-auto">
-                                        {data.experience.map((job: any, i: number) => (
+                                        {data.experience.map((job, i: number) => (
                                             <div key={i} className="relative pl-8 border-l border-white/10">
                                                 <div className="absolute top-0 -left-1.5 w-3 h-3 rounded-full bg-orange-500 shadow-[0_0_10px_rgba(249,115,22,0.5)]" />
                                                 <span className="text-xs font-mono text-orange-400/60 uppercase tracking-widest">{job.duration}</span>
@@ -193,7 +194,7 @@ export default function UbuntuDesktopTemplate({ data }: { data: any }) {
 
                                 {openWindow === "education" && hasEducation && (
                                     <div className="grid grid-cols-1 gap-4 max-w-2xl mx-auto">
-                                        {data.education.map((edu: any, i: number) => (
+                                        {data.education.map((edu, i: number) => (
                                             <div key={i} className="bg-white/5 border border-white/10 p-6 rounded-2xl flex items-start gap-4">
                                                 <div className="p-3 bg-orange-500/10 rounded-xl">
                                                     <GraduationCap className="text-orange-500" size={24} />

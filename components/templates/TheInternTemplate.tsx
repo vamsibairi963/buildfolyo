@@ -1,9 +1,10 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 import { motion } from "framer-motion";
 import { Github, ExternalLink, Download, Mail, BookOpen, Star } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function TheInternTemplate({ data }: { data: any }) {
+export default function TheInternTemplate({ data }: { data: PortfolioData }) {
     return (
         <div className="min-h-screen bg-gradient-to-b from-sky-50 to-white font-sans text-gray-900">
             <div className="sticky top-0 z-20 bg-white/90 backdrop-blur border-b border-sky-100 px-5 py-3 flex items-center justify-between">
@@ -14,7 +15,7 @@ export default function TheInternTemplate({ data }: { data: any }) {
                 <div className="flex items-center gap-3">
                     {data?.socials?.github && <a href={data.socials.github} target="_blank" rel="noreferrer" className="text-gray-400 hover:text-gray-900"><Github className="w-4 h-4" /></a>}
                     {data?.socials?.leetcode && <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="text-yellow-500"><LeetCodeIcon className="w-4 h-4" /></a>}
-                    {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="text-xs bg-sky-500 text-white px-4 py-1.5 rounded-full font-bold hover:bg-sky-600 flex items-center gap-1"><Download className="w-3 h-3" /> Resume</a>}
+                    {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="text-xs bg-sky-500 text-white px-4 py-1.5 rounded-full font-bold hover:bg-sky-600 flex items-center gap-1"><Download className="w-3 h-3" /> Resume</a>}
                 </div>
             </div>
 
@@ -36,7 +37,7 @@ export default function TheInternTemplate({ data }: { data: any }) {
                 {data?.education?.length > 0 && (
                     <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="mb-8">
                         <div className="flex items-center gap-2 mb-4"><Star className="w-4 h-4 text-sky-500" /><h2 className="font-black uppercase tracking-widest text-xs text-gray-400">Education</h2></div>
-                        {data.education.map((e: any, i: number) => (
+                        {data.education.map((e, i: number) => (
                             <div key={i} className="bg-white border-2 border-sky-100 rounded-2xl p-5 mb-3">
                                 <p className="font-black text-gray-900">{e.school}</p>
                                 <p className="text-sky-600 font-semibold text-sm">{e.degree}</p>
@@ -61,7 +62,7 @@ export default function TheInternTemplate({ data }: { data: any }) {
                     <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} className="mb-8">
                         <div className="flex items-center gap-2 mb-4"><Star className="w-4 h-4 text-sky-500" /><h2 className="font-black uppercase tracking-widest text-xs text-gray-400">Projects</h2></div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                            {data.projects.map((p: any, i: number) => (
+                            {data.projects.map((p, i: number) => (
                                 <div key={i} className="bg-white border-2 border-gray-100 rounded-2xl p-5 hover:border-sky-200 transition-colors group">
                                     <div className="flex justify-between items-start gap-2 mb-2">
                                         <h3 className="font-black text-gray-900">{p.title}</h3>
@@ -82,7 +83,7 @@ export default function TheInternTemplate({ data }: { data: any }) {
                 {data?.experience?.length > 0 && (
                     <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}>
                         <div className="flex items-center gap-2 mb-4"><Star className="w-4 h-4 text-sky-500" /><h2 className="font-black uppercase tracking-widest text-xs text-gray-400">Experience</h2></div>
-                        {data.experience.map((j: any, i: number) => (
+                        {data.experience.map((j, i: number) => (
                             <div key={i} className="bg-white border-2 border-gray-100 rounded-2xl p-5 mb-3">
                                 <div className="flex justify-between flex-wrap gap-2"><p className="font-black">{j.role}</p><span className="text-xs text-gray-400">{j.duration}</span></div>
                                 <p className="text-sky-600 font-semibold text-sm">{j.company}</p>

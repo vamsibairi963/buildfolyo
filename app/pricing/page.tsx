@@ -1,15 +1,12 @@
 "use client";
 
-import { useState, useEffect, Suspense, useEffectEvent } from "react";
+import { cashfreeMode } from "@/lib/payments/mode";
+import { useState, useEffect, Suspense, useCallback } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useAuth } from "@clerk/nextjs";
-import {
-  Check, Zap, ArrowRight, Code2, Shield, Infinity, Sparkles, Crown,
-  Unlock, Globe, BarChart3, LayoutDashboard, DownloadCloud, Server, Briefcase, Terminal,
-  Phone, Lock, X
-} from "lucide-react";
+import { Check, ArrowRight, Code2, Shield, Infinity, Sparkles, Crown, Unlock, Globe, BarChart3, LayoutDashboard, DownloadCloud, Server, Briefcase, Terminal, Phone, Lock, X } from "lucide-react";
 import Navbar from "@/components/Navbar";
-import { motion, Variants, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { load } from "@cashfreepayments/cashfree-js";
 import confetti from "canvas-confetti";
 import { getUserAccount } from "@/lib/actions/user.actions";
@@ -25,6 +22,7 @@ type PlanTier = "pro" | "developer";
 
 type VerifyOrderResponse = {
   paid?: boolean;
+  plan?: "PRO" | "DEVELOPER";
   orderStatus?: string;
   error?: string;
 };
@@ -64,7 +62,8 @@ function PricingContent() {
     fetchPlan();
   }, [isSignedIn]);
 
-  const runCelebration = useEffectEvent(() => {
+  const runCelebration = useCallback((tier: PlanTier) => {
+    setPurchasedPlan(tier);
     setShowSuccessModal(true);
     setError(null);
 
@@ -72,7 +71,7 @@ function PricingContent() {
     const end = Date.now() + duration;
 
     // Dynamically change confetti colors based on the plan!
-    const colors = purchasedPlan === "developer"
+    const colors = tier === "developer"
       ? ["#d946ef", "#f0abfc", "#ffffff"] // Fuchsia for Developer
       : ["#818cf8", "#c084fc", "#ffffff"]; // Indigo for Pro
 
@@ -83,9 +82,9 @@ function PricingContent() {
     };
 
     frame();
-  });
+  }, []);
 
-  const verifyOrder = useEffectEvent(async (orderId: string) => {
+  const verifyOrder = useCallback(async (orderId: string) => {
     let lastStatus = "";
 
     for (let attempt = 0; attempt < 6; attempt += 1) {
@@ -96,10 +95,12 @@ function PricingContent() {
       });
 
       const data = ((await res.json().catch(() => ({}))) || {}) as VerifyOrderResponse;
+      if (!res.ok) throw new Error("Could not verify payment. Check your dashboard before retrying.");
       lastStatus = data.orderStatus || "";
 
-      if (res.ok && data.paid) {
-        runCelebration();
+      if (data.paid && (data.plan === "PRO" || data.plan === "DEVELOPER")) {
+        setCurrentPlan(data.plan);
+        runCelebration(data.plan === "DEVELOPER" ? "developer" : "pro");
         router.refresh();
         return true;
       }
@@ -118,34 +119,25 @@ function PricingContent() {
 
     setError("Your payment was not completed. Please try again.");
     return false;
-  });
+  }, [router, runCelebration]);
 
   // --- THE CELEBRATION & POPUP LOGIC ---
   useEffect(() => {
     const status = searchParams.get("status");
     const orderId = searchParams.get("order_id");
 
-    if (orderId) {
-      void verifyOrder(orderId).finally(() => {
-        window.history.replaceState({}, "", "/pricing");
-      });
-      return;
-    }
-
-    if (status === "SUCCESS") {
-      runCelebration();
-      router.refresh();
-      window.history.replaceState({}, "", "/pricing");
-      return;
-    }
-
-    if (status === "FAILED") {
-      setError("Your payment could not be processed. Please try again.");
-      window.history.replaceState({}, "", "/pricing");
-    }
-  }, [searchParams, router, runCelebration, verifyOrder]);
-
-  const cashfreeMode = "production" as const;
+    if (!orderId && status !== "FAILED") return;
+    const timer = setTimeout(async () => {
+      try {
+        if (orderId) await verifyOrder(orderId);
+        else setError("Your payment could not be processed. Please try again.");
+        window.history.replaceState(null, "", "/pricing");
+      } catch {
+        setError("Could not verify payment. Refresh to retry verification.");
+      }
+    }, 0);
+    return () => clearTimeout(timer);
+  }, [searchParams, verifyOrder]);
 
   // Opens the pre-checkout modal for the given plan (instead of going straight to Cashfree)
   const openCheckoutModal = (plan: PlanTier) => {
@@ -203,16 +195,6 @@ function PricingContent() {
     } finally {
       setLoading(null);
     }
-  };
-
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
-  };
-
-  const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } },
   };
 
   // Setup Dynamic Content for the Success Modals

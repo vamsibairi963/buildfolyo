@@ -1,20 +1,19 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
+import { useMounted } from "@/lib/hooks/useMounted";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import DocSidebar from "@/components/portfolio-blocks/Navbars/DocSidebar";
 import DocTopBar from "../portfolio-blocks/Footers/DocTopBar";
 import { Terminal, Copy, CheckCircle2, ArrowRight } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function DocSiteTemplate({ data }: any) {
+export default function DocSiteTemplate({ data }: { data: PortfolioData }) {
   // 1. HYDRATION ERROR PREVENTION
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   const [copied, setCopied] = useState(false);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   if (!mounted || !data) return null;
 
@@ -61,10 +60,10 @@ export default function DocSiteTemplate({ data }: any) {
               </div>
               <div className="p-4 overflow-x-auto font-mono text-sm leading-loose">
                 <span className="text-pink-500">const</span> <span className="text-blue-500">developer</span> <span className="text-pink-500">=</span> {`{`}<br />
-                &nbsp;&nbsp;<span className="text-blue-400">name</span>: <span className="text-green-500">"{data?.name || "John Doe"}"</span>,<br />
-                &nbsp;&nbsp;<span className="text-blue-400">role</span>: <span className="text-green-500">"{data?.role || "Software Engineer"}"</span>,<br />
-                &nbsp;&nbsp;<span className="text-blue-400">status</span>: <span className="text-green-500">"Accepting Offers"</span>,<br />
-                &nbsp;&nbsp;<span className="text-blue-400">bio</span>: <span className="text-green-500">"{data?.bio || "Building the web."}"</span><br />
+                &nbsp;&nbsp;<span className="text-blue-400">name</span>: <span className="text-green-500">&quot;{data?.name || "John Doe"}&quot;</span>,<br />
+                &nbsp;&nbsp;<span className="text-blue-400">role</span>: <span className="text-green-500">&quot;{data?.role || "Software Engineer"}&quot;</span>,<br />
+                &nbsp;&nbsp;<span className="text-blue-400">status</span>: <span className="text-green-500">&quot;Accepting Offers&quot;</span>,<br />
+                &nbsp;&nbsp;<span className="text-blue-400">bio</span>: <span className="text-green-500">&quot;{data?.bio || "Building the web."}&quot;</span><br />
                 {`}`};
               </div>
             </div>
@@ -89,7 +88,7 @@ export default function DocSiteTemplate({ data }: any) {
                 </p>
 
                 <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-6">
-                  {data.skills.map((skill: any, i: number) => {
+                  {data.skills.map((skill: string | { name: string; level?: number }, i: number) => {
                     const skillName = typeof skill === "string" ? skill : skill.name;
                     return (
                       <div key={i} className="flex items-center gap-2 p-3 rounded-lg border border-gray-200 dark:border-white/10 bg-white dark:bg-[#0A0A0A] shadow-sm">
@@ -113,7 +112,7 @@ export default function DocSiteTemplate({ data }: any) {
                   <div className="space-y-6">
                     <h2 className="text-3xl font-bold tracking-tight">Professional Experience</h2>
                     <div className="space-y-6 border-l-2 border-gray-200 dark:border-white/10 pl-6 ml-2">
-                      {data.experience.map((job: any, i: number) => (
+                      {data.experience.map((job, i: number) => (
                         <div key={i} className="relative">
                           {/* Timeline dot */}
                           <div className="absolute -left-[31px] top-1.5 w-3 h-3 bg-white dark:bg-[#0A0A0A] border-2 border-blue-500 rounded-full"></div>
@@ -136,7 +135,7 @@ export default function DocSiteTemplate({ data }: any) {
                   <div className="space-y-6 pt-6">
                     <h2 className="text-3xl font-bold tracking-tight">Academic Background</h2>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
-                      {data.education.map((edu: any, i: number) => (
+                      {data.education.map((edu, i: number) => (
                         <div key={i} className="p-4 rounded-lg border border-gray-200 dark:border-white/10 bg-gray-50 dark:bg-[#111]">
                           <h4 className="font-bold text-gray-900 dark:text-white">{edu.school || edu.institution}</h4>
                           <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{edu.degree}</p>
@@ -163,7 +162,7 @@ export default function DocSiteTemplate({ data }: any) {
                 </p>
 
                 <div className="space-y-8 mt-8">
-                  {data.projects.map((project: any, i: number) => (
+                  {data.projects.map((project, i: number) => (
                     <div key={i} className="group flex flex-col gap-3">
                       <h3 className="text-xl font-semibold flex items-center gap-2">
                         {project.title}

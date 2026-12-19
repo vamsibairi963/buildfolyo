@@ -1,4 +1,5 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 import { motion, useInView, useDragControls } from "framer-motion";
 import { useRef, useState } from "react";
 import { Download, Mail, Github, ExternalLink, MapPin, Linkedin, Twitter, GripHorizontal } from "lucide-react";
@@ -18,7 +19,7 @@ function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
 }
 
 // Horizontal drag-to-scroll gallery
-function DragGallery({ projects }: { projects: any[] }) {
+function DragGallery({ projects }: { projects: PortfolioData["projects"] }) {
     const [isDragging, setIsDragging] = useState(false);
     const dragControls = useDragControls();
 
@@ -41,7 +42,7 @@ function DragGallery({ projects }: { projects: any[] }) {
                     onDragEnd={() => setIsDragging(false)}
                     className="flex gap-6 will-change-transform"
                     style={{ width: `${projects.length * 400 + (projects.length - 1) * 24}px` }}>
-                    {projects.map((p: any, i: number) => (
+                    {projects.map((p, i: number) => (
                         <div key={i}
                             className="w-[380px] flex-shrink-0 border border-black/15 bg-[#FAFAF8] p-8 rounded-none group"
                             style={{ pointerEvents: isDragging ? "none" : "auto" }}>
@@ -76,7 +77,7 @@ function DragGallery({ projects }: { projects: any[] }) {
     );
 }
 
-export default function BrutalEleganceTemplate({ data }: { data: any }) {
+export default function BrutalEleganceTemplate({ data }: { data: PortfolioData }) {
     return (
         <div className="bg-[#F5F4EF] text-black font-sans overflow-x-hidden" style={{ fontFamily: '"Inter", sans-serif' }}>
 
@@ -86,7 +87,7 @@ export default function BrutalEleganceTemplate({ data }: { data: any }) {
                     <span className="text-xs font-black uppercase tracking-[0.4em] text-black/30">{data?.role || "Developer"}</span>
                     <div className="flex items-center gap-5">
                         {(data?.socials?.resume || data?.resumeUrl) && (
-                            <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer"
+                            <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer"
                                 className="text-xs font-black uppercase tracking-widest text-black/50 hover:text-black transition-colors flex items-center gap-1.5">
                                 <Download className="w-3.5 h-3.5" /> Resume
                             </a>
@@ -163,7 +164,7 @@ export default function BrutalEleganceTemplate({ data }: { data: any }) {
                     <Reveal>
                         <p className="text-[10px] font-black uppercase tracking-[0.45em] text-black/30 mb-16">Experience</p>
                     </Reveal>
-                    {data.experience.map((j: any, i: number) => (
+                    {data.experience.map((j, i: number) => (
                         <Reveal key={i} delay={i * 0.08}>
                             <div className="flex gap-8 py-10 border-b border-black/8 group">
                                 <span className="text-4xl font-black text-black/8 tabular-nums w-12 flex-shrink-0"
@@ -192,7 +193,7 @@ export default function BrutalEleganceTemplate({ data }: { data: any }) {
                         <p className="text-[10px] font-black uppercase tracking-[0.45em] text-black/30 mb-12">Education</p>
                     </Reveal>
                     <div className="grid md:grid-cols-2 gap-4">
-                        {data.education.map((e: any, i: number) => (
+                        {data.education.map((e, i: number) => (
                             <Reveal key={i} delay={i * 0.1}>
                                 <div className="border border-black/12 bg-white p-7 group hover:border-black transition-colors">
                                     <p className="font-black text-lg text-black mb-0.5"
@@ -221,7 +222,7 @@ export default function BrutalEleganceTemplate({ data }: { data: any }) {
                 <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-8">
                     <div>
                         <h2 className="font-black text-3xl mb-2" style={{ fontFamily: '"Georgia", serif', fontStyle: "italic" }}>
-                            Let's create.
+                            Let&apos;s create.
                         </h2>
                         {data?.email && <a href={`mailto:${data.email}`} className="text-white/50 hover:text-white text-sm font-bold transition-colors">{data.email}</a>}
                     </div>

@@ -1,5 +1,6 @@
 "use client";
-import { motion, useInView, useTransform, useScroll } from "framer-motion";
+import type { PortfolioData } from "@/types/portfolio";
+import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Download, Mail, Github, ExternalLink, MapPin, Linkedin, Twitter, ArrowRight } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
@@ -32,7 +33,7 @@ function FadeUp({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
     );
 }
 
-export default function AppleKeynoteTemplate({ data }: { data: any }) {
+export default function AppleKeynoteTemplate({ data }: { data: PortfolioData }) {
     const containerRef = useRef<HTMLDivElement>(null);
 
     return (
@@ -46,7 +47,7 @@ export default function AppleKeynoteTemplate({ data }: { data: any }) {
                         {data?.socials?.github && <a href={data.socials.github} target="_blank" rel="noreferrer" className="text-xs text-[#6e6e73] hover:text-[#1d1d1f] transition-colors font-medium">GitHub</a>}
                         {data?.socials?.leetcode && <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="text-xs text-yellow-600 hover:text-yellow-500 transition-colors font-bold flex items-center gap-1"><LeetCodeIcon className="w-3 h-3" />LeetCode</a>}
                         {(data?.socials?.resume || data?.resumeUrl) && (
-                            <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer"
+                            <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer"
                                 className="text-xs bg-[#0071e3] text-white px-3.5 py-1.5 rounded-full font-bold hover:bg-[#0077ed] transition-colors">
                                 Resume
                             </a>
@@ -82,7 +83,7 @@ export default function AppleKeynoteTemplate({ data }: { data: any }) {
                 <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.75 }}
                     className="flex flex-wrap justify-center gap-3">
                     {(data?.socials?.resume || data?.resumeUrl) && (
-                        <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer"
+                        <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer"
                             className="flex items-center gap-2 bg-[#0071e3] text-white font-bold px-7 py-3.5 rounded-2xl text-sm hover:bg-[#0077ed] transition-colors shadow-lg shadow-blue-500/20">
                             <Download className="w-4 h-4" /> Download Resume
                         </a>
@@ -138,7 +139,7 @@ export default function AppleKeynoteTemplate({ data }: { data: any }) {
                         <p className="text-[10px] font-black uppercase tracking-[0.4em] text-[#86868b] mb-16">Career</p>
                     </ScaleReveal>
                     <div className="space-y-0 divide-y divide-[#d2d2d7]">
-                        {data.experience.map((j: any, i: number) => (
+                        {data.experience.map((j, i: number) => (
                             <FadeUp key={i} delay={i * 0.08}>
                                 <div className="py-10 group flex flex-col md:flex-row md:items-center gap-4 md:justify-between">
                                     <div className="flex-1">
@@ -165,7 +166,7 @@ export default function AppleKeynoteTemplate({ data }: { data: any }) {
                             <p className="text-[10px] font-black uppercase tracking-[0.4em] text-[#86868b] mb-12">Education</p>
                         </ScaleReveal>
                         <div className="grid md:grid-cols-2 gap-4">
-                            {data.education.map((e: any, i: number) => (
+                            {data.education.map((e, i: number) => (
                                 <ScaleReveal key={i} delay={i * 0.1}>
                                     <div className="bg-white rounded-3xl p-7 border border-[#d2d2d7] shadow-sm hover:shadow-md transition-shadow">
                                         <p className="font-black text-[#1d1d1f] text-lg mb-0.5">{e.school}</p>
@@ -186,7 +187,7 @@ export default function AppleKeynoteTemplate({ data }: { data: any }) {
                         <p className="text-[10px] font-black uppercase tracking-[0.4em] text-[#86868b] mb-16">Selected Work</p>
                     </ScaleReveal>
                     <div className="grid md:grid-cols-2 gap-5">
-                        {data.projects.map((p: any, i: number) => (
+                        {data.projects.map((p, i: number) => (
                             <ScaleReveal key={i} delay={i * 0.08}>
                                 <motion.div whileHover={{ y: -6, boxShadow: "0 20px 60px rgba(0,0,0,0.10)" }}
                                     transition={{ type: "spring", stiffness: 300, damping: 24 }}
@@ -217,7 +218,7 @@ export default function AppleKeynoteTemplate({ data }: { data: any }) {
                     <ScaleReveal>
                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
                             <div>
-                                <h2 className="font-black text-3xl text-[#1d1d1f] mb-1">Let's work together.</h2>
+                                <h2 className="font-black text-3xl text-[#1d1d1f] mb-1">Let&apos;s work together.</h2>
                                 {data?.email && <a href={`mailto:${data.email}`} className="text-[#0071e3] font-bold text-sm flex items-center gap-1 hover:underline">{data.email} <ArrowRight className="w-3.5 h-3.5" /></a>}
                             </div>
                             <div className="flex gap-4">

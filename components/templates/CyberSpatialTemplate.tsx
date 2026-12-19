@@ -1,4 +1,5 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 import { motion, useScroll, useTransform, useSpring, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Download, Mail, Github, ExternalLink, MapPin, Linkedin, Twitter } from "lucide-react";
@@ -18,7 +19,7 @@ function Reveal({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
 }
 
 // 3D Tunnel project card — scales from small to normal as user scrolls
-function TunnelCard({ p, i, progress }: { p: any; i: number; progress: any }) {
+function TunnelCard({ p, i }: { p: PortfolioData["projects"][number]; i: number }) {
     const ref = useRef<HTMLDivElement>(null);
     const inView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -56,13 +57,12 @@ function TunnelCard({ p, i, progress }: { p: any; i: number; progress: any }) {
     );
 }
 
-export default function CyberSpatialTemplate({ data }: { data: any }) {
+export default function CyberSpatialTemplate({ data }: { data: PortfolioData }) {
     const containerRef = useRef<HTMLDivElement>(null);
     const { scrollYProgress } = useScroll();
     const smoothProgress = useSpring(scrollYProgress, { stiffness: 60, damping: 20 });
 
     // Tunnel perspective shift on scroll
-    const tunnelZ = useTransform(smoothProgress, [0, 0.5], [0, 200]);
     const tunnelScale = useTransform(smoothProgress, [0, 0.3], [1, 1.04]);
     const vignette = useTransform(smoothProgress, [0, 0.4], [0, 0.6]);
 
@@ -114,7 +114,7 @@ export default function CyberSpatialTemplate({ data }: { data: any }) {
                     <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.8 }}
                         className="flex flex-wrap justify-center gap-3">
                         {(data?.socials?.resume || data?.resumeUrl) && (
-                            <motion.a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer"
+                            <motion.a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer"
                                 whileHover={{ scale: 1.06, boxShadow: "0 0 30px rgba(99,102,241,0.5)" }} whileTap={{ scale: 0.97 }}
                                 className="will-change-transform flex items-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white font-black text-sm px-7 py-3.5 rounded-2xl transition-colors shadow-lg shadow-indigo-600/30">
                                 <Download className="w-4 h-4" /> Resume
@@ -167,8 +167,8 @@ export default function CyberSpatialTemplate({ data }: { data: any }) {
             {/* ── EXPERIENCE ── */}
             {data?.experience?.length > 0 && (
                 <section className="relative z-10 py-20 px-6 md:px-16 max-w-6xl mx-auto border-t border-indigo-500/10">
-                    <Reveal><p className="text-indigo-400/30 text-[10px] font-black uppercase tracking-[0.45em] mb-12">// Timeline</p></Reveal>
-                    {data.experience.map((j: any, i: number) => (
+                    <Reveal><p className="text-indigo-400/30 text-[10px] font-black uppercase tracking-[0.45em] mb-12">{"//"} Timeline</p></Reveal>
+                    {data.experience.map((j, i: number) => (
                         <Reveal key={i} delay={i * 0.1}>
                             <div className="flex gap-6 py-8 border-b border-indigo-500/10 group">
                                 <div className="mt-1 w-2 h-2 rounded-full bg-indigo-500 flex-shrink-0 group-hover:bg-indigo-300 transition-colors" />
@@ -189,9 +189,9 @@ export default function CyberSpatialTemplate({ data }: { data: any }) {
             {/* ── EDUCATION ── */}
             {data?.education?.length > 0 && (
                 <section className="relative z-10 py-20 px-6 md:px-16 max-w-6xl mx-auto border-t border-indigo-500/10">
-                    <Reveal><p className="text-indigo-400/30 text-[10px] font-black uppercase tracking-[0.45em] mb-12">// Education</p></Reveal>
+                    <Reveal><p className="text-indigo-400/30 text-[10px] font-black uppercase tracking-[0.45em] mb-12">{"//"} Education</p></Reveal>
                     <div className="grid md:grid-cols-2 gap-4">
-                        {data.education.map((e: any, i: number) => (
+                        {data.education.map((e, i: number) => (
                             <Reveal key={i} delay={i * 0.1}>
                                 <div className="border border-indigo-500/15 bg-indigo-500/5 rounded-2xl p-6 hover:border-indigo-500/30 transition-colors">
                                     <p className="font-black text-white">{e.school}</p>
@@ -207,10 +207,10 @@ export default function CyberSpatialTemplate({ data }: { data: any }) {
             {/* ── PROJECTS — tunnel zoom-in cards ── */}
             {data?.projects?.length > 0 && (
                 <section className="relative z-10 py-20 px-6 md:px-16 max-w-6xl mx-auto border-t border-indigo-500/10" style={{ perspective: "1000px" }}>
-                    <Reveal><p className="text-indigo-400/30 text-[10px] font-black uppercase tracking-[0.45em] mb-12">// Projects</p></Reveal>
+                    <Reveal><p className="text-indigo-400/30 text-[10px] font-black uppercase tracking-[0.45em] mb-12">{"//"} Projects</p></Reveal>
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-                        {data.projects.map((p: any, i: number) => (
-                            <TunnelCard key={i} p={p} i={i} progress={smoothProgress} />
+                        {data.projects.map((p, i: number) => (
+                            <TunnelCard key={i} p={p} i={i} />
                         ))}
                     </div>
                 </section>
@@ -232,7 +232,7 @@ export default function CyberSpatialTemplate({ data }: { data: any }) {
                             {data?.socials?.linkedin && <a href={data.socials.linkedin} target="_blank" rel="noreferrer" className="text-white/25 hover:text-blue-400 transition-colors"><Linkedin className="w-5 h-5" /></a>}
                             {data?.socials?.twitter && <a href={data.socials.twitter} target="_blank" rel="noreferrer" className="text-white/25 hover:text-sky-400 transition-colors"><Twitter className="w-5 h-5" /></a>}
                             {data?.socials?.leetcode && <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="text-yellow-400/50 hover:text-yellow-400 transition-colors"><LeetCodeIcon className="w-5 h-5" /></a>}
-                            {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="text-white/25 hover:text-white transition-colors"><Download className="w-5 h-5" /></a>}
+                            {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="text-white/25 hover:text-white transition-colors"><Download className="w-5 h-5" /></a>}
                         </div>
                     </div>
                 </Reveal>

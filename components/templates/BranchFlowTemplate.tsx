@@ -1,11 +1,12 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { motion ,Variants} from "framer-motion";
 import { Github, ExternalLink, Download, Mail, GitBranch, GitCommit, GitMerge, GraduationCap, Briefcase, Code2 } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 import { formatUrl } from "@/lib/utils";
 
-export default function BranchFlowTemplate({ data }: { data: any }) {
+export default function BranchFlowTemplate({ data }: { data: PortfolioData }) {
     const fadeUp:Variants = {
         hidden: { opacity: 0, x: -20 },
         show: { opacity: 1, x: 0, transition: { type: "spring", stiffness: 100, damping: 15 } }
@@ -28,7 +29,7 @@ export default function BranchFlowTemplate({ data }: { data: any }) {
                     {data?.socials?.github && <a href={formatUrl(data.socials.github)} target="_blank" rel="noreferrer" className="text-[#8B949E] hover:text-white transition-colors p-1"><Github className="w-5 h-5" /></a>}
                     {data?.socials?.leetcode && <a href={formatUrl(data.socials.leetcode)} target="_blank" rel="noreferrer" className="text-[#8B949E] hover:text-[#FFA116] transition-colors p-1"><span className="w-5 h-5 flex items-center justify-center"><LeetCodeIcon className="w-full h-full fill-current" /></span></a>}
                     {(data?.socials?.resume || data?.resumeUrl) && (
-                        <a href={formatUrl(data.socials?.resume || data.resumeUrl)} target="_blank" rel="noreferrer" className="text-xs bg-[#238636] hover:bg-[#2EA043] text-white px-4 py-2 rounded-md transition-colors font-bold flex items-center gap-2 shadow-sm">
+                        <a href={formatUrl(data.socials?.resume || data.resumeUrl || "")} target="_blank" rel="noreferrer" className="text-xs bg-[#238636] hover:bg-[#2EA043] text-white px-4 py-2 rounded-md transition-colors font-bold flex items-center gap-2 shadow-sm">
                             <Download className="w-3 h-3" /> Resume
                         </a>
                     )}
@@ -90,7 +91,7 @@ export default function BranchFlowTemplate({ data }: { data: any }) {
                                 </div>
                                 
                                 <div className="space-y-4">
-                                    {data.education.map((edu: any, i: number) => (
+                                    {data.education.map((edu, i: number) => (
                                         <motion.div key={i} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-50px" }} variants={fadeUp}
                                             className="bg-[#161B22] border border-[#30363D] rounded-xl p-5 hover:border-[#9E46D8]/50 transition-colors relative group"
                                         >
@@ -118,7 +119,7 @@ export default function BranchFlowTemplate({ data }: { data: any }) {
                                 </div>
                                 
                                 <div className="space-y-4">
-                                    {data.experience.map((job: any, i: number) => (
+                                    {data.experience.map((job, i: number) => (
                                         <motion.div key={i} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-50px" }} variants={fadeUp}
                                             className="bg-[#161B22] border border-[#30363D] rounded-xl p-5 hover:border-[#58A6FF]/50 transition-colors relative group"
                                         >
@@ -148,7 +149,7 @@ export default function BranchFlowTemplate({ data }: { data: any }) {
                                 </div>
                                 
                                 <div className="space-y-4">
-                                    {data.projects.map((project: any, i: number) => (
+                                    {data.projects.map((project, i: number) => (
                                         <motion.div key={i} initial="hidden" whileInView="show" viewport={{ once: true, margin: "-50px" }} variants={fadeUp}
                                             className="bg-[#161B22] border border-[#30363D] rounded-xl p-5 hover:border-[#3FB950]/50 transition-colors relative group flex flex-col"
                                         >

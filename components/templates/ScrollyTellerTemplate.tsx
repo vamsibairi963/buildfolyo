@@ -1,4 +1,6 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
+import { useMounted } from "@/lib/hooks/useMounted";
 import { motion, useInView } from "framer-motion";
 import { useRef, useState, useEffect, useCallback, useMemo } from "react";
 import { Download, Mail, Github, ExternalLink, MapPin, Linkedin, Twitter, User, Briefcase, GraduationCap, FolderOpen } from "lucide-react";
@@ -40,7 +42,7 @@ function ScrambleReveal({ text, className = "" }: { text: string; className?: st
 }
 
 // Left fixed profile card (Desktop/Tablet)
-function ProfileCard({ data, activeSection, scrollTo, navItems }: { data: any; activeSection: string, scrollTo: (id: string) => void, navItems: any[] }) {
+function ProfileCard({ data, activeSection, scrollTo, navItems }: { data: PortfolioData; activeSection: string, scrollTo: (id: string) => void, navItems: { icon: React.ReactNode; label: string; id: string }[] }) {
     return (
         <div className="h-full flex flex-col justify-center p-8 bg-[#06060E]">
             {/* Avatar placeholder with initials */}
@@ -76,7 +78,7 @@ function ProfileCard({ data, activeSection, scrollTo, navItems }: { data: any; a
             {/* CTAs */}
             <div className="space-y-2">
                 {(data?.socials?.resume || data?.resumeUrl) && (
-                    <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer"
+                    <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer"
                         className="flex items-center gap-2 bg-violet-600 hover:bg-violet-500 text-white font-black text-xs px-4 py-2.5 rounded-xl transition-colors w-full justify-center">
                         <Download className="w-3.5 h-3.5" /> Resume
                     </a>
@@ -123,16 +125,13 @@ function Chapter({ title, icon, sectionId, children }: { title: string; icon: Re
     );
 }
 
-export default function ScrollyTellerTemplate({ data }: { data: any }) {
-    const [mounted, setMounted] = useState(false);
-    const [activeSection, setActiveSection] = useState("");
+export default function ScrollyTellerTemplate({ data }: { data: PortfolioData }) {
+    const mounted = useMounted();
+    const [visibleSection, setActiveSection] = useState("");
 
-    useEffect(() => {
-        setMounted(true);
-    }, []);
 
     // Strict existence checks for conditional rendering
-    const hasData = (arr: any) => arr && Array.isArray(arr) && arr.length > 0;
+    const hasData = (arr: unknown) => Array.isArray(arr) && arr.length > 0;
     
     const hasBio = Boolean(data?.bio);
     const hasExperience = hasData(data?.experience);
@@ -159,12 +158,12 @@ export default function ScrollyTellerTemplate({ data }: { data: any }) {
         }
     }, []);
 
+    const activeSection = navItems.some(item => item.id === visibleSection) ? visibleSection : navItems[0]?.id;
+
     // Track which section is currently in view
     useEffect(() => {
         if (!mounted || navItems.length === 0) return;
 
-        // Set initial active section
-        setActiveSection(navItems[0].id);
 
         const observers: IntersectionObserver[] = [];
         navItems.forEach(({ id }) => {
@@ -234,7 +233,7 @@ export default function ScrollyTellerTemplate({ data }: { data: any }) {
                         
                         <div className="flex flex-wrap gap-3">
                             {(data?.socials?.resume || data?.resumeUrl) && (
-                                <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-violet-600 text-white text-sm font-bold px-5 py-3 rounded-xl shadow-lg shadow-violet-500/20"><Download className="w-4 h-4" /> Resume</a>
+                                <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-violet-600 text-white text-sm font-bold px-5 py-3 rounded-xl shadow-lg shadow-violet-500/20"><Download className="w-4 h-4" /> Resume</a>
                             )}
                             {data?.socials?.leetcode && (
                                 <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-yellow-400 text-gray-900 text-sm font-bold px-5 py-3 rounded-xl shadow-lg shadow-yellow-400/20"><LeetCodeIcon className="w-4 h-4" /> LeetCode</a>
@@ -266,7 +265,7 @@ export default function ScrollyTellerTemplate({ data }: { data: any }) {
                     {hasExperience && (
                         <Chapter title="Experience" sectionId="section-experience" icon={<Briefcase className="w-4 h-4" />}>
                             <div className="space-y-10">
-                                {data.experience.map((j: any, i: number) => (
+                                {data.experience.map((j, i: number) => (
                                     <div key={i} className="flex gap-5">
                                         <div className="mt-2 w-1.5 flex-shrink-0 flex flex-col items-center">
                                             <div className="w-1.5 h-1.5 rounded-full bg-violet-500" />
@@ -290,7 +289,7 @@ export default function ScrollyTellerTemplate({ data }: { data: any }) {
                     {hasEducation && (
                         <Chapter title="Education" sectionId="section-education" icon={<GraduationCap className="w-4 h-4" />}>
                             <div className="space-y-5">
-                                {data.education.map((e: any, i: number) => (
+                                {data.education.map((e, i: number) => (
                                     <div key={i} className="border border-white/10 bg-white/[0.02] hover:bg-white/[0.04] transition-colors rounded-3xl p-6 md:p-8">
                                         <p className="font-black text-white text-xl">
                                             <ScrambleReveal text={e.degree} />
@@ -310,7 +309,7 @@ export default function ScrollyTellerTemplate({ data }: { data: any }) {
                     {hasProjects && (
                         <Chapter title="Projects" sectionId="section-projects" icon={<FolderOpen className="w-4 h-4" />}>
                             <div className="grid lg:grid-cols-2 gap-5">
-                                {data.projects.map((p: any, i: number) => (
+                                {data.projects.map((p, i: number) => (
                                     <motion.div key={i}
                                         initial={{ opacity: 0, y: 20 }}
                                         whileInView={{ opacity: 1, y: 0 }}
@@ -339,7 +338,7 @@ export default function ScrollyTellerTemplate({ data }: { data: any }) {
 
                     {/* FOOTER */}
                     <div className="pt-24 pb-12">
-                        <h2 className="font-black text-4xl md:text-5xl text-white mb-4">Let's build something.</h2>
+                        <h2 className="font-black text-4xl md:text-5xl text-white mb-4">Let&apos;s build something.</h2>
                         <p className="text-white/40 text-lg mb-8 font-light max-w-md">Open to opportunities and collaborations. Feel free to reach out.</p>
                         <div className="flex flex-wrap gap-4">
                             {data?.email && (

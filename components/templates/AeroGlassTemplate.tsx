@@ -1,17 +1,15 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
+import { useMounted } from "@/lib/hooks/useMounted";
 
-import { useEffect, useState } from "react";
 import { motion, Variants, useScroll, useTransform } from "framer-motion";
-import { Github, Linkedin, Twitter, Mail, ArrowUpRight, ExternalLink, Globe, Briefcase, GraduationCap, Code } from "lucide-react";
+import { Github, Linkedin, Twitter, Mail, ArrowUpRight, Briefcase, GraduationCap, Code } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function AeroGlassTemplate({ data }: { data: any }) {
-  const [mounted, setMounted] = useState(false);
+export default function AeroGlassTemplate({ data }: { data: PortfolioData }) {
+  const mounted = useMounted();
   const { scrollY } = useScroll();
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const navScale = useTransform(scrollY, [0, 100], [1, 0.95]);
   const navBlur = useTransform(scrollY, [0, 100], ["blur(10px)", "blur(20px)"]);
@@ -165,7 +163,7 @@ export default function AeroGlassTemplate({ data }: { data: any }) {
                    </div>
                    <div className="space-y-8 relative">
                       <div className="absolute left-[3px] top-6 bottom-4 w-px bg-white/10"></div>
-                      {data.experience.map((job: any, i: number) => (
+                      {data.experience.map((job, i: number) => (
                         <div key={i} className="relative pl-6 group">
                           <div className="absolute left-[-2px] top-2 w-[7px] h-[7px] bg-indigo-500 rounded-full group-hover:shadow-[0_0_10px_rgba(99,102,241,0.8)] transition-all"></div>
                           <h5 className="text-base font-bold text-white mb-0.5">{job.role}</h5>
@@ -190,7 +188,7 @@ export default function AeroGlassTemplate({ data }: { data: any }) {
                    </div>
                    <div className="space-y-8 relative">
                       <div className="absolute left-[3px] top-6 bottom-4 w-px bg-white/10"></div>
-                      {data.education.map((edu: any, i: number) => (
+                      {data.education.map((edu, i: number) => (
                         <div key={i} className="relative pl-6 group">
                           <div className="absolute left-[-2px] top-2 w-[7px] h-[7px] bg-fuchsia-500 rounded-full group-hover:shadow-[0_0_10px_rgba(217,70,239,0.8)] transition-all"></div>
                           <h5 className="text-base font-bold text-white mb-0.5">{edu.school}</h5>
@@ -219,7 +217,7 @@ export default function AeroGlassTemplate({ data }: { data: any }) {
             </h3>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {data.projects.map((project: any, i: number) => (
+              {data.projects.map((project, i: number) => (
                 <div key={i} className={`group p-8 md:p-10 flex flex-col min-h-[380px] ${glassCard} ${hoverGlass}`}>
                   
                   {/* Subtle hover gradient inside card */}

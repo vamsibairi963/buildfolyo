@@ -1,6 +1,7 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
-export default function AvantGardeFooter({ data }: { data?: any }) {
+export default function AvantGardeFooter({ data }: { data?: PortfolioData }) {
   return (
     <footer className="bg-[#111111] text-[#EBE9E0] h-screen flex flex-col justify-between p-6 md:p-12 relative overflow-hidden">
       
@@ -11,7 +12,7 @@ export default function AvantGardeFooter({ data }: { data?: any }) {
         <p className="text-sm uppercase tracking-widest text-gray-500 mb-6">Start a conversation</p>
         <a href={`mailto:${data?.email}`} className="group block w-fit">
           <h2 className="text-[12vw] md:text-[8vw] font-black uppercase tracking-tighter leading-none group-hover:text-[#FF4500] transition-colors duration-500">
-            Let's create
+            Let&apos;s create
           </h2>
           <h2 className="text-[12vw] md:text-[8vw] font-black uppercase tracking-tighter leading-none text-gray-700 group-hover:text-white transition-colors duration-500">
             Something.

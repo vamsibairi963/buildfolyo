@@ -1,10 +1,11 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { motion } from "framer-motion";
 import { Github, ExternalLink, Hexagon, Briefcase, Mail, GraduationCap } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function HexagonHiveTemplate({ data }: { data: any }) {
+export default function HexagonHiveTemplate({ data }: { data: PortfolioData }) {
   // Common hexagon clip path for GPU acceleration
   const hexPath = "polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)";
 
@@ -44,7 +45,7 @@ export default function HexagonHiveTemplate({ data }: { data: any }) {
              <h2 className="text-sm font-black uppercase tracking-[0.5em] text-zinc-400 mb-16 text-center md:text-left">Selected Cells (Work)</h2>
              
              <div className="flex flex-wrap justify-center md:justify-start gap-4 md:gap-x-2 md:gap-y-8">
-                {data.projects.map((project: any, i: number) => (
+                {data.projects.map((project, i: number) => (
                   <motion.div 
                     key={i} whileHover={{ y: -10, scale: 1.05 }}
                     className={`w-72 h-80 bg-zinc-200 dark:bg-zinc-900 p-8 flex flex-col justify-center items-center text-center group cursor-pointer will-change-transform ${i % 2 !== 0 ? 'md:mt-12' : ''}`}
@@ -68,7 +69,7 @@ export default function HexagonHiveTemplate({ data }: { data: any }) {
           <section className="mb-40">
             <h2 className="text-sm font-black uppercase tracking-[0.5em] text-zinc-400 mb-16 text-center md:text-left">Experience (Colony History)</h2>
             <div className="space-y-12 max-w-4xl mx-auto md:mx-0">
-              {data.experience.map((exp: any, i: number) => (
+              {data.experience.map((exp, i: number) => (
                 <div key={i} className="flex flex-col md:flex-row gap-6 group">
                   <div className="flex-none hidden md:block">
                     <div className="w-16 h-16 bg-zinc-200 dark:bg-zinc-900 flex items-center justify-center text-amber-500 transition-colors group-hover:bg-amber-500 group-hover:text-white" style={{ clipPath: hexPath }}>
@@ -91,11 +92,11 @@ export default function HexagonHiveTemplate({ data }: { data: any }) {
           <section className="mb-40">
             <h2 className="text-sm font-black uppercase tracking-[0.5em] text-zinc-400 mb-16 text-center md:text-left">Education (Incubation)</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {data.education.map((edu: any, i: number) => (
+              {data.education.map((edu, i: number) => (
                 <div key={i} className="bg-white dark:bg-[#111] border border-zinc-200 dark:border-zinc-900 p-8 rounded-2xl hover:border-amber-500 transition-colors flex flex-col">
                   <GraduationCap className="text-amber-500 mb-4" size={32} />
                   <h3 className="text-xl font-bold mb-2">{edu.degree}</h3>
-                  <p className="text-amber-600 dark:text-amber-500 font-medium mb-4">{edu.institution} • {edu.duration}</p>
+                  <p className="text-amber-600 dark:text-amber-500 font-medium mb-4">{(edu.school || edu.institution)} • {edu.duration}</p>
                   <p className="text-sm text-zinc-500">{edu.description}</p>
                 </div>
               ))}
@@ -125,7 +126,7 @@ export default function HexagonHiveTemplate({ data }: { data: any }) {
              <div className={`bg-amber-500 text-white p-12 rounded-[3rem] relative overflow-hidden ${!(data?.skills && data.skills.length > 0) ? 'md:col-span-2' : ''}`}>
                 <div className="absolute top-[-10%] right-[-10%] opacity-20 rotate-12"><Hexagon size={200} fill="currentColor" /></div>
                 <h3 className="text-4xl font-black mb-6 leading-none">Ready to start the next project?</h3>
-                <p className="text-amber-100 mb-10 font-medium">Let's connect and build something extraordinary together.</p>
+                <p className="text-amber-100 mb-10 font-medium">Let&apos;s connect and build something extraordinary together.</p>
                 <div className="flex flex-col gap-4">
                    {data?.email && (
                      <a href={`mailto:${data.email}`} className="text-2xl font-bold hover:underline flex items-center gap-4">

@@ -1,10 +1,11 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { motion } from "framer-motion";
-import { FileText, MapPin, Briefcase, Code, Link as LinkIcon, Github, ExternalLink } from "lucide-react";
+import { FileText, MapPin, Briefcase, Code, Link as LinkIcon } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function NotionTemplate({ data }: { data: any }) {
+export default function NotionTemplate({ data }: { data: PortfolioData }) {
   const getInitials = (name: string) => {
     return name ? name.charAt(0).toUpperCase() : "👤";
   };
@@ -117,7 +118,7 @@ export default function NotionTemplate({ data }: { data: any }) {
           <div className="mb-12">
             <h2 className="text-2xl font-bold mb-4 flex items-center gap-2"><Briefcase className="w-6 h-6 text-gray-400" /> Work Experience</h2>
             <div className="space-y-2">
-              {data.experience.map((job: any, i: number) => (
+              {data.experience.map((job, i: number) => (
                 <details key={i} className="group">
                   <summary className="flex items-center gap-2 cursor-pointer p-2 hover:bg-gray-100 dark:hover:bg-gray-800/50 rounded-md list-none font-medium">
                     <span className="text-gray-400 group-open:rotate-90 transition-transform">▶</span>
@@ -139,7 +140,7 @@ export default function NotionTemplate({ data }: { data: any }) {
             <h2 className="text-2xl font-bold mb-6 flex items-center gap-2"><FileText className="w-6 h-6 text-gray-400" /> Project Gallery</h2>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {data.projects.map((project: any, i: number) => (
+              {data.projects.map((project, i: number) => (
                 // OPTIMIZED: Using will-change-transform for smooth hover scaling
                 <a
                   key={i}

@@ -1,4 +1,5 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import React from "react";
 import { motion, Variants } from "framer-motion";
@@ -6,7 +7,7 @@ import { Github, Linkedin, Download, ArrowUpRight, GraduationCap, Briefcase, Che
 import { formatUrl } from "@/lib/utils";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon"; // Adjust path if needed
 
-export default function CampusCleanTemplate({ data }: { data: any }) {
+export default function CampusCleanTemplate({ data }: { data: PortfolioData }) {
     const slideIn: Variants = {
         hidden: { opacity: 0, x: -20 },
         show: { opacity: 1, x: 0, transition: { duration: 0.5, ease: "easeOut" } }
@@ -70,7 +71,7 @@ export default function CampusCleanTemplate({ data }: { data: any }) {
 
                         <motion.div variants={slideIn} className="pt-4 flex flex-col gap-3">
                             {(data?.resumeUrl || data?.socials?.resume) && (
-                                <a href={formatUrl(data.socials?.resume || data.resumeUrl)} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between w-full p-4 bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 font-bold uppercase tracking-widest text-sm hover:scale-[1.02] transition-transform rounded-xl group shadow-lg">
+                                <a href={formatUrl(data.socials?.resume || data.resumeUrl || "")} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between w-full p-4 bg-zinc-900 text-white dark:bg-white dark:text-zinc-900 font-bold uppercase tracking-widest text-sm hover:scale-[1.02] transition-transform rounded-xl group shadow-lg">
                                     Download Resume <Download className="w-4 h-4 ml-2 group-hover:translate-y-0.5 transition-transform" />
                                 </a>
                             )}
@@ -93,7 +94,7 @@ export default function CampusCleanTemplate({ data }: { data: any }) {
                                 <GraduationCap className="w-4 h-4" /> Formal Education
                             </h2>
                             <div className="space-y-10">
-                                {data.education.map((edu: any, i: number) => (
+                                {data.education.map((edu, i: number) => (
                                     <motion.div key={i} variants={slideIn} className="relative pl-6 border-l border-zinc-200 dark:border-zinc-800 hover:border-blue-500 transition-colors group">
                                         <div className="absolute w-2 h-2 bg-zinc-200 dark:bg-zinc-800 group-hover:bg-blue-500 transition-colors rounded-full -left-[4.5px] top-2"></div>
                                         <h3 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">{edu.school || edu.institution}</h3>
@@ -116,7 +117,7 @@ export default function CampusCleanTemplate({ data }: { data: any }) {
                                 <Briefcase className="w-4 h-4" /> Work Experience
                             </h2>
                             <div className="space-y-12">
-                                {data.experience.map((exp: any, i: number) => (
+                                {data.experience.map((exp, i: number) => (
                                     <motion.div key={i} variants={slideIn} className="relative pl-6 border-l border-zinc-200 dark:border-zinc-800 hover:border-blue-500 transition-colors group">
                                         <div className="absolute w-2 h-2 bg-zinc-200 dark:bg-zinc-800 group-hover:bg-blue-500 transition-colors rounded-full -left-[4.5px] top-2"></div>
                                         <div className="flex flex-col md:flex-row md:items-baseline justify-between mb-2 gap-2">
@@ -138,7 +139,7 @@ export default function CampusCleanTemplate({ data }: { data: any }) {
                                 <FileCode2 className="w-4 h-4" /> Selected Projects
                             </h2>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                {data.projects.map((project: any, i: number) => (
+                                {data.projects.map((project, i: number) => (
                                     <motion.div key={i} variants={slideIn} className="flex flex-col border border-zinc-200 dark:border-zinc-800 p-6 rounded-2xl hover:shadow-xl hover:border-blue-500/50 transition-all bg-zinc-50/50 dark:bg-zinc-900/20 backdrop-blur-sm group">
                                         <div className="flex-1">
                                             <h3 className="text-xl font-bold mb-3 flex items-center justify-between tracking-tight text-zinc-900 dark:text-zinc-100">

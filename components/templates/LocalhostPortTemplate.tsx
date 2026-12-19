@@ -1,9 +1,9 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { motion, Variants } from "framer-motion";
 import { Github, ExternalLink, Download, Mail, Globe, Terminal, Briefcase, GraduationCap, FolderGit2, Code2, ChevronRight } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
-import { useState, useEffect } from "react";
 import { formatUrl } from "@/lib/utils";
 
 // Authentic MacOS Browser Frame
@@ -32,7 +32,7 @@ function BrowserFrame({ children }: { children: React.ReactNode }) {
     );
 }
 
-export default function LocalhostPortTemplate({ data }: { data: any }) {
+export default function LocalhostPortTemplate({ data }: { data: PortfolioData }) {
     const fadeUp: Variants = {
         hidden: { opacity: 0, y: 20 },
         show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
@@ -75,7 +75,7 @@ export default function LocalhostPortTemplate({ data }: { data: any }) {
                             </a>
                         )}
                         {(data?.socials?.resume || data?.resumeUrl) && (
-                            <a href={formatUrl(data.socials?.resume || data.resumeUrl)} target="_blank" rel="noreferrer" className="text-xs md:text-sm bg-white text-black font-bold px-4 md:px-5 py-2 rounded-lg hover:bg-white/90 hover:scale-105 transition-all flex items-center gap-2 shadow-[0_0_15px_rgba(255,255,255,0.2)]">
+                            <a href={formatUrl(data.socials?.resume || data.resumeUrl || "")} target="_blank" rel="noreferrer" className="text-xs md:text-sm bg-white text-black font-bold px-4 md:px-5 py-2 rounded-lg hover:bg-white/90 hover:scale-105 transition-all flex items-center gap-2 shadow-[0_0_15px_rgba(255,255,255,0.2)]">
                                 <Download className="w-4 h-4" /> <span className="hidden sm:inline">Resume</span>
                             </a>
                         )}
@@ -139,7 +139,7 @@ export default function LocalhostPortTemplate({ data }: { data: any }) {
                                         <Briefcase className="w-4 h-4" /> Work History
                                     </h2>
                                     <div className="space-y-4">
-                                        {data.experience.map((job: any, i: number) => (
+                                        {data.experience.map((job, i: number) => (
                                             <motion.div key={i} variants={fadeUp} className="border border-white/10 rounded-2xl p-5 hover:border-white/30 hover:bg-white/5 transition-all group">
                                                 <div className="flex flex-wrap justify-between items-center gap-2 mb-2">
                                                     <h3 className="font-bold text-lg text-white group-hover:text-blue-400 transition-colors">{job.role}</h3>
@@ -159,7 +159,7 @@ export default function LocalhostPortTemplate({ data }: { data: any }) {
                                         <GraduationCap className="w-4 h-4" /> Education
                                     </h2>
                                     <div className="space-y-4">
-                                        {data.education.map((edu: any, i: number) => (
+                                        {data.education.map((edu, i: number) => (
                                             <motion.div key={i} variants={fadeUp} className="border border-white/10 rounded-2xl p-5 hover:border-white/30 hover:bg-white/5 transition-all">
                                                 <h3 className="font-bold text-white text-lg mb-1">{edu.school || edu.institution}</h3>
                                                 <p className="text-sm text-white/60 font-medium mb-3">{edu.degree}</p>
@@ -182,7 +182,7 @@ export default function LocalhostPortTemplate({ data }: { data: any }) {
                                         <FolderGit2 className="w-4 h-4" /> Selected Projects
                                     </h2>
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                                        {data.projects.map((project: any, i: number) => (
+                                        {data.projects.map((project, i: number) => (
                                             <motion.div key={i} variants={fadeUp} className="flex flex-col border border-white/10 rounded-2xl p-6 hover:border-white/30 hover:bg-white/5 transition-all group relative overflow-hidden">
                                                 <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/10 rounded-full blur-3xl -mr-10 -mt-10 opacity-0 group-hover:opacity-100 transition-opacity" />
                                                 

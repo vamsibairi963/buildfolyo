@@ -1,9 +1,10 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 import { motion } from "framer-motion";
 import { Github, ExternalLink, Download, Mail, MapPin } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function AgencyPrepTemplate({ data }: { data: any }) {
+export default function AgencyPrepTemplate({ data }: { data: PortfolioData }) {
     return (
         <div className="min-h-screen bg-[#0A0A0A] text-white font-sans">
             {/* Bold agency nav */}
@@ -12,7 +13,7 @@ export default function AgencyPrepTemplate({ data }: { data: any }) {
                 <div className="flex items-center gap-4">
                     {data?.socials?.github && <a href={data.socials.github} target="_blank" rel="noreferrer" className="text-white/40 hover:text-white text-xs font-bold uppercase tracking-wider">GitHub</a>}
                     {data?.socials?.leetcode && <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="text-yellow-400/60 hover:text-yellow-400 flex items-center gap-1 text-xs font-bold uppercase tracking-wider"><LeetCodeIcon className="w-3.5 h-3.5" /> LeetCode</a>}
-                    {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="text-xs bg-white text-black font-black px-5 py-2 hover:bg-gray-100 transition-colors flex items-center gap-1"><Download className="w-3 h-3" /> RESUME</a>}
+                    {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="text-xs bg-white text-black font-black px-5 py-2 hover:bg-gray-100 transition-colors flex items-center gap-1"><Download className="w-3 h-3" /> RESUME</a>}
                 </div>
             </div>
 
@@ -55,7 +56,7 @@ export default function AgencyPrepTemplate({ data }: { data: any }) {
                     <div className="py-12">
                         <p className="text-white/30 text-xs uppercase tracking-[0.3em] mb-8">Selected Work</p>
                         <div className="space-y-4">
-                            {data.projects.map((p: any, i: number) => (
+                            {data.projects.map((p, i: number) => (
                                 <motion.div key={i} whileHover={{ paddingLeft: "1.5rem" }}
                                     className="will-change-transform border border-white/10 py-6 px-0 hover:border-white/30 transition-all group cursor-default">
                                     <div className="px-6">
@@ -80,7 +81,7 @@ export default function AgencyPrepTemplate({ data }: { data: any }) {
                     {data?.experience?.length > 0 && (
                         <div className="md:border-r border-white/10 md:pr-8">
                             <p className="text-white/30 text-xs uppercase tracking-[0.3em] mb-6">Experience</p>
-                            {data.experience.map((j: any, i: number) => (
+                            {data.experience.map((j, i: number) => (
                                 <div key={i} className="mb-5 border-b border-white/5 pb-5">
                                     <div className="flex justify-between flex-wrap gap-2 mb-0.5"><p className="font-black">{j.role}</p><span className="text-white/30 text-xs">{j.duration}</span></div>
                                     <p className="text-white/50 text-sm">{j.company}</p>
@@ -92,7 +93,7 @@ export default function AgencyPrepTemplate({ data }: { data: any }) {
                     {data?.education?.length > 0 && (
                         <div className="md:pl-8">
                             <p className="text-white/30 text-xs uppercase tracking-[0.3em] mb-6">Education</p>
-                            {data.education.map((e: any, i: number) => (
+                            {data.education.map((e, i: number) => (
                                 <div key={i} className="mb-5 border-b border-white/5 pb-5">
                                     <p className="font-black">{e.school}</p>
                                     <p className="text-white/50 text-sm">{e.degree}</p>

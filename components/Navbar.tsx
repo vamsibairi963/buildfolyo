@@ -1,4 +1,5 @@
 "use client";
+import { useMounted } from "@/lib/hooks/useMounted";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -13,28 +14,21 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   
   // 👇 1. Set initial state to `null` to completely eliminate the "flash" bug!
-  const [userPlan, setUserPlan] = useState<string | null>(null);
+  const [account, setAccount] = useState<{ id: string; plan: string } | null>(null);
   
-  const [mounted, setMounted] = useState(false);
-  const { isLoaded, isSignedIn } = useAuth();
+  const mounted = useMounted();
+  const { isLoaded, isSignedIn, userId } = useAuth();
+  const userPlan = !isSignedIn ? "FREE" : account?.id === userId ? account.plan : null;
+
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!isLoaded) return;
-    if (!isSignedIn) {
-      setUserPlan("FREE");
-      return;
-    }
-
+    if (!isLoaded || !isSignedIn || !userId) return;
     let isMounted = true;
 
     const loadProStatus = async () => {
       const dbUser = await getUserPortfolio();
       if (isMounted) {
-        setUserPlan(dbUser?.plan || "FREE");
+        setAccount({ id: userId, plan: dbUser?.plan || "FREE" });
       }
     };
 
@@ -43,7 +37,7 @@ const Navbar = () => {
     return () => {
       isMounted = false;
     };
-  }, [isLoaded, isSignedIn]);
+  }, [isLoaded, isSignedIn, userId]);
 
   return (
     <nav className="fixed top-0 w-full z-50 border-b border-white/10 bg-black/85 md:bg-black/70 md:backdrop-blur-md transition-all [transform:translateZ(0)]">

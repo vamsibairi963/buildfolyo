@@ -1,10 +1,11 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Github, ExternalLink, Download, ChevronRight, Folder, FileText, Menu } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function IDEDarkModeTemplate({ data }: { data: any }) {
+export default function IDEDarkModeTemplate({ data }: { data: PortfolioData }) {
     // Dynamically generate tabs based on available data
     const availableFiles = [
         (data?.bio || data?.email || data?.name) ? { id: "readme", icon: "📝", label: "README.md" } : null,
@@ -14,15 +15,11 @@ export default function IDEDarkModeTemplate({ data }: { data: any }) {
         (Array.isArray(data?.skills) && data.skills.length > 0) ? { id: "skills", icon: "⚡", label: "skills.json" } : null,
     ].filter(Boolean) as { id: string, icon: string, label: string }[];
 
-    const [activeFile, setActiveFile] = useState(availableFiles[0]?.id || "");
+    const [selectedFile, setActiveFile] = useState(availableFiles[0]?.id || "");
     const [sidebarOpen, setSidebarOpen] = useState(false);
 
-    // Ensure an active file always exists
-    useEffect(() => {
-        if (!availableFiles.find(f => f.id === activeFile) && availableFiles.length > 0) {
-            setActiveFile(availableFiles[0].id);
-        }
-    }, [data, activeFile, availableFiles]);
+    const activeFile = availableFiles.some(file => file.id === selectedFile)
+        ? selectedFile : availableFiles[0]?.id;
 
     if (availableFiles.length === 0) {
         return <div className="min-h-screen bg-[#1E1E1E] text-white flex items-center justify-center font-mono">No data provided.</div>;
@@ -113,7 +110,7 @@ export default function IDEDarkModeTemplate({ data }: { data: any }) {
                                         {data?.socials?.leetcode && <li><a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="hover:underline">LeetCode Stats</a></li>}
                                         {(data?.socials?.resume || data?.resumeUrl) && (
                                             <li className="pt-2">
-                                                <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs bg-[#007ACC] text-white px-3 py-1.5 rounded hover:bg-[#005A9E] transition-colors font-sans font-bold no-underline">
+                                                <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 text-xs bg-[#007ACC] text-white px-3 py-1.5 rounded hover:bg-[#005A9E] transition-colors font-sans font-bold no-underline">
                                                     <Download size={14} /> Download Resume
                                                 </a>
                                             </li>
@@ -129,25 +126,25 @@ export default function IDEDarkModeTemplate({ data }: { data: any }) {
                                 <span className="text-[#569CD6]">export const</span> <span className="text-[#4FC1FF]">experience</span> <span className="text-[#D4D4D4]">= [</span>
                                 
                                 <div className="pl-4 md:pl-8 space-y-4 my-2 border-l border-[#404040] ml-2">
-                                    {data.experience.map((job: any, i: number) => (
+                                    {data.experience.map((job, i: number) => (
                                         <div key={i} className="hover:bg-[#2A2D2E]/50 p-2 rounded transition-colors group">
                                             <div className="text-[#D4D4D4]">{"{"}</div>
                                             <div className="pl-6">
                                                 <span className="text-[#9CDCFE]">role</span><span className="text-[#D4D4D4]">: </span>
-                                                <span className="text-[#CE9178]">"{job.role}"</span><span className="text-[#D4D4D4]">,</span>
+                                                <span className="text-[#CE9178]">&quot;{job.role}&quot;</span><span className="text-[#D4D4D4]">,</span>
                                             </div>
                                             <div className="pl-6">
                                                 <span className="text-[#9CDCFE]">company</span><span className="text-[#D4D4D4]">: </span>
-                                                <span className="text-[#CE9178]">"{job.company}"</span><span className="text-[#D4D4D4]">,</span>
+                                                <span className="text-[#CE9178]">&quot;{job.company}&quot;</span><span className="text-[#D4D4D4]">,</span>
                                             </div>
                                             <div className="pl-6">
                                                 <span className="text-[#9CDCFE]">duration</span><span className="text-[#D4D4D4]">: </span>
-                                                <span className="text-[#CE9178]">"{job.duration}"</span><span className="text-[#D4D4D4]">,</span>
+                                                <span className="text-[#CE9178]">&quot;{job.duration}&quot;</span><span className="text-[#D4D4D4]">,</span>
                                             </div>
                                             {job.description && (
                                                 <div className="pl-6 flex">
                                                     <span className="text-[#9CDCFE] shrink-0">description</span><span className="text-[#D4D4D4] shrink-0">: </span>
-                                                    <span className="text-[#CE9178] ml-1">"{job.description}"</span>
+                                                    <span className="text-[#CE9178] ml-1">&quot;{job.description}&quot;</span>
                                                 </div>
                                             )}
                                             <div className="text-[#D4D4D4]">{"}"}{i < data.experience.length - 1 ? "," : ""}</div>
@@ -164,20 +161,20 @@ export default function IDEDarkModeTemplate({ data }: { data: any }) {
                                 <span className="text-[#569CD6]">const</span> <span className="text-[#4FC1FF]">educationData</span> <span className="text-[#D4D4D4]">= [</span>
                                 
                                 <div className="pl-4 md:pl-8 space-y-4 my-2 border-l border-[#404040] ml-2">
-                                    {data.education.map((edu: any, i: number) => (
+                                    {data.education.map((edu, i: number) => (
                                         <div key={i}>
                                             <div className="text-[#D4D4D4]">{"{"}</div>
                                             <div className="pl-6">
                                                 <span className="text-[#9CDCFE]">institution</span><span className="text-[#D4D4D4]">: </span>
-                                                <span className="text-[#CE9178]">"{edu.school || edu.institution}"</span><span className="text-[#D4D4D4]">,</span>
+                                                <span className="text-[#CE9178]">&quot;{edu.school || edu.institution}&quot;</span><span className="text-[#D4D4D4]">,</span>
                                             </div>
                                             <div className="pl-6">
                                                 <span className="text-[#9CDCFE]">degree</span><span className="text-[#D4D4D4]">: </span>
-                                                <span className="text-[#CE9178]">"{edu.degree}"</span><span className="text-[#D4D4D4]">,</span>
+                                                <span className="text-[#CE9178]">&quot;{edu.degree}&quot;</span><span className="text-[#D4D4D4]">,</span>
                                             </div>
                                             <div className="pl-6">
                                                 <span className="text-[#9CDCFE]">timeline</span><span className="text-[#D4D4D4]">: </span>
-                                                <span className="text-[#CE9178]">"{edu.duration}"</span>
+                                                <span className="text-[#CE9178]">&quot;{edu.duration}&quot;</span>
                                             </div>
                                             <div className="text-[#D4D4D4]">{"}"}{i < data.education.length - 1 ? "," : ""}</div>
                                         </div>
@@ -192,7 +189,7 @@ export default function IDEDarkModeTemplate({ data }: { data: any }) {
                                 <div className="text-[#6A9955] mb-6 select-none">{"// projects.tsx — Shipped Work & Applications"}</div>
                                 
                                 <div className="space-y-8">
-                                    {data.projects.map((project: any, i: number) => (
+                                    {data.projects.map((project, i: number) => (
                                         <div key={i} className="font-mono">
                                             <div className="flex items-center gap-2 mb-2">
                                                 <span className="text-[#569CD6]">function</span> 
@@ -207,7 +204,7 @@ export default function IDEDarkModeTemplate({ data }: { data: any }) {
                                                     <div>
                                                         <span className="text-[#569CD6]">const</span> <span className="text-[#4FC1FF]">stack</span> <span className="text-[#D4D4D4]">= [</span>
                                                         {project.tech.map((t: string, j: number) => (
-                                                            <span key={j} className="text-[#CE9178]">"{t}"{j < project.tech.length - 1 ? ", " : ""}</span>
+                                                            <span key={j} className="text-[#CE9178]">&quot;{t}&quot;{j < project.tech.length - 1 ? ", " : ""}</span>
                                                         ))}
                                                         <span className="text-[#D4D4D4]">];</span>
                                                     </div>
@@ -238,10 +235,10 @@ export default function IDEDarkModeTemplate({ data }: { data: any }) {
                                 <div className="text-[#6A9955] mb-4 select-none">{"// skills.json — Technical capabilities config"}</div>
                                 <span className="text-[#D4D4D4]">{"{"}</span>
                                 <div className="pl-6 md:pl-8 my-2 border-l border-[#404040] ml-2">
-                                    <span className="text-[#9CDCFE]">"technologies"</span><span className="text-[#D4D4D4]">: [</span>
+                                    <span className="text-[#9CDCFE]">&quot;technologies&quot;</span><span className="text-[#D4D4D4]">: [</span>
                                     <div className="pl-6 flex flex-wrap gap-x-2 my-2">
                                         {data.skills.map((skill: string, i: number) => (
-                                            <span key={i} className="text-[#CE9178]">"{skill}"<span className="text-[#D4D4D4]">{i < data.skills.length - 1 ? "," : ""}</span></span>
+                                            <span key={i} className="text-[#CE9178]">&quot;{skill}&quot;<span className="text-[#D4D4D4]">{i < data.skills.length - 1 ? "," : ""}</span></span>
                                         ))}
                                     </div>
                                     <span className="text-[#D4D4D4]">]</span>

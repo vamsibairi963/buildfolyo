@@ -1,9 +1,10 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { Home, User, Briefcase, Mail } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function MinimalSideNavbar({ data }: { data?: any }) {
+export default function MinimalSideNavbar({ data }: { data?: PortfolioData }) {
   return (
     <nav className="hidden md:flex fixed left-0 top-0 h-full w-24 border-r border-white/5 bg-[#050505]/40 backdrop-blur-2xl flex-col items-center justify-between py-10 z-50">
       

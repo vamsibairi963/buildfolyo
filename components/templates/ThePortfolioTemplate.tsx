@@ -1,9 +1,10 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 import { motion } from "framer-motion";
-import { Github, ExternalLink, Download, Mail, MapPin, Globe, Twitter, Linkedin } from "lucide-react";
+import { Github, ExternalLink, Download, Mail, MapPin } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function ThePortfolioTemplate({ data }: { data: any }) {
+export default function ThePortfolioTemplate({ data }: { data: PortfolioData }) {
     return (
         <div className="min-h-screen bg-white font-sans text-gray-900">
             {/* Standard portfolio nav */}
@@ -18,20 +19,20 @@ export default function ThePortfolioTemplate({ data }: { data: any }) {
                     {data?.socials?.github && <a href={data.socials.github} target="_blank" rel="noreferrer" className="text-gray-400 hover:text-gray-900"><Github className="w-4 h-4" /></a>}
                     {data?.socials?.leetcode && <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="text-yellow-500"><LeetCodeIcon className="w-4 h-4" /></a>}
                     {data?.email && <a href={`mailto:${data.email}`} className="text-xs border border-gray-200 px-4 py-1.5 rounded-full font-bold hover:bg-gray-50 transition-colors">Hire Me</a>}
-                    {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="text-xs bg-gray-900 text-white px-4 py-1.5 rounded-full font-bold hover:bg-gray-700 flex items-center gap-1"><Download className="w-3 h-3" /> Resume</a>}
+                    {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="text-xs bg-gray-900 text-white px-4 py-1.5 rounded-full font-bold hover:bg-gray-700 flex items-center gap-1"><Download className="w-3 h-3" /> Resume</a>}
                 </div>
             </nav>
 
             {/* Hero */}
             <section id="about" className="max-w-5xl mx-auto px-6 py-24">
                 <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="max-w-3xl">
-                    <p className="text-sm font-semibold text-gray-400 mb-4">👋 Hello, I'm</p>
+                    <p className="text-sm font-semibold text-gray-400 mb-4">👋 Hello, I&apos;m</p>
                     <h1 className="text-5xl md:text-7xl font-black tracking-tighter leading-none mb-4">{data?.name || "Developer"}</h1>
                     <p className="text-2xl text-gray-400 font-light mb-6">{data?.role || "Software Engineer"}</p>
                     {data?.bio && <p className="text-gray-600 text-lg leading-relaxed mb-8 max-w-2xl">{data.bio}</p>}
                     <div className="flex flex-wrap items-center gap-4">
                         {data?.email && <motion.a whileHover={{ scale: 1.02 }} href={`mailto:${data.email}`} className="will-change-transform bg-gray-900 text-white font-bold px-6 py-3 rounded-2xl hover:bg-gray-700 transition-colors flex items-center gap-2"><Mail className="w-4 h-4" /> Get In Touch</motion.a>}
-                        {(data?.socials?.resume || data?.resumeUrl) && <motion.a whileHover={{ scale: 1.02 }} href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="will-change-transform border-2 border-gray-200 font-bold px-6 py-3 rounded-2xl hover:border-gray-400 transition-colors flex items-center gap-2"><Download className="w-4 h-4" /> Download Resume</motion.a>}
+                        {(data?.socials?.resume || data?.resumeUrl) && <motion.a whileHover={{ scale: 1.02 }} href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="will-change-transform border-2 border-gray-200 font-bold px-6 py-3 rounded-2xl hover:border-gray-400 transition-colors flex items-center gap-2"><Download className="w-4 h-4" /> Download Resume</motion.a>}
                     </div>
                     {data?.location && <p className="text-gray-400 text-sm mt-4 flex items-center gap-1"><MapPin className="w-3.5 h-3.5" /> {data.location}</p>}
                 </motion.div>
@@ -59,7 +60,7 @@ export default function ThePortfolioTemplate({ data }: { data: any }) {
                 <section id="experience" className="max-w-5xl mx-auto px-6 py-20">
                     <h2 className="text-2xl font-black mb-10">Work Experience</h2>
                     <div className="space-y-8">
-                        {data.experience.map((j: any, i: number) => (
+                        {data.experience.map((j, i: number) => (
                             <motion.div key={i} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
                                 className="flex gap-6 items-start">
                                 <div className="flex-shrink-0 w-12 h-12 bg-gray-100 rounded-xl flex items-center justify-center text-lg font-black text-gray-400">
@@ -85,7 +86,7 @@ export default function ThePortfolioTemplate({ data }: { data: any }) {
                     <div className="max-w-5xl mx-auto px-6">
                         <h2 className="text-2xl font-black mb-8">Education</h2>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                            {data.education.map((e: any, i: number) => (
+                            {data.education.map((e, i: number) => (
                                 <motion.div key={i} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }}
                                     className="bg-white rounded-2xl p-6 border border-gray-100 shadow-sm">
                                     <p className="font-black text-gray-900 mb-0.5">{e.school}</p>
@@ -103,7 +104,7 @@ export default function ThePortfolioTemplate({ data }: { data: any }) {
                 <section id="projects" className="max-w-5xl mx-auto px-6 py-20">
                     <h2 className="text-2xl font-black mb-10">Featured Projects</h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {data.projects.map((p: any, i: number) => (
+                        {data.projects.map((p, i: number) => (
                             <motion.div key={i} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
                                 whileHover={{ y: -6, boxShadow: "0 20px 40px rgba(0,0,0,0.1)" }}
                                 className="will-change-transform bg-white rounded-2xl p-6 border border-gray-100 shadow-sm group transition-all">
@@ -127,7 +128,7 @@ export default function ThePortfolioTemplate({ data }: { data: any }) {
 
             {/* Footer CTA */}
             <footer className="bg-gray-900 text-white py-20 text-center px-6">
-                <h2 className="text-3xl font-black mb-3">Let's Work Together</h2>
+                <h2 className="text-3xl font-black mb-3">Let&apos;s Work Together</h2>
                 <p className="text-gray-400 mb-6">Open to full-time roles and freelance projects</p>
                 <div className="flex flex-wrap justify-center gap-4">
                     {data?.email && <a href={`mailto:${data.email}`} className="bg-white text-gray-900 font-black px-8 py-3 rounded-2xl hover:bg-gray-100">Email Me</a>}

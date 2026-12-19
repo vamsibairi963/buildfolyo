@@ -1,4 +1,5 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { useEffect, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
@@ -6,7 +7,7 @@ import { Github, ExternalLink, Terminal, Cpu, Database, ChevronRight, Share2 } f
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
 // --- TEXT DECODER COMPONENT ---
-const DecoderText = ({ text, delay = 0 }: { text: string; delay?: number }) => {
+const DecoderText = ({ text }: { text: string }) => {
    const [displayText, setDisplayText] = useState("");
    const characters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#$%&*";
 
@@ -33,7 +34,7 @@ const DecoderText = ({ text, delay = 0 }: { text: string; delay?: number }) => {
    return <span>{displayText}</span>;
 };
 
-export default function TerminalFluxTemplate({ data }: { data: any }) {
+export default function TerminalFluxTemplate({ data }: { data: PortfolioData }) {
    const { scrollYProgress } = useScroll();
    const opacity = useTransform(scrollYProgress, [0, 0.1], [1, 0.5]);
 
@@ -120,7 +121,7 @@ export default function TerminalFluxTemplate({ data }: { data: any }) {
                   </div>
 
                   <div className="space-y-12">
-                     {data.projects.map((project: any, i: number) => (
+                     {data.projects.map((project, i: number) => (
                         <motion.div
                            key={i} initial={{ x: -20, opacity: 0 }} whileInView={{ x: 0, opacity: 1 }}
                            className="group border-l-2 border-green-900 hover:border-green-500 pl-8 py-4 transition-all will-change-transform"

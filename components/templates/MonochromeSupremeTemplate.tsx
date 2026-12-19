@@ -1,17 +1,15 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
+import { useMounted } from "@/lib/hooks/useMounted";
 
-import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
-import { ArrowDownRight, Github, Linkedin, Twitter, FileText, Mail } from "lucide-react";
+import { ArrowDownRight, Github, FileText, Mail } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function MonochromeSupremeTemplate({ data }: any) {
+export default function MonochromeSupremeTemplate({ data }: { data: PortfolioData }) {
   // 1. HYDRATION ERROR PREVENTION
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   if (!data || !mounted) return null;
 
@@ -113,7 +111,7 @@ export default function MonochromeSupremeTemplate({ data }: any) {
                 <span className="w-4 h-[1px] bg-gray-500"></span> Selected Works
               </h3>
               <div className="flex flex-col border-t border-white/10">
-                {data.projects.map((project: any, i: number) => (
+                {data.projects.map((project, i: number) => (
                   <div key={i} className="group flex flex-col md:flex-row py-12 border-b border-white/10 gap-8 hover:bg-white/[0.02] transition-colors -mx-6 px-6">
                     <div className="flex-1">
                       <h4 className="text-3xl md:text-5xl font-black uppercase tracking-tight mb-4 group-hover:translate-x-4 transition-transform duration-500 will-change-transform">{project.title}</h4>
@@ -149,7 +147,7 @@ export default function MonochromeSupremeTemplate({ data }: any) {
                 <span className="w-4 h-[1px] bg-gray-500"></span> Experience
               </h3>
               <div className="flex flex-col border-t border-white/10">
-                {data.experience.map((exp: any, i: number) => (
+                {data.experience.map((exp, i: number) => (
                   <div key={i} className="group flex flex-col md:flex-row py-8 border-b border-white/10 gap-4 hover:bg-white/[0.02] transition-colors -mx-6 px-6">
                     <div className="md:w-1/4 text-xs font-mono uppercase tracking-widest text-gray-500 pt-1">
                       {exp.duration}
@@ -172,7 +170,7 @@ export default function MonochromeSupremeTemplate({ data }: any) {
                 <span className="w-4 h-[1px] bg-gray-500"></span> Education
               </h3>
               <div className="flex flex-col border-t border-white/10">
-                {data.education.map((edu: any, i: number) => (
+                {data.education.map((edu, i: number) => (
                   <div key={i} className="group flex flex-col md:flex-row py-8 border-b border-white/10 gap-4 hover:bg-white/[0.02] transition-colors -mx-6 px-6">
                     <div className="md:w-1/4 text-xs font-mono uppercase tracking-widest text-gray-500 pt-1">
                       {edu.duration}

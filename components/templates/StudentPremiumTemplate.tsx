@@ -1,7 +1,8 @@
-// @ts-nocheck
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
+import { useMounted } from "@/lib/hooks/useMounted";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { motion } from "framer-motion";
 import { 
   Github, 
@@ -21,17 +22,14 @@ import DynamicNavbar from "@/components/portfolio-blocks/Navbars/DynamicNavbar";
 import MassiveFooter from "@/components/portfolio-blocks/Footers/MassiveFooter";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon"; 
 
-export default function StudentPremiumTemplate({ data }: { data: any }) {
-  const [mounted, setMounted] = useState(false);
+export default function StudentPremiumTemplate({ data }: { data: PortfolioData }) {
+  const mounted = useMounted();
 
   // Prevent hydration mismatch
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   if (!mounted) return null;
 
-  const fadeUp = {
+  const fadeUp: import("framer-motion").Variants = {
     hidden: { opacity: 0, y: 40 },
     show: { opacity: 1, y: 0, transition: { type: "spring", mass: 1, stiffness: 80, damping: 15 } }
   };
@@ -45,7 +43,7 @@ export default function StudentPremiumTemplate({ data }: { data: any }) {
   const hasResumeLink = Boolean(resumeLink);
 
   // Strict Helper: Returns true only if the array actually contains items
-  const hasData = (arr: any) => arr && Array.isArray(arr) && arr.length > 0;
+  const hasData = (arr: unknown) => Array.isArray(arr) && arr.length > 0;
 
   return (
     <div className="bg-[#030303] text-slate-200 selection:bg-cyan-500/30 font-sans relative overflow-x-hidden">
@@ -89,7 +87,7 @@ export default function StudentPremiumTemplate({ data }: { data: any }) {
                     </motion.div>
 
                     <motion.h1 variants={fadeUp} className="text-6xl sm:text-7xl md:text-8xl lg:text-[10rem] font-black text-white tracking-tighter leading-[0.9]">
-                        Hi, I'm <br className="md:hidden" />
+                        Hi, I&apos;m <br className="md:hidden" />
                         <span className="text-transparent bg-clip-text bg-gradient-to-br from-white via-cyan-200 to-teal-800">
                             {data.name?.split(' ')[0]}
                         </span>
@@ -110,7 +108,7 @@ export default function StudentPremiumTemplate({ data }: { data: any }) {
                 <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center justify-center gap-5 pt-8 w-full z-20">
                     <a href={`mailto:${data.email}`} className="group relative px-8 py-4 bg-white text-black rounded-full font-bold text-lg overflow-hidden flex items-center gap-3 hover:-translate-y-1 transition-all duration-300">
                         <div className="absolute inset-0 bg-gradient-to-r from-slate-200 to-white opacity-0 group-hover:opacity-100 transition-opacity" />
-                        <span className="relative z-10 flex items-center gap-2">Let's Talk <ChevronRight size={20} className="group-hover:translate-x-1 transition-transform" /></span>
+                        <span className="relative z-10 flex items-center gap-2">Let&apos;s Talk <ChevronRight size={20} className="group-hover:translate-x-1 transition-transform" /></span>
                     </a>
                     
                     {hasResumeLink && (
@@ -165,7 +163,7 @@ export default function StudentPremiumTemplate({ data }: { data: any }) {
               </div>
 
               <div className="grid gap-6">
-                {data.experience.map((exp: any, i: number) => (
+                {data.experience.map((exp, i: number) => (
                   <motion.div 
                     key={i}
                     initial={{ opacity: 0, x: -20 }}
@@ -179,7 +177,7 @@ export default function StudentPremiumTemplate({ data }: { data: any }) {
                         <p className="text-cyan-500/80 font-mono text-sm">{exp.company} • {exp.duration}</p>
                       </div>
                       <div className="text-slate-400 text-sm md:text-right max-w-md">
-                        {exp.desc}
+                        {(exp.description || exp.desc)}
                       </div>
                     </div>
                   </motion.div>
@@ -206,7 +204,7 @@ export default function StudentPremiumTemplate({ data }: { data: any }) {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                {data.education.map((edu: any, i: number) => (
+                {data.education.map((edu, i: number) => (
                   <motion.div 
                     key={i}
                     initial={{ opacity: 0, y: 20 }}
@@ -217,9 +215,9 @@ export default function StudentPremiumTemplate({ data }: { data: any }) {
                         <GraduationCap size={80} />
                     </div>
                     <div className="relative z-10">
-                      <span className="text-xs font-mono text-emerald-400 bg-emerald-400/10 px-3 py-1 rounded-full uppercase tracking-widest">{edu.year}</span>
+                      <span className="text-xs font-mono text-emerald-400 bg-emerald-400/10 px-3 py-1 rounded-full uppercase tracking-widest">{(edu.duration || edu.year)}</span>
                       <h4 className="text-2xl font-bold text-white mt-4">{edu.degree}</h4>
-                      <p className="text-slate-400 mt-2">{edu.institution}</p>
+                      <p className="text-slate-400 mt-2">{(edu.school || edu.institution)}</p>
                       {edu.grade && <p className="text-emerald-500/60 font-mono text-sm mt-4">Result: {edu.grade}</p>}
                     </div>
                   </motion.div>
@@ -243,12 +241,12 @@ export default function StudentPremiumTemplate({ data }: { data: any }) {
                           <h3 className="text-4xl md:text-6xl font-black text-white tracking-tight">Featured Builds.</h3>
                       </div>
                       <p className="text-slate-400 font-mono text-sm border border-slate-800 bg-slate-900/50 px-4 py-2 rounded-lg">
-                          // 0{data.projects.length} Projects Deployed
+                          {"//"} 0{data.projects.length} Projects Deployed
                       </p>
                   </div>
 
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                      {data.projects.map((project: any, i: number) => (
+                      {data.projects.map((project, i: number) => (
                       <motion.div 
                           key={i}
                           initial={{ opacity: 0, y: 40 }}

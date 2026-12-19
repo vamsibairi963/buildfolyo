@@ -1,15 +1,15 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
+import { useMounted } from "@/lib/hooks/useMounted";
 
-import { useState, useEffect } from "react";
 import OSMenuBar from "@/components/portfolio-blocks/Navbars/OSMenuBar";
 import OSDock from "@/components/portfolio-blocks/Footers/OSDock";
 import { CloudRain, Music, MapPin, ArrowUpRight, Zap, Briefcase, GraduationCap } from "lucide-react";
 
-export default function BentoOSTemplate({ data }: any) {
-  const [mounted, setMounted] = useState(false);
+export default function BentoOSTemplate({ data }: { data: PortfolioData }) {
+  const mounted = useMounted();
 
   // Prevent hydration errors by ensuring the component only renders after mounting
-  useEffect(() => setMounted(true), []);
 
   if (!mounted) return null;
 
@@ -100,7 +100,7 @@ export default function BentoOSTemplate({ data }: any) {
                 <Briefcase className="w-4 h-4 md:w-5 md:h-5" /> Experience
               </h3>
               <div className="space-y-3 overflow-y-auto pr-2">
-                {data.experience.map((job: any, i: number) => (
+                {data.experience.map((job, i: number) => (
                   <div key={i} className="bg-white/40 dark:bg-black/20 p-3 md:p-4 rounded-xl border border-white/20">
                     <div className="flex flex-col md:flex-row justify-between md:items-start mb-1 gap-1 md:gap-0">
                       <h4 className="font-bold text-sm md:text-base leading-tight">{job.role} <br/><span className="text-gray-500 dark:text-gray-400 font-medium text-xs md:text-sm">@ {job.company}</span></h4>
@@ -120,11 +120,11 @@ export default function BentoOSTemplate({ data }: any) {
                 <GraduationCap className="w-4 h-4 md:w-5 md:h-5" /> Education
               </h3>
               <div className="space-y-3 overflow-y-auto pr-2">
-                {data.education.map((edu: any, i: number) => (
+                {data.education.map((edu, i: number) => (
                   <div key={i} className="bg-white/40 dark:bg-black/20 p-3 md:p-4 rounded-xl border border-white/20">
                     <h4 className="font-bold text-sm md:text-base leading-tight mb-1">{edu.degree}</h4>
                     <p className="text-xs md:text-sm font-medium text-gray-600 dark:text-gray-300">{edu.school}</p>
-                    <p className="text-[10px] md:text-xs font-bold text-gray-400 dark:text-gray-500 mt-2">{edu.year}</p>
+                    <p className="text-[10px] md:text-xs font-bold text-gray-400 dark:text-gray-500 mt-2">{(edu.duration || edu.year)}</p>
                   </div>
                 ))}
               </div>
@@ -132,7 +132,7 @@ export default function BentoOSTemplate({ data }: any) {
           )}
 
           {/* 7. PROJECTS (Conditional) */}
-          {data?.projects?.length > 0 && data.projects.map((project: any, i: number) => {
+          {data?.projects?.length > 0 && data.projects.map((project, i: number) => {
             const isLastOdd = data.projects.length % 2 !== 0 && i === data.projects.length - 1;
             return (
               <a 

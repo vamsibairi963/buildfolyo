@@ -1,4 +1,6 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
+import { useMounted } from "@/lib/hooks/useMounted";
 
 import { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -6,7 +8,7 @@ import OSMenuBar from "@/components/portfolio-blocks/Navbars/OSMenuBar";
 import OSDock from "@/components/portfolio-blocks/Footers/OSDock";
 import { HardDrive, Folder, FileText, TerminalSquare, Briefcase, GraduationCap } from "lucide-react";
 
-export default function RetroOSTemplate({ data }: any) {
+export default function RetroOSTemplate({ data }: { data: PortfolioData }) {
   const constraintsRef = useRef(null);
   
   // 1. Manage Z-Indices for window layering
@@ -17,11 +19,9 @@ export default function RetroOSTemplate({ data }: any) {
     experience: 13, 
     education: 14 
   });
-  const [maxZ, setMaxZ] = useState(14);
 
   const bringToFront = (windowName: string) => {
-    setMaxZ(prev => prev + 1);
-    setZIndexes(prev => ({ ...prev, [windowName]: maxZ + 1 }));
+    setZIndexes(prev => ({ ...prev, [windowName]: Math.max(...Object.values(prev)) + 1 }));
   };
 
   // 2. Window Visibility State (For closing and re-opening from Dock)
@@ -38,10 +38,9 @@ export default function RetroOSTemplate({ data }: any) {
   };
 
   // 3. Hydration & Dock Listener
-  const [mounted, setMounted] = useState(false);
+  const mounted = useMounted();
   
   useEffect(() => {
-    setMounted(true);
 
     // Listen to hash changes triggered by the OSDock to re-open closed windows
     const handleHashChange = () => {
@@ -116,7 +115,7 @@ export default function RetroOSTemplate({ data }: any) {
               <RetroHeader title="Career_History.log" icon={<Briefcase className="w-4 h-4 text-white" />} onClose={() => closeWindow("experience")} />
               <div className="p-4 bg-[#c0c0c0]">
                 <div className="bg-white p-2 border-2 border-t-gray-500 border-l-gray-500 border-b-white border-r-white max-h-[250px] overflow-y-auto">
-                  {data.experience.map((exp: any, i: number) => (
+                  {data.experience.map((exp, i: number) => (
                     <div key={i} className="mb-4 last:mb-0 border-b border-gray-300 pb-2 last:border-0">
                       <h3 className="font-bold text-sm text-[#000080]">{exp.role}</h3>
                       <p className="text-xs font-bold">{exp.company} | {exp.duration}</p>
@@ -140,7 +139,7 @@ export default function RetroOSTemplate({ data }: any) {
               <RetroHeader title="Academic_Records.txt" icon={<GraduationCap className="w-4 h-4 text-white" />} onClose={() => closeWindow("education")} />
               <div className="p-4 bg-[#c0c0c0]">
                 <div className="bg-white p-3 border-2 border-t-gray-500 border-l-gray-500 border-b-white border-r-white">
-                  {data.education.map((edu: any, i: number) => (
+                  {data.education.map((edu, i: number) => (
                     <div key={i} className="mb-2">
                       <p className="font-bold text-sm">🎓 {edu.degree}</p>
                       <p className="text-xs pl-5">{edu.school || edu.institution}</p>
@@ -195,7 +194,7 @@ export default function RetroOSTemplate({ data }: any) {
               </div>
               <div className="bg-white p-4 h-[250px] overflow-y-auto border-2 border-t-gray-500 border-l-gray-500 border-b-white border-r-white">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  {data.projects.map((project: any, i: number) => (
+                  {data.projects.map((project, i: number) => (
                       <div key={i} className="flex items-start gap-3 p-2 hover:bg-[#000080] hover:text-white border border-transparent hover:border-dotted group cursor-pointer">
                         <FileText className="w-8 h-8 text-yellow-500 fill-yellow-200 flex-shrink-0" />
                         <div>

@@ -1,9 +1,10 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { useState, useEffect } from "react";
 import { Wifi, BatteryMedium, Search, Command } from "lucide-react";
 
-export default function OSMenuBar({ data }: { data?: any }) {
+export default function OSMenuBar({ data }: { data?: PortfolioData }) {
   const [time, setTime] = useState("");
 
   // Live clock effect

@@ -1,4 +1,5 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import React from "react";
 import { motion,Variants } from "framer-motion";
@@ -6,7 +7,7 @@ import { Github, Linkedin, Download, BookOpen, User, FolderGit2, Briefcase, Exte
 import { formatUrl } from "@/lib/utils";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function FreshmanBaseTemplate({ data }: { data: any }) {
+export default function FreshmanBaseTemplate({ data }: { data: PortfolioData }) {
     const stagger = {
         hidden: { opacity: 0 },
         show: { opacity: 1, transition: { staggerChildren: 0.1 } }
@@ -46,7 +47,7 @@ export default function FreshmanBaseTemplate({ data }: { data: any }) {
                     
                     <motion.div variants={fadeUp} className="relative z-10">
                         <h1 className="text-4xl md:text-6xl font-extrabold mb-6 text-[#1c1917] dark:text-white tracking-tight">
-                            Hi, I'm {data?.name ? data.name.split(" ")[0] : "a Student"} <span className="inline-block animate-[wave_2s_ease-in-out_infinite] origin-bottom-right">👋</span>
+                            Hi, I&apos;m {data?.name ? data.name.split(" ")[0] : "a Student"} <span className="inline-block animate-[wave_2s_ease-in-out_infinite] origin-bottom-right">👋</span>
                         </h1>
                         <p className="text-xl md:text-2xl font-bold text-[#f97316] mb-6">
                             {data?.role || "Learning and building every day."}
@@ -83,7 +84,7 @@ export default function FreshmanBaseTemplate({ data }: { data: any }) {
                                 <div className="p-2 bg-[#f97316]/10 rounded-xl"><BookOpen className="text-[#f97316] w-6 h-6" /></div> Education
                             </h2>
                             <div className="space-y-8">
-                                {data.education.map((edu: any, i: number) => (
+                                {data.education.map((edu, i: number) => (
                                     <div key={i} className="relative pl-6 border-l-2 border-[#f97316]/30 dark:border-[#f97316]/20">
                                         <div className="absolute w-3 h-3 bg-[#f97316] rounded-full -left-[7.5px] top-1.5 ring-4 ring-white dark:ring-[#1C1A19]"></div>
                                         <h3 className="font-bold text-lg text-[#1c1917] dark:text-[#f5f5f4] leading-tight mb-1">{edu.degree}</h3>
@@ -103,7 +104,7 @@ export default function FreshmanBaseTemplate({ data }: { data: any }) {
                                 <div className="p-2 bg-amber-500/10 rounded-xl"><Briefcase className="text-amber-500 w-6 h-6" /></div> Experience
                             </h2>
                             <div className="space-y-8">
-                                {data.experience.map((exp: any, i: number) => (
+                                {data.experience.map((exp, i: number) => (
                                     <div key={i} className="relative pl-6 border-l-2 border-amber-500/30 dark:border-amber-500/20">
                                         <div className="absolute w-3 h-3 bg-amber-500 rounded-full -left-[7.5px] top-1.5 ring-4 ring-white dark:ring-[#1C1A19]"></div>
                                         <h3 className="font-bold text-lg text-[#1c1917] dark:text-[#f5f5f4] leading-tight mb-1">{exp.role}</h3>
@@ -138,10 +139,10 @@ export default function FreshmanBaseTemplate({ data }: { data: any }) {
                     <motion.section initial="hidden" whileInView="show" viewport={{ once: true, margin: "-50px" }} variants={stagger}>
                         <div className="flex items-center gap-4 mb-8 px-2">
                             <div className="p-3 bg-[#f97316]/10 rounded-2xl"><FolderGit2 className="text-[#f97316] w-8 h-8" /></div>
-                            <h2 className="text-3xl font-extrabold text-[#1c1917] dark:text-white">Projects I'm Proud Of</h2>
+                            <h2 className="text-3xl font-extrabold text-[#1c1917] dark:text-white">Projects I&apos;m Proud Of</h2>
                         </div>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                            {data.projects.map((proj: any, i: number) => (
+                            {data.projects.map((proj, i: number) => (
                                 <motion.div key={i} variants={fadeUp} className="bg-white dark:bg-[#1C1A19] p-8 rounded-[2rem] shadow-sm border border-[#e7e5e4] dark:border-[#2E2A28] flex flex-col hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group">
                                     <h3 className="text-2xl font-bold mb-3 text-[#1c1917] dark:text-white group-hover:text-[#f97316] transition-colors">{proj.title}</h3>
                                     {proj.desc && <p className="text-[#57534e] dark:text-[#a8a29e] text-base leading-relaxed mb-8 flex-1">{proj.desc}</p>}

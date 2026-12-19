@@ -1,5 +1,6 @@
 "use client";
-import { motion, useScroll, useTransform, useSpring, useInView } from "framer-motion";
+import type { PortfolioData } from "@/types/portfolio";
+import { motion, useScroll, useTransform, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Download, Mail, Github, ExternalLink, MapPin, Linkedin, Twitter, ArrowRight } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
@@ -41,7 +42,7 @@ function SectionWrapper({ sectionKey, children }: { sectionKey: string; children
     );
 }
 
-export default function DynamicGradientTemplate({ data }: { data: any }) {
+export default function DynamicGradientTemplate({ data }: { data: PortfolioData }) {
     const heroRef = useRef<HTMLDivElement>(null);
     const { scrollYProgress: heroScroll } = useScroll({ target: heroRef, offset: ["start start", "end start"] });
     const heroOpacity = useTransform(heroScroll, [0, 0.8], [1, 0]);
@@ -80,7 +81,7 @@ export default function DynamicGradientTemplate({ data }: { data: any }) {
                     <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.85 }}
                         className="flex flex-wrap gap-3">
                         {(data?.socials?.resume || data?.resumeUrl) && (
-                            <motion.a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer"
+                            <motion.a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer"
                                 whileHover={{ scale: 1.06 }} whileTap={{ scale: 0.97 }}
                                 className="will-change-transform flex items-center gap-2 bg-purple-600 hover:bg-purple-500 text-white font-black text-sm px-7 py-3.5 rounded-2xl transition-colors shadow-lg shadow-purple-600/30">
                                 <Download className="w-4 h-4" /> Resume
@@ -140,7 +141,7 @@ export default function DynamicGradientTemplate({ data }: { data: any }) {
             {data?.experience?.length > 0 && (
                 <SectionWrapper sectionKey="experience">
                     <Reveal><p className="text-white/20 text-[10px] font-black uppercase tracking-[0.45em] mb-14">Career</p></Reveal>
-                    {data.experience.map((j: any, i: number) => (
+                    {data.experience.map((j, i: number) => (
                         <Reveal key={i} delay={i * 0.1}>
                             <div className="py-8 border-b border-white/5 group">
                                 <div className="flex flex-wrap justify-between items-baseline gap-3 mb-1">
@@ -160,7 +161,7 @@ export default function DynamicGradientTemplate({ data }: { data: any }) {
                 <SectionWrapper sectionKey="education">
                     <Reveal><p className="text-white/20 text-[10px] font-black uppercase tracking-[0.45em] mb-12">Education</p></Reveal>
                     <div className="grid md:grid-cols-2 gap-4">
-                        {data.education.map((e: any, i: number) => (
+                        {data.education.map((e, i: number) => (
                             <Reveal key={i} delay={i * 0.1}>
                                 <div className="border border-white/10 bg-white/5 backdrop-blur-sm rounded-2xl p-6 hover:border-cyan-500/30 transition-colors">
                                     <p className="font-black text-white">{e.school}</p>
@@ -178,7 +179,7 @@ export default function DynamicGradientTemplate({ data }: { data: any }) {
                 <SectionWrapper sectionKey="projects">
                     <Reveal><p className="text-white/20 text-[10px] font-black uppercase tracking-[0.45em] mb-12">Projects</p></Reveal>
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-                        {data.projects.map((p: any, i: number) => (
+                        {data.projects.map((p, i: number) => (
                             <Reveal key={i} delay={i * 0.07}>
                                 <motion.div whileHover={{ y: -6, borderColor: "rgba(34,211,238,0.4)" }}
                                     transition={{ type: "spring", stiffness: 300, damping: 22 }}
@@ -205,7 +206,7 @@ export default function DynamicGradientTemplate({ data }: { data: any }) {
             <SectionWrapper sectionKey="footer">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
                     <div>
-                        <h2 className="font-black text-4xl text-white mb-1">Let's connect.</h2>
+                        <h2 className="font-black text-4xl text-white mb-1">Let&apos;s connect.</h2>
                         {data?.email && (
                             <a href={`mailto:${data.email}`} className="flex items-center gap-1.5 text-white/40 hover:text-white text-sm font-bold transition-colors">
                                 {data.email} <ArrowRight className="w-3.5 h-3.5" />

@@ -1,7 +1,8 @@
-import { Github, Linkedin, ExternalLink, Briefcase, Zap, GraduationCap, Building2 } from "lucide-react";
+import type { PortfolioData } from "@/types/portfolio";
+import { Github, Linkedin, ExternalLink, Zap, GraduationCap, Building2 } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function BentoTemplate({ data }: { data: any }) {
+export default function BentoTemplate({ data }: { data: PortfolioData }) {
   if (!data) return null;
 
   const hideScrollbar = "[&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]";
@@ -40,7 +41,7 @@ export default function BentoTemplate({ data }: { data: any }) {
               <Zap className="w-4 h-4 md:w-5 md:h-5 fill-current text-yellow-300" /> Stack
             </h3>
             <div className={`flex flex-wrap gap-2 overflow-y-auto ${hideScrollbar}`}>
-              {data.skills.map((skill: any, idx: number) => {
+              {data.skills.map((skill: string | { name: string; level?: number }, idx: number) => {
                 const skillName = typeof skill === "string" ? skill : skill.name;
                 return (
                   <span key={idx} className="bg-white/10 lg:hover:bg-white/20 transition-colors backdrop-blur-md px-2.5 py-1 md:px-3 md:py-1.5 rounded-xl text-xs md:text-sm font-semibold border border-white/10 shadow-inner">
@@ -86,7 +87,7 @@ export default function BentoTemplate({ data }: { data: any }) {
               <GraduationCap className="w-3 h-3 md:w-4 md:h-4 text-violet-600" /> Edu
             </h3>
             <div className="space-y-3">
-              {data.education.map((edu: any, index: number) => (
+              {data.education.map((edu, index: number) => (
                 <div key={index} className="flex flex-col">
                   <h4 className="font-bold text-gray-900 leading-tight text-xs md:text-sm mb-0.5">{edu.school}</h4>
                   <p className="text-[10px] md:text-xs text-gray-600 font-medium mb-1.5">{edu.degree}</p>
@@ -103,7 +104,7 @@ export default function BentoTemplate({ data }: { data: any }) {
               <Building2 className="w-4 h-4 md:w-5 md:h-5 text-violet-600" /> Experience
             </h3>
             <div className="space-y-5 md:space-y-6">
-              {data.experience.map((job: any, index: number) => (
+              {data.experience.map((job, index: number) => (
                 <div key={index} className="relative pl-4 md:pl-5 border-l-2 border-violet-100 pb-2">
                   <div className="absolute w-2.5 h-2.5 md:w-3 md:h-3 bg-violet-500 rounded-full -left-[6px] md:-left-[7px] top-1 md:top-1.5 shadow-[0_0_8px_rgba(139,92,246,0.5)] border-2 border-white"></div>
                   <h4 className="font-bold text-gray-900 text-base md:text-lg leading-tight">{job.role}</h4>
@@ -120,7 +121,7 @@ export default function BentoTemplate({ data }: { data: any }) {
         )}
 
         {/* PROJECTS */}
-        {data.projects && data.projects.length > 0 && data.projects.map((project: any, index: number) => {
+        {data.projects && data.projects.length > 0 && data.projects.map((project, index: number) => {
           const isLastOdd = data.projects.length % 2 !== 0 && index === data.projects.length - 1;
           return (
             <div

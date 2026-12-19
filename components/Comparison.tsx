@@ -132,7 +132,9 @@ const Comparison = () => {
   );
 };
 
-const LegacyStep = ({ icon, title, desc, isLast }: any) => (
+type StepProps = { icon: React.ReactNode; title: string; desc: string; isLast?: boolean };
+
+const LegacyStep = ({ icon, title, desc, isLast }: StepProps) => (
   <div className="relative pl-10 md:pl-12 pb-10 group/step cursor-default">
     <div className="absolute left-0 top-1 w-6 h-6 -translate-x-[11px] rounded-full bg-[#050505] border-2 border-white/10 flex items-center justify-center z-10 transition-all duration-300 group-hover/step:border-red-500/50 group-hover/step:bg-red-500/10">
         <X className="w-3 h-3 text-gray-600 group-hover/step:text-red-400 group-hover/step:scale-110 transition-all duration-300" />
@@ -149,7 +151,7 @@ const LegacyStep = ({ icon, title, desc, isLast }: any) => (
   </div>
 );
 
-const SmartStep = ({ icon, title, desc, isLast }: any) => (
+const SmartStep = ({ icon, title, desc, isLast }: StepProps) => (
   <div className="relative pl-10 md:pl-12 pb-10 group/step cursor-default">
     <div className="absolute left-0 top-1 w-6 h-6 -translate-x-[11px] rounded-full bg-[#0A0A0A] border-2 border-violet-500/50 shadow-none md:shadow-[0_0_15px_rgba(139,92,246,0.3)] flex items-center justify-center z-10 group-hover/step:bg-violet-600 group-hover/step:border-white transition-all duration-300">
         <div className="w-2 h-2 bg-white rounded-full group-hover/step:scale-125 transition-transform duration-300 will-change-transform"></div>

@@ -1,7 +1,8 @@
+import type { PortfolioData } from "@/types/portfolio";
 import { Github, Linkedin, Twitter, Mail, ExternalLink } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function CyberpunkTemplate({ data }: { data: any }) {
+export default function CyberpunkTemplate({ data }: { data: PortfolioData }) {
   if (!data) return null;
   const normalizedName = typeof data.name === "string" ? data.name.trim() : "";
   const fullName = normalizedName || "Anonymous Dev";
@@ -36,18 +37,18 @@ export default function CyberpunkTemplate({ data }: { data: any }) {
             </div>
           </div>
           <div className="hidden md:flex gap-6 text-sm font-semibold text-zinc-400">
-            <a href="#about" className="hover:text-cyan-400 transition-colors">// About</a>
+            <a href="#about" className="hover:text-cyan-400 transition-colors">{"//"} About</a>
             {data.experience?.length > 0 && (
-              <a href="#experience" className="hover:text-purple-400 transition-colors">// Experience</a>
+              <a href="#experience" className="hover:text-purple-400 transition-colors">{"//"} Experience</a>
             )}
             {data.projects?.length > 0 && (
-              <a href="#projects" className="hover:text-cyan-400 transition-colors">// Projects</a>
+              <a href="#projects" className="hover:text-cyan-400 transition-colors">{"//"} Projects</a>
             )}
             {data.education?.length > 0 && (
-              <a href="#education" className="hover:text-purple-400 transition-colors">// Education</a>
+              <a href="#education" className="hover:text-purple-400 transition-colors">{"//"} Education</a>
             )}
             {data.skills?.length > 0 && (
-              <a href="#skills" className="hover:text-cyan-400 transition-colors">// Skills</a>
+              <a href="#skills" className="hover:text-cyan-400 transition-colors">{"//"} Skills</a>
             )}
           </div>
         </div>
@@ -132,7 +133,7 @@ export default function CyberpunkTemplate({ data }: { data: any }) {
               <span className="text-purple-400">#</span> Work_History
             </h3>
             <div className="space-y-8">
-              {data.experience.map((exp: any, index: number) => (
+              {data.experience.map((exp, index: number) => (
                 <div key={index} className="relative pl-6 border-l-2 border-zinc-800/80 hover:border-cyan-500/50 transition-colors group">
                   {/* Glowing dot indicator */}
                   <div className="absolute w-3 h-3 bg-zinc-950 border-2 border-cyan-500/50 rounded-full -left-[7px] top-1.5 group-hover:border-cyan-400 group-hover:shadow-[0_0_10px_rgba(34,211,238,0.5)] transition-all" />
@@ -171,7 +172,7 @@ export default function CyberpunkTemplate({ data }: { data: any }) {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {data.projects.map((project: any, index: number) => {
+              {data.projects.map((project, index: number) => {
                 const techStack = Array.isArray(project.tech) ? project.tech : [];
                 const liveLink = typeof project.link === "string" ? project.link : "";
                 const repoLink = typeof project.github === "string" ? project.github : "";
@@ -249,7 +250,7 @@ export default function CyberpunkTemplate({ data }: { data: any }) {
               <span className="text-purple-400">#</span> Academic_Records
             </h3>
             <div className="space-y-8">
-              {data.education.map((edu: any, index: number) => (
+              {data.education.map((edu, index: number) => (
                 <div key={index} className="relative pl-6 border-l-2 border-zinc-800/80 hover:border-purple-500/50 transition-colors group">
                   {/* Glowing dot indicator */}
                   <div className="absolute w-3 h-3 bg-zinc-950 border-2 border-purple-500/50 rounded-full -left-[7px] top-1.5 group-hover:border-purple-400 group-hover:shadow-[0_0_10px_rgba(168,85,247,0.5)] transition-all" />

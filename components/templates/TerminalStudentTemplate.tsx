@@ -1,4 +1,5 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
@@ -31,7 +32,7 @@ function TypewriterText({ text, delay = 0 }: { text: string; delay?: number }) {
     );
 }
 
-export default function TerminalStudentTemplate({ data }: { data: any }) {
+export default function TerminalStudentTemplate({ data }: { data: PortfolioData }) {
     const prompt = `${data?.name?.toLowerCase().replace(/\s+/g, ".") || "student"}@portfolio:~$`;
 
     return (
@@ -95,7 +96,7 @@ export default function TerminalStudentTemplate({ data }: { data: any }) {
                             </a>
                         )}
                         {(data?.socials?.resume || data?.resumeUrl) && (
-                            <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-sm border border-[#00FF41]/60 px-4 py-2 bg-[#00FF41]/10 hover:bg-[#00FF41]/20 transition-colors">
+                            <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="flex items-center gap-2 text-sm border border-[#00FF41]/60 px-4 py-2 bg-[#00FF41]/10 hover:bg-[#00FF41]/20 transition-colors">
                                 <Download className="w-4 h-4" /> resume.pdf
                             </a>
                         )}
@@ -122,7 +123,7 @@ export default function TerminalStudentTemplate({ data }: { data: any }) {
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
                         <p className="text-[#00FF41]/50 text-sm mb-2">{prompt} cat education.log</p>
                         <div className="space-y-3">
-                            {data.education.map((edu: any, i: number) => (
+                            {data.education.map((edu, i: number) => (
                                 <div key={i} className="border-l-2 border-[#00FF41]/40 pl-4 text-sm">
                                     <p className="text-white font-bold">{edu.school}</p>
                                     <p className="text-[#00FF41]/80">{edu.degree}</p>
@@ -138,7 +139,7 @@ export default function TerminalStudentTemplate({ data }: { data: any }) {
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.7 }}>
                         <p className="text-[#00FF41]/50 text-sm mb-2">{prompt} cat experience.log</p>
                         <div className="space-y-4">
-                            {data.experience.map((job: any, i: number) => (
+                            {data.experience.map((job, i: number) => (
                                 <div key={i} className="border-l-2 border-[#00FF41]/40 pl-4 text-sm">
                                     <p className="text-white font-bold">{job.role}</p>
                                     <p className="text-[#00FF41]/80">@ {job.company} <span className="text-[#00FF41]/40">[{job.duration}]</span></p>
@@ -154,7 +155,7 @@ export default function TerminalStudentTemplate({ data }: { data: any }) {
                     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.8 }}>
                         <p className="text-[#00FF41]/50 text-sm mb-2">{prompt} ls -la ./projects/</p>
                         <div className="space-y-4">
-                            {data.projects.map((project: any, i: number) => (
+                            {data.projects.map((project, i: number) => (
                                 <div key={i} className="bg-[#0A0A0A] border border-[#00FF41]/20 p-4 hover:border-[#00FF41]/50 transition-colors">
                                     <div className="flex items-start justify-between gap-4">
                                         <div className="flex-1">

@@ -1,9 +1,10 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { motion } from "framer-motion";
 import { ArrowDownRight } from "lucide-react";
 
-export default function StudioNavbar({ data }: { data?: any }) {
+export default function StudioNavbar({ data }: { data?: PortfolioData }) {
   return (
     <motion.nav 
       initial={{ y: -20, opacity: 0 }}

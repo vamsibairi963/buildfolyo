@@ -1,4 +1,5 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import React from "react";
 import { motion } from "framer-motion";
@@ -8,8 +9,8 @@ import EducationSection from "../portfolio-templates/shared/EducationSection";
 import { ArrowUpRight, CheckCircle2, BookOpen, Briefcase, Github } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function StudentBootcampTemplate({ data }: { data: any }) {
-    const customEase = [0.22, 1, 0.36, 1] as any;
+export default function StudentBootcampTemplate({ data }: { data: PortfolioData }) {
+    const customEase = [0.22, 1, 0.36, 1] as const;
 
     const slideUp = {
         hidden: { opacity: 0, y: 40 },
@@ -49,7 +50,7 @@ export default function StudentBootcampTemplate({ data }: { data: any }) {
                         </motion.div>
 
                         <motion.h1 variants={slideUp} className="text-5xl md:text-7xl lg:text-[5rem] font-bold tracking-tight leading-[1.05] mb-8 text-zinc-900 dark:text-white">
-                            Hi, I'm {data?.name ? data.name.split(' ')[0] : 'a Developer'}.<br />
+                            Hi, I&apos;m {data?.name ? data.name.split(' ')[0] : 'a Developer'}.<br />
                             <span className="text-zinc-400 dark:text-zinc-600 font-medium">I transform complex problems into clean code.</span>
                         </motion.h1>
 
@@ -85,7 +86,7 @@ export default function StudentBootcampTemplate({ data }: { data: any }) {
                             </motion.div>
 
                             <div className="flex flex-col gap-12 w-full">
-                                {data.projects.map((project: any, i: number) => (
+                                {data.projects.map((project, i: number) => (
                                     <StudentProjectCard key={i} project={project} index={i} />
                                 ))}
                             </div>
@@ -105,7 +106,7 @@ export default function StudentBootcampTemplate({ data }: { data: any }) {
                             </motion.div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
-                                {data.experience.map((exp: any, i: number) => (
+                                {data.experience.map((exp, i: number) => (
                                     <motion.div key={i} variants={slideUp} className="p-8 rounded-2xl bg-white dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800/80 shadow-sm hover:shadow-md transition-shadow group">
                                         <div className="flex flex-col mb-4">
                                             <h3 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">{exp.role}</h3>

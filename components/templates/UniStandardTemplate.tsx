@@ -1,4 +1,5 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import React from "react";
 import { motion, Variants } from "framer-motion";
@@ -6,7 +7,7 @@ import { Github, Linkedin, Download, MapPin, Mail, ExternalLink } from "lucide-r
 import { formatUrl } from "@/lib/utils";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function UniStandardTemplate({ data }: { data: any }) {
+export default function UniStandardTemplate({ data }: { data: PortfolioData }) {
     const fadeUp: Variants = {
         hidden: { opacity: 0, y: 15 },
         show: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" } }
@@ -45,7 +46,7 @@ export default function UniStandardTemplate({ data }: { data: any }) {
 
                     <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.3 }} className="flex flex-col md:flex-row items-center justify-center md:justify-start gap-4 font-sans border-t border-stone-200 pt-8">
                         {(data?.resumeUrl || data?.socials?.resume) && (
-                            <a href={formatUrl(data.socials?.resume || data.resumeUrl)} target="_blank" rel="noopener noreferrer" className="w-full md:w-auto flex items-center justify-center gap-2 bg-stone-900 text-white px-6 py-2.5 rounded hover:bg-stone-800 transition-colors font-medium text-sm shadow-sm">
+                            <a href={formatUrl(data.socials?.resume || data.resumeUrl || "")} target="_blank" rel="noopener noreferrer" className="w-full md:w-auto flex items-center justify-center gap-2 bg-stone-900 text-white px-6 py-2.5 rounded hover:bg-stone-800 transition-colors font-medium text-sm shadow-sm">
                                 <Download className="w-4 h-4" /> Curriculum Vitae
                             </a>
                         )}
@@ -87,7 +88,7 @@ export default function UniStandardTemplate({ data }: { data: any }) {
                     <motion.section initial="hidden" whileInView="show" viewport={{ once: true, margin: "-50px" }} variants={stagger}>
                         <h3 className="uppercase tracking-[0.15em] text-xs font-bold text-stone-400 border-b border-stone-200 pb-3 mb-8 font-sans">Education</h3>
                         <div className="space-y-10">
-                            {data.education.map((edu: any, i: number) => (
+                            {data.education.map((edu, i: number) => (
                                 <motion.div key={i} variants={fadeUp} className="flex flex-col md:flex-row justify-between items-start gap-4">
                                     <div className="flex-1">
                                         <h4 className="text-xl font-bold text-stone-900 leading-snug">{edu.school || edu.institution}</h4>
@@ -109,7 +110,7 @@ export default function UniStandardTemplate({ data }: { data: any }) {
                     <motion.section initial="hidden" whileInView="show" viewport={{ once: true, margin: "-50px" }} variants={stagger}>
                         <h3 className="uppercase tracking-[0.15em] text-xs font-bold text-stone-400 border-b border-stone-200 pb-3 mb-8 font-sans">Experience</h3>
                         <div className="space-y-12">
-                            {data.experience.map((exp: any, i: number) => (
+                            {data.experience.map((exp, i: number) => (
                                 <motion.div key={i} variants={fadeUp} className="space-y-3">
                                     <div className="flex flex-col md:flex-row justify-between items-start md:items-baseline gap-2 mb-1">
                                         <h4 className="text-xl font-bold text-stone-900 leading-snug">{exp.role}</h4>
@@ -128,7 +129,7 @@ export default function UniStandardTemplate({ data }: { data: any }) {
                     <motion.section initial="hidden" whileInView="show" viewport={{ once: true, margin: "-50px" }} variants={stagger}>
                         <h3 className="uppercase tracking-[0.15em] text-xs font-bold text-stone-400 border-b border-stone-200 pb-3 mb-8 font-sans">Selected Works</h3>
                         <div className="space-y-12">
-                            {data.projects.map((project: any, i: number) => (
+                            {data.projects.map((project, i: number) => (
                                 <motion.div key={i} variants={fadeUp} className="group flex flex-col">
                                     <div className="flex flex-wrap items-baseline gap-4 mb-3">
                                         <h4 className="text-xl font-bold text-stone-900">{project.title}</h4>

@@ -1,15 +1,16 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 import { motion } from "framer-motion";
-import { Github, ExternalLink, Download, Mail, MapPin } from "lucide-react";
+import { Github, ExternalLink, Download, Mail } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function TimelineFlowTemplate({ data }: { data: any }) {
+export default function TimelineFlowTemplate({ data }: { data: PortfolioData }) {
     type TimelineEntry = { date: string; title: string; sub: string; type: "edu" | "work" | "project"; desc?: string; tech?: string[]; github?: string; link?: string };
 
     const entries: TimelineEntry[] = [
-        ...(data?.education || []).map((e: any) => ({ date: e.duration, title: e.school, sub: e.degree, type: "edu" as const })),
-        ...(data?.experience || []).map((j: any) => ({ date: j.duration, title: j.role, sub: j.company, type: "work" as const, desc: j.description })),
-        ...(data?.projects || []).map((p: any) => ({ date: "Project", title: p.title, sub: p.desc, type: "project" as const, tech: p.tech, github: p.github, link: p.link })),
+        ...(data?.education || []).map((e) => ({ date: e.duration, title: e.school, sub: e.degree, type: "edu" as const })),
+        ...(data?.experience || []).map((j) => ({ date: j.duration, title: j.role, sub: j.company, type: "work" as const, desc: j.description })),
+        ...(data?.projects || []).map((p) => ({ date: "Project", title: p.title, sub: p.desc, type: "project" as const, tech: p.tech, github: p.github, link: p.link })),
     ];
 
     const typeColor: Record<"edu" | "work" | "project", string> = {
@@ -30,7 +31,7 @@ export default function TimelineFlowTemplate({ data }: { data: any }) {
                 <div className="flex items-center gap-3">
                     {data?.socials?.github && <a href={data.socials.github} target="_blank" rel="noreferrer" className="text-gray-400 hover:text-gray-900"><Github className="w-4 h-4" /></a>}
                     {data?.socials?.leetcode && <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="text-yellow-500"><LeetCodeIcon className="w-4 h-4" /></a>}
-                    {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="text-xs bg-gray-900 text-white px-4 py-1.5 rounded-full font-bold hover:bg-gray-700 flex items-center gap-1"><Download className="w-3 h-3" />Resume</a>}
+                    {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="text-xs bg-gray-900 text-white px-4 py-1.5 rounded-full font-bold hover:bg-gray-700 flex items-center gap-1"><Download className="w-3 h-3" />Resume</a>}
                 </div>
             </div>
 
@@ -44,7 +45,7 @@ export default function TimelineFlowTemplate({ data }: { data: any }) {
                     <div className="flex flex-wrap justify-center gap-3 mt-6">
                         {data?.email && <a href={`mailto:${data.email}`} className="flex items-center gap-1.5 bg-gray-900 text-white px-5 py-2 rounded-full text-sm font-bold hover:bg-gray-700"><Mail className="w-4 h-4" /> Contact</a>}
                         {data?.socials?.leetcode && <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 bg-yellow-400 text-gray-900 px-5 py-2 rounded-full text-sm font-black hover:bg-yellow-300"><LeetCodeIcon className="w-4 h-4" /> LeetCode</a>}
-                        {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 border-2 border-gray-200 px-5 py-2 rounded-full text-sm font-bold hover:border-gray-900 transition-colors"><Download className="w-4 h-4" /> Resume</a>}
+                        {(data?.socials?.resume || data?.resumeUrl) && <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="flex items-center gap-1.5 border-2 border-gray-200 px-5 py-2 rounded-full text-sm font-bold hover:border-gray-900 transition-colors"><Download className="w-4 h-4" /> Resume</a>}
                     </div>
 
                     {/* Legend */}

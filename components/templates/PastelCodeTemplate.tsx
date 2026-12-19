@@ -1,10 +1,11 @@
 "use client";
+import type { PortfolioData } from "@/types/portfolio";
 
 import { motion } from "framer-motion";
 import { Github, ExternalLink, Download, Mail, MapPin } from "lucide-react";
 import LeetCodeIcon from "@/components/icons/LeetCodeIcon";
 
-export default function PastelCodeTemplate({ data }: { data: any }) {
+export default function PastelCodeTemplate({ data }: { data: PortfolioData }) {
     const cardClass = "rounded-3xl bg-white shadow-sm border border-gray-100 p-6 md:p-8";
 
     return (
@@ -21,7 +22,7 @@ export default function PastelCodeTemplate({ data }: { data: any }) {
                     {data?.socials?.github && <a href={data.socials.github} target="_blank" rel="noreferrer" className="text-gray-400 hover:text-gray-700 transition-colors"><Github className="w-5 h-5" /></a>}
                     {data?.socials?.leetcode && <a href={data.socials.leetcode} target="_blank" rel="noreferrer" className="text-yellow-500/70 hover:text-yellow-600 transition-colors"><LeetCodeIcon className="w-5 h-5" /></a>}
                     {(data?.socials?.resume || data?.resumeUrl) && (
-                        <a href={data.socials?.resume || data.resumeUrl} target="_blank" rel="noreferrer" className="text-xs bg-purple-500 text-white px-4 py-2 rounded-xl font-bold hover:bg-purple-600 transition-colors flex items-center gap-1.5">
+                        <a href={data.socials?.resume || data.resumeUrl || ""} target="_blank" rel="noreferrer" className="text-xs bg-purple-500 text-white px-4 py-2 rounded-xl font-bold hover:bg-purple-600 transition-colors flex items-center gap-1.5">
                             <Download className="w-3 h-3" /> Resume
                         </a>
                     )}
@@ -69,7 +70,7 @@ export default function PastelCodeTemplate({ data }: { data: any }) {
                     <motion.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className={cardClass}>
                         <h2 className="text-sm font-black uppercase tracking-wider text-purple-400 mb-5">💼 Experience</h2>
                         <div className="space-y-6">
-                            {data.experience.map((job: any, i: number) => (
+                            {data.experience.map((job, i: number) => (
                                 <div key={i} className="flex gap-4">
                                     <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-100 to-purple-100 flex-shrink-0 flex items-center justify-center font-black text-purple-500 text-sm">
                                         {job.company?.charAt(0) || "C"}
@@ -94,7 +95,7 @@ export default function PastelCodeTemplate({ data }: { data: any }) {
                         <motion.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className={cardClass}>
                             <h2 className="text-sm font-black uppercase tracking-wider text-pink-400 mb-5">🎓 Education</h2>
                             <div className="space-y-5">
-                                {data.education.map((edu: any, i: number) => (
+                                {data.education.map((edu, i: number) => (
                                     <div key={i} className="border-l-2 border-pink-200 pl-3">
                                         <p className="font-bold text-gray-900">{edu.school}</p>
                                         <p className="text-sm text-gray-500">{edu.degree}</p>
@@ -106,7 +107,7 @@ export default function PastelCodeTemplate({ data }: { data: any }) {
                     )}
 
                     <div className="space-y-6">
-                        {data?.projects?.slice(0, 2).map((project: any, i: number) => (
+                        {data?.projects?.slice(0, 2).map((project, i: number) => (
                             <motion.div key={i} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} whileHover={{ y: -3 }}
                                 className={`${cardClass} will-change-transform bg-gradient-to-br ${i === 0 ? "from-purple-50 to-blue-50 border-purple-100" : "from-pink-50 to-amber-50 border-pink-100"}`}
                             >
@@ -131,7 +132,7 @@ export default function PastelCodeTemplate({ data }: { data: any }) {
                 {/* Remaining projects */}
                 {data?.projects?.length > 2 && (
                     <motion.div initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-                        {data.projects.slice(2).map((project: any, i: number) => (
+                        {data.projects.slice(2).map((project, i: number) => (
                             <motion.div key={i} whileHover={{ y: -2 }} className={`${cardClass} will-change-transform`}>
                                 <div className="flex items-start justify-between gap-2 mb-2">
                                     <h3 className="font-bold text-gray-900 text-sm">{project.title}</h3>

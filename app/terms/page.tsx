@@ -50,7 +50,7 @@ export default function TermsPage() {
           <section>
             <h2 className="text-xl font-bold text-white mb-3">4. Disclaimer of Warranties</h2>
             <p className="leading-relaxed">
-              The platform and source code are provided "as is" without warranty of any kind. While we strive for high uptime and reliability, we are not liable for any temporary downtime, data loss, or hosting interruptions.
+              The platform and source code are provided &quot;as is&quot; without warranty of any kind. While we strive for high uptime and reliability, we are not liable for any temporary downtime, data loss, or hosting interruptions.
             </p>
           </section>
 
