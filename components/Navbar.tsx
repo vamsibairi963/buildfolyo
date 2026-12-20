@@ -115,7 +115,7 @@ const Navbar = () => {
           </Link>
 
           {/* --- CENTER: LINKS --- */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden lg:flex items-center space-x-8">
             <NavLink href="/">Home</NavLink>
             <NavLink href="/templates">Templates</NavLink>
             <NavLink href="/#features">Features</NavLink>
@@ -124,7 +124,7 @@ const Navbar = () => {
           </div>
 
           {/* --- RIGHT: AUTH BUTTONS & NEW BADGES --- */}
-          <div className="hidden md:flex items-center gap-5">
+          <div className="hidden lg:flex items-center gap-5">
             {!mounted || !isLoaded ? (
               <div className="w-32 h-10 bg-white/10 rounded-full animate-pulse"></div>
             ) : (
@@ -208,7 +208,7 @@ const Navbar = () => {
           </div>
 
           {/* --- MOBILE TOGGLE --- */}
-          <div className="md:hidden flex items-center gap-4">
+          <div className="lg:hidden flex items-center gap-4">
             {!mounted || !isLoaded ? (
                <div className="w-8 h-8 bg-white/10 rounded-full animate-pulse"></div>
             ) : (
@@ -217,6 +217,8 @@ const Navbar = () => {
               </SignedIn>
             )}
             <button
+              aria-label={isOpen ? "Close navigation" : "Open navigation"}
+              aria-expanded={isOpen}
               onClick={() => setIsOpen(!isOpen)}
               className="p-2 rounded-md text-zinc-400 hover:text-white hover:bg-white/10 transition-colors"
             >
@@ -231,7 +233,7 @@ const Navbar = () => {
         {isOpen && (
           <motion.div 
             initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }}
-            className="md:hidden border-t border-white/[0.08] bg-[#050505]/95 backdrop-blur-3xl absolute w-full"
+            className="lg:hidden border-t border-white/[0.08] bg-[#050505]/95 backdrop-blur-3xl absolute w-full"
           >
             <div className="px-4 pt-4 pb-8 space-y-2">
               <MobileLink href="/" onClick={() => setIsOpen(false)}>Home</MobileLink>

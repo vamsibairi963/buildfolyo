@@ -72,7 +72,13 @@ export default function RootLayout({
 }>) {
   return (
     // ClerkProvider handles Auth
-    <ClerkProvider>
+    <ClerkProvider
+      signInUrl="/sign-in"
+      signUpUrl="/sign-up"
+      signInFallbackRedirectUrl="/dashboard"
+      signUpFallbackRedirectUrl="/dashboard"
+      afterSignOutUrl="/"
+    >
       <html lang="en" suppressHydrationWarning>
         <body className="bg-black text-white antialiased">
           {/* 👇 FIX: CSPostHogProvider now wraps your entire app's content 👇 */}

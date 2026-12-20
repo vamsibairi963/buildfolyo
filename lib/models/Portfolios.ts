@@ -10,7 +10,15 @@ const PortfolioSchema = new Schema({
   role: { type: String, default: "" }, // This is the Job Title
   email: { type: String, default: "" }, // Contact Email for the public portfolio
   bio: { type: String, default: "" },
-  location: { type: String, default: "India" },
+  location: { type: String, default: "" },
+  // Only explicitly selected in the authenticated profile editor.
+  notes: {
+    type: new Schema({
+      phone: String, website: String, certifications: String, languages: String,
+      awards: String, additional: String,
+    }, { _id: false }),
+    select: false,
+  },
   // Backward-compatible top-level resume field.
   resumeUrl: { type: String, default: "" },
   theme: { type: String, default: "default" },
@@ -34,6 +42,8 @@ const PortfolioSchema = new Schema({
       {
         school: { type: String },
         degree: { type: String },
+        grade: String,
+        description: String,
         duration: { type: String },
         location: { type: String },
       },

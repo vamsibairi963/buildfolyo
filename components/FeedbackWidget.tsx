@@ -17,6 +17,7 @@ export default function FeedbackWidget() {
   // Hide the feedback widget on live user portfolios and preview pages
   const isAppRoute = pathname === "/" || pathname?.match(/^\/(builder|dashboard|pricing|templates|contact|docs|license|privacy|refund-policy|sign-in|sign-up|terms|api)/);
   const isPreview = pathname?.startsWith("/preview");
+  const isAuthPage = /^\/sign-(in|up)(\/|$)/.test(pathname);
 
   if (!isAppRoute || isPreview) {
     return null;
@@ -64,13 +65,17 @@ export default function FeedbackWidget() {
   return (
     <>
       {/* Floating Action Button */}
-      <div className="group fixed bottom-6 right-6 z-50 flex flex-col items-center gap-3">
+      <div className={`group z-50 flex flex-col items-center gap-3 ${
+        isAuthPage ? "absolute top-3 right-4 sm:fixed sm:top-auto sm:bottom-6 sm:right-6" : "fixed bottom-6 right-6"
+      }`}>
         {/* Tooltip that appears on hover */}
         <div className="hidden md:flex px-3 py-1.5 bg-zinc-900 border border-zinc-700 text-zinc-300 text-xs font-bold uppercase tracking-widest rounded-lg shadow-xl opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 pointer-events-none">
           Feedback
         </div>
         
         <motion.button
+          aria-label={isOpen ? "Close feedback" : "Send feedback"}
+          aria-expanded={isOpen}
           onClick={toggleModal}
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}

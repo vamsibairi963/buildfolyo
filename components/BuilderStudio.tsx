@@ -1,6 +1,6 @@
 "use client";
 
-import type { PortfolioData, Experience, Education, Project } from "@/types/portfolio";
+import type { PortfolioData, Project } from "@/types/portfolio";
 import { savePortfolio, getPortfolio } from "@/lib/actions/user.actions";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
@@ -271,62 +271,12 @@ const TAB_LABELS: Record<string, string> = {
   more:     "More",
 };
 
-const hasValue = (value: unknown) => typeof value === "string" && value.trim().length > 0;
-
-const normalizeExperience = (experience: Experience[] = []) =>
-  (experience || [])
-    .map((item) => ({
-      company: item?.company || "",
-      role: item?.role || "",
-      duration: item?.duration || "",
-      location: item?.location || "",
-      description: item?.description || "",
-    }))
-    .filter(
-      (item) =>
-        hasValue(item.company) ||
-        hasValue(item.role) ||
-        hasValue(item.duration) ||
-        hasValue(item.location) ||
-        hasValue(item.description)
-    );
-
-const normalizeEducation = (education: Education[] = []) =>
-  (education || [])
-    .map((item) => ({
-      school: item?.school || "",
-      degree: item?.degree || "",
-      duration: item?.duration || "",
-      location: item?.location || "",
-    }))
-    .filter(
-      (item) =>
-        hasValue(item.school) ||
-        hasValue(item.degree) ||
-        hasValue(item.duration) ||
-        hasValue(item.location)
-    );
-
-const normalizePortfolioPayload = (data: PortfolioData) => ({
-  ...data,
-  experience: normalizeExperience(data?.experience),
-  education: normalizeEducation(data?.education),
-});
-
 type EditorData = Omit<PortfolioData, "projects"> & { projects: (Project & { id: string })[] };
 
 const INITIAL_DATA: EditorData = {
-  name: "Mukesh lala",
-  role: "Software Engineer",
-  location: "",
-  bio: "I build things for the web.",
-  email: "alexfyp@example.com",
-  theme: "default",
+  name: "", role: "", location: "", bio: "", email: "", theme: "default",
   socials: { github: "", linkedin: "", twitter: "", leetcode: "", resume: "" },
-  skills: ["React", "Next.js", "TypeScript"],
-  projects: [],
-  experience: [],
-  education: [],
+  skills: [], projects: [], experience: [], education: [],
 };
 
 export default function BuilderStudio() {
@@ -338,45 +288,32 @@ export default function BuilderStudio() {
   const [skillInput, setSkillInput] = useState("");
   const [isSaving, setIsSaving] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
-  const [savedSnapshot, setSavedSnapshot] = useState(
-    JSON.stringify(normalizePortfolioPayload(INITIAL_DATA))
-  );
+  const version = useRef<string | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const [savedSnapshot, setSavedSnapshot] = useState("");
 
   useEffect(() => {
-    const loadData = async () => {
-      try {
-        const dbPortfolio = await getPortfolio();
-        if (dbPortfolio) {
-          const projectsWithIds = dbPortfolio.projects?.map((p: Project, i: number) => ({
-            ...p, id: p.id || `proj-${Date.now()}-${i}`
-          })) || [];
-          const normalizedSocials = {
-            github: dbPortfolio.socials?.github || "",
-            linkedin: dbPortfolio.socials?.linkedin || "",
-            twitter: dbPortfolio.socials?.twitter || "",
-            leetcode: dbPortfolio.socials?.leetcode || "",
-            resume: dbPortfolio.socials?.resume || dbPortfolio.resumeUrl || "",
-          };
-          const nextData = {
-            ...INITIAL_DATA,
-            ...dbPortfolio,
-            socials: normalizedSocials,
-            projects: projectsWithIds,
-            experience: dbPortfolio.experience || [],
-            education: dbPortfolio.education || [],
-          };
-          setUserData(nextData);
-          setSavedSnapshot(JSON.stringify(normalizePortfolioPayload(nextData)));
-        } else {
-          setSavedSnapshot(JSON.stringify(normalizePortfolioPayload(INITIAL_DATA)));
-        }
-      } catch (error) {
-        console.error("Failed to load data", error);
-      } finally {
-        setIsLoading(false);
+    let cancelled = false;
+    getPortfolio().then(data => {
+      if (cancelled) return;
+      if (!data) {
+        setLoadFailed(true);
+        return;
       }
-    };
-    loadData();
+      const { version: revision, ...portfolio } = data;
+      version.current = revision;
+      const nextData = {
+        ...portfolio,
+        projects: portfolio.projects.map((project, i) => ({ ...project, id: project.id || "proj-" + i })),
+      };
+      setUserData(nextData);
+      setSavedSnapshot(JSON.stringify(nextData));
+    }).catch(() => {
+      if (!cancelled) setLoadFailed(true);
+    }).finally(() => {
+      if (!cancelled) setIsLoading(false);
+    });
+    return () => { cancelled = true; };
   }, []);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -508,12 +445,13 @@ export default function BuilderStudio() {
   };
 
   const handleSave = async () => {
-    const normalizedPayload = normalizePortfolioPayload(userData);
+
     setIsSaving(true);
     try {
-      const result = await savePortfolio(normalizedPayload);
+      const result = await savePortfolio(userData, version.current);
       if (result.success) {
-        setSavedSnapshot(JSON.stringify(normalizedPayload));
+        version.current = result.version;
+        setSavedSnapshot(JSON.stringify(userData));
         toast.custom(
           (t) => (
             <div
@@ -561,6 +499,13 @@ export default function BuilderStudio() {
     }
   };
 
+  if (loadFailed) {
+    return <div className="grid min-h-screen place-content-center gap-4 text-center">
+      <p>We couldn’t load your profile.</p>
+      <button className="cursor-pointer text-violet-300" onClick={() => window.location.reload()}>Try again</button>
+    </div>;
+  }
+
   if (isLoading) {
     return (
       <div className="flex h-screen items-center justify-center bg-[#050505] text-violet-400 font-black animate-pulse text-2xl tracking-widest">
@@ -571,7 +516,7 @@ export default function BuilderStudio() {
 
   // 👇 This ensures that the preview pane directly reflects whatever is typed in the state!
   const previewData = userData;
-  const currentSnapshot = JSON.stringify(normalizePortfolioPayload(userData));
+  const currentSnapshot = JSON.stringify(userData);
   const hasUnsavedChanges = currentSnapshot !== savedSnapshot;
   const usernameSlug = (userData?.username || "")
     .toString()
